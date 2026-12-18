@@ -61,6 +61,18 @@ class EvidenceChainTests(unittest.TestCase):
         self.assertEqual(report["linked_runs"], 0)
         self.assertEqual(report["unlinked_runs"], 1)
 
+    def test_success_without_baseline_is_not_counted_as_incremental_gain(self):
+        event = self.ledger.record_selection("task", {"composition": ["skill-a"]})
+        result = self.ledger.record("task", ["skill-a"], "success",
+                                    run_id=event["run_id"])
+        self.assertEqual(result["class"], "neutral")
+
+    def test_linked_run_requires_baseline_run_reference_for_baseline_label(self):
+        event = self.ledger.record_selection("task", {"composition": ["skill-a"]})
+        with self.assertRaisesRegex(ValueError, "requires baseline_run_id"):
+            self.ledger.record("task", ["skill-a"], "success",
+                               run_id=event["run_id"], baseline_outcome="partial")
+
     def test_baseline_must_reference_same_task_evaluation(self):
         baseline_selection = self.ledger.record_selection("same task", {"composition": []})
         baseline = self.ledger.record("same task", [], "partial",
