@@ -33,6 +33,7 @@ fallback runs and is labelled degraded in every result. See
 - [Evolution mechanisms and falsifiable experiments](docs/EVOLUTION.md)
 - [Development as validation](docs/DEVELOPMENT_AS_VALIDATION.md)
 - [Positioning and strategy summary](docs/POSITIONING.md)
+- [First ecosystem health report (2026-12-18)](docs/reports/SkillsEco生态体检报告-20261218.md) ([HTML](docs/reports/SkillsEco生态体检报告-20261218.html))
 
 ## The problem
 

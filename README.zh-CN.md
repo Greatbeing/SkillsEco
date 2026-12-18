@@ -29,6 +29,7 @@ skillseco policy    # 固化/降级/退役提案（审批闸后）
 - [工程设计原则](docs/PRINCIPLES.zh-CN.md) ([English](docs/PRINCIPLES.md))
 - [生态机制与可证伪实验](docs/EVOLUTION.md)
 - [产品定位与战略摘要](docs/POSITIONING.md)
+- [首份生态体检报告（2026-12-18）](docs/reports/SkillsEco生态体检报告-20261218.md)（[HTML](docs/reports/SkillsEco生态体检报告-20261218.html)）
 
 ## 问题
 
