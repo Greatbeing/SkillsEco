@@ -174,7 +174,7 @@
  },
  "ljg-word": {
   "role": "frame",
-  "trigger_description_append": "英文单词、掌握单词、单词深挖、彻底学会一个英语单词的核心语义。",
+  "trigger_description_append": "英文单词、掌握单词、单词深挖、彻底学会一个英语单词的核心语义。这个词是什么意思、单词是什么意思、词义、解释这个词。",
   "triggers": [
    "英文单词",
    "英语单词",
