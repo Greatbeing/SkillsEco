@@ -8,26 +8,59 @@ from pathlib import Path
 
 from .ledger import Ledger
 from .policy import evaluate
-from .registry import load_overlay, niche_overlaps, scan
+from .registry import load_overlay, nearest_niche_pairs, niche_overlaps, scan
 from .selector import default_embedder, select
 
 DEFAULT_ROOTS = ["~/.claude/skills", "~/.agents/skills", "~/.codex/skills",
                  "~/workspace/custom-skills"]
+DEFAULT_CONFIG = "~/.skillseco/config.json"
+DEFAULT_LEDGER = "~/.skillseco/ledger.jsonl"
 
 
-def _registry(args):
-    overlay = load_overlay(args.overlay)
-    stopped = set(args.stopped.split(",")) if args.stopped else set()
-    return scan(args.roots or DEFAULT_ROOTS, overlay=overlay, stopped=stopped)
+def load_config(path=None) -> dict:
+    """Persistent population config: {roots, overlay, stopped, ledger}.
+
+    Stopped/retired status is a standing decision about a population, not a
+    per-invocation flag: without a config home, every scan that forgets
+    --stopped silently resurrects stopped skills into selection."""
+    p = Path(path or DEFAULT_CONFIG).expanduser()
+    if not p.exists():
+        return {}
+    data = json.loads(p.read_text())
+    if not isinstance(data, dict):
+        raise ValueError(f"config must be a JSON object: {p}")
+    return data
+
+
+def resolve_settings(args, config: dict) -> dict:
+    """CLI flags override config, except stopped which unions: a flag can
+    stop more skills, never silently un-stop a configured one."""
+    stopped = set(config.get("stopped") or [])
+    if getattr(args, "stopped", None):
+        stopped |= {s.strip() for s in args.stopped.split(",") if s.strip()}
+    return {
+        "roots": args.roots or config.get("roots") or DEFAULT_ROOTS,
+        "overlay": args.overlay or config.get("overlay"),
+        "stopped": stopped,
+        "ledger": args.ledger or config.get("ledger") or DEFAULT_LEDGER,
+    }
+
+
+def _registry(settings):
+    overlay = load_overlay(settings["overlay"])
+    return scan(settings["roots"], overlay=overlay, stopped=settings["stopped"])
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="skillseco",
                                 description="AI skills ecosystem management")
+    p.add_argument("--config", help="population config JSON "
+                                     "(default ~/.skillseco/config.json if present)")
     p.add_argument("--roots", nargs="*", help="skill directories to scan")
     p.add_argument("--overlay", help="trigger-description overlay JSON")
-    p.add_argument("--stopped", help="comma-separated stopped-line skill names")
-    p.add_argument("--ledger", default="~/.skillseco/ledger.jsonl")
+    p.add_argument("--stopped", help="comma-separated stopped-line skill names "
+                                      "(added to any configured stopped list)")
+    p.add_argument("--ledger", help="ledger JSONL path")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("scan", help="population registry + niche overlaps")
@@ -48,7 +81,8 @@ def main(argv=None) -> int:
     sub.add_parser("policy", help="selection-pressure proposals")
 
     args = p.parse_args(argv)
-    ledger = Ledger(Path(args.ledger).expanduser())
+    settings = resolve_settings(args, load_config(args.config))
+    ledger = Ledger(Path(settings["ledger"]).expanduser())
 
     if args.cmd == "record":
         entry = ledger.record(args.task, args.composition.split(","), args.outcome,
@@ -60,13 +94,14 @@ def main(argv=None) -> int:
         print(json.dumps(ledger.report(), ensure_ascii=False, indent=2))
         return 0
 
-    reg = _registry(args)
+    reg = _registry(settings)
     if args.cmd == "scan":
         embedder = default_embedder()
         print(json.dumps({
             "summary": reg["summary"], "duplicates": reg["duplicates"],
             "skills": [s.to_dict() for s in reg["skills"]],
             "niche_overlaps": niche_overlaps(reg["skills"], embedder),
+            "nearest_niche_pairs": nearest_niche_pairs(reg["skills"], embedder),
             "embedder": embedder.name,
         }, ensure_ascii=False, indent=2))
     elif args.cmd == "select":

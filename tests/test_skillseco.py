@@ -6,9 +6,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from skillseco.cli import load_config, resolve_settings
 from skillseco.ledger import Ledger, classify
 from skillseco.policy import evaluate
-from skillseco.registry import Skill, niche_overlaps, scan
+from skillseco.registry import Skill, nearest_niche_pairs, niche_overlaps, scan
 from skillseco.selector import TfidfEmbedder, select
 
 
@@ -56,6 +57,40 @@ class RegistryTest(unittest.TestCase):
                   Skill("c", "z", trigger_description="compose music for video")]
         overlaps = niche_overlaps(skills, TfidfEmbedder(), threshold=0.5)
         self.assertEqual([(o["a"], o["b"]) for o in overlaps], [("a", "b")])
+
+    def test_nearest_pairs_reported_below_threshold(self):
+        skills = [Skill("a", "x", trigger_description="deep research report"),
+                  Skill("b", "y", trigger_description="research synthesis planning"),
+                  Skill("c", "z", trigger_description="compose music for video",
+                        status="stopped")]
+        nearest = nearest_niche_pairs(skills, TfidfEmbedder(), top_n=1)
+        self.assertEqual([(p["a"], p["b"]) for p in nearest], [("a", "b")])
+        self.assertLess(nearest[0]["similarity"], 0.45)
+
+
+class ConfigTest(unittest.TestCase):
+    def test_config_persists_stopped_and_flags_only_add(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_path = Path(tmp) / "config.json"
+            cfg_path.write_text(json.dumps({
+                "roots": ["/skills"], "overlay": "/overlay.json",
+                "stopped": ["old-quant"], "ledger": "/ledger.jsonl"}))
+            config = load_config(str(cfg_path))
+
+            class Args:
+                roots = overlay = stopped = ledger = None
+            settings = resolve_settings(Args(), config)
+            self.assertEqual(settings["stopped"], {"old-quant"})
+            self.assertEqual(settings["roots"], ["/skills"])
+
+            Args.stopped = "another-stopped"
+            settings = resolve_settings(Args(), config)
+            # a flag can stop more, never silently un-stop a configured skill
+            self.assertEqual(settings["stopped"],
+                             {"old-quant", "another-stopped"})
+
+    def test_missing_config_is_empty(self):
+        self.assertEqual(load_config("/nonexistent/skillseco-config.json"), {})
 
 
 class LedgerTest(unittest.TestCase):

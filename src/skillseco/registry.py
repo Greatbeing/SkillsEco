@@ -168,9 +168,7 @@ def load_overlay(path) -> dict:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def niche_overlaps(skills, embedder, threshold: float = 0.45) -> list:
-    """Pairs of active skills whose trigger descriptions are near-duplicates:
-    niche-overlap competition, a merge-or-differentiate candidate."""
+def _pair_similarities(skills, embedder) -> list:
     active = [s for s in skills if s.status == "active"]
     if len(active) < 2:
         return []
@@ -178,8 +176,20 @@ def niche_overlaps(skills, embedder, threshold: float = 0.45) -> list:
     out = []
     for i in range(len(active)):
         for j in range(i + 1, len(active)):
-            sim = embedder.cosine(vecs[i], vecs[j])
-            if sim >= threshold:
-                out.append({"a": active[i].name, "b": active[j].name,
-                            "similarity": round(sim, 3)})
+            out.append({"a": active[i].name, "b": active[j].name,
+                        "similarity": round(embedder.cosine(vecs[i], vecs[j]), 3)})
     return sorted(out, key=lambda x: -x["similarity"])
+
+
+def niche_overlaps(skills, embedder, threshold: float = 0.45) -> list:
+    """Pairs of active skills whose trigger descriptions are near-duplicates:
+    niche-overlap competition, a merge-or-differentiate candidate."""
+    return [p for p in _pair_similarities(skills, embedder)
+            if p["similarity"] >= threshold]
+
+
+def nearest_niche_pairs(skills, embedder, top_n: int = 5) -> list:
+    """Closest active pairs regardless of threshold. An empty overlap list
+    under a degraded lexical embedder is not a clean bill of health; the
+    nearest pairs show how close the population came to the threshold."""
+    return _pair_similarities(skills, embedder)[:top_n]
