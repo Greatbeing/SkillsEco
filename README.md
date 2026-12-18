@@ -1,5 +1,8 @@
 # SkillsEco
 
+**核心理念：skills 应该像生态系统一样自组织、持续演化和涌现。**
+**Core idea: Skills should self-organize, continuously evolve, and emerge — like an ecosystem.**
+
 **AI 技能生态体系管理 —— 每一个 skill 都有自己的生态位。**
 
 > 状态：立项期（2026-12-18 建仓）。本文档描述问题、定位与路线；**下列能力尚未实现**，不宣称任何效果数字。宣称的每一件，日后都要有履约记录可对账——这正是本项目立身之本。
