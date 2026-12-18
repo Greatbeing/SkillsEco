@@ -1,6 +1,6 @@
 # SkillsEco 定位与战略摘要
 
-> 2026-12-18 更新。本文是当前战略摘要；实现状态、实验结果与长期假设必须分开陈述。详细原则见 [VISION.md](VISION.md)、[PRINCIPLES.md](PRINCIPLES.md)、[EVOLUTION.md](EVOLUTION.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。
+> 2026-12-18 更新。本文是当前战略摘要；实现状态、实验结果与长期假设必须分开陈述。详细原则见 [VISION.md](VISION.md)、[PRINCIPLES.md](PRINCIPLES.md)、[EVOLUTION.md](EVOLUTION.md)、[DEVELOPMENT_AS_VALIDATION.md](DEVELOPMENT_AS_VALIDATION.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ## 一句话
 
@@ -72,6 +72,14 @@ SkillsEco 借鉴复杂适应系统的思路：设计局部规则和反馈机制�
 - **长期愿景**：希望探索的方向，不作为当前能力宣传。
 
 不将小样本可行性试验表述为普遍结论，不将生态隐喻表述为涌现事实。
+
+## 开发即验证
+
+SkillsEco 不先把宏大理论完整实现为产品，而是通过自身开发过程检验每一项重要机制：提出假设、设计最小实现、在真实任务中运行、收集履约证据、与基线比较，再决定保留、修改或放弃。
+
+仓库自身的开发流程是第一个实验环境，但内部样本存在任务分布偏差，不能替代独立基准和外部用户验证。工程可运行、用户愿意使用、理论假设成立，是三个不同层次的证据。
+
+每项重要功能都应明确真实问题、理论假设、最小实现、对照基线、评价指标、反证条件和决策。完整方法见 [DEVELOPMENT_AS_VALIDATION.md](DEVELOPMENT_AS_VALIDATION.md)。
 
 ## 生死线
 
