@@ -27,8 +27,8 @@ def classify(entry: dict) -> str:
         if _RANK[outcome] < _RANK[baseline]:
             return "regression"
         return "neutral"
-    if outcome == "success":
-        return "gain"
+    # A successful run without a comparable baseline is not evidence of
+    # incremental gain. Negative transfer remains an explicit regression.
     if outcome == "negative_transfer":
         return "regression"
     return "neutral"
@@ -108,6 +108,8 @@ class Ledger:
             raise ValueError("composition must be a list of non-empty skill names")
 
         selection = None
+        if run_id and baseline_outcome is not None and not baseline_run_id:
+            raise ValueError("baseline_outcome requires baseline_run_id for linked runs")
         if run_id:
             selection = self._selection_for(run_id)
             if selection["task"] != task:
