@@ -38,7 +38,7 @@ class Skill:
     trigger_description: str = ""
     triggers: list = field(default_factory=list)
     role: str = "other"
-    status: str = "active"  # active | stopped | retired
+    status: str = "active"  # active | stopped | retired | meta (maintenance-only, never selected)
     description_source: str = "missing"  # frontmatter | derived | overlay | missing
     chars: int = 0
 
@@ -110,15 +110,22 @@ def _infer_role(name: str) -> str:
     return next((r for r, hints in ROLE_HINTS if any(h in name for h in hints)), "other")
 
 
-def scan(roots, overlay: dict | None = None, stopped: set | None = None) -> dict:
+def scan(roots, overlay: dict | None = None, stopped: set | None = None,
+         meta: set | None = None) -> dict:
     """Scan skill roots. Returns {skills: [...], duplicates: [...], summary: {...}}.
 
-    overlay: {skill_name: {trigger_description, triggers, role, status}} —
-    the contract-repair layer: fills machine-readable trigger descriptions
-    without editing the source skills.
+    overlay: {skill_name: {trigger_description, trigger_description_append,
+    triggers, role, status}} — the contract-repair layer: fills or extends
+    machine-readable trigger descriptions without editing the source skills.
+    Append mode repairs cross-language contract silence (e.g. an English
+    description invisible to Chinese tasks under lexical selection) while
+    keeping the original contract intact.
+    meta: maintenance-only skills (e.g. a skill that syncs the skill repo):
+    registered and counted, never selected for a task.
     """
     overlay = overlay or {}
     stopped = stopped or set()
+    meta = meta or set()
     skills, duplicates, seen = [], [], {}
     for root in roots:
         root = Path(root).expanduser()
@@ -141,8 +148,17 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None) -> dict
             trigger_desc = ov.get("trigger_description") or desc
             if ov.get("trigger_description"):
                 source = "overlay"
-            triggers = ov.get("triggers") or _extract_triggers(name, trigger_desc)
-            status = ov.get("status") or ("stopped" if name in stopped else "active")
+            if ov.get("trigger_description_append"):
+                trigger_desc = (trigger_desc + " " +
+                                ov["trigger_description_append"]).strip()
+                if source == "frontmatter":
+                    source = "overlay_append"
+            triggers = _extract_triggers(name, trigger_desc)
+            for trig in ov.get("triggers") or []:
+                if trig not in triggers:
+                    triggers.append(trig)
+            status = ov.get("status") or ("meta" if name in meta else
+                                          "stopped" if name in stopped else "active")
             skills.append(Skill(
                 name=name, path=str(f), description=desc,
                 trigger_description=trigger_desc, triggers=triggers,
@@ -153,10 +169,11 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None) -> dict
         "total": len(skills),
         "active": sum(s.status == "active" for s in skills),
         "stopped": sum(s.status == "stopped" for s in skills),
+        "meta": sum(s.status == "meta" for s in skills),
         "contract_complete": sum(s.contract_complete for s in skills),
         "contract_silent": [s.name for s in skills if not s.contract_complete],
         "description_sources": {src: sum(s.description_source == src for s in skills)
-                                for src in ("frontmatter", "derived", "overlay", "missing")},
+                                for src in ("frontmatter", "derived", "overlay", "overlay_append", "missing")},
     }
     return {"skills": skills, "duplicates": duplicates, "summary": summary}
 

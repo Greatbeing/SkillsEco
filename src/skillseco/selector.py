@@ -123,8 +123,13 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     not global credit: unconditional credit was falsified 2026-12-18
     (seed credit squeezed into unrelated tasks).
     Exploration: with probability exploration_rate, one under-sampled skill
-    (fewer than 3 recorded runs) joins the composition, marked as such.
-    Strong selection without exploration kills diversity.
+    (fewer than 3 recorded runs) joins the composition, marked as such —
+    but only if it clears a relevance gate (score >= max(threshold,
+    0.4 * top)). Ungated exploration injected unrelated skills into real
+    tasks (2026-12-18 ljg test: noise in CI-fix and teaching tasks);
+    diversity protection must not become negative transfer. Strong
+    selection without exploration kills diversity; exploration without
+    relevance kills trust.
     """
     if budget_chars < 0:
         raise ValueError("budget_chars must be non-negative")
@@ -184,13 +189,17 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         used = sum(c_cost for c_cost in
                    [next(s.activation_cost for s in active if s.name == c["skill"])
                     for c in composition])
+        gate = max(threshold, 0.4 * top)
+        score_by_name = {s.name: sc for sc, s in scored}
         under = [s for s in active if s.name not in chosen_names
+                 and score_by_name[s.name] >= gate
                  and used + s.activation_cost <= budget_chars
                  and (not ledger_stats or ledger_stats.get(s.name, {}).get("runs", 0) < 3)]
         if under:
             pick = rng.choice(under)
             composition.append({"skill": pick.name, "role": pick.role,
-                                "score": None, "exploration": True})
+                                "score": round(score_by_name[pick.name], 3),
+                                "exploration": True})
     composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 2))
     return {"task": task, "task_type": task_type, "host_model": host_model,
             "complexity": complexity, "composition": composition,

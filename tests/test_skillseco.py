@@ -51,6 +51,19 @@ class RegistryTest(unittest.TestCase):
         self.assertTrue(beta.contract_complete)
         self.assertEqual(beta.role, "verify")
 
+    def test_overlay_append_and_meta_status(self):
+        overlay = {"alpha": {"trigger_description_append": "深度调研 论文解读",
+                             "triggers": ["论文"]},
+                   "beta": {"status": "meta"}}
+        reg = scan([self.tmp.name], overlay=overlay)
+        by_name = {s.name: s for s in reg["skills"]}
+        self.assertIn("Deep research", by_name["alpha"].trigger_description)
+        self.assertIn("论文解读", by_name["alpha"].trigger_description)
+        self.assertEqual(by_name["alpha"].description_source, "overlay_append")
+        self.assertIn("论文", by_name["alpha"].triggers)
+        self.assertEqual(by_name["beta"].status, "meta")
+        self.assertEqual(reg["summary"]["meta"], 1)
+
     def test_niche_overlap_detection(self):
         skills = [Skill("a", "x", trigger_description="deep research report synthesis"),
                   Skill("b", "y", trigger_description="deep research report synthesis"),
@@ -193,13 +206,39 @@ class SelectorTest(unittest.TestCase):
         self.assertEqual(len(r["composition"]), 1)
 
     def test_exploration_deterministic_and_marked(self):
-        r = select("research this", self.skills, embedder=self.emb,
+        # near is under-sampled but relevant (score 0.5, gate 0.4): gated in;
+        # far is irrelevant and never explored
+        skills = [Skill("main", "x", trigger_description="research",
+                        triggers=["research"], role="research"),
+                  Skill("near", "y", trigger_description="research code music review",
+                        triggers=["research"], role="verify"),
+                  Skill("far", "z", trigger_description="music",
+                        triggers=["music"], role="build")]
+        r = select("research", skills, embedder=self.emb,
                    exploration_rate=1.0, seed=7)
         explorers = [c for c in r["composition"] if c["exploration"]]
-        self.assertEqual(len(explorers), 1)
-        r_again = select("research this", self.skills, embedder=self.emb,
+        self.assertEqual([c["skill"] for c in explorers], ["near"])
+        r_again = select("research", skills, embedder=self.emb,
                          exploration_rate=1.0, seed=7)
         self.assertEqual(r["composition"], r_again["composition"])
+
+    def test_exploration_relevance_gate_blocks_noise(self):
+        # 2026-12-18 ljg test: ungated exploration injected unrelated
+        # skills into CI-fix/teaching tasks. No relevant under-sampled
+        # skill -> no exploration member, however high the rate.
+        for seed in range(20):
+            r = select("research this topic", self.skills, embedder=self.emb,
+                       exploration_rate=1.0, seed=seed)
+            self.assertEqual(
+                [c for c in r["composition"] if c["exploration"]], [])
+
+    def test_meta_skill_never_selected(self):
+        skills = self.skills + [Skill(
+            "sync-skills", "m", trigger_description="research code review music",
+            triggers=["research"], role="gate", status="meta")]
+        r = select("research code review music", skills, embedder=self.emb,
+                   exploration_rate=1.0, seed=3)
+        self.assertNotIn("sync-skills", [c["skill"] for c in r["composition"]])
 
 
 class PolicyTest(unittest.TestCase):

@@ -1,1 +1,10 @@
-{"_comment":"Copy to ~/.skillseco/config.json. Stopped skills stay stopped across scans and selection; --stopped only adds to this list.","ledger":"~/.skillseco/ledger.jsonl","overlay":"examples/trigger-overlay.json","roots":["~/workspace/custom-skills"],"stopped":[]}
+{
+ "_comment": "Copy to ~/.skillseco/config.json. Stopped skills stay stopped across scans and selection; --stopped only adds to this list. Meta skills are maintenance-only: registered, never selected.",
+ "ledger": "~/.skillseco/ledger.jsonl",
+ "overlay": "examples/trigger-overlay.json",
+ "roots": [
+  "~/workspace/custom-skills"
+ ],
+ "stopped": [],
+ "meta": []
+}

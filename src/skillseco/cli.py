@@ -38,17 +38,22 @@ def resolve_settings(args, config: dict) -> dict:
     stopped = set(config.get("stopped") or [])
     if getattr(args, "stopped", None):
         stopped |= {s.strip() for s in args.stopped.split(",") if s.strip()}
+    meta = set(config.get("meta") or [])
+    if getattr(args, "meta", None):
+        meta |= {s.strip() for s in args.meta.split(",") if s.strip()}
     return {
         "roots": args.roots or config.get("roots") or DEFAULT_ROOTS,
         "overlay": args.overlay or config.get("overlay"),
         "stopped": stopped,
+        "meta": meta,
         "ledger": args.ledger or config.get("ledger") or DEFAULT_LEDGER,
     }
 
 
 def _registry(settings):
     overlay = load_overlay(settings["overlay"])
-    return scan(settings["roots"], overlay=overlay, stopped=settings["stopped"])
+    return scan(settings["roots"], overlay=overlay, stopped=settings["stopped"],
+                meta=settings.get("meta"))
 
 
 def main(argv=None) -> int:
@@ -60,6 +65,8 @@ def main(argv=None) -> int:
     p.add_argument("--overlay", help="trigger-description overlay JSON")
     p.add_argument("--stopped", help="comma-separated stopped-line skill names "
                                       "(added to any configured stopped list)")
+    p.add_argument("--meta", help="comma-separated maintenance-only skill names "
+                                  "(registered, never selected; added to config list)")
     p.add_argument("--ledger", help="ledger JSONL path")
     sub = p.add_subparsers(dest="cmd", required=True)
 
