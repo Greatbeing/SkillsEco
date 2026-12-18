@@ -21,6 +21,21 @@ skillseco report    # gain/regression dual report
 skillseco policy    # promote / demote / retire proposals (approval-gated)
 ```
 
+A normal `select` now records a selection event and returns a `run_id`.
+After execution, pass that ID to `record --run-id` and provide the
+**actual** executed composition (not merely the recommendation):
+
+```bash
+skillseco select "investigate the failing deployment"
+skillseco record "investigate the failing deployment" \
+  --run-id RUN_ID --composition skill-a,skill-c --outcome success
+skillseco report
+```
+
+Use `select --no-record` only when you intentionally do not want a
+selection event. Legacy records without `--run-id` remain readable but are
+explicitly counted as unlinked evidence.
+
 Semantic selection uses any OpenAI-compatible embedding endpoint via
 `SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`; without one, a TF-IDF
 fallback runs and is labelled degraded in every result. See
@@ -92,3 +107,16 @@ Abandonment signals are written down in advance: composition selection fails to 
 ## License
 
 MIT
+
+
+## Development and tests
+
+Run the standard-library test suite from the repository root:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The evidence-integrity tests cover run linkage, recommended-versus-actual
+composition, baseline references, legacy compatibility, and selector budget
+invariants.
