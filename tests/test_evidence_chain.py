@@ -71,6 +71,17 @@ class EvidenceChainTests(unittest.TestCase):
                                     baseline_run_id=baseline["run_id"])
         self.assertEqual(result["baseline_run_id"], baseline["run_id"])
 
+    def test_conflicting_baseline_label_is_rejected(self):
+        baseline_selection = self.ledger.record_selection("same task", {"composition": []})
+        baseline = self.ledger.record("same task", [], "partial",
+                                      run_id=baseline_selection["run_id"])
+        treatment_selection = self.ledger.record_selection("same task", {"composition": []})
+        with self.assertRaisesRegex(ValueError, "conflicts"):
+            self.ledger.record("same task", [], "success",
+                               run_id=treatment_selection["run_id"],
+                               baseline_run_id=baseline["run_id"],
+                               baseline_outcome="failure")
+
 
 if __name__ == "__main__":
     unittest.main()
