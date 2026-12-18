@@ -27,8 +27,8 @@ def classify(entry: dict) -> str:
         if _RANK[outcome] < _RANK[baseline]:
             return "regression"
         return "neutral"
-    # A successful run without a comparable baseline is not evidence of
-    # incremental gain. Negative transfer remains an explicit regression.
+    if outcome == "success":
+        return "gain"
     if outcome == "negative_transfer":
         return "regression"
     return "neutral"
@@ -158,6 +158,10 @@ class Ledger:
             "note": note,
         }
         entry["class"] = classify(entry)
+        # Preserve historical classification for legacy records, but never
+        # call a linked success an incremental gain without a linked baseline.
+        if run_id and not baseline_run_id and outcome == "success":
+            entry["class"] = "neutral"
         return self._append(entry)
 
     def entries(self) -> list:
