@@ -6,7 +6,22 @@
 
 **AI 技能生态体系管理 —— 每一个 skill 都有自己的生态位。**
 
-> 状态：立项期（2026-12-18 建仓）。本文档描述问题、定位与路线；**下列能力尚未实现**，不宣称任何效果数字。宣称的每一件，日后都要有履约记录可对账——这正是本项目立身之本。
+> 状态：v0.1 骨架（2026-12-18）。最小闭环已跑通：种群登记、选择器、履约账本、选择压策略、CLI、测试。记忆种群、宿主内传感器、策略自动执行**尚未实现**，不宣称任何效果数字。宣称的每一件，都要有履约记录可对账——这正是本项目立身之本。
+
+## 快速开始
+
+零依赖，Python ≥ 3.10。
+
+```bash
+pip install -e .
+skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
+skillseco select "深度调研社交媒体痛点"
+skillseco record "该任务" --composition deep-research --outcome success --review-burden 2
+skillseco report    # gain/regression 双报
+skillseco policy    # 固化/降级/退役提案（审批闸后）
+```
+
+语义选择走任意 OpenAI 兼容 embedding 端点（`SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`）；未配置时 TF-IDF 降级运行，结果中明示。见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 问题
 

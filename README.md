@@ -6,7 +6,25 @@
 
 **AI skills ecosystem management — every skill has its own niche.**
 
-> Status: founding stage (repository created 2026-12-18). This document describes the problem, positioning, and roadmap; **the capabilities below are not yet implemented**, and no effect numbers are claimed. Everything claimed here must one day be auditable against a fulfillment record — that is the project's reason to exist.
+> Status: v0.1 skeleton (2026-12-18). The minimal loop runs: population registry, selector, fulfillment ledger, selection-pressure policy, CLI, tests. Memory population, in-host sensors, and automatic policy application are **not yet implemented**, and no effect numbers are claimed. Everything claimed here must be auditable against a fulfillment record — that is the project's reason to exist.
+
+## Quick start
+
+Zero dependencies, Python ≥ 3.10.
+
+```bash
+pip install -e .
+skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
+skillseco select "deep research on social-media pain points"
+skillseco record "that task" --composition deep-research --outcome success --review-burden 2
+skillseco report    # gain/regression dual report
+skillseco policy    # promote / demote / retire proposals (approval-gated)
+```
+
+Semantic selection uses any OpenAI-compatible embedding endpoint via
+`SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`; without one, a TF-IDF
+fallback runs and is labelled degraded in every result. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## The problem
 

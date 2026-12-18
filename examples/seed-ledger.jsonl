@@ -1,0 +1,5 @@
+{"task": "深度调研reddit等社交媒体痛点", "composition": ["deep-research", "chinese-social-media-research"], "outcome": "success", "review_burden": 2, "note": "seeded from 2026-12-18 real runs"}
+{"task": "现成解决方案调研", "composition": ["deep-research", "external_project_borrowing"], "outcome": "success", "review_burden": 2, "note": "seeded from 2026-12-18 real runs"}
+{"task": "技能自动组合进化类似项目调研", "composition": ["deep-research", "external_project_borrowing"], "outcome": "success", "review_burden": 2, "note": "seeded from 2026-12-18 real runs"}
+{"task": "更新开发算力回收仓库", "composition": ["tdd", "fix_verification"], "outcome": "success", "review_burden": 1, "note": "seeded from 2026-12-18 real runs"}
+{"task": "技能回收首测30次盲评", "composition": ["deep-research"], "outcome": "success", "review_burden": 2, "note": "seeded from 2026-12-18 real runs"}

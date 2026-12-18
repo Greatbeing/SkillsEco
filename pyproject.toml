@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillseco"
+version = "0.1.0"
+description = "AI skills ecosystem management — every skill has its own niche"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+skillseco = "skillseco.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
