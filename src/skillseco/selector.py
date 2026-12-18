@@ -122,6 +122,10 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     (fewer than 3 recorded runs) joins the composition, marked as such.
     Strong selection without exploration kills diversity.
     """
+    if budget_chars < 0:
+        raise ValueError("budget_chars must be non-negative")
+    if not 0 <= exploration_rate <= 1:
+        raise ValueError("exploration_rate must be between 0 and 1")
     embedder = embedder or default_embedder()
     active = [s for s in skills if s.status == "active"]
     if not active:
@@ -152,23 +156,35 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         chosen, complexity = strong[:4], "complex"
     else:
         chosen, complexity = scored[:1], "simple"
-    # Context budget: drop lowest-scoring members until within budget.
-    while len(chosen) > 1 and sum(s.activation_cost for _, s in chosen) > budget_chars:
+    # Enforce the budget for every path, including a single skill and exploration.
+    while chosen and sum(s.activation_cost for _, s in chosen) > budget_chars:
         chosen.pop()
+    if not chosen:
+        affordable = [(sc, s) for sc, s in scored
+                      if sc >= threshold and s.activation_cost <= budget_chars]
+        if affordable:
+            chosen, complexity = affordable[:1], "simple"
     composition = [{"skill": s.name, "role": s.role, "score": round(sc, 3),
                     "exploration": False} for sc, s in chosen]
-    # Exploration quota (diversity protection).
+    # Exploration is optional and may only consume genuinely unused budget.
     rng = random.Random(seed)
     if exploration_rate > 0 and rng.random() < exploration_rate:
         chosen_names = {c["skill"] for c in composition}
+        used_chars = sum(next(s.activation_cost for s in active
+                              if s.name == c["skill"]) for c in composition)
         under = [s for s in active if s.name not in chosen_names
-                 and (not ledger_stats or ledger_stats.get(s.name, {}).get("runs", 0) < 3)]
+                 and (not ledger_stats or ledger_stats.get(s.name, {}).get("runs", 0) < 3)
+                 and used_chars + s.activation_cost <= budget_chars]
         if under:
             pick = rng.choice(under)
             composition.append({"skill": pick.name, "role": pick.role,
                                 "score": None, "exploration": True})
     composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 2))
-    return {"task": task, "complexity": complexity, "composition": composition,
-            "embedder": embedder.name,
-            "activation_chars": sum(next(s.activation_cost for s in active
-                                         if s.name == c["skill"]) for c in composition)}
+    activation_chars = sum(next(s.activation_cost for s in active
+                                if s.name == c["skill"]) for c in composition)
+    result = {"task": task, "complexity": complexity if composition else "unknown",
+              "composition": composition, "embedder": embedder.name,
+              "activation_chars": activation_chars, "budget_chars": budget_chars}
+    if not composition:
+        result["note"] = "no relevant skill fits the activation budget"
+    return result
