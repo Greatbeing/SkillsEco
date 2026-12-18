@@ -1,4 +1,4 @@
-"""SkillsEco CLI: scan / select / record / report / policy."""
+"""SkillsEco CLI: scan / select / record / report / policy / network."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .ledger import Ledger
+from .network import build_network, render_html
 from .policy import evaluate
 from .registry import load_overlay, nearest_niche_pairs, niche_overlaps, scan
 from .selector import default_embedder, select
@@ -99,6 +100,13 @@ def main(argv=None) -> int:
                     help="mark as seed record (credit discounted, expires)")
     sub.add_parser("report", help="gain/regression dual report")
     sub.add_parser("policy", help="selection-pressure proposals")
+    pn = sub.add_parser("network", help="skills relationship network "
+                                        "(complement/niche/substitute/"
+                                        "cross_ref/bridge layers)")
+    pn.add_argument("--format", choices=["json", "html"], default="json")
+    pn.add_argument("--out", help="write to file instead of stdout")
+    pn.add_argument("--min-similarity", type=float, default=0.15,
+                    help="niche-adjacency similarity floor")
 
     args = p.parse_args(argv)
     settings = resolve_settings(args, load_config(args.config))
@@ -140,6 +148,18 @@ def main(argv=None) -> int:
         overlaps = niche_overlaps(reg["skills"], embedder)
         print(json.dumps(evaluate(reg["skills"], ledger.report(), overlaps),
                          ensure_ascii=False, indent=2))
+    elif args.cmd == "network":
+        net = build_network(reg["skills"], ledger.entries(),
+                            default_embedder(),
+                            min_similarity=args.min_similarity)
+        text = (render_html(net) if args.format == "html"
+                else json.dumps(net, ensure_ascii=False, indent=2))
+        if args.out:
+            Path(args.out).expanduser().write_text(text)
+            print(json.dumps({"written": args.out, **net["summary"]},
+                             ensure_ascii=False, indent=2))
+        else:
+            print(text)
     return 0
 
 

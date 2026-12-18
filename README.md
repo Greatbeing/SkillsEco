@@ -19,6 +19,8 @@ skillseco select "deep research on social-media pain points" --task-type researc
 skillseco record "that task" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression dual report
 skillseco policy    # promote / demote / retire proposals (approval-gated)
+skillseco network   # relationship network: complement/niche/substitute/cross_ref/bridge
+skillseco network --format html --out network.html  # force-directed page
 ```
 
 Semantic selection uses any OpenAI-compatible embedding endpoint via
@@ -34,6 +36,7 @@ fallback runs and is labelled degraded in every result. See
 - [Development as validation](docs/DEVELOPMENT_AS_VALIDATION.md)
 - [Positioning and strategy summary](docs/POSITIONING.md)
 - [First ecosystem health report (2026-12-18)](docs/reports/SkillsEco生态体检报告-20261218.md) ([HTML](docs/reports/SkillsEco生态体检报告-20261218.html))
+- [Skills relationship network (2026-12-18)](docs/reports/skills-network-20261218.md) ([HTML graph](docs/reports/skills-network-20261218.html), [JSON](docs/reports/skills-network-20261218.json))
 
 ## The problem
 
