@@ -29,6 +29,12 @@ class TfidfEmbedder:
     Degraded by design and labelled as such in every selection result.
     """
     name = "tfidf-fallback (lexical, degraded)"
+    # Lexical scores run lower and noisier than semantic ones; as the
+    # population grows, chance bigram overlap reaches ~0.097 for wholly
+    # unrelated tasks (2026-12-18: quant task spuriously selected
+    # gongwen-writing at 0.097 after 18 writing engines joined). The
+    # degraded embedder therefore carries a higher relevance floor.
+    relevance_floor = 0.10
 
     def __init__(self):
         self._idf = {}
@@ -118,7 +124,14 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
     history breaks ties, it never overrides a clear relevance gap — that
-    bound is the guard against the ledger reinforcing itself. Callers must
+    bound is the guard against the ledger reinforcing itself. Relevance
+    gates (threshold, strong set, exploration) judge the *raw* score:
+    credit can neither create relevance for an unrelated skill nor destroy
+    it for a relevant one (one regression record otherwise wiped 0.05 off
+    gongwen-writing and nearly un-selected it for an actual 公文 task).
+    The effective threshold is max(threshold, embedder.relevance_floor):
+    the TF-IDF fallback's floor is higher because lexical noise grows with
+    population size. Callers must
     pass contextual credit (Ledger.contextual_credit(task_type, host_model)),
     not global credit: unconditional credit was falsified 2026-12-18
     (seed credit squeezed into unrelated tasks).
@@ -144,29 +157,51 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     vecs = embedder.embed([f"{s.name} {s.trigger_description} {' '.join(s.triggers)}"
                            for s in active])
     q = embedder.embed_query(task)
-    scored = []
+    eff_threshold = max(threshold, getattr(embedder, "relevance_floor", 0.0))
+    scored = []  # (adjusted, raw, skill); gates use raw, ordering adjusted
     for s, v in zip(active, vecs):
-        score = embedder.cosine(q, v)
+        raw = embedder.cosine(q, v)
+        score = raw
         if ledger_stats and s.name in ledger_stats and ledger_stats[s.name]["runs"]:
             credit = ledger_stats[s.name]["credit"]
             score += max(-0.05, min(0.05, 0.05 * credit))
-        scored.append((score, s))
+        scored.append((score, raw, s))
     scored.sort(key=lambda x: -x[0])
-    top = scored[0][0]
-    if top < threshold:
+    top_raw = max(raw for _, raw, _ in scored)
+    if top_raw < eff_threshold:
         return {"task": task, "task_type": task_type, "host_model": host_model,
                 "complexity": "unknown", "composition": [],
                 "embedder": embedder.name,
                 "note": "no skill cleared the relevance threshold; candidate for a new skill",
-                "nearest": [{"skill": s.name, "score": round(sc, 3)} for sc, s in scored[:3]]}
-    strong = [(sc, s) for sc, s in scored if sc >= max(threshold, 0.55 * top)]
+                "nearest": [{"skill": s.name, "score": round(raw, 3)}
+                            for _, raw, s in sorted(scored, key=lambda x: -x[1])[:3]]}
+    # Secondary members clear a relative bar (half the top raw score) with a
+    # lower absolute floor: a decompose-then-write task's second member
+    # (zhangailing-writing, raw 0.066 behind cangjie 0.098) is genuinely
+    # complementary yet below the primary threshold. The primary itself
+    # already cleared eff_threshold, so population noise cannot enter here
+    # without a relevant anchor.
+    strong = [(sc, s) for sc, raw, s in scored
+              if raw >= max(0.5 * eff_threshold, 0.5 * top_raw)]
+    # Substitute roles keep only their best member: style engines compete
+    # for one voice, so cangjie + three writing engines is noise, while
+    # cangjie (analyze) + one engine (write) is the real composition.
+    deduped, seen_roles = [], set()
+    for sc, s in strong:
+        if s.role == "write":
+            if "write" in seen_roles:
+                continue
+            seen_roles.add("write")
+        deduped.append((sc, s))
+    strong = deduped
     roles = {s.role for _, s in strong}
     # Complex = role-diverse strong matches, or a second skill nearly as
     # relevant as the first (complementary niches within one role).
-    if len(strong) >= 2 and (len(roles) >= 2 or strong[1][0] >= 0.75 * top):
+    if len(strong) >= 2 and (len(roles) >= 2 or strong[1][0] >= 0.75 * strong[0][0]):
         chosen, complexity = strong[:4], "complex"
     else:
-        chosen, complexity = scored[:1], "simple"
+        relevant = [(sc, s) for sc, raw, s in scored if raw >= eff_threshold]
+        chosen, complexity = relevant[:1], "simple"
     # Context budget is a hard cap, exploration included: drop
     # lowest-scoring members until within budget; if even the best
     # single skill does not fit, activate nothing rather than overflow.
@@ -178,8 +213,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                 "embedder": embedder.name, "activation_chars": 0,
                 "budget_chars": budget_chars,
                 "note": "no relevant skill fits within the context budget",
-                "nearest": [{"skill": s.name, "score": round(sc, 3)}
-                            for sc, s in scored[:3]]}
+                "nearest": [{"skill": s.name, "score": round(raw, 3)}
+                            for _, raw, s in sorted(scored, key=lambda x: -x[1])[:3]]}
     composition = [{"skill": s.name, "role": s.role, "score": round(sc, 3),
                     "exploration": False} for sc, s in chosen]
     # Exploration quota (diversity protection).
@@ -189,8 +224,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         used = sum(c_cost for c_cost in
                    [next(s.activation_cost for s in active if s.name == c["skill"])
                     for c in composition])
-        gate = max(threshold, 0.4 * top)
-        score_by_name = {s.name: sc for sc, s in scored}
+        gate = max(eff_threshold, 0.4 * top_raw)
+        score_by_name = {s.name: raw for _, raw, s in scored}
         under = [s for s in active if s.name not in chosen_names
                  and score_by_name[s.name] >= gate
                  and used + s.activation_cost <= budget_chars

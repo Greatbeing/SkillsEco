@@ -190,5 +190,16 @@
    "ljg-push",
    "同步ljg"
   ]
+ },
+ "cangjie": {
+  "role": "analyze",
+  "trigger_description_append": "拆作者、拆解作者文风、仿写练习。",
+  "triggers": [
+   "拆作者",
+   "拆解文风",
+   "风格蒸馏",
+   "仿写",
+   "学这种写法"
+  ]
  }
 }

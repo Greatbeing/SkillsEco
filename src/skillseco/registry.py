@@ -19,13 +19,23 @@ import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-# Role order for sequencing a composition: frame -> research -> build -> verify -> gate
-ROLE_ORDER = {"frame": 0, "research": 1, "build": 2, "verify": 3, "gate": 4, "other": 2}
+# Role order for sequencing a composition:
+# frame -> research -> analyze -> build/write -> visual -> verify -> gate.
+# The writing layer needs its own roles (2026-12-18 writing-engines test):
+# 17 style engines + cangjie all landed in "other", so a decompose-then-write
+# task could not form an analyze+write composition. Style engines are
+# substitutes for one another (one text, one voice), unlike research skills
+# which complement; the selector keeps only the best "write" member.
+ROLE_ORDER = {"frame": 0, "research": 1, "analyze": 2, "build": 3, "write": 4,
+              "visual": 5, "verify": 6, "gate": 7, "other": 3}
 ROLE_HINTS = [
     ("frame", ["grill", "spec", "teach", "active-learning", "find-skills", "planning"]),
     ("research", ["research", "borrowing", "monid", "scrapling", "search"]),
+    ("analyze", ["cangjie"]),
     ("verify", ["verification", "review", "diagnosing", "checker", "postmortem", "analyzer", "reviewer", "audit"]),
     ("gate", ["gate", "breaker", "preflight", "coach", "guard"]),
+    ("write", ["-writing", "ljg-writes"]),
+    ("visual", ["ljg-card"]),
     ("build", ["tdd", "anatomy", "motion", "remotion", "reelcue", "create", "build"]),
 ]
 
@@ -185,11 +195,33 @@ def load_overlay(path) -> dict:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
+_TEMPLATE_BOILERPLATE = [
+    # Writing-engine contract template (2026-12-18): every engine repeats
+    # "10 atoms + composition rules + style fingerprint / three usages /
+    # not-applicable: <same cross-reference list>". That shared scaffolding
+    # inflated luxun x zhangailing to 0.56 (overlap threshold 0.45) although
+    # selection discriminated them cleanly — a false positive. Niche
+    # similarity must measure the niche, not the template it was written in.
+    re.compile(r"核心是\s*\d+\s*个原子操作\s*\+\s*组合规则\s*\+\s*风格指纹"),
+    re.compile(r"三个用法[:：]"),
+    re.compile(r"②[^③]*?原子"),
+    re.compile(r"③[^不]*?手法"),
+    re.compile(r"不适用[:：].*$", re.S),
+]
+
+
+def _strip_template_boilerplate(text: str) -> str:
+    for pat in _TEMPLATE_BOILERPLATE:
+        text = pat.sub("", text)
+    return text
+
+
 def _pair_similarities(skills, embedder) -> list:
     active = [s for s in skills if s.status == "active"]
     if len(active) < 2:
         return []
-    vecs = embedder.embed([s.trigger_description for s in active])
+    vecs = embedder.embed([_strip_template_boilerplate(s.trigger_description)
+                           for s in active])
     out = []
     for i in range(len(active)):
         for j in range(i + 1, len(active)):
