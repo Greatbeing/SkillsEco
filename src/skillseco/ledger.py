@@ -116,14 +116,19 @@ class Ledger:
                    and e.get("run_id") == run_id for e in self.entries()):
                 raise ValueError(f"run_id already has an evaluation: {run_id}")
 
+        baseline_record = None
         if baseline_run_id:
             baseline = [e for e in self.entries()
                         if e.get("event_type", "evaluation") == "evaluation"
                         and e.get("run_id") == baseline_run_id]
             if len(baseline) != 1:
                 raise ValueError(f"baseline_run_id must reference one recorded evaluation: {baseline_run_id}")
-            if baseline[0]["task"] != task:
+            baseline_record = baseline[0]
+            if baseline_record["task"] != task:
                 raise ValueError("baseline task must match the evaluated task")
+            if baseline_outcome is not None and baseline_outcome != baseline_record["outcome"]:
+                raise ValueError("baseline_outcome conflicts with the referenced baseline_run_id")
+            baseline_outcome = baseline_record["outcome"]
 
         ts = datetime.now(timezone.utc).isoformat()
         record_id = hashlib.sha256(f"{ts}|{task}|{composition}|{uuid.uuid4().hex}".encode()).hexdigest()[:16]
@@ -144,6 +149,7 @@ class Ledger:
             "review_burden": review_burden,
             "context_chars": context_chars,
             "exploration": exploration,
+            "selection_environment": selection.get("environment", {}) if selection else {},
             "environment": environment or {},
             "evaluation_source": evaluation_source,
             "linkage": "linked" if run_id else "legacy_unlinked",
