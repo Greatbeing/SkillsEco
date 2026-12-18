@@ -26,6 +26,13 @@ Semantic selection uses any OpenAI-compatible embedding endpoint via
 fallback runs and is labelled degraded in every result. See
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Strategy and design
+
+- [Vision and product boundaries](docs/VISION.md)
+- [Engineering principles](docs/PRINCIPLES.md)
+- [Evolution mechanisms and falsifiable experiments](docs/EVOLUTION.md)
+- [Positioning and strategy summary](docs/POSITIONING.md)
+
 ## The problem
 
 AI coding and agent users are accumulating skills, memories, and MCP tools, but there is no ecosystem management:
