@@ -31,6 +31,7 @@ fallback runs and is labelled degraded in every result. See
 - [Vision and product boundaries](docs/VISION.md)
 - [Engineering principles](docs/PRINCIPLES.md) ([中文](docs/PRINCIPLES.zh-CN.md))
 - [Evolution mechanisms and falsifiable experiments](docs/EVOLUTION.md)
+- [Development as validation](docs/DEVELOPMENT_AS_VALIDATION.md)
 - [Positioning and strategy summary](docs/POSITIONING.md)
 
 ## The problem
@@ -71,7 +72,7 @@ Design principle (complex systems): design only three simple rules — contract 
 A round of research and experiments preceded this project; negative results are kept:
 
 - **Falsified**: Processing skills into "contract assets" adds no increment (pre-registered first test: contract-processed arm in-scope quality 0.917 < progressive-disclosure arm 1.000, with heavier review burden). The increment is in selection and governance actions, not asset form.
-- **Verified**: The skill increment is real under an equal-compute baseline (0.917 vs 0.667); raw dumping is harmful (the only negative-transfer event came from stuffing everything in).
+- **Verified**: The skill increment is real under an equal-compute baseline (0.917 vs. 0.667); raw dumping is harmful (the only negative-transfer event came from stuffing everything in).
 - **Verified**: The pain is real and a pricing structure has formed — storing / installing / viewing is free, verification / policy / audit is paid; but cross-host fulfillment ledgers, composition-level credit assignment, and automatic retirement are unoccupied.
 - **Unverified**: Whether external users will report task success/failure signals. This is the life-or-death line; the roadmap pre-registers abandonment signals for it.
 
