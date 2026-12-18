@@ -69,6 +69,9 @@ def main(argv=None) -> int:
     ps.add_argument("--budget-chars", type=int, default=4000)
     ps.add_argument("--exploration-rate", type=float, default=0.1)
     ps.add_argument("--seed", type=int, default=None)
+    ps.add_argument("--task-type", default=None,
+                    help="context label for credit shrinkage (research/build/review/write/visual/ops)")
+    ps.add_argument("--host-model", default=None)
     pr = sub.add_parser("record", help="record a fulfillment outcome")
     pr.add_argument("task")
     pr.add_argument("--composition", required=True, help="comma-separated skill names")
@@ -77,6 +80,16 @@ def main(argv=None) -> int:
     pr.add_argument("--baseline-outcome", default=None)
     pr.add_argument("--review-burden", type=float, default=None)
     pr.add_argument("--note", default="")
+    pr.add_argument("--task-type", default=None)
+    pr.add_argument("--host-model", default=None)
+    pr.add_argument("--elapsed-min", type=float, default=None,
+                    help="T: person-minutes spent")
+    pr.add_argument("--context-chars", type=int, default=None,
+                    help="C: context chars activated")
+    pr.add_argument("--risk-note", default="",
+                    help="R: realized risk, recorded after the fact")
+    pr.add_argument("--seed", action="store_true",
+                    help="mark as seed record (credit discounted, expires)")
     sub.add_parser("report", help="gain/regression dual report")
     sub.add_parser("policy", help="selection-pressure proposals")
 
@@ -87,7 +100,11 @@ def main(argv=None) -> int:
     if args.cmd == "record":
         entry = ledger.record(args.task, args.composition.split(","), args.outcome,
                               review_burden=args.review_burden,
-                              baseline_outcome=args.baseline_outcome, note=args.note)
+                              baseline_outcome=args.baseline_outcome, note=args.note,
+                              task_type=args.task_type, host_model=args.host_model,
+                              elapsed_min=args.elapsed_min,
+                              context_chars=args.context_chars,
+                              risk_note=args.risk_note, seed=args.seed)
         print(json.dumps(entry, ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "report":
@@ -105,10 +122,11 @@ def main(argv=None) -> int:
             "embedder": embedder.name,
         }, ensure_ascii=False, indent=2))
     elif args.cmd == "select":
-        stats = ledger.report()["per_skill"]
+        stats = ledger.contextual_credit(args.task_type, args.host_model)
         result = select(args.task, reg["skills"], ledger_stats=stats,
                         budget_chars=args.budget_chars,
-                        exploration_rate=args.exploration_rate, seed=args.seed)
+                        exploration_rate=args.exploration_rate, seed=args.seed,
+                        task_type=args.task_type, host_model=args.host_model)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.cmd == "policy":
         embedder = default_embedder()

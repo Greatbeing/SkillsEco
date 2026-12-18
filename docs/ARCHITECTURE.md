@@ -22,8 +22,8 @@ accounting, selection pressure — and do not design composition outcomes.
 | Component | Module | What it does |
 |---|---|---|
 | Population registry | `registry.py` | Cross-host scan of `SKILL.md` folders; machine-readable trigger descriptions (frontmatter → derived → overlay repair); duplicate and niche-overlap detection; contract-silence reporting |
-| Selector | `selector.py` | Activation selection under a context budget: one skill for simple tasks, ordered composition for complex ones; semantic embeddings (pluggable), bounded ledger-credit adjustment, exploration quota |
-| Fulfillment ledger | `ledger.py` | Append-only JSONL; outcome + baseline + review burden; gain/regression dual report; equal-split composition credit |
+| Selector | `selector.py` | Activation selection under a context budget: one skill for simple tasks, ordered composition for complex ones; semantic embeddings (pluggable), bounded contextual-credit adjustment, exploration quota |
+| Fulfillment ledger | `ledger.py` | Append-only JSONL; outcome + baseline + objective vector (Q/T/C/L/R); gain/regression dual report; equal-split credit shrunk by context (task_type/host_model), seed records discounted and expiring |
 | Selection-pressure policy | `policy.py` | Pre-registered thresholds; promote-to-workflow / demote / retire proposals behind an approval gate; cold-start protection; exploration candidates |
 
 Not yet implemented: memory population, sensor entry points (skill/MCP
@@ -38,8 +38,15 @@ proposals, anonymized cross-user credit data.
   `tfidf-fallback (lexical, degraded)`. Keyword-only selection was
   falsified on real tasks in the founding MVP; TF-IDF plus bilingual
   trigger descriptions is a better baseline, not the destination.
-- **Credit** is equal-split across the composition. Marginal (Shapley)
-  credit is the planned upgrade; equal-split is labelled as such.
+- **Credit** is equal-split across the composition, then shrunk by
+  context similarity: same task_type full, adjacent half, unrelated
+  zero, unknown context discounted; seed records count at half and
+  expire to tie-break level at 20 real runs or the first regression.
+  Unconditional credit was falsified 2026-12-18 (with-ledger arm
+  −0.125/task). Marginal (Shapley) credit remains the planned upgrade.
+- **Objective vector**: Q/T/C/L/R are reported as a vector. No blended
+  U score until weights are calibrated on real runs — a blended score
+  with invented weights can wash a negative result positive.
 - **Thresholds** are pre-registered founding values, not tuned. Changing
   them requires a recorded reason, not a better-looking result.
 - **Policy never auto-applies.** Demotion/retirement/solidification are

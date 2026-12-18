@@ -112,20 +112,29 @@ def default_embedder():
 
 def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = None,
            budget_chars: int = 4000, exploration_rate: float = 0.1,
-           seed: int | None = None, threshold: float = 0.08) -> dict:
+           seed: int | None = None, threshold: float = 0.08,
+           task_type: str | None = None, host_model: str | None = None) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
     history breaks ties, it never overrides a clear relevance gap — that
-    bound is the guard against the ledger reinforcing itself.
+    bound is the guard against the ledger reinforcing itself. Callers must
+    pass contextual credit (Ledger.contextual_credit(task_type, host_model)),
+    not global credit: unconditional credit was falsified 2026-12-18
+    (seed credit squeezed into unrelated tasks).
     Exploration: with probability exploration_rate, one under-sampled skill
     (fewer than 3 recorded runs) joins the composition, marked as such.
     Strong selection without exploration kills diversity.
     """
+    if budget_chars < 0:
+        raise ValueError("budget_chars must be non-negative")
+    if not (0 <= exploration_rate <= 1):
+        raise ValueError("exploration_rate must be between 0 and 1")
     embedder = embedder or default_embedder()
     active = [s for s in skills if s.status == "active"]
     if not active:
-        return {"task": task, "complexity": "unknown", "composition": [],
+        return {"task": task, "task_type": task_type, "host_model": host_model,
+                "complexity": "unknown", "composition": [],
                 "embedder": embedder.name, "note": "no active skills in registry"}
     vecs = embedder.embed([f"{s.name} {s.trigger_description} {' '.join(s.triggers)}"
                            for s in active])
@@ -140,7 +149,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     scored.sort(key=lambda x: -x[0])
     top = scored[0][0]
     if top < threshold:
-        return {"task": task, "complexity": "unknown", "composition": [],
+        return {"task": task, "task_type": task_type, "host_model": host_model,
+                "complexity": "unknown", "composition": [],
                 "embedder": embedder.name,
                 "note": "no skill cleared the relevance threshold; candidate for a new skill",
                 "nearest": [{"skill": s.name, "score": round(sc, 3)} for sc, s in scored[:3]]}
@@ -152,23 +162,39 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         chosen, complexity = strong[:4], "complex"
     else:
         chosen, complexity = scored[:1], "simple"
-    # Context budget: drop lowest-scoring members until within budget.
-    while len(chosen) > 1 and sum(s.activation_cost for _, s in chosen) > budget_chars:
+    # Context budget is a hard cap, exploration included: drop
+    # lowest-scoring members until within budget; if even the best
+    # single skill does not fit, activate nothing rather than overflow.
+    while chosen and sum(s.activation_cost for _, s in chosen) > budget_chars:
         chosen.pop()
+    if not chosen:
+        return {"task": task, "task_type": task_type, "host_model": host_model,
+                "complexity": "unknown", "composition": [],
+                "embedder": embedder.name, "activation_chars": 0,
+                "budget_chars": budget_chars,
+                "note": "no relevant skill fits within the context budget",
+                "nearest": [{"skill": s.name, "score": round(sc, 3)}
+                            for sc, s in scored[:3]]}
     composition = [{"skill": s.name, "role": s.role, "score": round(sc, 3),
                     "exploration": False} for sc, s in chosen]
     # Exploration quota (diversity protection).
     rng = random.Random(seed)
     if exploration_rate > 0 and rng.random() < exploration_rate:
         chosen_names = {c["skill"] for c in composition}
+        used = sum(c_cost for c_cost in
+                   [next(s.activation_cost for s in active if s.name == c["skill"])
+                    for c in composition])
         under = [s for s in active if s.name not in chosen_names
+                 and used + s.activation_cost <= budget_chars
                  and (not ledger_stats or ledger_stats.get(s.name, {}).get("runs", 0) < 3)]
         if under:
             pick = rng.choice(under)
             composition.append({"skill": pick.name, "role": pick.role,
                                 "score": None, "exploration": True})
     composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 2))
-    return {"task": task, "complexity": complexity, "composition": composition,
+    return {"task": task, "task_type": task_type, "host_model": host_model,
+            "complexity": complexity, "composition": composition,
             "embedder": embedder.name,
+            "budget_chars": budget_chars,
             "activation_chars": sum(next(s.activation_cost for s in active
                                          if s.name == c["skill"]) for c in composition)}

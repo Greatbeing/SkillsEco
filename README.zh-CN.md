@@ -15,8 +15,8 @@
 ```bash
 pip install -e .
 skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
-skillseco select "深度调研社交媒体痛点"
-skillseco record "该任务" --composition deep-research --outcome success --review-burden 2
+skillseco select "深度调研社交媒体痛点" --task-type research
+skillseco record "该任务" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression 双报
 skillseco policy    # 固化/降级/退役提案（审批闸后）
 ```
@@ -71,6 +71,7 @@ skill 是规程层（怎么做），MCP 是工具层（用什么做），Agent �
 - **已验证**：技能增量在等算力对照下真实存在（0.917 vs 0.667）；裸转储有害（唯一负迁移来自全量塞入）。
 - **已验证**：痛点真实且付费结构已形成——存 / 装 / 看免费，验证 / 策略 / 审计收费；但跨宿主的履约账本、组合级信用分配与自动退役无人占。
 - **未验证**：外部用户是否愿意回传任务成败信号。这是生死线，路线中预注册了放弃信号。
+- **已证伪（2026-12-18 对照实验）**：无条件账本信用无增量——有账本臂比无账本臂低 0.125 分/任务，种子信用挤进不相关任务。修正已落地：语境信用（task_type/host_model 标签、信用按语境相似度收缩、种子记录降权并在真实记账达 20 条或首条 regression 时到期）与目标函数五元向量记账（Q/T/C/L/R 报向量，权重标定前不合成单一分）。复测预注册于真实记录达 20 条含 regression 时。
 
 ## 路线
 

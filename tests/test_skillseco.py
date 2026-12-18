@@ -189,7 +189,7 @@ class SelectorTest(unittest.TestCase):
 
     def test_budget_drops_members(self):
         r = select("research code review", self.skills, embedder=self.emb,
-                   exploration_rate=0, budget_chars=10)
+                   exploration_rate=0, budget_chars=40)
         self.assertEqual(len(r["composition"]), 1)
 
     def test_exploration_deterministic_and_marked(self):
@@ -230,3 +230,60 @@ class PolicyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ContextualCreditTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(Path(self.tmp.name) / "ledger.jsonl")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_context_shrinkage_and_unknown_discount(self):
+        self.ledger.record("r", ["a"], "success", task_type="research")
+        self.ledger.record("v", ["a"], "success", task_type="visual")
+        self.ledger.record("u", ["a"], "success")  # unknown context
+        same = self.ledger.contextual_credit("research")["a"]["credit"]
+        # research full 1.0 + visual unrelated 0 + unknown 0.25
+        self.assertAlmostEqual(same, 1.25)
+        adj = self.ledger.contextual_credit("review")["a"]["credit"]
+        # research adjacent to review 0.5 + visual unrelated 0 + unknown 0.25
+        self.assertAlmostEqual(adj, 0.75)
+
+    def test_seed_discount_and_expiry_on_regression(self):
+        self.ledger.record("s", ["a"], "success", task_type="research", seed=True)
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("research")["a"]["credit"], 0.5)
+        self.ledger.record("bad", ["b"], "negative_transfer", task_type="research")
+        # first regression expires seed weight to tie-break level 0.1
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("research")["a"]["credit"], 0.1)
+        r = self.ledger.report()
+        self.assertEqual(r["evidence_progress"]["seed_runs"], 1)
+        self.assertEqual(r["evidence_progress"]["seed_weight"], 0.1)
+        self.assertTrue(r["evidence_progress"]["has_regression"])
+
+    def test_objective_vector_fields(self):
+        self.ledger.record("t", ["a"], "success", review_burden=2,
+                           elapsed_min=30, context_chars=4000,
+                           risk_note="stale memory activated",
+                           task_type="build", host_model="m1")
+        e = self.ledger.entries()[0]
+        self.assertEqual((e["task_type"], e["host_model"], e["elapsed_min"]),
+                         ("build", "m1", 30))
+        ov = self.ledger.report()["objective_vector"]
+        self.assertEqual(ov["T_elapsed_min"]["total"], 30)
+        self.assertEqual(ov["C_context_chars"]["mean"], 4000)
+        self.assertEqual(ov["L_review_burden"]["mean"], 2)
+        self.assertEqual(ov["R_risk"]["risk_notes"], 1)
+        with self.assertRaises(ValueError):
+            self.ledger.record("t", ["a"], "success", elapsed_min=-1)
+
+    def test_host_model_mismatch_shrinks(self):
+        self.ledger.record("t", ["a"], "success", task_type="build",
+                           host_model="m1")
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("build", "m1")["a"]["credit"], 1.0)
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("build", "m2")["a"]["credit"], 0.5)

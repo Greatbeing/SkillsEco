@@ -15,8 +15,8 @@ Zero dependencies, Python ≥ 3.10.
 ```bash
 pip install -e .
 skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
-skillseco select "deep research on social-media pain points"
-skillseco record "that task" --composition deep-research --outcome success --review-burden 2
+skillseco select "deep research on social-media pain points" --task-type research
+skillseco record "that task" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression dual report
 skillseco policy    # promote / demote / retire proposals (approval-gated)
 ```
@@ -72,9 +72,10 @@ Design principle (complex systems): design only three simple rules — contract 
 A round of research and experiments preceded this project; negative results are kept:
 
 - **Falsified**: Processing skills into "contract assets" adds no increment (pre-registered first test: contract-processed arm in-scope quality 0.917 < progressive-disclosure arm 1.000, with heavier review burden). The increment is in selection and governance actions, not asset form.
-- **Verified**: The skill increment is real under an equal-compute baseline (0.917 vs. 0.667); raw dumping is harmful (the only negative-transfer event came from stuffing everything in).
+- **Verified**: The skill increment is real under an equal-compute baseline (0.917 vs 0.667); raw dumping is harmful (the only negative-transfer event came from stuffing everything in).
 - **Verified**: The pain is real and a pricing structure has formed — storing / installing / viewing is free, verification / policy / audit is paid; but cross-host fulfillment ledgers, composition-level credit assignment, and automatic retirement are unoccupied.
 - **Unverified**: Whether external users will report task success/failure signals. This is the life-or-death line; the roadmap pre-registers abandonment signals for it.
+- **Falsified (2026-12-18 controlled experiment)**: Unconditional ledger credit adds no increment — the with-ledger arm scored −0.125/task vs without, seed credit squeezed into unrelated tasks. Fix shipped: contextual credit (task_type/host_model labels, credit shrunk by context similarity, seed records discounted and expiring at 20 real runs or first regression) and an objective-vector ledger (Q/T/C/L/R reported as a vector, no blended score until weights are calibrated). Retest is pre-registered for when real records reach 20 including a regression.
 
 ## Roadmap
 
