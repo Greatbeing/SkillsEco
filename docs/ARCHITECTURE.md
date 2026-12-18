@@ -79,7 +79,12 @@ derived from that record and conflicting manually supplied labels are rejected.
 
 Legacy `record` invocations without `--run-id` remain readable and are
 reported as unlinked. They are not silently treated as complete evidence
-chains. Selection events do not inflate outcome counts in the report.
+chains. Selection events do not inflate outcome counts in the report. A successful
+execution without a linked baseline is reported as neutral, not as an
+incremental gain. For linked runs, a baseline label must be derived from a
+same-task `baseline_run_id`; a manually supplied baseline outcome without a
+traceable baseline is rejected. Legacy unlinked records remain readable and
+retain their historical classification.
 
 The activation budget applies to the initial composition and exploratory
 additions. If no relevant skill fits, selection returns an empty composition
