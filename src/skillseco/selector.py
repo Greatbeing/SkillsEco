@@ -194,13 +194,34 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             seen_roles.add("write")
         deduped.append((sc, s))
     strong = deduped
+    # Lineage subsumption (speciation, 2026-12-19): an offspring bred from
+    # two parents already carries their inherited genes, so co-selecting a
+    # parent beside its offspring pays activation twice for one capability
+    # (first speciation test: verified-repair main-selected, yet
+    # fix_verification still co-selected). When an offspring is in the
+    # strong set, its parents leave it; parents keep their own niches for
+    # tasks where the offspring does not clear the bar.
+    subsumed = []
+    offspring_parents = {par for _, s in strong for par in (getattr(s, "parents", None) or [])}
+    if offspring_parents:
+        kept = []
+        for sc, s in strong:
+            if s.name in offspring_parents and not getattr(s, "parents", None):
+                subsumed.append(s.name)
+            else:
+                kept.append((sc, s))
+        strong = kept
     roles = {s.role for _, s in strong}
     # Complex = role-diverse strong matches, or a second skill nearly as
     # relevant as the first (complementary niches within one role).
     if len(strong) >= 2 and (len(roles) >= 2 or strong[1][0] >= 0.75 * strong[0][0]):
         chosen, complexity = strong[:4], "complex"
     else:
-        relevant = [(sc, s) for sc, raw, s in scored if raw >= eff_threshold]
+        # Subsumed parents stay out of the simple fallback too, or the
+        # parent re-enters as top-1 through the back door (first
+        # speciation test, CI-fix task).
+        relevant = [(sc, s) for sc, raw, s in scored
+                    if raw >= eff_threshold and s.name not in subsumed]
         chosen, complexity = relevant[:1], "simple"
     # Context budget is a hard cap, exploration included: drop
     # lowest-scoring members until within budget; if even the best
@@ -238,6 +259,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 2))
     return {"task": task, "task_type": task_type, "host_model": host_model,
             "complexity": complexity, "composition": composition,
+            "subsumed_parents": subsumed,
             "embedder": embedder.name,
             "budget_chars": budget_chars,
             "activation_chars": sum(next(s.activation_cost for s in active

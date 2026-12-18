@@ -19,8 +19,10 @@ skillseco select "deep research on social-media pain points" --task-type researc
 skillseco record "that task" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression dual report
 skillseco policy    # promote / demote / retire proposals (approval-gated)
-skillseco network   # relationship network: complement/niche/substitute/cross_ref/bridge
+skillseco network   # relationship network: complement/niche/substitute/cross_ref/bridge/lineage
 skillseco network --format html --out network.html  # force-directed page
+skillseco breed     # speciation: pairs whose ledger evidence earns breeding
+skillseco breed --parents a,b --name offspring  # offspring scaffold with lineage
 ```
 
 Semantic selection uses any OpenAI-compatible embedding endpoint via

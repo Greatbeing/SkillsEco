@@ -1,7 +1,7 @@
 """Skills relationship network: the ecosystem as a multilayer graph.
 
 A population list says what exists; a network says how it hangs together.
-Five relation layers, each with its own evidence standard — they are NOT
+Six relation layers, each with its own evidence standard — they are NOT
 interchangeable, and every edge carries its evidence grade so a declared
 boundary is never mistaken for a measured one:
 
@@ -18,7 +18,10 @@ boundary is never mistaken for a measured one:
 4. cross_ref   — author-declared boundaries parsed from descriptions:
    "不适用：…（用 X）" redirects and plain name mentions. Strong as a
    declaration, unmeasured as behaviour.
-5. bridge      — derived: union edges crossing both family and role,
+5. lineage     — parent -> offspring from speciation (breed.py): declared
+   in frontmatter, backed by the ledger evidence that made the pair
+   eligible. The only directed heredity layer.
+6. bridge      — derived: union edges crossing both family and role,
    the Pathfinder "Related:" position — connectors between clusters.
    Derived layers inherit the weakest evidence of their source edge.
 
@@ -36,7 +39,7 @@ from itertools import combinations
 from .ledger import classify, is_seed
 from .registry import _pair_similarities
 
-EDGE_TYPES = ("complement", "niche", "substitute", "cross_ref", "bridge")
+EDGE_TYPES = ("complement", "niche", "substitute", "cross_ref", "bridge", "lineage")
 NICHE_ADJACENT = 0.15     # below this, lexical similarity is noise-level
 NICHE_OVERLAP = 0.45      # same threshold as registry.niche_overlaps
 SUBSTITUTE_MIN_SIM = 0.10
@@ -174,6 +177,22 @@ def cross_ref_edges(skills) -> list:
     return out
 
 
+def lineage_edges(skills) -> list:
+    """Parent -> offspring heredity edges from `parents:` frontmatter."""
+    names = {s.name for s in skills}
+    out = []
+    for s in skills:
+        for par in getattr(s, "parents", None) or []:
+            if par in names:
+                out.append({
+                    "source": par, "target": s.name, "type": "lineage",
+                    "directed": True, "weight": 1, "evidence": "strong",
+                    "basis": "物种形成血统：亲本组合经账本证据达标后杂交为子代",
+                    "detail": {"kind": "speciation"},
+                })
+    return out
+
+
 def bridge_edges(skills, base_edges) -> list:
     """Derived layer: base edges crossing family AND role — the
     connectors that keep clusters from becoming islands."""
@@ -292,8 +311,9 @@ def build_network(skills, entries, embedder,
     niche = niche_edges(skills, embedder, min_similarity)
     subs = substitute_edges(skills, similarities)
     xref = cross_ref_edges(skills)
+    lineage = lineage_edges(skills)
     bridge = bridge_edges(skills, comp + niche + xref)
-    edges = comp + niche + subs + xref + bridge
+    edges = comp + niche + subs + xref + bridge + lineage
 
     adj = _union_adjacency(skills, edges)
     between = _betweenness(adj)
@@ -317,6 +337,7 @@ def build_network(skills, entries, embedder,
             "family": family_of(s.name),
             "activation_cost": s.activation_cost,
             "contract_complete": s.contract_complete,
+            "parents": list(getattr(s, "parents", None) or []),
             "degree": len(adj[s.name]),
             "betweenness": between[s.name],
             "community": community[s.name],
@@ -366,6 +387,7 @@ def build_network(skills, entries, embedder,
             "bridge 是派生层（跨家族跨 role 的已有边），不独立增加连通性，证据不强于源边。",
             "度/中介/社区只算 complement+niche+cross_ref：替代是竞争不是连接，写作团（153 对）不计入枢纽度。",
             "社区划分是描述性的标签传播结果，随边增减而变，不是生态位真值。",
+            "lineage 是物种形成血统边（亲本→子代），资格由账本共现证据判定，子代正文为作者重组。",
         ],
     }
 
@@ -402,8 +424,8 @@ footer{padding:10px 20px;color:#9da7b3;font-size:12px;line-height:1.7}
 <script>
 const NET=__DATA__;
 const FAM={ljg:"#58a6ff",remotion:"#bc8cff","writing-engines":"#f0883e",core:"#3fb950"};
-const ET={complement:["互补组合","#3fb950"],niche:["生态位相邻","#d29922"],substitute:["替代竞争","#f85149"],cross_ref:["交叉引用","#58a6ff"],bridge:["桥接","#ff7bce"]};
-const show={complement:1,niche:1,substitute:0,cross_ref:1,bridge:1};
+const ET={complement:["互补组合","#3fb950"],niche:["生态位相邻","#d29922"],substitute:["替代竞争","#f85149"],cross_ref:["交叉引用","#58a6ff"],bridge:["桥接","#ff7bce"],lineage:["血统","#bc8cff"]};
+const show={complement:1,niche:1,substitute:0,cross_ref:1,bridge:1,lineage:1};
 const s=NET.summary;
 document.getElementById("stats").textContent=
  `${s.nodes} 个技能（active ${s.active} / stopped ${s.stopped} / meta ${s.meta}）· ${s.edges} 条关系边 · `+

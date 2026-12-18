@@ -19,8 +19,10 @@ skillseco select "深度调研社交媒体痛点" --task-type research
 skillseco record "该任务" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression 双报
 skillseco policy    # 固化/降级/退役提案（审批闸后）
-skillseco network   # 技能关系网络：互补/相邻/替代/交叉引用/桥接五层
+skillseco network   # 技能关系网络：互补/相邻/替代/交叉引用/桥接/血统六层
 skillseco network --format html --out network.html  # 力导向可视化页
+skillseco breed     # 物种形成：账本证据达标、可杂交的亲本对
+skillseco breed --parents a,b --name offspring  # 带血统的子代脚手架
 ```
 
 语义选择走任意 OpenAI 兼容 embedding 端点（`SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`）；未配置时 TF-IDF 降级运行，结果中明示。见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。

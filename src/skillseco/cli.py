@@ -1,4 +1,4 @@
-"""SkillsEco CLI: scan / select / record / report / policy / network."""
+"""SkillsEco CLI: scan / select / record / report / policy / network / breed."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from .breed import eligible_pairs, pair_evidence, render_scaffold
 from .ledger import Ledger
 from .network import build_network, render_html
 from .policy import evaluate
@@ -108,6 +109,14 @@ def main(argv=None) -> int:
     pn.add_argument("--min-similarity", type=float, default=0.15,
                     help="niche-adjacency similarity floor")
 
+    pb = sub.add_parser("breed", help="speciation: pairs eligible to breed "
+                                      "into an offspring skill, or render an "
+                                      "offspring scaffold with lineage")
+    pb.add_argument("--parents", help="comma-separated parent pair; renders "
+                                      "the offspring scaffold instead of listing")
+    pb.add_argument("--name", help="offspring skill name (with --parents)")
+    pb.add_argument("--min-gains", type=int, default=3)
+
     args = p.parse_args(argv)
     settings = resolve_settings(args, load_config(args.config))
     ledger = Ledger(Path(settings["ledger"]).expanduser())
@@ -124,6 +133,19 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "report":
         print(json.dumps(ledger.report(), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "breed":
+        entries = ledger.entries()
+        if args.parents:
+            parents = [x.strip() for x in args.parents.split(",") if x.strip()]
+            ev = next((e for e in pair_evidence(entries)
+                       if e["pair"] == sorted(parents)), None)
+            print(render_scaffold(args.name or "offspring", parents, ev))
+        else:
+            print(json.dumps({"eligible": eligible_pairs(entries, args.min_gains),
+                              "all_pairs": pair_evidence(entries)},
+                             ensure_ascii=False, indent=2))
         return 0
 
     reg = _registry(settings)

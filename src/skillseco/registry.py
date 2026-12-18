@@ -32,7 +32,7 @@ ROLE_HINTS = [
     ("frame", ["grill", "spec", "teach", "active-learning", "find-skills", "planning"]),
     ("research", ["research", "borrowing", "monid", "scrapling", "search"]),
     ("analyze", ["cangjie"]),
-    ("verify", ["verification", "review", "diagnosing", "checker", "postmortem", "analyzer", "reviewer", "audit"]),
+    ("verify", ["verification", "verified-repair", "review", "diagnosing", "checker", "postmortem", "analyzer", "reviewer", "audit"]),
     ("gate", ["gate", "breaker", "preflight", "coach", "guard"]),
     ("write", ["-writing", "ljg-writes"]),
     ("visual", ["ljg-card"]),
@@ -51,6 +51,7 @@ class Skill:
     status: str = "active"  # active | stopped | retired | meta (maintenance-only, never selected)
     description_source: str = "missing"  # frontmatter | derived | overlay | missing
     chars: int = 0
+    parents: list = field(default_factory=list)  # speciation lineage, if bred
 
     @property
     def contract_complete(self) -> bool:
@@ -174,6 +175,9 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
                 trigger_description=trigger_desc, triggers=triggers,
                 role=ov.get("role") or _infer_role(name),
                 status=status, description_source=source, chars=len(text),
+                parents=[x.strip() for x in str(
+                    ov.get("parents") or fm.get("parents") or "").split(",")
+                    if x.strip()],
             ))
     summary = {
         "total": len(skills),
