@@ -1,66 +1,67 @@
 # SkillsEco
 
-**核心理念：skills 应该像生态系统一样自组织、持续演化和涌现。**
+**English** | [中文](README.zh-CN.md)
+
 **Core idea: Skills should self-organize, continuously evolve, and emerge — like an ecosystem.**
 
-**AI 技能生态体系管理 —— 每一个 skill 都有自己的生态位。**
+**AI skills ecosystem management — every skill has its own niche.**
 
-> 状态：立项期（2026-12-18 建仓）。本文档描述问题、定位与路线；**下列能力尚未实现**，不宣称任何效果数字。宣称的每一件，日后都要有履约记录可对账——这正是本项目立身之本。
+> Status: founding stage (repository created 2026-12-18). This document describes the problem, positioning, and roadmap; **the capabilities below are not yet implemented**, and no effect numbers are claimed. Everything claimed here must one day be auditable against a fulfillment record — that is the project's reason to exist.
 
-## 问题
+## The problem
 
-AI 编程与 Agent 用户正在囤积技能（skills）、记忆与 MCP 工具，但没有生态管理：
+AI coding and agent users are accumulating skills, memories, and MCP tools, but there is no ecosystem management:
 
-- **上下文膨胀**：技能与工具全量塞入上下文，工具选择准确率随之崩塌（有研究测得 43% → 14%）。什么都进，等于什么都没选。
-- **记忆反噬**：记忆只进不出、没有退役机制，记得越多表现越差。
-- **技能无管理**：装了几十个技能，重复、冲突、从未触发、悄悄腐烂，无人盘点；不知道哪些真的有效。
-- **组合靠临场**：简单任务一个 skill 就够，复杂任务需要多 skill 组合乃至固化为工作流，但组合选择、履约记账与进化没有闭环。
-- **宣称不可对账**：生态里大量「自动组合 / 自我进化」的宣传没有第三方履约记录可核。宣传占位 ≠ 格子被占。
+- **Context bloat**: Stuffing every skill and tool into the context collapses tool-selection accuracy (one study measured 43% → 14%). When everything gets in, nothing is selected.
+- **Memory backlash**: Memory only grows and never retires; the more an agent remembers, the worse it performs.
+- **Unmanaged skills**: Dozens of installed skills — duplicated, conflicting, never triggered, silently rotting — with no inventory and no evidence of which ones actually work.
+- **Ad-hoc composition**: A simple task needs one skill; a complex task needs several skills composed, even solidified into a workflow. But composition selection, fulfillment accounting, and evolution have no closed loop.
+- **Unauditable claims**: The ecosystem is full of "auto-composition" and "self-evolution" marketing with no third-party fulfillment record to check against. Claiming a niche is not occupying it.
 
-## 定位：生态位
+## Positioning: the niche
 
-SkillsEco 把用户的技能与记忆看作一个**生态种群**，而不是一堆文件：
+SkillsEco treats a user's skills and memories as an **ecological population**, not a pile of files:
 
-- 每一个 skill 都有自己的**生态位**（niche）：它在什么任务上、与谁互补、履约如何。
-- **重复** = 生态位重叠竞争；**组合** = 生态位互补覆盖；**退役** = 生态位丢失；**高履约组合固化为工作流** = 物种形成。
-- 技能、记忆、上下文是同一种东西的三种状态：**技能是固化的记忆，记忆是未固化的技能，上下文是两者被任务激活的工作集。**
-- 因此产品管的是**激活的选择**：任务进来，在上下文预算内选技能子集 + 记忆子集；履约后记账；低履约的记忆与技能一起降级退役，高履约记忆晋升为技能、技能组合固化为工作流——同一条进化链。
+- Every skill has its own **niche**: which tasks it serves, what it complements, and how it has performed.
+- **Duplication** = niche-overlap competition; **composition** = complementary niche coverage; **retirement** = niche loss; **a high-performing composition solidified into a workflow** = speciation.
+- Skills, memory, and context are three states of the same thing: **a skill is solidified memory, memory is an unsolidified skill, and context is the working set a task activates from both.**
+- So the product manages **activation selection**: when a task arrives, select a skill subset + memory subset within the context budget; record fulfillment afterwards; demote and retire low performers (memory and skills alike), promote high-performing memories into skills and skill compositions into workflows — one evolutionary chain.
 
-一句话：**变异免费的时代，选择是最贵的服务。** 技能的供给已经过剩且易腐，稀缺的是选择压——谁该上场、谁该退场、哪种组合值得遗传。
+In one line: **in an age of free variation, selection is the most expensive service.** Skill supply is already overabundant and perishable; what is scarce is selection pressure — who plays, who retires, and which compositions deserve to be inherited.
 
-## 形态
+## Form
 
-skill 是规程层（怎么做），MCP 是工具层（用什么做），Agent 占编组执行。SkillsEco 是之外的**选择系统**：
+Skills are the procedure layer (how to do it), MCP is the tool layer (what to do it with), and agents own composition execution. SkillsEco is the **selection system** outside all three:
 
-1. **种群登记**：跨宿主盘点技能与记忆（.claude / .agents / .codex 等目录），识别重复、冲突与生态位重叠。
-2. **选择器**：按任务与上下文预算做激活选择——简单任务单技能，复杂任务多技能组合。
-3. **履约记账**：记录每次组合在什么任务上成功、审查负担多少、哪里负迁移。账本随人走，不随宿主走。
-4. **选择压策略**：据履约记录自动降级、退役、晋升与固化。只记账不改变选择的账本是档案馆，不是进化系统。
-5. **可对账**：每条建议与判定都能回溯到履约记录；负结果保留在案。
+1. **Population registry**: Cross-host inventory of skills and memories (.claude / .agents / .codex and similar directories), detecting duplication, conflict, and niche overlap.
+2. **Selector**: Activation selection by task and context budget — one skill for simple tasks, a composition for complex ones.
+3. **Fulfillment ledger**: Records which composition succeeded on which task, at what review burden, and where negative transfer occurred. The ledger follows the person, not the host.
+4. **Selection-pressure policy**: Demotion, retirement, promotion, and solidification driven by the fulfillment record. A ledger that records but never changes selection is an archive, not an evolutionary system.
+5. **Auditability**: Every recommendation and judgment traces back to fulfillment records; negative results stay on the record.
 
-设计原则（复杂性系统）：只设计三条简单规则——契约匹配、履约记账、选择压力——不设计组合结果。组合与工作流物种由真实任务流涌现，不由静态规则表写死；静态规则必然在任务分布漂移面前露馅。
+Design principle (complex systems): design only three simple rules — contract matching, fulfillment accounting, and selection pressure — and do not design composition outcomes. Compositions and workflow species emerge from the real task stream, not from a static rule table; static rules inevitably fail when the task distribution drifts.
 
-## 已验证与已证伪（立项依据）
+## Verified and falsified (founding evidence)
 
-立项前做过一轮研究与实验，负结果同样保留：
+A round of research and experiments preceded this project; negative results are kept:
 
-- **已证伪**：把技能加工成「契约资产」不产生增量（预注册首测：契约加工臂界内质量 0.917 < 渐进披露臂 1.000，审查负担更重）。增量在选择与治理动作，不在资产形态。
-- **已验证**：技能增量在等算力对照下真实存在（0.917 vs 0.667）；裸转储有害（唯一负迁移来自全量塞入）。
-- **已验证**：痛点真实且付费结构已形成——存 / 装 / 看免费，验证 / 策略 / 审计收费；但跨宿主的履约账本、组合级信用分配与自动退役无人占。
-- **未验证**：外部用户是否愿意回传任务成败信号。这是生死线，路线中预注册了放弃信号。
+- **Falsified**: Processing skills into "contract assets" adds no increment (pre-registered first test: contract-processed arm in-scope quality 0.917 < progressive-disclosure arm 1.000, with heavier review burden). The increment is in selection and governance actions, not asset form.
+- **Verified**: The skill increment is real under an equal-compute baseline (0.917 vs 0.667); raw dumping is harmful (the only negative-transfer event came from stuffing everything in).
+- **Verified**: The pain is real and a pricing structure has formed — storing / installing / viewing is free, verification / policy / audit is paid; but cross-host fulfillment ledgers, composition-level credit assignment, and automatic retirement are unoccupied.
+- **Unverified**: Whether external users will report task success/failure signals. This is the life-or-death line; the roadmap pre-registers abandonment signals for it.
 
-## 路线
+## Roadmap
 
-- **0–14 天（证据期）**：只证明选择压存在——有履约记忆的选择 vs 无记忆选择，10 个真实任务盲评、预注册判据；同步记录上下文占用、激活命中率与记忆反噬事件。
-- **15–45 天（第一个外部信号）**：体检报告形态获客，验证外部用户回传成败信号的意愿；拿不到信号则降级或停。
-- **季度（治理产品化）**：自动退役 / 固化带批准闸、脱敏组合信用数据、订阅验证。
+- **Days 0–14 (evidence)**: Prove selection pressure exists — selection with fulfillment memory vs. selection without, 10 real tasks, blind evaluation, pre-registered criteria; record context usage, activation hit rate, and memory-backlash events alongside.
+- **Days 15–45 (first external signal)**: Acquire users with a health-check report; validate willingness to report success/failure signals. No signal, downgrade or stop.
+- **Quarter (governance product)**: Automatic retirement / solidification behind an approval gate, anonymized composition-credit data, subscription validation.
 
-放弃信号预先写死：组合选择不赢基线、外部信号 45 天为零、涌现假设 90 天全无观测信号、激活选择降占用也降履约——任一触发，按预注册处置，不事后改判据。
+Abandonment signals are written down in advance: composition selection fails to beat the baseline, external signals are zero at day 45, emergence hypotheses show no observable signal in 90 days, or activation selection reduces usage but also fulfillment — any trigger fires the pre-registered disposition; criteria are not revised after the fact.
 
-## 姊妹项目
+## Sister projects
 
-- [compute-recycling](https://github.com/Greatbeing/compute-recycling)：算力回收——技能与代码资产的来源、提取、验证与回收率计量。回收管进来，SkillsEco 管生态。
-- AI-Knowledge-Bank：智能复用与资产沉淀。
+- [compute-recycling](https://github.com/Greatbeing/compute-recycling): Compute Recycling — sourcing, extraction, verification, and recycling-rate measurement for skill and code assets. Recycling governs what comes in; SkillsEco governs the ecosystem.
+- AI-Knowledge-Bank: intelligence reuse and asset sedimentation.
 
 ## License
 
