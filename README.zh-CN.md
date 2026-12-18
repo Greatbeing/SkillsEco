@@ -26,7 +26,7 @@ skillseco policy    # 固化/降级/退役提案（审批闸后）
 ## 战略与设计
 
 - [产品愿景与边界](docs/VISION.md)
-- [工程设计原则](docs/PRINCIPLES.md)
+- [工程设计原则](docs/PRINCIPLES.zh-CN.md) ([English](docs/PRINCIPLES.md))
 - [生态机制与可证伪实验](docs/EVOLUTION.md)
 - [产品定位与战略摘要](docs/POSITIONING.md)
 

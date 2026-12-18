@@ -29,7 +29,7 @@ fallback runs and is labelled degraded in every result. See
 ## Strategy and design
 
 - [Vision and product boundaries](docs/VISION.md)
-- [Engineering principles](docs/PRINCIPLES.md)
+- [Engineering principles](docs/PRINCIPLES.md) ([中文](docs/PRINCIPLES.zh-CN.md))
 - [Evolution mechanisms and falsifiable experiments](docs/EVOLUTION.md)
 - [Positioning and strategy summary](docs/POSITIONING.md)
 

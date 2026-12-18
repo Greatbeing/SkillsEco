@@ -1,112 +1,219 @@
-# SkillsEco：设计原则
+# SkillsEco: design principles
 
-> 本文是工程决策约束。若实现与原则冲突，应明确记录取舍，而不是把原则当作宣传语。
-> 最后更新：2026-12-18
+**English** | [中文](PRINCIPLES.zh-CN.md)
 
-## 1. 从真实任务出发
+> This document constrains engineering decisions. If an implementation
+> conflicts with a principle, record the trade-off explicitly instead of
+> using the principle as a slogan.
+> Last updated: 2026-12-18
 
-- 以真实任务作为选择、评价和实验的基本情境。
-- 不以 Skill 名称、下载量、安装量或作者声誉代替履约证据。
-- 不为了展示复杂系统理论而制造用户并不需要的机制。
-- 先识别用户工作流中的高频、昂贵或高风险决策点，再决定是否建设功能。
+## 1. Start from real tasks
 
-## 2. 先建立可追踪闭环
+- Real tasks are the basic setting for selection, evaluation, and experiments.
+- Skill names, download counts, install counts, and author reputation do not substitute for fulfillment evidence.
+- Do not build mechanisms users do not need in order to display complex-systems theory.
+- Identify the frequent, expensive, or high-risk decision points in the user's workflow first; then decide whether to build a feature.
 
-每一次选择必须能关联到一次实际运行。至少区分：
+## 2. Establish a traceable loop first
 
-- `run_id`：一次任务执行的唯一标识；
-- `task`：任务描述及必要的结构化标签；
-- `environment`：模型、宿主、版本、资源预算等环境信息；
-- `recommended_capabilities`：系统推荐的能力；
-- `actual_capabilities`：实际执行中使用的能力；
-- `outcome`：执行结果及判定依据；
-- `costs`：上下文、Token、时间、金钱和人工审查负担；
-- `baseline`：可比较的对照结果；
-- `feedback_provenance`：反馈来自用户、评测器还是自动观测。
+Every selection must link to an actual run. Distinguish at least:
 
-推荐结果不等于执行事实；执行事实不等于成功；成功也不必然意味着能力带来了增量。
+- `run_id`: unique identifier of one task execution;
+- `task`: task description and necessary structured labels;
+- `environment`: model, host, version, resource budget;
+- `recommended_capabilities`: what the system recommended;
+- `actual_capabilities`: what execution actually used;
+- `outcome`: result and the basis for judging it;
+- `costs`: context, tokens, time, money, and human review burden;
+- `baseline`: a comparable control result;
+- `feedback_provenance`: whether feedback came from the user, an evaluator, or automatic observation.
 
-## 3. 评价增量，而非孤立成功
+A recommendation is not an execution fact; an execution fact is not success; success does not necessarily mean the capability added an increment.
 
-- 评价能力时，尽可能比较“使用该能力”与“合理基线”的差异。
-- 评价组合时，比较单能力、静态组合和动态选择组合。
-- 评价系统时，同时报告任务质量、资源消耗、人工审查负担和负迁移。
-- 无法建立可信基线时，明确标注为观察性数据，不做因果归因。
-- 不把不同难度、不同环境的成功率直接横向排名。
+## 3. Evaluate increments, not isolated success
 
-## 4. 保留多样性与探索
+- When evaluating a capability, compare "with it" against a reasonable baseline where possible.
+- When evaluating compositions, compare single capability, static composition, and dynamically selected composition.
+- When evaluating the system, report task quality, resource use, human review burden, and negative transfer together.
+- Without a credible baseline, label data observational; do not make causal attributions.
+- Do not rank success rates across different difficulties and environments directly.
 
-复杂环境下，历史最优不等于未来最优。
+## 4. Preserve diversity and exploration
 
-- 在利用已知有效能力的同时，保留有预算、有边界的探索。
-- 避免单一成功率指标使系统过早收敛。
-- 对低样本能力保持不确定性，不轻易判定其无效。
-- 记录探索行为及其成本，区分探索收益与常规履约收益。
-- 当环境发生变化时，降低历史记录的无条件支配力。
+In complex environments, the historical optimum is not the future optimum.
 
-探索不是随机堆入更多 Skill。探索应有明确目的、预算上限、停止条件和可回滚记录。
+- While exploiting known-effective capabilities, keep exploration budgeted and bounded.
+- Avoid a single success-rate metric converging the system prematurely.
+- Keep uncertainty about low-sample capabilities; do not lightly judge them ineffective.
+- Record exploration and its cost; separate exploration returns from routine fulfillment returns.
+- When the environment changes, reduce the unconditional dominance of historical records.
 
-## 5. 允许竞争，也允许协同
+Exploration is not randomly stuffing in more skills. It needs an explicit purpose, budget cap, stopping condition, and rollback record.
 
-- 能力可能在相似任务上竞争，也可能在不同环节互补。
-- 生态位重叠只是候选信号，不足以证明冗余；需比较具体任务表现。
-- 组合表现不能简单由成员分数相加推断。
-- 对组合评价必须记录成员、顺序、依赖关系、环境和执行结果。
-- 对负迁移、冲突和冗余进行显式记录，不能只保留成功案例。
+## 5. Allow competition and synergy
 
-## 6. 局部自治，统一观测
+- Capabilities may compete on similar tasks or complement each other across stages.
+- Niche overlap is only a candidate signal, not proof of redundancy; compare concrete task performance.
+- Composition performance cannot be inferred by simply adding member scores.
+- Composition evaluation must record members, order, dependencies, environment, and outcome.
+- Record negative transfer, conflict, and redundancy explicitly; do not keep only success cases.
 
-- 能力单元应尽量独立描述、版本化和替换。
-- 选择策略不应要求所有能力都来自同一宿主。
-- 统一的是任务、执行、反馈和评价的可追踪契约，不是强迫所有宿主采用同一种内部实现。
-- 当前只实现实际需要的适配器；跨宿主兼容性必须通过真实集成测试证明。
+## 6. Local autonomy, unified observation
 
-## 7. 可逆、可解释、可审计
+- Capability units should be independently describable, versionable, and replaceable.
+- Selection policy should not require all capabilities to come from one host.
+- What is unified is the traceable contract for tasks, execution, feedback, and evaluation — not a forced common internal implementation across hosts.
+- Implement only the adapters actually needed now; cross-host compatibility must be proven by real integration tests.
 
-- 晋升、降级、归档和退役首先生成提案。
-- 自动应用策略必须有独立的启用开关、审计记录和恢复路径。
-- 每项治理建议都应能解释触发依据、样本量、适用环境和不确定性。
-- 不静默删除失败记录；纠错应追加更正信息，保留历史。
-- 不允许少量噪声反馈永久改变能力状态。
+## 7. Reversible, explainable, auditable
 
-## 8. 数据最小化与隐私保护
+- Promotion, demotion, archiving, and retirement first generate proposals.
+- Automatic policy application needs an independent enable switch, audit record, and recovery path.
+- Every governance recommendation should explain its trigger, sample size, applicable environment, and uncertainty.
+- Do not silently delete failure records; append corrections and keep history.
+- Do not let a small amount of noisy feedback permanently change a capability's state.
 
-- 默认只收集实现评价所必需的信息。
-- 任务正文可能包含机密、个人信息或商业敏感信息；应支持脱敏、摘要、字段级排除和本地存储。
-- 未获得明确授权，不上传原始任务内容或执行轨迹。
-- 跨用户汇总前，先定义匿名化、最小样本量和再识别风险边界。
-- 用户应能检查、导出和删除本地数据。
+## 8. Data minimization and privacy
 
-## 9. 简单机制优先
+- Collect only what evaluation requires by default.
+- Task text may contain secrets, personal information, or commercially sensitive material; support redaction, summarization, field-level exclusion, and local storage.
+- Without explicit authorization, do not upload raw task content or execution traces.
+- Before cross-user aggregation, define anonymization, minimum sample sizes, and re-identification risk bounds.
+- Users can inspect, export, and delete local data.
 
-- 优先采用可解释的规则和可复现的统计方法。
-- 只有当简单方法在真实任务中暴露出明确局限，才引入更复杂算法。
-- 不为“Shapley”“强化学习”“知识图谱”等术语预留不必要的复杂架构。
-- 先解决数据质量、实验设计和归因问题，再优化模型与算法。
+## 9. Simple mechanisms first
 
-## 10. 证据分级
+- Prefer explainable rules and reproducible statistics.
+- Introduce more complex algorithms only when simple methods expose clear limits on real tasks.
+- Do not reserve unnecessary architecture for terms like "Shapley", "reinforcement learning", or "knowledge graph".
+- Solve data quality, experiment design, and attribution before optimizing models and algorithms.
 
-所有项目文档、报告和对外表述应区分：
+## 10. Evidence grading
 
-| 级别 | 含义 | 可使用的表述 |
+All project documents, reports, and public statements distinguish:
+
+| Level | Meaning | Permitted wording |
 |---|---|---|
-| 已实现 | 代码存在且通过相应测试 | “已实现” |
-| 已验证 | 在明确实验条件下得到可重复结果 | “在该实验条件下验证” |
-| 观察到 | 有记录但缺少对照或因果识别 | “观察到相关现象” |
-| 假设 | 尚待实验检验 | “假设 / 待验证” |
-| 愿景 | 长期希望达到的方向 | “长期目标” |
+| Implemented | Code exists and passes corresponding tests | "implemented" |
+| Verified | Reproducible result under stated experimental conditions | "verified under those conditions" |
+| Observed | Recorded, but without control or causal identification | "observed correlation" |
+| Hypothesis | Awaiting experimental test | "hypothesis / to be verified" |
+| Vision | Long-term direction | "long-term goal" |
 
-任何性能数字都应同时说明样本量、任务范围、模型/宿主环境、基线和评价方法。
+Every performance number states sample size, task scope, model/host environment, baseline, and evaluation method.
 
-## 11. 个人开发者的范围纪律
+## 11. Scope discipline for a solo developer
 
-优先顺序：
+Priority order:
 
-1. 数据链路正确；
-2. 端到端可追踪；
-3. 基线实验可复现；
-4. 外部用户反馈可持续获得；
-5. 选择效果有可重复增量；
-6. 再扩展能力类型、宿主和自动化程度。
+1. Correct data path;
+2. End-to-end traceability;
+3. Reproducible baseline experiments;
+4. Sustainable external-user feedback;
+5. Reproducible selection-effect increments;
+6. Only then expand capability types, hosts, and automation.
 
-在前一项没有得到证据支持前，不启动后一项的大型工程。保持零依赖、本地优先和低运维负担，除非用户需求证明必须改变。
+Do not start large engineering on a later item before the earlier one has evidence. Keep zero dependencies, local-first, and low operational burden unless user needs prove otherwise.
+
+## 12. Philosophical grounding: seeds, manifestation, perfuming, and the strange loop
+
+Core idea: **skills should self-organize, continuously evolve, and
+emerge — like an ecosystem.** Every skill has its own niche. This
+section records the philosophical grounding of that idea, with sources
+checked and analogy separated from claim. It is not evidence:
+engineering claims stand or fall on fulfillment records and
+pre-registered tests.
+
+### Two sources, stated accurately
+
+#### Yogācāra: seeds, manifestation, perfuming
+
+In Yogācāra (唯识) doctrine, the eighth consciousness,
+*ālayavijñāna* (阿赖耶识, the storehouse consciousness), holds all
+*seeds* (*bīja*, 种子) — functional differentiations (*功能差别*,
+*Cheng Weishi Lun* 成唯识论: "seeds are the functional
+differentiations in the root consciousness that directly give rise to
+their own fruits"). A seed is not a thing stored in a container;
+seed and storehouse are neither identical nor different — the seed
+is the storehouse's own capacity to give rise to a manifestation.
+
+When conditions assemble, a seed gives rise to its *manifestation*
+(现行): seed gives rise to manifestation (种子生现行). The
+manifestation, in turn, *perfumes* (熏习) new seeds back into the
+storehouse — precisely, manifestation perfumes seeds (现行熏种子),
+leaving dispositions (*vāsanā*, 习气). Classical exposition calls
+this the three dharmas and twofold causality (三法二重因果): old
+seed, manifestation, new seed, mutually dependent in the same
+moment; and seed succeeds seed (种子生种子) across moments. The
+shorthand "seeds give rise to manifestation, manifestation gives
+rise to seeds" is this loop compressed.
+
+#### Hofstadter: the strange loop
+
+In *Gödel, Escher, Bach* (1979), Douglas Hofstadter coined the
+*strange loop*: moving through the levels of a hierarchy and
+unexpectedly arriving back where one started — a level-crossing,
+self-referential loop (a *tangled hierarchy*). Gödel's
+incompleteness construction, Escher's self-drawing hands, and Bach's
+canons are his three modalities of a structure referring back to
+itself. Hofstadter *proposes* — in GEB and at length in *I Am a
+Strange Loop* (2007) — that the self, and consciousness, emerge
+from such a loop: symbols in the brain rich enough to twist back
+and represent the system that produces them.
+
+Stated plainly: this is an argument built on structural analogy,
+not an experimentally established result of modern science, and
+critics have long noted the absence of laboratory evidence for it.
+SkillsEco borrows the *structure*, not a proof, and claims nothing
+about consciousness.
+
+### The mapping
+
+| Yogācāra / GEB | SkillsEco |
+|---|---|
+| Seed (种子), latent capacity in the storehouse | A registered skill or memory: latent capability, with its contract and credit |
+| Manifestation (现行), seed actualized when conditions assemble | Activation: a task selects a skill/memory subset into the context budget and the host executes |
+| Perfuming (熏习), manifestation leaves dispositions | Fulfillment accounting: outcome, baseline, and review burden written back as credit — gain and regression alike |
+| Storehouse consciousness (阿赖耶识), holding all seeds | The population registry + fulfillment ledger: follows the person, not the host |
+| Seed succeeds seed (种子生种子) | Credit and contract carry forward; promotion (memory → skill → workflow) and retirement reshape the population itself |
+| Strange loop (怪圈), levels twisting back | Composition refers to the population; the ledger refers to the composition; selection-pressure policy refers to the ledger; the selector's next composition is thereby changed by its own past compositions |
+
+The last row is the engineering content of the analogy. There is no
+central manager designing compositions. Order — which compositions
+recur, which niches differentiate, which workflow species form —
+is expected to emerge from the loop closing, repeatedly, over a
+real task stream. That expectation is a hypothesis with
+pre-registered observable signals and abandonment lines (see
+[ARCHITECTURE.md](ARCHITECTURE.md)), not a conclusion imported
+from either tradition.
+
+### The closed-loop criterion
+
+The loop must close and refer to itself. Each break has a name:
+
+- **Manifestation without perfuming** — tasks run, nothing is
+  recorded. Seeds are spent but never re-sown; the population
+  cannot learn. This is the default state of skill folders today.
+- **Perfuming without manifestation changing** — records accumulate
+  but selection never changes. A ledger that records but never
+  changes selection is an archive, not an evolutionary system.
+- **Selection without the ledger** — static rules pick compositions
+  regardless of fulfillment history. Static rules inevitably fail
+  when the task distribution drifts.
+- **No seed succession** — credit dies with the host or the session.
+  The storehouse must follow the person across hosts, or every
+  migration resets the ecosystem to zero.
+
+Design only the three simple rules — contract matching, fulfillment
+accounting, selection pressure — and do not design composition
+outcomes. If emergence does not appear under those rules within the
+pre-registered window, the narrative is downgraded; the criterion
+is not revised after the fact.
+
+### Guardrails
+
+- Analogy is not evidence. Yogācāra and GEB ground the *shape* of
+  the system; only fulfillment records ground its claims.
+- No claim about consciousness, in agents or in this system.
+- Negative results stay on the record — perfuming records
+  regression as faithfully as gain.
