@@ -23,6 +23,13 @@ skillseco policy    # 固化/降级/退役提案（审批闸后）
 
 语义选择走任意 OpenAI 兼容 embedding 端点（`SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`）；未配置时 TF-IDF 降级运行，结果中明示。见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
+## 战略与设计
+
+- [产品愿景与边界](docs/VISION.md)
+- [工程设计原则](docs/PRINCIPLES.md)
+- [生态机制与可证伪实验](docs/EVOLUTION.md)
+- [产品定位与战略摘要](docs/POSITIONING.md)
+
 ## 问题
 
 AI 编程与 Agent 用户正在囤积技能（skills）、记忆与 MCP 工具，但没有生态管理：
