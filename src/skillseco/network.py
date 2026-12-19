@@ -13,18 +13,20 @@ boundary is never mistaken for a measured one:
    not proof of competition. Template boilerplate is stripped first
    (see registry._strip_template_boilerplate).
 3. substitute  — same role: candidates to replace one another.
-   Role is name-inferred, so this layer is weak except for the write
-   layer, where the selector enforces one-text-one-voice by design.
+   Role is name-inferred (or overlay-declared), so this layer is weak
+   except for the write layer, where the selector enforces
+   one-text-one-voice by design.
 4. cross_ref   — author-declared boundaries parsed from descriptions:
    "不适用：…（用 X）" redirects and plain name mentions. Strong as a
    declaration, unmeasured as behaviour.
 5. lineage     — parent -> offspring from speciation (breed.py): declared
    in frontmatter, backed by the ledger evidence that made the pair
    eligible. The only directed heredity layer.
-6. sequence    — directed workflow order inside a skill family (the ljg
-   chains): A's output artifact is B's input type, verified against
+6. sequence    — directed workflow order inside a skill family, *declared
+   in the overlay/config* (`sequences`), verified by the author against
    each SKILL.md input/output contract. Inferred pipeline order, not
-   measured co-execution; explicit borrows (ljg-classic) grade strong.
+   measured co-execution. Library-specific chains are population config,
+   never hardcoded here.
 7. bridge      — derived: union edges crossing both family and role,
    the Pathfinder "Related:" position — connectors between clusters.
    Derived layers inherit the weakest evidence of their source edge.
@@ -34,9 +36,15 @@ real connection, unlike substitute competition.
 Metrics (degree, betweenness, communities) are computed on the union
 graph. Stopped/meta skills stay in the graph as nodes: a stopped line
 is part of the ecosystem's history, and its isolation is information.
+
+Scale (v0.2): relation layers have deterministic per-layer edge caps
+(`DEFAULT_MAX_EDGES`) so a 300+ skill population cannot emit tens of
+thousands of edges or a multi-megabyte page; truncated counts are
+reported in `summary.edges_truncated`.
 """
 from __future__ import annotations
 
+import html as _html
 import json
 import re
 from collections import Counter, defaultdict, deque
@@ -46,20 +54,42 @@ from .ledger import classify, is_seed
 from .registry import _pair_similarities
 
 EDGE_TYPES = ("complement", "niche", "substitute", "cross_ref", "bridge", "lineage", "sequence")
-NICHE_ADJACENT = 0.15     # below this, lexical similarity is noise-level
+NICHE_ADJACENT = 0.15     # below this, TF-IDF lexical similarity is noise-level
 NICHE_OVERLAP = 0.45      # same threshold as registry.niche_overlaps
 SUBSTITUTE_MIN_SIM = 0.10
 
+DEFAULT_MAX_EDGES = {
+    "complement": 5000,
+    "niche": 4000,
+    "substitute": 2000,
+    "cross_ref": 5000,
+    "bridge": 3000,
+    "lineage": 3000,
+    "sequence": 1000,
+}
+
 
 def family_of(name: str) -> str:
-    """Source lineage, coarser than role: who arrived together."""
-    if name.startswith("ljg-"):
-        return "ljg"
-    if name.startswith("remotion-"):
-        return "remotion"
-    if name.endswith("-writing") or name == "cangjie":
+    """Generic source-lineage heuristic (no personal skill names):
+
+    `*-writing` is the conventional style-engine suffix; otherwise the
+    hyphen prefix is the family label, and plain names are `core`.
+    Overlay `family` values (carried on Skill.family) take precedence in
+    the graph's family map.
+    """
+    if name.endswith("-writing"):
         return "writing-engines"
+    if "-" in name:
+        return name.split("-", 1)[0]
     return "core"
+
+
+def _families(skills) -> dict:
+    out = {}
+    for s in skills:
+        fam = getattr(s, "family", None)
+        out[s.name] = fam if fam and fam != "core" else family_of(s.name)
+    return out
 
 
 def _evidence_complement(real_gains: int, total_gains: int) -> str:
@@ -70,10 +100,19 @@ def _evidence_complement(real_gains: int, total_gains: int) -> str:
     return "weak"
 
 
+def _evaluations(entries) -> list:
+    """Only outcome records count as ledger evidence: selection events (and
+    malformed/foreign rows without an outcome) are ignored, matching
+    Ledger.evaluations()."""
+    return [e for e in entries
+            if e.get("event_type", "evaluation") == "evaluation"
+            and "outcome" in e]
+
+
 def complement_edges(skills, entries) -> list:
     names = {s.name for s in skills}
     agg = {}
-    for e in entries:
+    for e in _evaluations(entries):
         comp = sorted({c for c in e.get("composition") or [] if c in names})
         cls = e.get("class") or classify(e)
         for a, b in combinations(comp, 2):
@@ -105,37 +144,41 @@ def complement_edges(skills, entries) -> list:
     return out
 
 
-def niche_edges(skills, embedder, min_similarity: float = NICHE_ADJACENT) -> list:
+def niche_edges(skills, embedder, min_similarity: float | None = None,
+                pairs: list | None = None) -> list:
     lexical = "tfidf" in embedder.name
+    if min_similarity is None:
+        min_similarity = getattr(embedder, "niche_adjacent", NICHE_ADJACENT)
+    overlap_floor = getattr(embedder, "niche_overlap", NICHE_OVERLAP)
     out = []
-    for p in _pair_similarities(skills, embedder):
+    for p in (pairs if pairs is not None else _pair_similarities(skills, embedder)):
         if p["similarity"] < min_similarity:
             break
-        overlap = p["similarity"] >= NICHE_OVERLAP
+        overlap = p["similarity"] >= overlap_floor
         out.append({
             "source": p["a"], "target": p["b"], "type": "niche",
             "directed": False, "weight": p["similarity"],
             "evidence": "weak" if lexical else "medium",
             "basis": (f"触发描述相似度 {p['similarity']:.3f}"
                       + ("（生态位重叠）" if overlap else "（生态位相邻）")
-                      + ("，TF-IDF 词面代理" if lexical else "，语义 embedding")),
+                      + ("，TF-IDF 词面代理" if lexical else "，中心化语义 embedding")),
             "detail": {"similarity": p["similarity"], "overlap": overlap},
         })
     return out
 
 
-def substitute_edges(skills, similarities: dict) -> list:
+def substitute_edges(skills, similarities: dict,
+                     min_similarity: float = SUBSTITUTE_MIN_SIM) -> list:
     """Same-role replacement candidates. Write-layer pairs are substitutes
     by selector design (one text, one voice) even at low similarity;
-    other roles need niche proximity too, or the layer is pure noise
-    (build x build alone would emit 153 uninformative pairs)."""
+    other roles need niche proximity too, or the layer is pure noise."""
     active = [s for s in skills if s.status == "active" and s.role != "other"]
     out = []
     for a, b in combinations(sorted(active, key=lambda s: s.name), 2):
         if a.role != b.role:
             continue
         sim = similarities.get((a.name, b.name), 0.0)
-        if a.role != "write" and sim < SUBSTITUTE_MIN_SIM:
+        if a.role != "write" and sim < min_similarity:
             continue
         out.append({
             "source": a.name, "target": b.name, "type": "substitute",
@@ -143,7 +186,7 @@ def substitute_edges(skills, similarities: dict) -> list:
             "evidence": "medium" if a.role == "write" else "weak",
             "basis": (f"同 role={a.role}"
                       + ("，选择器一文一声强制替代" if a.role == "write"
-                         else "（role 为名称推断）")
+                         else "（role 为名称推断或 overlay 声明）")
                       + f"，相似度 {sim:.3f}"),
             "detail": {"role": a.role, "similarity": round(sim, 3)},
         })
@@ -199,71 +242,65 @@ def lineage_edges(skills) -> list:
     return out
 
 
-# ljg chains: not 26 parallel skills but pipelines. Each link verified
-# against the SKILL.md contracts (2026-12-19): source output artifact
-# type == target input type. (chain, source, target, basis, evidence)
-SEQUENCE_LINKS = [
-    # 思考链: drill -> generators -> motif -> verified mechanism -> article
-    ("思考", "ljg-think", "ljg-rank", "think 钻到本质根，rank 把领域砍到生成器", "medium"),
-    ("思考", "ljg-rank", "ljg-structure", "rank 的生成器是 structure 找母题的原料", "medium"),
-    ("思考", "ljg-structure", "ljg-mechanism", "structure 的母题因果交 mechanism 联网风洞验证", "medium"),
-    ("思考", "ljg-mechanism", "ljg-writes", "mechanism 的机制+边界是 writes 的观点输入", "medium"),
-    ("思考", "ljg-constraint", "ljg-mechanism", "constraint 框出解空间，mechanism 解释空间内行为怎样发生", "weak"),
-    ("思考", "ljg-structure", "ljg-analogy", "structure 抽出的关系是 analogy 结构映射的输入", "medium"),
-    ("思考", "ljg-roundtable", "ljg-writes", "roundtable 散场笔记是 writes 的观点原料", "weak"),
-    ("思考", "ljg-relationship", "ljg-think", "relationship 照出结构后，think 纵向深钻", "weak"),
-    # 阅读链: text/book/paper -> Q-A chain / map -> cast
-    ("阅读", "ljg-read", "ljg-qa", "read 讲透的文本交 qa 抽 Q-A 推理链", "medium"),
-    ("阅读", "ljg-book", "ljg-qa", "book 整书解读交 qa 复现作者推理", "medium"),
-    ("阅读", "ljg-paper", "ljg-qa", "paper 结论来路交 qa 抽问答链", "medium"),
-    ("阅读", "ljg-read", "ljg-map", "read 的概念关系交 map 画形式化地图", "weak"),
-    ("阅读", "ljg-blind", "ljg-book", "blind 挑出补盲区的书章，book 整书解读", "weak"),
-    # 概念/教学链: word -> noun -> anatomy -> explainable -> experience
-    ("教学", "ljg-word", "ljg-is", "word 的词义内核交 is 写成可用理解", "weak"),
-    ("教学", "ljg-is", "ljg-learn", "is 站稳的概念交 learn 八维解剖", "weak"),
-    ("教学", "ljg-learn", "ljg-explain", "learn 的顿悟压缩交 explain 讲到能用", "weak"),
-    ("教学", "ljg-explain", "ljg-teach", "explain 讲清后 teach 用体验局面复测迁移", "medium"),
-    ("教学", "ljg-analogy", "ljg-explain", "analogy 的类比是 explain 接通情境的载体", "weak"),
-    # 表达链: article -> cast / present / map; declared borrows into classic
-    ("表达", "ljg-writes", "ljg-card", "writes 的文章交 card 铸成 PNG", "strong"),
-    ("表达", "ljg-writes", "ljg-present", "writes 的讲稿交 present 制成演讲 HTML", "medium"),
-    ("表达", "ljg-writes", "ljg-map", "writes 的文稿交 map 画知识地图", "weak"),
-    ("表达", "ljg-qa", "ljg-card", "qa 的问答链交 card 铸图", "weak"),
-    ("表达", "ljg-explain", "ljg-classic", "classic 明文借用 explain 的直白中文与理解标准", "strong"),
-    ("表达", "ljg-writes", "ljg-classic", "classic 明文借用 writes 的条件—机制—结果", "strong"),
-    # 商业链: canvas -> investment judgement
-    ("商业", "ljg-business-model", "ljg-invest", "business-model 画布是 invest 判断秩序机器的输入", "weak"),
-]
-
-
-def sequence_edges(skills) -> list:
-    """Directed pipeline-order edges (ljg chains). Only links whose both
-    ends are in the population; ljg-push is meta shipping, not a chain
-    step, and is deliberately absent."""
-    names = {s.name for s in skills}
+def _normalize_sequences(sequences) -> list:
+    """Accept overlay dicts ({chain, from, to, basis, evidence}) or legacy
+    5-tuples/lists (chain, from, to, basis, evidence)."""
     out = []
-    for chain, a, b, basis, ev in SEQUENCE_LINKS:
-        if a in names and b in names:
-            out.append({
-                "source": a, "target": b, "type": "sequence",
-                "directed": True, "weight": 1, "evidence": ev,
-                "basis": f"{chain}链先后：{basis}（输入/产出契约核实，未实测连跑）",
-                "detail": {"chain": chain},
-            })
+    for item in sequences or []:
+        if isinstance(item, dict):
+            chain = item.get("chain", "sequence")
+            a = item.get("from") or item.get("source")
+            b = item.get("to") or item.get("target")
+            basis = item.get("basis", "")
+            ev = item.get("evidence", "weak")
+        elif isinstance(item, (list, tuple)) and len(item) == 5:
+            chain, a, b, basis, ev = item
+        else:
+            continue
+        ev = str(ev).strip().lower()
+        if ev not in ("weak", "medium", "strong") or not a or not b:
+            continue
+        out.append({"chain": str(chain), "from": str(a).strip(),
+                    "to": str(b).strip(), "basis": str(basis), "evidence": ev})
     return out
 
 
-def bridge_edges(skills, base_edges) -> list:
+def sequence_edges(skills, sequences=None) -> list:
+    """Directed pipeline-order edges declared by an overlay/config file.
+
+    Only links whose both ends are in the population are emitted. The
+    source of truth is the population's `sequences` declaration
+    (`registry.load_sequences`); nothing library-specific is hardcoded.
+    """
+    names = {s.name for s in skills}
+    out, seen = [], set()
+    for link in _normalize_sequences(sequences):
+        a, b = link["from"], link["to"]
+        if a not in names or b not in names or a == b or (a, b) in seen:
+            continue
+        seen.add((a, b))
+        out.append({
+            "source": a, "target": b, "type": "sequence",
+            "directed": True, "weight": 1, "evidence": link["evidence"],
+            "basis": f"{link['chain']}链先后：{link['basis']}（契约核实，未实测连跑）",
+            "detail": {"chain": link["chain"]},
+        })
+    return out
+
+
+def bridge_edges(skills, base_edges, families: dict | None = None) -> list:
     """Derived layer: base edges crossing family AND role — the
     connectors that keep clusters from becoming islands."""
     by_name = {s.name: s for s in skills}
+    fam = families or _families(skills)
     rank = {"weak": 0, "medium": 1, "strong": 2}
     best = {}
     for e in base_edges:
         a, b = by_name.get(e["source"]), by_name.get(e["target"])
         if not a or not b:
             continue
-        if family_of(a.name) == family_of(b.name) or a.role == b.role:
+        fa, fb = fam.get(a.name, "core"), fam.get(b.name, "core")
+        if fa == fb or a.role == b.role:
             continue
         key = tuple(sorted((a.name, b.name)))
         cur = best.get(key)
@@ -277,10 +314,10 @@ def bridge_edges(skills, base_edges) -> list:
             "weight": 1,
             # Derived: never stronger than its source, capped at medium.
             "evidence": "medium" if e["evidence"] == "strong" else e["evidence"],
-            "basis": (f"跨家族（{family_of(a)}↔{family_of(b)}）跨 role"
+            "basis": (f"跨家族（{fam.get(a, 'core')}↔{fam.get(b, 'core')}）跨 role"
                       f"（{sa.role}↔{sb.role}）连接，源于 {e['type']} 边"),
             "detail": {"via": e["type"],
-                       "families": [family_of(a), family_of(b)],
+                       "families": [fam.get(a, "core"), fam.get(b, "core")],
                        "roles": [sa.role, sb.role],
                        **({"warning": "源共现含 regression，该桥接可能是噪声注入而非互补"}
                           if e["type"] == "complement"
@@ -290,10 +327,10 @@ def bridge_edges(skills, base_edges) -> list:
 
 
 def _union_adjacency(skills, edges) -> dict:
-    """Connectivity for metrics: complement + niche + cross_ref only.
-    Substitute is competition, not connection — including the write
-    clique (153 pairs) would make every style engine a trivial hub.
-    Bridge is derived and must not double-count its source edge."""
+    """Connectivity for metrics: every layer except bridge (derived, must
+    not double-count its source) and substitute (competition, not
+    connection — including the write clique would make every style engine
+    a trivial hub)."""
     adj = {s.name: set() for s in skills}
     for e in edges:
         if e["type"] in ("bridge", "substitute"):
@@ -361,19 +398,63 @@ def _communities(adj: dict) -> dict:
     return {v: i for i, g in enumerate(ordered) for v in g}
 
 
+def _cap_edges(edges: list, cap: int | None, key=None) -> tuple[list, int]:
+    """Deterministically keep at most `cap` edges; return (kept, dropped)."""
+    if cap is None or len(edges) <= cap:
+        return edges, 0
+    ordered = sorted(edges, key=key) if key is not None else list(edges)
+    return ordered[:max(0, cap)], len(edges) - max(0, cap)
+
+
 def build_network(skills, entries, embedder,
-                  min_similarity: float = NICHE_ADJACENT) -> dict:
+                  min_similarity: float | None = None,
+                  sequences=None, max_edges: dict | int | None = None) -> dict:
+    caps = dict(DEFAULT_MAX_EDGES)
+    if isinstance(max_edges, dict):
+        caps.update(max_edges)
+    elif isinstance(max_edges, int):
+        caps = {k: max_edges for k in caps}
+    if caps and any(v is not None and v < 0 for v in caps.values()):
+        raise ValueError("edge caps must be non-negative or None")
+    entries = _evaluations(entries)
+    if min_similarity is None:
+        min_similarity = getattr(embedder, "niche_adjacent", NICHE_ADJACENT)
+    substitute_min = getattr(embedder, "substitute_min", SUBSTITUTE_MIN_SIM)
+
     pairs = _pair_similarities(skills, embedder)
     similarities = {(p["a"], p["b"]): p["similarity"] for p in pairs}
     similarities.update({(b, a): v for (a, b), v in list(similarities.items())})
 
-    comp = complement_edges(skills, entries)
-    niche = niche_edges(skills, embedder, min_similarity)
-    subs = substitute_edges(skills, similarities)
-    xref = cross_ref_edges(skills)
-    lineage = lineage_edges(skills)
-    sequence = sequence_edges(skills)
-    bridge = bridge_edges(skills, comp + niche + xref)
+    families = _families(skills)
+    truncated = {}
+
+    comp, drop = _cap_edges(complement_edges(skills, entries), caps.get("complement"),
+                            key=lambda e: (-e["weight"], e["source"], e["target"]))
+    if drop:
+        truncated["complement"] = drop
+    niche, drop = _cap_edges(niche_edges(skills, embedder, min_similarity,
+                                         pairs=pairs),
+                             caps.get("niche"))
+    if drop:
+        truncated["niche"] = drop
+    subs, drop = _cap_edges(substitute_edges(skills, similarities, substitute_min),
+                            caps.get("substitute"),
+                            key=lambda e: (-e["weight"], e["source"], e["target"]))
+    if drop:
+        truncated["substitute"] = drop
+    xref, drop = _cap_edges(cross_ref_edges(skills), caps.get("cross_ref"))
+    if drop:
+        truncated["cross_ref"] = drop
+    bridge, drop = _cap_edges(bridge_edges(skills, comp + niche + xref, families),
+                              caps.get("bridge"))
+    if drop:
+        truncated["bridge"] = drop
+    lineage, drop = _cap_edges(lineage_edges(skills), caps.get("lineage"))
+    if drop:
+        truncated["lineage"] = drop
+    sequence, drop = _cap_edges(sequence_edges(skills, sequences), caps.get("sequence"))
+    if drop:
+        truncated["sequence"] = drop
     edges = comp + niche + subs + xref + bridge + lineage + sequence
 
     adj = _union_adjacency(skills, edges)
@@ -395,7 +476,7 @@ def build_network(skills, entries, embedder,
     for s in skills:
         nodes.append({
             "name": s.name, "role": s.role, "status": s.status,
-            "family": family_of(s.name),
+            "family": families.get(s.name, family_of(s.name)),
             "activation_cost": s.activation_cost,
             "contract_complete": s.contract_complete,
             "parents": list(getattr(s, "parents", None) or []),
@@ -412,6 +493,23 @@ def build_network(skills, entries, embedder,
                                         n["name"]))[:10]
     brokers = sorted(nodes, key=lambda n: (-n["betweenness"], n["name"]))[:10]
     comm_sizes = Counter(community.values())
+    caveats = [
+        "complement 边来自账本共现：稀疏且含选择测试记录，不等于执行增益已被对照验证。",
+        "niche 边是触发描述相似度代理：TF-IDF 下为词面相似，真 embedding 下为中心化语义相似；均不等于实测互补。",
+        "substitute 的 role 为名称推断或 overlay 声明（write 层由选择器一文一声强制规则）。",
+        "cross_ref 是作者声明的边界，强声明、未实测行为。",
+        "bridge 是派生层（跨家族跨 role 的已有边），不独立增加连通性，证据不强于源边。",
+        "度/中介/社区只算实连层（complement/niche/cross_ref/lineage/sequence）："
+        "替代是竞争不是连接，写作团不计入枢纽度。",
+        "社区划分是描述性的标签传播结果，随边增减而变，不是生态位真值。",
+        "lineage 是物种形成血统边（亲本→子代），资格由账本共现证据判定，子代正文为作者重组。",
+        "sequence 是 overlay/config 声明的链式先后边（契约核实，未实测连跑）；"
+        "未在 overlay 声明的种群没有 sequence 边。",
+        "family 来自 overlay 或通用命名启发式（-writing 后缀、连字符前缀），不是语义分类。",
+    ]
+    if truncated:
+        caveats.append("边数已按层确定性截断（保留权重最高者），截断数见 summary.edges_truncated；"
+                       "完整证据以账本与 registry 为准。")
 
     return {
         "summary": {
@@ -423,6 +521,7 @@ def build_network(skills, entries, embedder,
             "edges_by_type": {t: layer_counts.get(t, 0) for t in EDGE_TYPES},
             "edges_by_evidence": {k: evidence_counts.get(k, 0)
                                   for k in ("strong", "medium", "weak")},
+            "edges_truncated": truncated,
             "families": dict(Counter(n["family"] for n in nodes)),
             "roles": dict(Counter(n["role"] for n in nodes)),
             "communities": len(comm_sizes),
@@ -441,25 +540,36 @@ def build_network(skills, entries, embedder,
                      "role": n["role"]} for n in brokers],
         "nodes": nodes,
         "edges": edges,
-        "caveats": [
-            "complement 边来自账本共现：稀疏且含选择测试记录，不等于执行增益已被对照验证。",
-            "niche 边在 TF-IDF 降级下是词面相似代理，弱证据；真 embedding 接入后应重算。",
-            "substitute 的 role 为名称推断（write 层除外，一文一声是选择器强制规则）。",
-            "cross_ref 是作者声明的边界，强声明、未实测行为。",
-            "bridge 是派生层（跨家族跨 role 的已有边），不独立增加连通性，证据不强于源边。",
-            "度/中介/社区只算 complement+niche+cross_ref：替代是竞争不是连接，写作团（153 对）不计入枢纽度。",
-            "社区划分是描述性的标签传播结果，随边增减而变，不是生态位真值。",
-            "lineage 是物种形成血统边（亲本→子代），资格由账本共现证据判定，子代正文为作者重组。",
-            "sequence 是 ljg 链式先后边：按各 SKILL.md 输入/产出契约核实的流水线顺序（产出物即下一步输入），未实测连跑；classic 两条为明文借用。",
-        ],
+        "caveats": caveats,
     }
+
+
+def _json_for_script(obj) -> str:
+    """JSON that is safe inside a <script> element: no raw `<`, `>`, `&`
+    or JS line separators, so `</script>` or `<!--` in ledger/task text
+    can never terminate the data block."""
+    return (json.dumps(obj, ensure_ascii=False)
+            .replace("&", "\\u0026")
+            .replace("<", "\\u003c")
+            .replace(">", "\\u003e")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029"))
 
 
 def render_html(network: dict, title: str = "SkillsEco 技能关系网络") -> str:
     """Self-contained force-directed page (vanilla canvas, no CDN):
-    filter by relation layer, search, click a node for its relations."""
-    data = json.dumps(network, ensure_ascii=False)
-    return _HTML_TEMPLATE.replace("__TITLE__", title).replace("__DATA__", data)
+    filter by relation layer, search, click a node for its relations.
+
+    Security (v0.2): title is HTML-escaped; the embedded graph JSON escapes
+    `<`/`>`/`&` so a skill name or task containing `</script>` cannot inject
+    script; the front end builds all dynamic text with textContent/DOM
+    nodes (no innerHTML).
+    """
+    data = _json_for_script(network)
+    safe_title = _html.escape(title, quote=True)
+    return (_HTML_TEMPLATE
+            .replace("__TITLE__", safe_title)
+            .replace("__DATA__", data))
 
 
 _HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -475,7 +585,7 @@ button,input{background:#161b22;color:#e6edf3;border:1px solid #30363d;border-ra
 button.on{border-color:#58a6ff;color:#58a6ff}
 #wrap{display:flex;gap:0}#cv{flex:1;min-width:0}
 #panel{width:320px;border-left:1px solid #21262d;padding:14px;font-size:13px;line-height:1.7;overflow:auto;max-height:calc(100vh - 150px)}
-#panel h2{font-size:16px;margin:0 0 6px}.rel{margin:4px 0;color:#c9d1d9}
+#panel h2{font-size:16px;margin:0 0 6px}.rel{margin:4px 0;color:#c9d1d9;word-break:break-word}
 .tag{display:inline-block;padding:0 7px;border-radius:9px;border:1px solid #30363d;font-size:11px;margin-right:4px}
 footer{padding:10px 20px;color:#9da7b3;font-size:12px;line-height:1.7}
 @media(max-width:760px){#wrap{flex-direction:column}#panel{width:auto;border-left:none;border-top:1px solid #21262d;max-height:none}}
@@ -486,16 +596,22 @@ footer{padding:10px 20px;color:#9da7b3;font-size:12px;line-height:1.7}
 <footer id="caveats"></footer>
 <script>
 const NET=__DATA__;
-const FAM={ljg:"#58a6ff",remotion:"#bc8cff","writing-engines":"#f0883e",core:"#3fb950"};
 const ET={complement:["互补组合","#3fb950"],niche:["生态位相邻","#d29922"],substitute:["替代竞争","#f85149"],cross_ref:["交叉引用","#58a6ff"],bridge:["桥接","#ff7bce"],lineage:["血统","#bc8cff"],sequence:["链式先后","#79c0ff"]};
 const show={complement:1,niche:1,substitute:0,cross_ref:1,bridge:1,lineage:1,sequence:1};
+const FAM_PALETTE=["#58a6ff","#bc8cff","#f0883e","#3fb950","#79c0ff","#d29922","#ff7bce","#56d4dd"];
+function famColor(f){if(f==="core")return "#3fb950";if(f==="writing-engines")return "#f0883e";
+ let h=0;for(const c of String(f))h=(h*31+c.charCodeAt(0))>>>0;return FAM_PALETTE[h%FAM_PALETTE.length];}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=String(text);return n;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
 const s=NET.summary;
 document.getElementById("stats").textContent=
  `${s.nodes} 个技能（active ${s.active} / stopped ${s.stopped} / meta ${s.meta}）· ${s.edges} 条关系边 · `+
  Object.entries(s.edges_by_type).map(([k,v])=>ET[k][0]+" "+v).join(" / ")+
  ` · 社区 ${s.communities} 个 · 孤立节点 ${s.isolated.length} 个 · 相似度引擎 ${s.embedder}`;
-document.getElementById("caveats").innerHTML="<b>证据强弱（诚实标注）</b><br>"+NET.caveats.map(c=>"· "+c).join("<br>")+
- "<br>复现：skillseco network --format html --out network.html";
+(function(){const cav=document.getElementById("caveats");clear(cav);
+ cav.appendChild(el("b",null,"证据强弱（诚实标注）"));cav.appendChild(document.createElement("br"));
+ for(const c of NET.caveats){cav.appendChild(document.createTextNode("· "+c));cav.appendChild(document.createElement("br"));}
+ cav.appendChild(document.createTextNode("复现：skillseco network --format html --out network.html"));})();
 const bar=document.getElementById("bar");
 for(const t in ET){const b=document.createElement("button");b.textContent=ET[t][0];b.className=show[t]?"on":"";
  b.onclick=()=>{show[t]=!show[t];b.className=show[t]?"on":"";};bar.appendChild(b);}
@@ -540,7 +656,7 @@ function draw(){
   const dim=(q&&!n.name.toLowerCase().includes(q))||(selected&&n.name!==selected&&
     !edges.some(e=>show[e.type]&&((e.source===selected&&e.target===n.name)||(e.target===selected&&e.source===n.name))));
   ctx.globalAlpha=dim?0.25:1;
-  ctx.fillStyle=n.status!=="active"?"#6e7681":(FAM[n.family]||"#e6edf3");
+  ctx.fillStyle=n.status!=="active"?"#6e7681":famColor(n.family);
   ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,7);ctx.fill();
   if(n.name===selected||n.name===hover){ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();}
   if(n.degree>=6||n.name===selected||n.name===hover||(q&&n.name.toLowerCase().includes(q))){
@@ -559,19 +675,22 @@ cv.addEventListener("wheel",ev=>{ev.preventDefault();scale*=ev.deltaY<0?1.1:0.9;
 cv.addEventListener("click",ev=>{const n=pick(ev);selected=n?n.name:null;panel(n);});
 inp.addEventListener("input",()=>{const n=nodes.find(n=>n.name.toLowerCase()===inp.value.trim().toLowerCase());
  if(n){selected=n.name;panel(n);}});
-function panel(n){const p=document.getElementById("panel");
+function panel(n){const p=document.getElementById("panel");clear(p);
  if(!n){p.textContent="点击节点查看它的关系。拖动可平移，滚轮缩放。";return;}
+ p.appendChild(el("h2",null,n.name));
+ for(const t of [n.family,"role "+n.role,n.status,"社区 "+n.community])p.appendChild(el("span","tag",t));
+ p.appendChild(document.createElement("br"));
+ p.appendChild(document.createTextNode(`度 ${n.degree} · 中介中心性 ${n.betweenness} · 激活成本 ${n.activation_cost} 字符`));
+ p.appendChild(document.createElement("br"));
+ p.appendChild(document.createTextNode(`账本：运行 ${n.ledger.runs} / gain ${n.ledger.gains} / regression ${n.ledger.regressions}`));
+ p.appendChild(document.createElement("hr"));
  const rels=edges.filter(e=>e.source===n.name||e.target===n.name);
- let h=`<h2>${n.name}</h2><span class="tag">${n.family}</span><span class="tag">role ${n.role}</span>`+
-  `<span class="tag">${n.status}</span><span class="tag">社区 ${n.community}</span><br>`+
-  `度 ${n.degree} · 中介中心性 ${n.betweenness} · 激活成本 ${n.activation_cost} 字符<br>`+
-  `账本：运行 ${n.ledger.runs} / gain ${n.ledger.gains} / regression ${n.ledger.regressions}<hr>`;
  for(const t in ET){const rs=rels.filter(e=>e.type===t);if(!rs.length)continue;
-  h+=`<b style="color:${ET[t][1]}">${ET[t][0]}（${rs.length}）</b>`;
+  const h=el("b",null,ET[t][0]+`（${rs.length}）`);h.style.color=ET[t][1];p.appendChild(h);
   for(const e of rs){const other=e.source===n.name?e.target:e.source;
    const dir=e.directed?(e.source===n.name?" → ":" ← "):" — ";
-   h+=`<div class="rel">${dir}${other} <span class="tag">${e.evidence}</span><br><small>${e.basis}</small></div>`;}}
- p.innerHTML=h;}
+   const row=el("div","rel",dir+other+" ");row.appendChild(el("span","tag",e.evidence));row.appendChild(document.createElement("br"));
+   row.appendChild(el("small",null,e.basis));p.appendChild(row);}}}
 tick();
 </script></body></html>
 """

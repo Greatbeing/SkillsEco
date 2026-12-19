@@ -1,8 +1,12 @@
 {
- "_comment": "Copy to ~/.skillseco/config.json. Stopped skills stay stopped across scans and selection; --stopped only adds to this list. Meta skills are maintenance-only: registered, never selected.",
+ "_comment": "Copy to ~/.skillseco/config.json (--config can point elsewhere). Relative overlay paths resolve against the current working directory; prefer absolute paths. roots are scanned in order and the first occurrence of a duplicate skill name wins. overlay declares contract repairs, role/family overrides, and optional `sequences`. stopped/meta always union with --stopped/--meta. Seeds never count toward thresholds; see docs/AUTO_RECORD.zh-CN.md.",
  "ledger": "~/.skillseco/ledger.jsonl",
  "overlay": "examples/trigger-overlay.json",
  "roots": [
+  "~/.claude/skills",
+  "~/.agents/skills",
+  "~/.codex/skills",
+  "~/.config/opencode/skills",
   "~/workspace/custom-skills"
  ],
  "stopped": [],

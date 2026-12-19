@@ -2,10 +2,7 @@
 
 [中文](AUTO_RECORD.zh-CN.md)
 
-Status: **effective 2026-12-19** (owner-approved). This protocol makes
-evolution rule 2 — "selection is recorded" — true in practice. A ledger
-filled only when someone remembers is a sample of successes; the
-denominator is the honest infrastructure.
+Status: **effective 2026-12-19** (owner-approved); v0.2 adds the evidence-link flow. This protocol makes evolution rule 2 — "selection is recorded" — true in practice. A ledger filled only when someone remembers is a sample of successes; the denominator is the honest infrastructure.
 
 ## The protocol
 
@@ -15,25 +12,54 @@ denominator is the honest infrastructure.
    composition (research, review, build, write, visual, ops). Small talk,
    simple Q&A, and routine scheduled deliveries are not recorded — no
    padding the denominator.
-3. **How.** `skillseco record` with full fields: one-line task,
-   `--composition` the skills actually used, `--outcome` honestly one of
-   success / partial / failure / negative_transfer, `--task-type` context
-   label (required in practice; the ledger validates it against
-   research/build/review/write/visual/ops), `--host-model`,
-   `--elapsed-min`, `--review-burden` estimated from actual rework, and
-   `--risk-note` mandatory for failure or negative transfer.
-   **Failures and regressions are recorded with the same priority as
-   successes — never only the good ones.**
+3. **How (v0.2, two steps).**
+   - First `skillseco select "<task>" --task-type <label>`: by default this
+     persists the *recommendation* as a selection event and prints a `run_id`
+     (`--no-record` opts out). Selection events never count as fulfillment runs.
+   - After execution, `skillseco record --run-id <run_id> --composition <actual skills> ...`
+     links the *actually executed* composition and outcome to that
+     recommendation (`linkage: linked`) and inherits task / task-type /
+     host-model. `--composition` must list what was actually used, not the
+     recommendation copied.
+   - Fields: `--outcome` honestly one of success / partial / failure /
+     negative_transfer, `--task-type` context label (validated), `--host-model`,
+     `--elapsed-min`, `--review-burden` estimated from actual rework,
+     `--harness` executing host, and `--risk-note` mandatory for failure or
+     negative transfer. When a recorded baseline evaluation of the same task
+     exists, link it with `--baseline-run-id <its run_id>`; otherwise
+     `--baseline-outcome` is only a self-reported baseline (`reported_claim`).
+   - **Failures and regressions are recorded with the same priority as
+     successes — never only the good ones.**
 4. **What is never recorded.** No confidential work content, no
    credentials. Task descriptions are desensitized to the task-type level.
 5. **When it speaks.** Silent accumulation. It surfaces only at:
-   (a) a retest trigger (real runs ≥ 20 including a regression — already
-   reached 2026-12-18, so the next trigger is a contextual-credit
-   retest after annotation gaps are filled); (b) one progress line in the
-   weekly evolution review. No new scheduled job is created for this.
+   (a) a retest trigger (real runs ≥ 20 including a regression; the next
+   trigger is a contextual-credit retest after annotation gaps are filled);
+   (b) one progress line in the weekly evolution review. No new scheduled job
+   is created for this.
 6. **Owner override.** One "stop recording" stops it. If the owner
    disputes an outcome, the owner's ruling replaces it — by appended
    correction, never by editing history.
+
+## Evidence-chain rules (v0.2)
+
+- **linked**: `record --run-id` matched a selection event. Task text, task_type
+  and host_model must agree with selection or the record is rejected; a `run_id`
+  can be evaluated only once.
+- **linked success without baseline**: classified `neutral` (task success is
+  not measured incremental gain) and counted in `linked_success_without_baseline`;
+  it still contributes ranking credit.
+- **legacy_unlinked**: manual/legacy records without `run_id` keep their
+  historical classification but are reported separately (`linked_runs` vs
+  `unlinked_runs`).
+- **Seed records** (`--seed`): cold-start ranking credit only (half weight,
+  expiring); they **never count** toward promotion, demotion, retirement or
+  quarantine graduation, and cannot be combined with `run_id`.
+- **Ghost skills**: `record` validates composition names against the scanned
+  population and rejects unknown names unless `--allow-unknown` is passed.
+- **Corrupt lines**: reads skip malformed JSON lines and report
+  `corrupt_lines`; one bad line never sinks the ledger. Appends use a
+  cross-process lock and fsync.
 
 ## Context annotations (added 2026-12-19)
 

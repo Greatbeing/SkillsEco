@@ -6,7 +6,7 @@
 
 **AI skills ecosystem management — every skill has its own niche.**
 
-> Status: v0.1 (2026-12-19). The minimal loop runs: population registry, selector, fulfillment ledger, selection-pressure policy, relationship network (seven edge layers), breeding/speciation, CLI, tests. Memory population, in-host sensors, conflict detection, and automatic policy application are **not yet implemented**, and no general effect numbers are claimed beyond the audited experiments below. Everything claimed here must be auditable against a fulfillment record — that is the project's reason to exist.
+> Status: **v0.2 MVP (2026-12-19)**. The minimal loop runs and the evidence chain is closed: population registry, selector, fulfillment ledger (selection events + `run_id` linked to actual execution), selection-pressure policy, relationship network (seven edge layers), breeding/speciation, CLI, tests. v0.2 fixes the v0.1 review findings — encoding, evidence linkage, HTML XSS, seed thresholds, lineage/quarantine consistency, cost accounting, portability — see [docs/MVP_V0.2.zh-CN.md](docs/MVP_V0.2.zh-CN.md). Memory population, in-host sensors, conflict detection, and automatic policy application are **not yet implemented**, and no general effect numbers are claimed beyond the audited experiments below. Everything claimed here must be auditable against a fulfillment record — that is the project's reason to exist.
 
 ## Quick start
 
@@ -14,21 +14,54 @@ Zero dependencies, Python ≥ 3.10.
 
 ```bash
 pip install -e .
-skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
+skillseco --version
+skillseco scan        # default roots: ~/.claude/skills, ~/.agents/skills, ~/.codex/skills, ~/.config/opencode/skills, ~/workspace/custom-skills
+# repeatable roots: skillseco --roots <dir1> --roots <dir2> scan
+
+# 1) select: persists a selection event by default and prints a run_id
 skillseco select "deep research on social-media pain points" --task-type research
-skillseco record "that task" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
-skillseco report    # gain/regression dual report
-skillseco policy    # promote / demote / retire proposals + RSI quarantine queue (approval-gated)
-skillseco network   # relationship network: complement/niche/substitute/cross_ref/bridge/lineage/sequence
+# 2) after execution, record against that run_id (task is inherited if omitted)
+skillseco record --run-id <run_id> --composition social-research \
+  --outcome success --baseline-outcome partial --review-burden 2 \
+  --elapsed-min 30 --harness claude-code
+# manual record without run_id (marked legacy_unlinked; seed records never count toward thresholds)
+skillseco record "that task" --composition deep-research --outcome success \
+  --task-type research --seed
+skillseco report      # gain/regression dual report + evidence-chain audit
+skillseco policy      # promote / demote / retire proposals + RSI quarantine queue (approval-gated)
+skillseco network     # relationship network: complement/niche/substitute/cross_ref/bridge/lineage/sequence
 skillseco network --format html --out network.html  # force-directed page
-skillseco breed     # speciation: pairs whose ledger evidence earns breeding
-skillseco breed --parents a,b --name offspring  # offspring scaffold with lineage
+skillseco breed       # speciation: pairs whose ledger evidence earns breeding
+skillseco breed --parents a,b --name offspring  # scaffold only for eligible parents
 ```
+
+Persistent config lives in `~/.skillseco/config.json` (`roots` / `overlay` / `stopped` / `meta` / `ledger`), format in `examples/config.example.json`. `--overlay` declares contract repairs, role/family, and optional `sequences` (directed pipeline links); library-specific taxonomies are config, not source code.
+`record` validates composition skill names against the scanned population to reject ghost skills; pass `--allow-unknown` only when intentionally recording an out-of-registry skill.
 
 Semantic selection uses any OpenAI-compatible embedding endpoint via
 `SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`; without one, a TF-IDF
 fallback runs and is labelled degraded in every result. See
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Google Gemini embedding (example)
+
+Gemini exposes an OpenAI-compatible `/embeddings` endpoint. For text-only
+embeddings (`gemini-embedding-001`, 3072 dimensions), set user-level variables
+in PowerShell (reopen the terminal; keep API keys out of the repository):
+
+```powershell
+[Environment]::SetEnvironmentVariable('SKILLSECO_EMBEDDING_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta/openai', 'User')
+[Environment]::SetEnvironmentVariable('SKILLSECO_EMBEDDING_MODEL', 'gemini-embedding-001', 'User')
+[Environment]::SetEnvironmentVariable('SKILLSECO_EMBEDDING_API_KEY', $env:GEMINI_API_KEY, 'User')
+```
+
+- Effective when `skillseco select ...` reports `"embedder": "openai-compatible-embeddings"`; `tfidf-fallback (lexical, degraded)` means the new process does not see the variables.
+- First use warms a local cache: `select` embeds all active skill metadata plus the query (265 skills in the current local population); the first `scan` / `policy` / `network` additionally embeds stripped trigger descriptions for niche similarity. Cache files live in `~/.skillseco/cache/embeddings-<endpoint+model hash>.json`, keyed by SHA-256 of text with no plaintext; only uncached text is sent later. Each batch is persisted before the next one, so a 429 does not discard completed work. On this machine, `select` warm-up took ~3.6 min (265 metadata docs + query); adding 265 descriptions for `scan`/`policy`/`network` took ~3.2 min, ~6.9 min total, producing a 38.8 MB cache (561 vectors).
+- Dense-vector calibration (measured 2026-12-19): `gemini-embedding-001` raw cosines share a high baseline (unrelated task/skill pairs on the 265-skill population reached 0.41–0.77), so the TF-IDF `0.08` floor would mark almost every skill relevant. `select` subtracts the candidate population mean before cosine, reports `"score_calibration": "centered-cosine"`, and uses a `0.20` relevance floor. `scan` / `policy` use `0.60` for niche overlap; `network` uses `0.40` for adjacency, `0.60` for overlap, and `0.25` for same-role substitutes. `network --min-similarity` defaults to the embedder's calibrated value.
+- Calibration evidence and residuals: on 31 real Chinese tasks (8 clearly no-match), 7 no-match tasks correctly returned an empty composition; `JSON sorting` and `TDD bug fix` still matched `external-api-quirk-db` at `0.209` / `0.262`. This is a known embedding-ranking residual, not a general accuracy claim. Thresholds are model/population-specific; recalibrate after changing the embedding model or a large population shift.
+- Warm-cache performance here: one `select` ~0.4–0.8 s; `scan` ~34.6 s, `network` ~39.9 s, `policy` ~50 s (all-pairs similarity for 265 skills is O(n²) in pure Python).
+- Privacy and quota: task text and skill trigger descriptions are sent to Google; use a local endpoint if that is a concern. Free-tier limits are shown in Google AI Studio. On 2026-12-19, `gemini-embedding-001` free tier reported `embed_content_free_tier_requests`, 1000 inputs/day; daily quota resets at midnight Pacific (08:00 UTC in PST, 07:00 UTC in PDT). On 429 the client honours `Retry-After` / Google `retryDelay`; waits longer than 65 s fail fast instead of hanging.
+- Tunables: `SKILLSECO_EMBEDDING_BATCH_SIZE` (default 32), `SKILLSECO_EMBEDDING_TIMEOUT` (default 60 s), `SKILLSECO_CACHE_DIR` (default `~/.skillseco/cache`).
 
 ## Strategy and design
 
@@ -77,13 +110,14 @@ Design principle (complex systems): design only three simple rules — contract 
 
 ## Verified and falsified (founding evidence)
 
-A round of research and experiments preceded this project; negative results are kept:
+A round of research and experiments preceded this project; negative results are kept (note: the numbers below come from early author reports in `docs/reports/`; raw data and scripts are not in the repository, so they are not independently reproducible, and v0.2 did not rerun those controlled experiments — they are cited as historical founding evidence only):
 
 - **Falsified**: Processing skills into "contract assets" adds no increment (pre-registered first test: contract-processed arm in-scope quality 0.917 < progressive-disclosure arm 1.000, with heavier review burden). The increment is in selection and governance actions, not asset form.
 - **Verified**: The skill increment is real under an equal-compute baseline (0.917 vs 0.667); raw dumping is harmful (the only negative-transfer event came from stuffing everything in).
 - **Research-supported**: Social-pain research indicates the pain is real and a pricing structure has formed — storing / installing / viewing is free, verification / policy / audit is paid; but cross-host fulfillment ledgers, composition-level credit assignment, and automatic retirement are unoccupied.
 - **Unverified**: Whether external users will report task success/failure signals. This is the life-or-death line; the roadmap pre-registers abandonment signals for it.
 - **Falsified (2026-12-18 controlled experiment)**: Unconditional ledger credit adds no increment — the with-ledger arm scored −0.125/task vs without, seed credit squeezed into unrelated tasks. Fix shipped: contextual credit (task_type/host_model labels, credit shrunk by context similarity, seed records discounted and expiring at 20 real runs or first regression) and an objective-vector ledger (Q/T/C/L/R reported as a vector, no blended score until weights are calibrated). Retest ran at 22 real records including a regression: ledger credit turned positive in this sample (B−A=+0.500/task) but contextual credit did not beat global credit (C−B=−0.075/task; falsification line 2 triggered — simple global credit kept, contextual increment not claimed; 10 tasks, 2 blind judges, selection quality not execution).
+  - **v0.2 implementation note**: the selector adjusts scores only when contextual credit is passed explicitly (`select` spends no credit by default; the CLI `select` passes `task_type`/`host_model`-contextualized credit, and without context labels the weight is zero rather than silently falling back to unconditional global credit). Whether this yields an increment must be retested on the real ledger; it is not claimed. All experiment numbers above come from author reports; raw data/scripts are not in the repo and were not rerun for v0.2.
 - **Fixed (2026-12-18, solving as validation)**: cross-language contract silence (English-description skills invisible to Chinese tasks) repaired via overlay append; exploration gated by relevance so diversity protection cannot inject unrelated skills; maintenance-only meta skills registered but never selected.
 
 ## Roadmap

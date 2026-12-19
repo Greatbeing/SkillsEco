@@ -74,6 +74,8 @@ class RegistryTest(unittest.TestCase):
     def test_writing_layer_roles_inferred(self):
         # 2026-12-18: 17 style engines + cangjie all landed in "other",
         # so decompose-then-write could not compose analyze+write.
+        # v0.2: generic name heuristics handle style engines; a library
+        # specific role (cangjie -> analyze) is declared in the overlay.
         with tempfile.TemporaryDirectory() as tmp:
             make_skill(tmp, "luxun-writing",
                        "---\nname: luxun-writing\ndescription: 杂文写作\n---\n")
@@ -84,7 +86,12 @@ class RegistryTest(unittest.TestCase):
             by_name = {s.name: s for s in scan([tmp])["skills"]}
             self.assertEqual(by_name["luxun-writing"].role, "write")
             self.assertEqual(by_name["ljg-writes"].role, "write")
+            self.assertEqual(by_name["cangjie"].role, "other")  # no personal hardcode
+            overlay = {"cangjie": {"role": "analyze"}}
+            by_name = {s.name: s for s in scan([tmp], overlay=overlay)["skills"]}
             self.assertEqual(by_name["cangjie"].role, "analyze")
+            self.assertEqual(by_name["cangjie"].family, "core")
+            self.assertEqual(by_name["luxun-writing"].family, "writing-engines")
 
     def test_template_boilerplate_not_niche_overlap(self):
         # Same writing-engine template, different niches: similarity must

@@ -5,8 +5,9 @@ like an ecosystem. Every skill has its own niche.
 """
 from .ledger import Ledger
 from .policy import evaluate
-from .registry import Skill, scan
+from .registry import Skill, load_overlay, load_sequences, scan
 from .selector import select
 
-__version__ = "0.1.0"
-__all__ = ["Ledger", "Skill", "scan", "select", "evaluate", "__version__"]
+__version__ = "0.2.0"
+__all__ = ["Ledger", "Skill", "load_overlay", "load_sequences", "scan",
+           "select", "evaluate", "__version__"]
