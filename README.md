@@ -34,6 +34,7 @@ fallback runs and is labelled degraded in every result. See
 
 - [Vision and product boundaries](docs/VISION.md)
 - [Engineering principles](docs/PRINCIPLES.md) ([中文](docs/PRINCIPLES.zh-CN.md))
+- [Auto-record protocol (effective 2026-12-19)](docs/AUTO_RECORD.md) ([中文](docs/AUTO_RECORD.zh-CN.md))
 - [Evolution mechanisms and falsifiable experiments](docs/EVOLUTION.md)
 - [Development as validation](docs/DEVELOPMENT_AS_VALIDATION.md)
 - [Positioning and strategy summary](docs/POSITIONING.md)

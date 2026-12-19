@@ -74,7 +74,7 @@
  },
  "fix_verification": {
   "role": "verify",
-  "trigger_description": "Verify a fix end to end against the real input and remote state before claiming it is repaired. 修复验证：用真实输入端到端跑通原失败操作、核对真实结果，再宣称修好；更新仓库后验证。",
+  "trigger_description": "Verify a fix end to end against the real input and remote state before claiming it is repaired. 修复验证：用真实输入端到端跑通原失败操作、核对真实结果，再宣称修好；更新仓库后验证。 核查别人声称已修复是否真修好、只核查不修复、验收他人修复结论。",
   "triggers": [
    "verify fix",
    "end to end",
@@ -82,7 +82,10 @@
    "修复验证",
    "验证修复",
    "端到端",
-   "确认修好"
+   "确认修好",
+   "核查声称",
+   "声称已修复",
+   "只核查"
   ]
  },
  "reelcue": {
@@ -200,6 +203,17 @@
    "风格蒸馏",
    "仿写",
    "学这种写法"
+  ]
+ },
+ "diagnosing-bugs": {
+  "role": "diagnose",
+  "trigger_description_append": "诊断排查：只定位不修复、查清 bug 原因与根因、性能回归诊断、debug 找问题出在哪。",
+  "triggers": [
+   "诊断",
+   "只定位",
+   "排查根因",
+   "diagnose",
+   "debug"
   ]
  }
 }

@@ -424,6 +424,20 @@ class ContextualCreditTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ledger.record("t", ["a"], "success", elapsed_min=-1)
 
+    def test_task_type_annotation_overlay(self):
+        import json as _json
+        e = self.ledger.record("old", ["a"], "success")  # unlabeled
+        ann = Path(self.tmp.name) / "ledger-annotations.json"
+        ann.write_text(_json.dumps({e["id"]: {"task_type": "review",
+                                              "reason": "backfill 2026-12-19"}}))
+        rows = self.ledger.entries()
+        self.assertEqual(rows[0]["task_type"], "review")
+        self.assertIsNone(rows[0]["task_type_original"])
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("review")["a"]["credit"], 1.0)
+        with self.assertRaises(ValueError):
+            self.ledger.record("x", ["a"], "success", task_type="bogus")
+
     def test_host_model_mismatch_shrinks(self):
         self.ledger.record("t", ["a"], "success", task_type="build",
                            host_model="m1")

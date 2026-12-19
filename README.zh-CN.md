@@ -31,6 +31,7 @@ skillseco breed --parents a,b --name offspring  # 带血统的子代脚手架
 
 - [产品愿景与边界](docs/VISION.md)
 - [工程设计原则](docs/PRINCIPLES.zh-CN.md) ([English](docs/PRINCIPLES.md))
+- [自动记账协议（2026-12-19 生效）](docs/AUTO_RECORD.zh-CN.md) ([English](docs/AUTO_RECORD.md))
 - [生态机制与可证伪实验](docs/EVOLUTION.md)
 - [产品定位与战略摘要](docs/POSITIONING.md)
 - [首份生态体检报告（2026-12-18）](docs/reports/SkillsEco生态体检报告-20261218.md)（[HTML](docs/reports/SkillsEco生态体检报告-20261218.html)）

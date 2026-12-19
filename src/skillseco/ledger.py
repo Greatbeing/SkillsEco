@@ -37,6 +37,7 @@ ADJACENT_TASK_TYPES = {
     "ops": {"build", "review"},
 }
 UNKNOWN_CONTEXT_WEIGHT = 0.25
+TASK_TYPES = ("research", "build", "review", "write", "visual", "ops")
 SEED_WEIGHT = 0.5        # seed records count at half from day one
 SEED_EXPIRED_WEIGHT = 0.1  # tie-break level once real evidence exists
 SEED_EXPIRY_REAL_RUNS = 20
@@ -98,8 +99,15 @@ def classify(entry: dict) -> str:
 
 
 class Ledger:
-    def __init__(self, path):
+    def __init__(self, path, annotations_path=None):
         self.path = Path(path).expanduser()
+        # Context annotations live beside the ledger, append-only in spirit:
+        # old entries are never edited; a later, better task_type label is
+        # recorded as an annotation {entry_id: {task_type, reason}} and
+        # applied on read (auto-record protocol, effective 2026-12-19).
+        self.annotations_path = (Path(annotations_path).expanduser()
+                                 if annotations_path else
+                                 self.path.with_name("ledger-annotations.json"))
 
     def record(self, task: str, composition: list, outcome: str,
                review_burden: float | None = None, baseline_outcome: str | None = None,
@@ -126,6 +134,8 @@ class Ledger:
             raise ValueError("context_chars must be >= 0")
         if not task or not composition:
             raise ValueError("task and composition are required")
+        if task_type is not None and task_type not in TASK_TYPES:
+            raise ValueError(f"task_type must be one of {TASK_TYPES}")
         ts = datetime.now(timezone.utc).isoformat()
         entry = {
             "id": hashlib.sha256(f"{ts}|{task}|{composition}".encode()).hexdigest()[:12],
@@ -143,10 +153,24 @@ class Ledger:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return entry
 
+    def annotations(self) -> dict:
+        if not self.annotations_path.exists():
+            return {}
+        data = json.loads(self.annotations_path.read_text())
+        return data if isinstance(data, dict) else {}
+
     def entries(self) -> list:
         if not self.path.exists():
             return []
-        return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+        rows = [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+        ann = self.annotations()
+        for e in rows:
+            a = ann.get(e.get("id"))
+            if a and a.get("task_type") in TASK_TYPES:
+                e["task_type_original"] = e.get("task_type")
+                e["task_type"] = a["task_type"]
+                e["task_type_annotated"] = a.get("reason", "")
+        return rows
 
     def contextual_credit(self, task_type: str | None = None,
                           host_model: str | None = None) -> dict:
