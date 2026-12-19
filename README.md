@@ -18,7 +18,7 @@ skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
 skillseco select "deep research on social-media pain points" --task-type research
 skillseco record "that task" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression dual report
-skillseco policy    # promote / demote / retire proposals (approval-gated)
+skillseco policy    # promote / demote / retire proposals + RSI quarantine queue (approval-gated)
 skillseco network   # relationship network: complement/niche/substitute/cross_ref/bridge/lineage/sequence
 skillseco network --format html --out network.html  # force-directed page
 skillseco breed     # speciation: pairs whose ledger evidence earns breeding

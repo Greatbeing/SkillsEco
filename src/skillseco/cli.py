@@ -1,4 +1,8 @@
-"""SkillsEco CLI: scan / select / record / report / policy / network / breed."""
+"""SkillsEco CLI: scan / select / record / report / policy / network / breed.
+
+Policy output includes the RSI quarantine lane: self-generated skills
+without ledger evidence, held to exploration-only trials.
+"""
 from __future__ import annotations
 
 import argparse
@@ -161,6 +165,7 @@ def main(argv=None) -> int:
     elif args.cmd == "select":
         stats = ledger.contextual_credit(args.task_type, args.host_model)
         result = select(args.task, reg["skills"], ledger_stats=stats,
+                        evidence_stats=ledger.report()["per_skill"],
                         budget_chars=args.budget_chars,
                         exploration_rate=args.exploration_rate, seed=args.seed,
                         task_type=args.task_type, host_model=args.host_model)

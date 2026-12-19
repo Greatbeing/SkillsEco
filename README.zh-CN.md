@@ -18,7 +18,7 @@ skillseco --roots ~/.claude/skills --overlay examples/trigger-overlay.json scan
 skillseco select "深度调研社交媒体痛点" --task-type research
 skillseco record "该任务" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression 双报
-skillseco policy    # 固化/降级/退役提案（审批闸后）
+skillseco policy    # 固化/降级/退役提案 + RSI 隔离区队列（审批闸后）
 skillseco network   # 技能关系网络：互补/相邻/替代/交叉引用/桥接/血统/链式先后七层
 skillseco network --format html --out network.html  # 力导向可视化页
 skillseco breed     # 物种形成：账本证据达标、可杂交的亲本对

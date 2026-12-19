@@ -20,6 +20,7 @@ import re
 import urllib.request
 from collections import Counter
 
+from .quarantine import quarantined
 from .registry import ROLE_ORDER
 
 
@@ -119,7 +120,8 @@ def default_embedder():
 def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = None,
            budget_chars: int = 4000, exploration_rate: float = 0.1,
            seed: int | None = None, threshold: float = 0.08,
-           task_type: str | None = None, host_model: str | None = None) -> dict:
+           task_type: str | None = None, host_model: str | None = None,
+           evidence_stats: dict | None = None) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
@@ -143,6 +145,15 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     diversity protection must not become negative transfer. Strong
     selection without exploration kills diversity; exploration without
     relevance kills trust.
+    Quarantine (RSI lane, 2026-12-19): self-generated skills without
+    ledger evidence (evidence_stats = Ledger.report()["per_skill"])
+    never enter the strong set or the primary slot — a generator that
+    writes its own perfect contract and widest trigger description
+    must not win selection on declarations. They may join only via
+    the exploration quota, marked quarantine_trial, until they
+    graduate on recorded outcomes. Without evidence_stats a
+    self-generated skill stays quarantined: absence of evidence is
+    the condition, not an excuse to skip the lane.
     """
     if budget_chars < 0:
         raise ValueError("budget_chars must be non-negative")
@@ -154,12 +165,25 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         return {"task": task, "task_type": task_type, "host_model": host_model,
                 "complexity": "unknown", "composition": [],
                 "embedder": embedder.name, "note": "no active skills in registry"}
+    # Quarantined skills are scored but never fitted: under the lexical
+    # fallback, 60 wide-trigger generated skills entering the TF-IDF
+    # corpus diluted idf until curated skills fell below threshold and
+    # tasks selected nothing (flood test, 2026-12-19). Coordinate
+    # inflation must not tax the eligible population's coordinates.
+    held_names = {s.name for s in active if quarantined(s, evidence_stats)}
+    eligible_skills = [s for s in active if s.name not in held_names]
     vecs = embedder.embed([f"{s.name} {s.trigger_description} {' '.join(s.triggers)}"
-                           for s in active])
+                           for s in eligible_skills])
     q = embedder.embed_query(task)
+    vec_by_name = {s.name: v for s, v in zip(eligible_skills, vecs)}
+    for s in active:
+        if s.name in held_names:
+            vec_by_name[s.name] = embedder.embed_query(
+                f"{s.name} {s.trigger_description} {' '.join(s.triggers)}")
     eff_threshold = max(threshold, getattr(embedder, "relevance_floor", 0.0))
     scored = []  # (adjusted, raw, skill); gates use raw, ordering adjusted
-    for s, v in zip(active, vecs):
+    for s in active:
+        v = vec_by_name[s.name]
         raw = embedder.cosine(q, v)
         score = raw
         if ledger_stats and s.name in ledger_stats and ledger_stats[s.name]["runs"]:
@@ -167,21 +191,27 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             score += max(-0.05, min(0.05, 0.05 * credit))
         scored.append((score, raw, s))
     scored.sort(key=lambda x: -x[0])
-    top_raw = max(raw for _, raw, _ in scored)
+    held = held_names
+    eligible = [(sc, raw, s) for sc, raw, s in scored if s.name not in held]
+    top_raw = max((raw for _, raw, _ in eligible), default=0.0)
     if top_raw < eff_threshold:
         return {"task": task, "task_type": task_type, "host_model": host_model,
                 "complexity": "unknown", "composition": [],
                 "embedder": embedder.name,
                 "note": "no skill cleared the relevance threshold; candidate for a new skill",
                 "nearest": [{"skill": s.name, "score": round(raw, 3)}
-                            for _, raw, s in sorted(scored, key=lambda x: -x[1])[:3]]}
+                            for _, raw, s in sorted(eligible, key=lambda x: -x[1])[:3]],
+                "quarantine_candidates": [
+                    {"skill": s.name, "score": round(raw, 3)}
+                    for _, raw, s in sorted(scored, key=lambda x: -x[1])
+                    if s.name in held and raw >= eff_threshold][:3]}
     # Secondary members clear a relative bar (half the top raw score) with a
     # lower absolute floor: a decompose-then-write task's second member
     # (zhangailing-writing, raw 0.066 behind cangjie 0.098) is genuinely
     # complementary yet below the primary threshold. The primary itself
     # already cleared eff_threshold, so population noise cannot enter here
     # without a relevant anchor.
-    strong = [(sc, s) for sc, raw, s in scored
+    strong = [(sc, s) for sc, raw, s in eligible
               if raw >= max(0.5 * eff_threshold, 0.5 * top_raw)]
     # Substitute roles keep only their best member: style engines compete
     # for one voice, so cangjie + three writing engines is noise, while
@@ -220,7 +250,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         # Subsumed parents stay out of the simple fallback too, or the
         # parent re-enters as top-1 through the back door (first
         # speciation test, CI-fix task).
-        relevant = [(sc, s) for sc, raw, s in scored
+        relevant = [(sc, s) for sc, raw, s in eligible
                     if raw >= eff_threshold and s.name not in subsumed]
         chosen, complexity = relevant[:1], "simple"
     # Context budget is a hard cap, exploration included: drop
@@ -237,7 +267,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                 "nearest": [{"skill": s.name, "score": round(raw, 3)}
                             for _, raw, s in sorted(scored, key=lambda x: -x[1])[:3]]}
     composition = [{"skill": s.name, "role": s.role, "score": round(sc, 3),
-                    "exploration": False} for sc, s in chosen]
+                    "exploration": False, "quarantine_trial": False}
+                   for sc, s in chosen]
     # Exploration quota (diversity protection).
     rng = random.Random(seed)
     if exploration_rate > 0 and rng.random() < exploration_rate:
@@ -250,16 +281,23 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         under = [s for s in active if s.name not in chosen_names
                  and score_by_name[s.name] >= gate
                  and used + s.activation_cost <= budget_chars
-                 and (not ledger_stats or ledger_stats.get(s.name, {}).get("runs", 0) < 3)]
+                 and (s.name in held
+                      or not ledger_stats
+                      or ledger_stats.get(s.name, {}).get("runs", 0) < 3)]
         if under:
             pick = rng.choice(under)
             composition.append({"skill": pick.name, "role": pick.role,
                                 "score": round(score_by_name[pick.name], 3),
-                                "exploration": True})
+                                "exploration": True,
+                                "quarantine_trial": pick.name in held})
     composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 2))
     return {"task": task, "task_type": task_type, "host_model": host_model,
             "complexity": complexity, "composition": composition,
             "subsumed_parents": subsumed,
+            "quarantine_candidates": [
+                {"skill": s.name, "score": round(raw, 3)}
+                for _, raw, s in sorted(scored, key=lambda x: -x[1])
+                if s.name in held and raw >= eff_threshold][:3],
             "embedder": embedder.name,
             "budget_chars": budget_chars,
             "activation_chars": sum(next(s.activation_cost for s in active

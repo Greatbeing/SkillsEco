@@ -11,6 +11,8 @@ kills diversity and the niche narrative eats itself.
 """
 from __future__ import annotations
 
+from .quarantine import quarantine_report
+
 # Pre-registered thresholds (founding values, 2026-12-18).
 PROMOTE_MIN_RUNS = 3
 PROMOTE_MIN_SUCCESS_RATE = 0.8
@@ -69,6 +71,7 @@ def evaluate(skills: list, ledger_report: dict, overlaps: list | None = None) ->
                         "reason": "near-duplicate trigger descriptions: merge or differentiate"})
 
     return {
+        "quarantine": quarantine_report(skills, per_skill),
         "actions": actions,
         "exploration_candidates": exploration_candidates,
         "approval_gate": "all actions are proposals; nothing is applied automatically",

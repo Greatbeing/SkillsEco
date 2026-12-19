@@ -52,6 +52,7 @@ class Skill:
     description_source: str = "missing"  # frontmatter | derived | overlay | missing
     chars: int = 0
     parents: list = field(default_factory=list)  # speciation lineage, if bred
+    origin: str = "unknown"  # curated | external | bred | self-generated | unknown (RSI quarantine lane)
 
     @property
     def contract_complete(self) -> bool:
@@ -178,6 +179,8 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
                 parents=[x.strip() for x in str(
                     ov.get("parents") or fm.get("parents") or "").split(",")
                     if x.strip()],
+                origin=str(ov.get("origin") or fm.get("origin")
+                           or fm.get("provenance") or "unknown").strip().lower(),
             ))
     summary = {
         "total": len(skills),
@@ -186,6 +189,8 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
         "meta": sum(s.status == "meta" for s in skills),
         "contract_complete": sum(s.contract_complete for s in skills),
         "contract_silent": [s.name for s in skills if not s.contract_complete],
+        "origins": {o: sum(s.origin == o for s in skills)
+                    for o in sorted({s.origin for s in skills})},
         "description_sources": {src: sum(s.description_source == src for s in skills)
                                 for src in ("frontmatter", "derived", "overlay", "overlay_append", "missing")},
     }
