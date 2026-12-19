@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from skillseco.network import (bridge_edges, build_network, complement_edges,
                                cross_ref_edges, family_of, render_html,
-                               substitute_edges)
+                               sequence_edges, substitute_edges)
 from skillseco.registry import Skill
 from skillseco.selector import TfidfEmbedder
 
@@ -28,6 +28,10 @@ POP = [
     skill("ljg-think", "追本之箭 think deeply, pairs with ljg-rank",
           role="other"),
     skill("ljg-rank", "降秩 rank ideas", role="other"),
+    skill("ljg-structure", "母题结构", role="other"),
+    skill("ljg-mechanism", "机制研究", role="other"),
+    skill("ljg-writes", "写作引擎", role="write"),
+    skill("ljg-card", "铸卡片", role="other"),
     skill("old-quant", "backtest", role="other", status="stopped"),
 ]
 
@@ -74,9 +78,9 @@ class NetworkTest(unittest.TestCase):
     def test_substitute_write_layer_all_pairs(self):
         edges = substitute_edges(POP, {})
         pairs = {(e["source"], e["target"]) for e in edges}
-        # 3 write engines -> 3 substitute pairs, medium evidence
+        # 4 write skills (3 engines + ljg-writes) -> 6 pairs, medium evidence
         self.assertEqual(len([e for e in edges
-                              if e["detail"]["role"] == "write"]), 3)
+                              if e["detail"]["role"] == "write"]), 6)
         self.assertIn(("luxun-writing", "sushi-writing"), pairs)
         # non-write same-role without similarity: no noise edges
         self.assertFalse(any(e["detail"]["role"] == "other" for e in edges))
@@ -102,6 +106,27 @@ class NetworkTest(unittest.TestCase):
         self.assertGreaterEqual(node["degree"], 2)
         self.assertIn("community", node)
         self.assertTrue(net["caveats"])
+
+    def test_sequence_ljg_chain_directed(self):
+        edges = sequence_edges(POP)
+        pairs = {(e["source"], e["target"]) for e in edges}
+        # thinking chain order think -> rank -> structure -> mechanism -> writes
+        self.assertIn(("ljg-think", "ljg-rank"), pairs)
+        self.assertIn(("ljg-rank", "ljg-structure"), pairs)
+        self.assertIn(("ljg-structure", "ljg-mechanism"), pairs)
+        self.assertIn(("ljg-mechanism", "ljg-writes"), pairs)
+        self.assertIn(("ljg-writes", "ljg-card"), pairs)
+        # directed, no reverse, absent skills dropped, push never a step
+        self.assertNotIn(("ljg-rank", "ljg-think"), pairs)
+        self.assertTrue(all(e["directed"] for e in edges))
+        self.assertFalse(any("ljg-push" in (e["source"], e["target"])
+                             for e in edges))
+        net = build_network(POP, ENTRIES, TfidfEmbedder())
+        self.assertGreaterEqual(net["summary"]["edges_by_type"]["sequence"], 5)
+        self.assertIn("思考", net["summary"]["sequence_chains"])
+        # chain membership connects previously isolated ljg nodes
+        node = next(n for n in net["nodes"] if n["name"] == "ljg-mechanism")
+        self.assertGreaterEqual(node["degree"], 2)
 
     def test_render_html_self_contained(self):
         net = build_network(POP, ENTRIES, TfidfEmbedder())

@@ -19,7 +19,7 @@ skillseco select "深度调研社交媒体痛点" --task-type research
 skillseco record "该任务" --composition deep-research --outcome success --review-burden 2 --task-type research --elapsed-min 30
 skillseco report    # gain/regression 双报
 skillseco policy    # 固化/降级/退役提案（审批闸后）
-skillseco network   # 技能关系网络：互补/相邻/替代/交叉引用/桥接/血统六层
+skillseco network   # 技能关系网络：互补/相邻/替代/交叉引用/桥接/血统/链式先后七层
 skillseco network --format html --out network.html  # 力导向可视化页
 skillseco breed     # 物种形成：账本证据达标、可杂交的亲本对
 skillseco breed --parents a,b --name offspring  # 带血统的子代脚手架
@@ -35,6 +35,7 @@ skillseco breed --parents a,b --name offspring  # 带血统的子代脚手架
 - [产品定位与战略摘要](docs/POSITIONING.md)
 - [首份生态体检报告（2026-12-18）](docs/reports/SkillsEco生态体检报告-20261218.md)（[HTML](docs/reports/SkillsEco生态体检报告-20261218.html)）
 - [技能关系网络（2026-12-18）](docs/reports/skills-network-20261218.md)（[HTML 图](docs/reports/skills-network-20261218.html)、[JSON](docs/reports/skills-network-20261218.json)）
+- [ljg 是一条链：sequence 层（2026-12-19）](docs/reports/skills-network-20261219.md)（[HTML 图](docs/reports/skills-network-20261219.html)、[JSON](docs/reports/skills-network-20261219.json)）
 
 ## 问题
 
