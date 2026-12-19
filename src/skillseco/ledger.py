@@ -1,25 +1,19 @@
-"""Fulfillment ledger: the hereditary record of the ecosystem.
+"""Fulfillment ledger: auditable selection-to-outcome evidence.
 
-Every task run records which composition was activated, the outcome, and
-the review burden. Gains and regressions are reported side by side —
-research on skill libraries found hundreds of regressions hiding behind
-aggregate gains, and no library with zero regressions. A ledger that
-only reports gains is marketing, not accounting.
-
-The ledger follows the person, not the host: plain JSONL, no server.
+JSONL remains local and portable. New records distinguish selection events
+from evaluation events; legacy outcome records remain readable.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import uuid
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 OUTCOMES = ("success", "partial", "failure", "negative_transfer")
 _RANK = {"negative_transfer": 0, "failure": 1, "partial": 2, "success": 3}
-# Signed fulfillment value per run, split equally across the composition
-# (equal-split credit; Shapley-style marginal credit is the planned upgrade).
 _VALUE = {"success": 1.0, "partial": 0.3, "failure": -0.5, "negative_transfer": -1.0}
 
 # Contextual credit (frozen 2026-12-18 after the controlled experiment:
@@ -109,13 +103,65 @@ class Ledger:
                                  if annotations_path else
                                  self.path.with_name("ledger-annotations.json"))
 
+    def _append(self, entry: dict) -> dict:
+        """Append one complete JSONL event; never rewrite historical records."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        line = json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n"
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(line)
+            f.flush()
+        return entry
+
+    def record_selection(self, task: str, selection: dict,
+                         environment: dict | None = None) -> dict:
+        """Persist exactly what the selector recommended and return its run_id."""
+        if not isinstance(task, str) or not task.strip():
+            raise ValueError("task is required")
+        if not isinstance(selection, dict):
+            raise ValueError("selection must be a dictionary")
+        composition = selection.get("composition", [])
+        if not isinstance(composition, list):
+            raise ValueError("selection composition must be a list")
+        run_id = uuid.uuid4().hex
+        ts = datetime.now(timezone.utc).isoformat()
+        entry = {
+            "event_type": "selection",
+            "run_id": run_id,
+            "id": run_id,
+            "ts": ts,
+            "task": task,
+            "recommended_composition": [
+                item["skill"] if isinstance(item, dict) else str(item)
+                for item in composition
+            ],
+            "selection": selection,
+            "environment": environment or {},
+        }
+        return self._append(entry)
+
+    def _selection_for(self, run_id: str) -> dict:
+        matches = [e for e in self.entries()
+                   if e.get("event_type") == "selection" and e.get("run_id") == run_id]
+        if not matches:
+            raise ValueError(f"unknown run_id: {run_id}")
+        if len(matches) > 1:
+            raise ValueError(f"ambiguous run_id: {run_id}")
+        return matches[0]
+
     def record(self, task: str, composition: list, outcome: str,
                review_burden: float | None = None, baseline_outcome: str | None = None,
                context_chars: int | None = None, note: str = "",
-               exploration: bool = False, task_type: str | None = None,
-               host_model: str | None = None, elapsed_min: float | None = None,
-               risk_note: str = "", seed: bool = False) -> dict:
-        """Record one fulfillment run.
+               exploration: bool = False, run_id: str | None = None,
+               baseline_run_id: str | None = None,
+               environment: dict | None = None, evaluation_source: str = "manual",
+               task_type: str | None = None, host_model: str | None = None,
+               elapsed_min: float | None = None, risk_note: str = "",
+               seed: bool = False) -> dict:
+        """Record actual execution and, when linked, its selection evidence.
+
+        composition is the ACTUAL executed composition, not the recommendation.
+        Omitting run_id is supported for legacy/manual records and is labelled
+        unlinked so it cannot be mistaken for a complete evidence chain.
 
         Objective-vector fields (report the vector, never a blended U
         until weights are calibrated on real runs): Q=outcome/baseline,
@@ -127,31 +173,84 @@ class Ledger:
         if baseline_outcome is not None and baseline_outcome not in OUTCOMES:
             raise ValueError(f"baseline_outcome must be one of {OUTCOMES}")
         if review_burden is not None and not (0 <= review_burden <= 5):
-            raise ValueError("review_burden is a 0-5 scale")
+            raise ValueError("review_burden must be a 0-5 scale")
+        if not isinstance(task, str) or not task.strip():
+            raise ValueError("task is required")
+        if not isinstance(composition, list) or any(
+                not isinstance(x, str) or not x for x in composition):
+            raise ValueError("composition must be a list of non-empty skill names")
+        if not composition and run_id is None:
+            raise ValueError("composition is required for an unlinked record")
         if elapsed_min is not None and elapsed_min < 0:
             raise ValueError("elapsed_min must be >= 0")
         if context_chars is not None and context_chars < 0:
             raise ValueError("context_chars must be >= 0")
-        if not task or not composition:
-            raise ValueError("task and composition are required")
         if task_type is not None and task_type not in TASK_TYPES:
             raise ValueError(f"task_type must be one of {TASK_TYPES}")
+
+        selection = None
+        if run_id and baseline_outcome is not None and not baseline_run_id:
+            raise ValueError("baseline_outcome requires baseline_run_id for linked runs")
+        if run_id:
+            selection = self._selection_for(run_id)
+            if selection["task"] != task:
+                raise ValueError("task does not match the referenced selection run")
+            if any(e.get("event_type", "evaluation") == "evaluation"
+                   and e.get("run_id") == run_id for e in self.entries()):
+                raise ValueError(f"run_id already has an evaluation: {run_id}")
+
+        baseline_record = None
+        if baseline_run_id:
+            baseline = [e for e in self.entries()
+                        if e.get("event_type", "evaluation") == "evaluation"
+                        and e.get("run_id") == baseline_run_id]
+            if len(baseline) != 1:
+                raise ValueError(f"baseline_run_id must reference one recorded evaluation: {baseline_run_id}")
+            baseline_record = baseline[0]
+            if baseline_record["task"] != task:
+                raise ValueError("baseline task must match the evaluated task")
+            if baseline_outcome is not None and baseline_outcome != baseline_record["outcome"]:
+                raise ValueError("baseline_outcome conflicts with the referenced baseline_run_id")
+            baseline_outcome = baseline_record["outcome"]
+
         ts = datetime.now(timezone.utc).isoformat()
+        record_id = hashlib.sha256(
+            f"{ts}|{task}|{composition}|{uuid.uuid4().hex}".encode()
+        ).hexdigest()[:16]
         entry = {
-            "id": hashlib.sha256(f"{ts}|{task}|{composition}".encode()).hexdigest()[:12],
-            "ts": ts, "task": task, "composition": list(composition),
-            "outcome": outcome, "baseline_outcome": baseline_outcome,
-            "review_burden": review_burden, "context_chars": context_chars,
-            "exploration": exploration, "note": note,
-            "task_type": task_type, "host_model": host_model,
-            "elapsed_min": elapsed_min, "risk_note": risk_note,
+            "event_type": "evaluation",
+            "id": record_id,
+            "run_id": run_id,
+            "ts": ts,
+            "task": task,
+            "recommended_composition": (
+                selection["recommended_composition"] if selection else None
+            ),
+            "composition": list(composition),
+            "actual_composition": list(composition),
+            "outcome": outcome,
+            "baseline_outcome": baseline_outcome,
+            "baseline_run_id": baseline_run_id,
+            "review_burden": review_burden,
+            "context_chars": context_chars,
+            "exploration": exploration,
+            "selection_environment": selection.get("environment", {}) if selection else {},
+            "environment": environment or {},
+            "evaluation_source": evaluation_source,
+            "linkage": "linked" if run_id else "legacy_unlinked",
+            "note": note,
+            "task_type": task_type,
+            "host_model": host_model,
+            "elapsed_min": elapsed_min,
+            "risk_note": risk_note,
             "seed": bool(seed),
         }
         entry["class"] = classify(entry)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a") as f:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        return entry
+        # Preserve historical classification for legacy records, but never
+        # call a linked success an incremental gain without a linked baseline.
+        if run_id and not baseline_run_id and outcome == "success":
+            entry["class"] = "neutral"
+        return self._append(entry)
 
     def annotations(self) -> dict:
         if not self.annotations_path.exists():
@@ -162,7 +261,8 @@ class Ledger:
     def entries(self) -> list:
         if not self.path.exists():
             return []
-        rows = [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+        rows = [json.loads(line) for line in self.path.read_text().splitlines()
+                if line.strip()]
         ann = self.annotations()
         for e in rows:
             a = ann.get(e.get("id"))
@@ -172,13 +272,18 @@ class Ledger:
                 e["task_type_annotated"] = a.get("reason", "")
         return rows
 
+    def evaluations(self) -> list:
+        """Return outcome records, including legacy records, but not selections."""
+        return [e for e in self.entries()
+                if e.get("event_type", "evaluation") == "evaluation" and "outcome" in e]
+
     def contextual_credit(self, task_type: str | None = None,
                           host_model: str | None = None) -> dict:
         """Per-skill credit shrunk by context similarity and seed decay.
 
         This is what the selector spends. Global credit (report) remains
         for accounting; spending it unconditionally was falsified."""
-        entries = self.entries()
+        entries = self.evaluations()
         sw = seed_weight(entries)
         out = {}
         for e in entries:
@@ -198,21 +303,22 @@ class Ledger:
         return out
 
     def report(self) -> dict:
-        """Dual gain/regression report plus per-skill and per-composition credit."""
-        entries = self.entries()
+        """Outcome report; selection events never inflate fulfillment counts."""
+        entries = self.evaluations()
         per_skill = defaultdict(lambda: {"runs": 0, "success": 0, "failure": 0,
                                          "negative_transfer": 0, "gains": 0,
                                          "regressions": 0, "credit": 0.0,
                                          "review_burden_sum": 0.0, "review_burden_n": 0})
         per_combo = defaultdict(lambda: {"runs": 0, "success": 0, "gains": 0, "regressions": 0})
         gains = regressions = neutral = 0
+        linked = sum(e.get("linkage") == "linked" for e in entries)
         sw = seed_weight(entries)
         for e in entries:
             cls = e.get("class") or classify(e)
             gains += cls == "gain"
             regressions += cls == "regression"
             neutral += cls == "neutral"
-            combo = tuple(e["composition"])
+            combo = tuple(e.get("actual_composition", e["composition"]))
             pc = per_combo[combo]
             pc["runs"] += 1
             pc["success"] += e["outcome"] == "success"
@@ -267,6 +373,9 @@ class Ledger:
                 "retest_ready": len(real) >= SEED_EXPIRY_REAL_RUNS and regressions > 0,
             },
             "runs": n,
+            "linked_runs": linked,
+            "unlinked_runs": n - linked,
+            "selection_events": sum(e.get("event_type") == "selection" for e in self.entries()),
             "gains": gains, "regressions": regressions, "neutral": neutral,
             "gain_rate": round(gains / n, 3) if n else None,
             "regression_rate": round(regressions / n, 3) if n else None,

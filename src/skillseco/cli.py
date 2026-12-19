@@ -85,13 +85,25 @@ def main(argv=None) -> int:
     ps.add_argument("--task-type", default=None,
                     help="context label for credit shrinkage (research/build/review/write/visual/ops)")
     ps.add_argument("--host-model", default=None)
-    pr = sub.add_parser("record", help="record a fulfillment outcome")
+    ps.add_argument("--model", default=None, help="model identifier for this selection run")
+    ps.add_argument("--harness", default=None, help="Agent/Harness identifier and version")
+    ps.add_argument("--no-record", action="store_true",
+                    help="do not persist this selection event in the ledger")
+    pr = sub.add_parser("record", help="record an actual fulfillment outcome")
     pr.add_argument("task")
     pr.add_argument("--composition", required=True, help="comma-separated skill names")
     pr.add_argument("--outcome", required=True,
                     choices=["success", "partial", "failure", "negative_transfer"])
     pr.add_argument("--baseline-outcome", default=None)
+    pr.add_argument("--baseline-run-id", default=None)
+    pr.add_argument("--run-id", default=None,
+                    help="run_id returned by select; links actual execution to recommendation")
     pr.add_argument("--review-burden", type=float, default=None)
+    pr.add_argument("--exploration", action="store_true")
+    pr.add_argument("--model", default=None)
+    pr.add_argument("--harness", default=None)
+    pr.add_argument("--evaluation-source", default="manual",
+                    help="manual, test, validator, or another named evaluator")
     pr.add_argument("--note", default="")
     pr.add_argument("--task-type", default=None)
     pr.add_argument("--host-model", default=None)
@@ -126,13 +138,27 @@ def main(argv=None) -> int:
     ledger = Ledger(Path(settings["ledger"]).expanduser())
 
     if args.cmd == "record":
-        entry = ledger.record(args.task, args.composition.split(","), args.outcome,
-                              review_burden=args.review_burden,
-                              baseline_outcome=args.baseline_outcome, note=args.note,
-                              task_type=args.task_type, host_model=args.host_model,
-                              elapsed_min=args.elapsed_min,
-                              context_chars=args.context_chars,
-                              risk_note=args.risk_note, seed=args.seed)
+        actual = [name.strip() for name in args.composition.split(",") if name.strip()]
+        environment = {k: v for k, v in {
+            "model": args.model, "harness": args.harness
+        }.items() if v}
+        entry = ledger.record(
+            args.task, actual, args.outcome,
+            review_burden=args.review_burden,
+            baseline_outcome=args.baseline_outcome,
+            context_chars=args.context_chars,
+            note=args.note,
+            exploration=args.exploration,
+            run_id=args.run_id,
+            baseline_run_id=args.baseline_run_id,
+            environment=environment,
+            evaluation_source=args.evaluation_source,
+            task_type=args.task_type,
+            host_model=args.host_model,
+            elapsed_min=args.elapsed_min,
+            risk_note=args.risk_note,
+            seed=args.seed,
+        )
         print(json.dumps(entry, ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "report":
@@ -169,6 +195,17 @@ def main(argv=None) -> int:
                         budget_chars=args.budget_chars,
                         exploration_rate=args.exploration_rate, seed=args.seed,
                         task_type=args.task_type, host_model=args.host_model)
+        if args.no_record:
+            result["run_id"] = None
+            result["selection_persisted"] = False
+        else:
+            environment = {k: v for k, v in {
+                "model": args.model, "harness": args.harness
+            }.items() if v}
+            event = ledger.record_selection(args.task, result,
+                                            environment=environment)
+            result["run_id"] = event["run_id"]
+            result["selection_persisted"] = True
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.cmd == "policy":
         embedder = default_embedder()

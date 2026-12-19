@@ -228,10 +228,12 @@ class SelectorTest(unittest.TestCase):
                     exploration_rate=0)
         self.assertNotIn("stopped-one", [c["skill"] for c in r2["composition"]])
 
-    def test_budget_drops_members(self):
+    def test_budget_drops_members_and_never_exceeds_budget(self):
         r = select("research code review", self.skills, embedder=self.emb,
-                   exploration_rate=0, budget_chars=40)
-        self.assertEqual(len(r["composition"]), 1)
+                   exploration_rate=0, budget_chars=10)
+        self.assertEqual(r["composition"], [])
+        self.assertLessEqual(r["activation_chars"], 10)
+        self.assertIn("no relevant skill fits", r["note"])
 
     def test_exploration_deterministic_and_marked(self):
         # near is under-sampled, relevant enough to explore (0.45 >= gate
