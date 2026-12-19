@@ -5,7 +5,7 @@
 > This document constrains engineering decisions. If an implementation
 > conflicts with a principle, record the trade-off explicitly instead of
 > using the principle as a slogan.
-> Last updated: 2026-12-18
+> Last updated: 2026-12-19
 
 ## 1. Start from real tasks
 
@@ -217,3 +217,39 @@ is not revised after the fact.
 - No claim about consciousness, in agents or in this system.
 - Negative results stay on the record — perfuming records
   regression as faithfully as gain.
+
+## 13. The three evolution rules
+
+Complex ecosystems evolve under extremely simple rules. SkillsEco
+has exactly three; everything else — the relationship network,
+niches, emergence — is a consequence, not an additional rule.
+
+1. **Variation is free.** New skills, new compositions, and new
+   offspring may enter the population at any time. Entry has no
+   merit threshold: a complete contract (machine-readable trigger
+   description, boundaries, activation cost) is enough to be
+   registered. Gatekeeping at entry would freeze the gene pool;
+   quality is decided by selection, not by admission.
+2. **Selection is accounting.** Every activation is recorded —
+   gain and regression alike, with equal priority for negative
+   results. Ledger credit only reorders candidates that are already
+   relevant; it never lifts an irrelevant skill into a composition
+   and never pushes a relevant one out. Seed credit decays
+   automatically as real records accumulate, so early guesses cannot
+   self-reinforce forever. Selection pressure comes from
+   fulfillment, not from declarations.
+3. **Breeding has a threshold; retirement needs approval.** A
+   composition may hybridize into a new species only on ledger
+   evidence: at least three co-occurring gains and zero regressions
+   (seed records do not count as heredity). One lucky run is not
+   inheritance. Demotion and retirement are proposals only — the
+   policy layer never executes them automatically — and new species
+   are protected by cold-start rules until they have had a fair
+   chance to be selected.
+
+The relationship network is a by-product of the accounting. Niches
+are what selection pressure grows. Emergence is the correction that
+happens on a chain when a later step adjudicates an earlier one.
+The rules stay minimal; the complexity comes from the population
+interacting with a drifting task distribution — which is what a
+complex system is.
