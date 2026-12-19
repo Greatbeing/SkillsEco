@@ -51,12 +51,53 @@ class RegistryTest(unittest.TestCase):
         self.assertTrue(beta.contract_complete)
         self.assertEqual(beta.role, "verify")
 
+    def test_overlay_append_and_meta_status(self):
+        overlay = {"alpha": {"trigger_description_append": "深度调研 论文解读",
+                             "triggers": ["论文"]},
+                   "beta": {"status": "meta"}}
+        reg = scan([self.tmp.name], overlay=overlay)
+        by_name = {s.name: s for s in reg["skills"]}
+        self.assertIn("Deep research", by_name["alpha"].trigger_description)
+        self.assertIn("论文解读", by_name["alpha"].trigger_description)
+        self.assertEqual(by_name["alpha"].description_source, "overlay_append")
+        self.assertIn("论文", by_name["alpha"].triggers)
+        self.assertEqual(by_name["beta"].status, "meta")
+        self.assertEqual(reg["summary"]["meta"], 1)
+
     def test_niche_overlap_detection(self):
         skills = [Skill("a", "x", trigger_description="deep research report synthesis"),
                   Skill("b", "y", trigger_description="deep research report synthesis"),
                   Skill("c", "z", trigger_description="compose music for video")]
         overlaps = niche_overlaps(skills, TfidfEmbedder(), threshold=0.5)
         self.assertEqual([(o["a"], o["b"]) for o in overlaps], [("a", "b")])
+
+    def test_writing_layer_roles_inferred(self):
+        # 2026-12-18: 17 style engines + cangjie all landed in "other",
+        # so decompose-then-write could not compose analyze+write.
+        with tempfile.TemporaryDirectory() as tmp:
+            make_skill(tmp, "luxun-writing",
+                       "---\nname: luxun-writing\ndescription: 杂文写作\n---\n")
+            make_skill(tmp, "cangjie",
+                       "---\nname: cangjie\ndescription: 风格蒸馏拆作者\n---\n")
+            make_skill(tmp, "ljg-writes",
+                       "---\nname: ljg-writes\ndescription: 写作引擎\n---\n")
+            by_name = {s.name: s for s in scan([tmp])["skills"]}
+            self.assertEqual(by_name["luxun-writing"].role, "write")
+            self.assertEqual(by_name["ljg-writes"].role, "write")
+            self.assertEqual(by_name["cangjie"].role, "analyze")
+
+    def test_template_boilerplate_not_niche_overlap(self):
+        # Same writing-engine template, different niches: similarity must
+        # measure the niche, not the scaffolding (luxun x zhangailing was
+        # 0.56 before stripping, 0.39 after, threshold 0.45).
+        template = ("核心是 10 个原子操作 + 组合规则 + 风格指纹。 三个用法："
+                    "①写作 ②改写诊断缺了哪几个原子 ③拆解一篇文章用了哪些手法 "
+                    "不适用：官方时评（用 zhexuan-writing）、人物特稿（用 feature-writing）。")
+        skills = [Skill("luxun-writing", "x", role="write",
+                        trigger_description="鲁迅体：杂文与散文，社会现象批评短评。" + template),
+                  Skill("zhangailing-writing", "y", role="write",
+                        trigger_description="张爱玲体：都市散文与短篇小说，人情小品。" + template)]
+        self.assertEqual(niche_overlaps(skills, TfidfEmbedder()), [])
 
     def test_nearest_pairs_reported_below_threshold(self):
         skills = [Skill("a", "x", trigger_description="deep research report"),
@@ -195,13 +236,116 @@ class SelectorTest(unittest.TestCase):
         self.assertIn("no relevant skill fits", r["note"])
 
     def test_exploration_deterministic_and_marked(self):
-        r = select("research this", self.skills, embedder=self.emb,
+        # near is under-sampled, relevant enough to explore (0.45 >= gate
+        # 0.4) but below the strong-member bar (0.5 * top); far is
+        # irrelevant and never explored.
+        class Stub:
+            name = "stub"
+            SCORES = {"main": 1.0, "near": 0.45, "far": 0.0}
+            def embed(self, texts):
+                return [self.embed_query(t) for t in texts]
+            def embed_query(self, text):
+                return text
+            @staticmethod
+            def cosine(query, text):
+                for name, score in Stub.SCORES.items():
+                    if text.startswith(name + " "):
+                        return score
+                return 0.0
+        skills = [Skill("main", "x", trigger_description="research",
+                        triggers=["research"], role="research"),
+                  Skill("near", "y", trigger_description="research review",
+                        triggers=["research"], role="verify"),
+                  Skill("far", "z", trigger_description="music",
+                        triggers=["music"], role="build")]
+        r = select("research", skills, embedder=Stub(),
                    exploration_rate=1.0, seed=7)
         explorers = [c for c in r["composition"] if c["exploration"]]
-        self.assertEqual(len(explorers), 1)
-        r_again = select("research this", self.skills, embedder=self.emb,
+        self.assertEqual([c["skill"] for c in explorers], ["near"])
+        r_again = select("research", skills, embedder=Stub(),
                          exploration_rate=1.0, seed=7)
         self.assertEqual(r["composition"], r_again["composition"])
+
+    def test_exploration_relevance_gate_blocks_noise(self):
+        # 2026-12-18 ljg test: ungated exploration injected unrelated
+        # skills into CI-fix/teaching tasks. No relevant under-sampled
+        # skill -> no exploration member, however high the rate.
+        for seed in range(20):
+            r = select("research this topic", self.skills, embedder=self.emb,
+                       exploration_rate=1.0, seed=seed)
+            self.assertEqual(
+                [c for c in r["composition"] if c["exploration"]], [])
+
+    def test_degraded_floor_and_credit_cannot_create_relevance(self):
+        # 2026-12-18: quant task spuriously selected gongwen-writing at
+        # raw 0.097 under TF-IDF after population expansion. The degraded
+        # floor (0.10) blocks it, and ledger credit cannot lift a raw
+        # sub-floor score into selection — nor sink a relevant one.
+        class Stub:
+            name = "stub-degraded"
+            relevance_floor = 0.10
+            SCORES = {"noise": 0.097, "real": 0.144}
+            def embed(self, texts):
+                return list(texts)
+            def embed_query(self, text):
+                return text
+            @staticmethod
+            def cosine(query, text):
+                for name, score in Stub.SCORES.items():
+                    if text.startswith(name + " "):
+                        return score
+                return 0.0
+        noise = [Skill("noise", "x", trigger_description="公文",
+                       triggers=["公文"], role="write")]
+        stats = {"noise": {"runs": 5, "credit": 5.0}}
+        r = select("量化选股", noise, embedder=Stub(), ledger_stats=stats,
+                   exploration_rate=0)
+        self.assertEqual(r["composition"], [])
+        real = [Skill("real", "x", trigger_description="公文通知",
+                      triggers=["公文"], role="write")]
+        stats = {"real": {"runs": 1, "credit": -1.0}}
+        r = select("写公文通知", real, embedder=Stub(), ledger_stats=stats,
+                   exploration_rate=0)
+        self.assertEqual([c["skill"] for c in r["composition"]], ["real"])
+
+    def test_analyze_write_composition_one_voice(self):
+        # cangjie (analyze) + best style engine (write); rival engines are
+        # substitutes for one voice and must not pile into the composition.
+        class Stub:
+            name = "stub"
+            SCORES = {"cangjie": 0.20, "wangzengqi-writing": 0.18,
+                      "zhangailing-writing": 0.17, "lijuan-writing": 0.16}
+            def embed(self, texts):
+                return list(texts)
+            def embed_query(self, text):
+                return text
+            @staticmethod
+            def cosine(query, text):
+                for name, score in Stub.SCORES.items():
+                    if text.startswith(name + " "):
+                        return score
+                return 0.0
+        skills = [Skill("cangjie", "x", trigger_description="拆作者",
+                        triggers=["拆作者"], role="analyze"),
+                  Skill("wangzengqi-writing", "y", trigger_description="吃食散文",
+                        triggers=["散文"], role="write"),
+                  Skill("zhangailing-writing", "z", trigger_description="都市散文",
+                        triggers=["散文"], role="write"),
+                  Skill("lijuan-writing", "w", trigger_description="自然散文",
+                        triggers=["散文"], role="write")]
+        r = select("拆解文风再写散文", skills, embedder=Stub(),
+                   exploration_rate=0)
+        self.assertEqual(r["complexity"], "complex")
+        self.assertEqual([c["skill"] for c in r["composition"]],
+                         ["cangjie", "wangzengqi-writing"])
+
+    def test_meta_skill_never_selected(self):
+        skills = self.skills + [Skill(
+            "sync-skills", "m", trigger_description="research code review music",
+            triggers=["research"], role="gate", status="meta")]
+        r = select("research code review music", skills, embedder=self.emb,
+                   exploration_rate=1.0, seed=3)
+        self.assertNotIn("sync-skills", [c["skill"] for c in r["composition"]])
 
 
 class PolicyTest(unittest.TestCase):
@@ -232,3 +376,74 @@ class PolicyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ContextualCreditTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(Path(self.tmp.name) / "ledger.jsonl")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_context_shrinkage_and_unknown_discount(self):
+        self.ledger.record("r", ["a"], "success", task_type="research")
+        self.ledger.record("v", ["a"], "success", task_type="visual")
+        self.ledger.record("u", ["a"], "success")  # unknown context
+        same = self.ledger.contextual_credit("research")["a"]["credit"]
+        # research full 1.0 + visual unrelated 0 + unknown 0.25
+        self.assertAlmostEqual(same, 1.25)
+        adj = self.ledger.contextual_credit("review")["a"]["credit"]
+        # research adjacent to review 0.5 + visual unrelated 0 + unknown 0.25
+        self.assertAlmostEqual(adj, 0.75)
+
+    def test_seed_discount_and_expiry_on_regression(self):
+        self.ledger.record("s", ["a"], "success", task_type="research", seed=True)
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("research")["a"]["credit"], 0.5)
+        self.ledger.record("bad", ["b"], "negative_transfer", task_type="research")
+        # first regression expires seed weight to tie-break level 0.1
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("research")["a"]["credit"], 0.1)
+        r = self.ledger.report()
+        self.assertEqual(r["evidence_progress"]["seed_runs"], 1)
+        self.assertEqual(r["evidence_progress"]["seed_weight"], 0.1)
+        self.assertTrue(r["evidence_progress"]["has_regression"])
+
+    def test_objective_vector_fields(self):
+        self.ledger.record("t", ["a"], "success", review_burden=2,
+                           elapsed_min=30, context_chars=4000,
+                           risk_note="stale memory activated",
+                           task_type="build", host_model="m1")
+        e = self.ledger.entries()[0]
+        self.assertEqual((e["task_type"], e["host_model"], e["elapsed_min"]),
+                         ("build", "m1", 30))
+        ov = self.ledger.report()["objective_vector"]
+        self.assertEqual(ov["T_elapsed_min"]["total"], 30)
+        self.assertEqual(ov["C_context_chars"]["mean"], 4000)
+        self.assertEqual(ov["L_review_burden"]["mean"], 2)
+        self.assertEqual(ov["R_risk"]["risk_notes"], 1)
+        with self.assertRaises(ValueError):
+            self.ledger.record("t", ["a"], "success", elapsed_min=-1)
+
+    def test_task_type_annotation_overlay(self):
+        import json as _json
+        e = self.ledger.record("old", ["a"], "success")  # unlabeled
+        ann = Path(self.tmp.name) / "ledger-annotations.json"
+        ann.write_text(_json.dumps({e["id"]: {"task_type": "review",
+                                              "reason": "backfill 2026-12-19"}}))
+        rows = self.ledger.entries()
+        self.assertEqual(rows[0]["task_type"], "review")
+        self.assertIsNone(rows[0]["task_type_original"])
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("review")["a"]["credit"], 1.0)
+        with self.assertRaises(ValueError):
+            self.ledger.record("x", ["a"], "success", task_type="bogus")
+
+    def test_host_model_mismatch_shrinks(self):
+        self.ledger.record("t", ["a"], "success", task_type="build",
+                           host_model="m1")
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("build", "m1")["a"]["credit"], 1.0)
+        self.assertAlmostEqual(
+            self.ledger.contextual_credit("build", "m2")["a"]["credit"], 0.5)

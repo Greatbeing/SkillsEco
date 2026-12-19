@@ -1,1 +1,219 @@
-{"_comment":"Contract-repair overlay example: machine-readable bilingual trigger descriptions for skills whose SKILL.md has no frontmatter description. The registry applies these without editing source skills.","agent_tool_preflight":{"role":"gate","trigger_description":"Preflight an agent tool, plugin or MCP tool before submitting or publishing it: credential destination, default scope and cost, worst-case time budget, host contract failures. 提交或发布 agent 工具、插件、MCP 工具前的安全与契约预检：凭据去向、默认权限与成本、最坏耗时、宿主契约。","triggers":["preflight","agent tool","mcp tool","credential","publish","预检","工具发布","凭据","插件审查"]},"chinese-social-media-research":{"role":"research","trigger_description":"Research Chinese social platforms (Bilibili, Weibo, Douyin, Zhihu, WeChat, Kuaishou): trends, comments, creator teardown, public opinion briefs. 中文社交平台调研：B站、微博、抖音、知乎、微信公众号、快手的趋势、评论、舆情与痛点挖掘。","triggers":["reddit","social media","chinese platforms","public opinion","社交媒体","舆情","痛点","公众号","微博","抖音","知乎"]},"code-review":{"role":"verify","trigger_description":"Review code changes or a branch diff along standards and spec axes. 代码审查：审查分支变更、diff、代码质量与规格符合度。","triggers":["code review","review diff","branch review","代码审查","审查分支","代码评审"]},"deep-research":{"role":"research","trigger_description":"Conduct deep multi-agent research on complex topics with parallel subagents, primary evidence, and a synthesized report. 深度调研与深度研究：多 agent 并行、一手证据、合成报告；痛点调研、方案调研、类似项目调研。","triggers":["deep research","investigate","survey","深度调研","深度研究","调研","研究"]},"external_project_borrowing":{"role":"research","trigger_description":"Evaluate an external repository or tool by mining its design for improvements to your own system, instead of only recommending for or against installing it. 评估外部项目或仓库：借鉴其设计改进自己的系统，而不是只判断装不装；类似项目调研与竞品拆解。","triggers":["external project","repository evaluation","borrow design","competitor","外部项目","仓库评估","借鉴设计","类似项目","竞品"]},"fix_verification":{"role":"verify","trigger_description":"Verify a fix end to end against the real input and remote state before claiming it is repaired. 修复验证：用真实输入端到端跑通原失败操作、核对真实结果，再宣称修好；更新仓库后验证。","triggers":["verify fix","end to end","regression check","修复验证","验证修复","端到端","确认修好"]},"reelcue":{"role":"build","trigger_description":"Compose original music for a video and match the feel of a reference. 给视频配乐、作曲、配音效，匹配参考风格。","triggers":["music","soundtrack","compose","配乐","作曲","视频音乐"]},"tdd":{"role":"build","trigger_description":"Test-driven development: build features or fix bugs test-first, red-green-refactor. 测试驱动开发：先写测试再实现，开发新功能、修复缺陷、更新仓库代码。","triggers":["tdd","test first","implement","develop","开发","实现","写代码","更新仓库"]},"user_entered_values":{"role":"gate","trigger_description":"Treat a value the user entered and a scope the user excluded as authoritative; ask before overwriting either. 尊重用户输入的值与排除范围，覆盖前先询问，不擅自改动已定值。","triggers":["user entered value","do not overwrite","用户输入","不要覆盖","已定值"]}}
+{
+ "_comment": "Contract-repair overlay example: machine-readable bilingual trigger descriptions for skills whose SKILL.md has no frontmatter description. The registry applies these without editing source skills.",
+ "agent_tool_preflight": {
+  "role": "gate",
+  "trigger_description": "Preflight an agent tool, plugin or MCP tool before submitting or publishing it: credential destination, default scope and cost, worst-case time budget, host contract failures. 提交或发布 agent 工具、插件、MCP 工具前的安全与契约预检：凭据去向、默认权限与成本、最坏耗时、宿主契约。",
+  "triggers": [
+   "preflight",
+   "agent tool",
+   "mcp tool",
+   "credential",
+   "publish",
+   "预检",
+   "工具发布",
+   "凭据",
+   "插件审查"
+  ]
+ },
+ "chinese-social-media-research": {
+  "role": "research",
+  "trigger_description": "Research Chinese social platforms (Bilibili, Weibo, Douyin, Zhihu, WeChat, Kuaishou): trends, comments, creator teardown, public opinion briefs. 中文社交平台调研：B站、微博、抖音、知乎、微信公众号、快手的趋势、评论、舆情与痛点挖掘。",
+  "triggers": [
+   "reddit",
+   "social media",
+   "chinese platforms",
+   "public opinion",
+   "社交媒体",
+   "舆情",
+   "痛点",
+   "公众号",
+   "微博",
+   "抖音",
+   "知乎"
+  ]
+ },
+ "code-review": {
+  "role": "verify",
+  "trigger_description": "Review code changes or a branch diff along standards and spec axes. 代码审查：审查分支变更、diff、代码质量与规格符合度。",
+  "triggers": [
+   "code review",
+   "review diff",
+   "branch review",
+   "代码审查",
+   "审查分支",
+   "代码评审"
+  ]
+ },
+ "deep-research": {
+  "role": "research",
+  "trigger_description": "Conduct deep multi-agent research on complex topics with parallel subagents, primary evidence, and a synthesized report. 深度调研与深度研究：多 agent 并行、一手证据、合成报告；痛点调研、方案调研、类似项目调研。",
+  "triggers": [
+   "deep research",
+   "investigate",
+   "survey",
+   "深度调研",
+   "深度研究",
+   "调研",
+   "研究"
+  ]
+ },
+ "external_project_borrowing": {
+  "role": "research",
+  "trigger_description": "Evaluate an external repository or tool by mining its design for improvements to your own system, instead of only recommending for or against installing it. 评估外部项目或仓库：借鉴其设计改进自己的系统，而不是只判断装不装；类似项目调研与竞品拆解。",
+  "triggers": [
+   "external project",
+   "repository evaluation",
+   "borrow design",
+   "competitor",
+   "外部项目",
+   "仓库评估",
+   "借鉴设计",
+   "类似项目",
+   "竞品"
+  ]
+ },
+ "fix_verification": {
+  "role": "verify",
+  "trigger_description": "Verify a fix end to end against the real input and remote state before claiming it is repaired. 修复验证：用真实输入端到端跑通原失败操作、核对真实结果，再宣称修好；更新仓库后验证。 核查别人声称已修复是否真修好、只核查不修复、验收他人修复结论。",
+  "triggers": [
+   "verify fix",
+   "end to end",
+   "regression check",
+   "修复验证",
+   "验证修复",
+   "端到端",
+   "确认修好",
+   "核查声称",
+   "声称已修复",
+   "只核查"
+  ]
+ },
+ "reelcue": {
+  "role": "build",
+  "trigger_description": "Compose original music for a video and match the feel of a reference. 给视频配乐、作曲、配音效，匹配参考风格。",
+  "triggers": [
+   "music",
+   "soundtrack",
+   "compose",
+   "配乐",
+   "作曲",
+   "视频音乐"
+  ]
+ },
+ "tdd": {
+  "role": "build",
+  "trigger_description": "Test-driven development: build features or fix bugs test-first, red-green-refactor. 测试驱动开发：先写测试再实现，开发新功能、修复缺陷、更新仓库代码。",
+  "triggers": [
+   "tdd",
+   "test first",
+   "implement",
+   "develop",
+   "开发",
+   "实现",
+   "写代码",
+   "更新仓库"
+  ]
+ },
+ "user_entered_values": {
+  "role": "gate",
+  "trigger_description": "Treat a value the user entered and a scope the user excluded as authoritative; ask before overwriting either. 尊重用户输入的值与排除范围，覆盖前先询问，不擅自改动已定值。",
+  "triggers": [
+   "user entered value",
+   "do not overwrite",
+   "用户输入",
+   "不要覆盖",
+   "已定值"
+  ]
+ },
+ "ljg-paper": {
+  "role": "research",
+  "trigger_description_append": "读论文、讲论文、分析论文：这篇论文研究什么、作者贡献是什么、结论如何得出、证据不能证明什么。",
+  "triggers": [
+   "读论文",
+   "讲论文",
+   "分析论文",
+   "论文解读",
+   "paper"
+  ]
+ },
+ "ljg-book": {
+  "role": "research",
+  "trigger_description_append": "拆书、分析这本书、这本书在讲什么、整本书解读、压缩一本书。",
+  "triggers": [
+   "拆书",
+   "这本书",
+   "整本书",
+   "book"
+  ]
+ },
+ "ljg-card": {
+  "role": "visual",
+  "trigger_description_append": "把文章做成卡片、海报、长图、漫画、白板，原文排版铸成图片。",
+  "triggers": [
+   "做成卡片",
+   "卡片",
+   "海报",
+   "长图",
+   "铸"
+  ]
+ },
+ "ljg-learn": {
+  "role": "frame",
+  "trigger_description_append": "解剖概念、概念解剖、深挖一个概念的八个维度、彻底理解一个概念。",
+  "triggers": [
+   "解剖概念",
+   "概念解剖",
+   "深挖概念"
+  ]
+ },
+ "ljg-relationship": {
+  "role": "frame",
+  "trigger_description_append": "关系分析、人际关系、分析关系结构、看清关系问题。",
+  "triggers": [
+   "关系分析",
+   "人际关系",
+   "分析关系"
+  ]
+ },
+ "ljg-word": {
+  "role": "frame",
+  "trigger_description_append": "英文单词、掌握单词、单词深挖、彻底学会一个英语单词的核心语义。这个词是什么意思、单词是什么意思、词义、解释这个词。",
+  "triggers": [
+   "英文单词",
+   "英语单词",
+   "掌握单词",
+   "单词"
+  ]
+ },
+ "ljg-push": {
+  "role": "gate",
+  "status": "meta",
+  "trigger_description_append": "维护专用：同步 ljg 技能到仓库。Maintenance-only meta skill; never selected for ordinary tasks.",
+  "triggers": [
+   "ljg-push",
+   "同步ljg"
+  ]
+ },
+ "cangjie": {
+  "role": "analyze",
+  "trigger_description_append": "拆作者、拆解作者文风、仿写练习。",
+  "triggers": [
+   "拆作者",
+   "拆解文风",
+   "风格蒸馏",
+   "仿写",
+   "学这种写法"
+  ]
+ },
+ "diagnosing-bugs": {
+  "role": "diagnose",
+  "trigger_description_append": "诊断排查：只定位不修复、查清 bug 原因与根因、性能回归诊断、debug 找问题出在哪。",
+  "triggers": [
+   "诊断",
+   "只定位",
+   "排查根因",
+   "diagnose",
+   "debug"
+  ]
+ }
+}

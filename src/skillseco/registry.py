@@ -19,13 +19,23 @@ import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-# Role order for sequencing a composition: frame -> research -> build -> verify -> gate
-ROLE_ORDER = {"frame": 0, "research": 1, "build": 2, "verify": 3, "gate": 4, "other": 2}
+# Role order for sequencing a composition:
+# frame -> research -> analyze -> build/write -> visual -> verify -> gate.
+# The writing layer needs its own roles (2026-12-18 writing-engines test):
+# 17 style engines + cangjie all landed in "other", so a decompose-then-write
+# task could not form an analyze+write composition. Style engines are
+# substitutes for one another (one text, one voice), unlike research skills
+# which complement; the selector keeps only the best "write" member.
+ROLE_ORDER = {"frame": 0, "research": 1, "analyze": 2, "build": 3, "write": 4,
+              "visual": 5, "verify": 6, "gate": 7, "other": 3}
 ROLE_HINTS = [
     ("frame", ["grill", "spec", "teach", "active-learning", "find-skills", "planning"]),
     ("research", ["research", "borrowing", "monid", "scrapling", "search"]),
-    ("verify", ["verification", "review", "diagnosing", "checker", "postmortem", "analyzer", "reviewer", "audit"]),
+    ("analyze", ["cangjie"]),
+    ("verify", ["verification", "verified-repair", "review", "diagnosing", "checker", "postmortem", "analyzer", "reviewer", "audit"]),
     ("gate", ["gate", "breaker", "preflight", "coach", "guard"]),
+    ("write", ["-writing", "ljg-writes"]),
+    ("visual", ["ljg-card"]),
     ("build", ["tdd", "anatomy", "motion", "remotion", "reelcue", "create", "build"]),
 ]
 
@@ -38,9 +48,11 @@ class Skill:
     trigger_description: str = ""
     triggers: list = field(default_factory=list)
     role: str = "other"
-    status: str = "active"  # active | stopped | retired
+    status: str = "active"  # active | stopped | retired | meta (maintenance-only, never selected)
     description_source: str = "missing"  # frontmatter | derived | overlay | missing
     chars: int = 0
+    parents: list = field(default_factory=list)  # speciation lineage, if bred
+    origin: str = "unknown"  # curated | external | bred | self-generated | unknown (RSI quarantine lane)
 
     @property
     def contract_complete(self) -> bool:
@@ -110,15 +122,22 @@ def _infer_role(name: str) -> str:
     return next((r for r, hints in ROLE_HINTS if any(h in name for h in hints)), "other")
 
 
-def scan(roots, overlay: dict | None = None, stopped: set | None = None) -> dict:
+def scan(roots, overlay: dict | None = None, stopped: set | None = None,
+         meta: set | None = None) -> dict:
     """Scan skill roots. Returns {skills: [...], duplicates: [...], summary: {...}}.
 
-    overlay: {skill_name: {trigger_description, triggers, role, status}} —
-    the contract-repair layer: fills machine-readable trigger descriptions
-    without editing the source skills.
+    overlay: {skill_name: {trigger_description, trigger_description_append,
+    triggers, role, status}} — the contract-repair layer: fills or extends
+    machine-readable trigger descriptions without editing the source skills.
+    Append mode repairs cross-language contract silence (e.g. an English
+    description invisible to Chinese tasks under lexical selection) while
+    keeping the original contract intact.
+    meta: maintenance-only skills (e.g. a skill that syncs the skill repo):
+    registered and counted, never selected for a task.
     """
     overlay = overlay or {}
     stopped = stopped or set()
+    meta = meta or set()
     skills, duplicates, seen = [], [], {}
     for root in roots:
         root = Path(root).expanduser()
@@ -141,22 +160,39 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None) -> dict
             trigger_desc = ov.get("trigger_description") or desc
             if ov.get("trigger_description"):
                 source = "overlay"
-            triggers = ov.get("triggers") or _extract_triggers(name, trigger_desc)
-            status = ov.get("status") or ("stopped" if name in stopped else "active")
+            if ov.get("trigger_description_append"):
+                trigger_desc = (trigger_desc + " " +
+                                ov["trigger_description_append"]).strip()
+                if source == "frontmatter":
+                    source = "overlay_append"
+            triggers = _extract_triggers(name, trigger_desc)
+            for trig in ov.get("triggers") or []:
+                if trig not in triggers:
+                    triggers.append(trig)
+            status = ov.get("status") or ("meta" if name in meta else
+                                          "stopped" if name in stopped else "active")
             skills.append(Skill(
                 name=name, path=str(f), description=desc,
                 trigger_description=trigger_desc, triggers=triggers,
                 role=ov.get("role") or _infer_role(name),
                 status=status, description_source=source, chars=len(text),
+                parents=[x.strip() for x in str(
+                    ov.get("parents") or fm.get("parents") or "").split(",")
+                    if x.strip()],
+                origin=str(ov.get("origin") or fm.get("origin")
+                           or fm.get("provenance") or "unknown").strip().lower(),
             ))
     summary = {
         "total": len(skills),
         "active": sum(s.status == "active" for s in skills),
         "stopped": sum(s.status == "stopped" for s in skills),
+        "meta": sum(s.status == "meta" for s in skills),
         "contract_complete": sum(s.contract_complete for s in skills),
         "contract_silent": [s.name for s in skills if not s.contract_complete],
+        "origins": {o: sum(s.origin == o for s in skills)
+                    for o in sorted({s.origin for s in skills})},
         "description_sources": {src: sum(s.description_source == src for s in skills)
-                                for src in ("frontmatter", "derived", "overlay", "missing")},
+                                for src in ("frontmatter", "derived", "overlay", "overlay_append", "missing")},
     }
     return {"skills": skills, "duplicates": duplicates, "summary": summary}
 
@@ -168,11 +204,33 @@ def load_overlay(path) -> dict:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
+_TEMPLATE_BOILERPLATE = [
+    # Writing-engine contract template (2026-12-18): every engine repeats
+    # "10 atoms + composition rules + style fingerprint / three usages /
+    # not-applicable: <same cross-reference list>". That shared scaffolding
+    # inflated luxun x zhangailing to 0.56 (overlap threshold 0.45) although
+    # selection discriminated them cleanly — a false positive. Niche
+    # similarity must measure the niche, not the template it was written in.
+    re.compile(r"核心是\s*\d+\s*个原子操作\s*\+\s*组合规则\s*\+\s*风格指纹"),
+    re.compile(r"三个用法[:：]"),
+    re.compile(r"②[^③]*?原子"),
+    re.compile(r"③[^不]*?手法"),
+    re.compile(r"不适用[:：].*$", re.S),
+]
+
+
+def _strip_template_boilerplate(text: str) -> str:
+    for pat in _TEMPLATE_BOILERPLATE:
+        text = pat.sub("", text)
+    return text
+
+
 def _pair_similarities(skills, embedder) -> list:
     active = [s for s in skills if s.status == "active"]
     if len(active) < 2:
         return []
-    vecs = embedder.embed([s.trigger_description for s in active])
+    vecs = embedder.embed([_strip_template_boilerplate(s.trigger_description)
+                           for s in active])
     out = []
     for i in range(len(active)):
         for j in range(i + 1, len(active)):

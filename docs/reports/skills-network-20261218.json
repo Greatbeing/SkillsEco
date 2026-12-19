@@ -1,0 +1,5823 @@
+{
+  "summary": {
+    "nodes": 88,
+    "active": 78,
+    "stopped": 9,
+    "meta": 1,
+    "edges": 312,
+    "edges_by_type": {
+      "complement": 16,
+      "niche": 25,
+      "substitute": 199,
+      "cross_ref": 68,
+      "bridge": 4
+    },
+    "edges_by_evidence": {
+      "strong": 51,
+      "medium": 173,
+      "weak": 88
+    },
+    "families": {
+      "writing-engines": 18,
+      "core": 30,
+      "ljg": 26,
+      "remotion": 14
+    },
+    "roles": {
+      "write": 18,
+      "frame": 10,
+      "gate": 6,
+      "build": 18,
+      "other": 20,
+      "analyze": 1,
+      "research": 7,
+      "verify": 7,
+      "visual": 1
+    },
+    "communities": 43,
+    "community_sizes": [
+      18,
+      8,
+      7,
+      6,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "isolated": [
+      "agent_tool_preflight",
+      "anatomy",
+      "backtest-expert",
+      "code-review",
+      "data-quality-checker",
+      "drawdown-circuit-breaker",
+      "edge-strategy-reviewer",
+      "exposure-coach",
+      "grill-me",
+      "grilling",
+      "ljg-analogy",
+      "ljg-business-model",
+      "ljg-card",
+      "ljg-classic",
+      "ljg-mechanism",
+      "ljg-present",
+      "ljg-push",
+      "ljg-qa",
+      "ljg-relationship",
+      "ljg-roundtable",
+      "monid",
+      "pre-trade-discipline-gate",
+      "reelcue",
+      "remotion-best-practices",
+      "remotion-captions",
+      "remotion-license",
+      "remotion-upgrade",
+      "residual-edge-analyzer",
+      "scrapling-official",
+      "signal-postmortem",
+      "to-spec",
+      "trade-hypothesis-ideator",
+      "trader-memory-core",
+      "user_entered_values"
+    ],
+    "embedder": "tfidf-fallback (lexical, degraded)",
+    "min_similarity": 0.15,
+    "ledger_entries": 31
+  },
+  "hubs": [
+    {
+      "name": "luxun-writing",
+      "degree": 13,
+      "betweenness": 0.0116,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "sanlian-writing",
+      "degree": 11,
+      "betweenness": 0.0304,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "zhexuan-writing",
+      "degree": 11,
+      "betweenness": 0.0077,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "ljg-teach",
+      "degree": 9,
+      "betweenness": 0.0661,
+      "family": "ljg",
+      "role": "frame"
+    },
+    {
+      "name": "feature-writing",
+      "degree": 9,
+      "betweenness": 0.004,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "sushi-writing",
+      "degree": 9,
+      "betweenness": 0.0023,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "remotion-create",
+      "degree": 7,
+      "betweenness": 0.0146,
+      "family": "remotion",
+      "role": "build"
+    },
+    {
+      "name": "yuhua-writing",
+      "degree": 7,
+      "betweenness": 0.0017,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "remotion-studio",
+      "degree": 6,
+      "betweenness": 0.024,
+      "family": "remotion",
+      "role": "build"
+    },
+    {
+      "name": "ljg-think",
+      "degree": 6,
+      "betweenness": 0.0163,
+      "family": "ljg",
+      "role": "other"
+    }
+  ],
+  "brokers": [
+    {
+      "name": "ljg-teach",
+      "betweenness": 0.0661,
+      "degree": 9,
+      "family": "ljg",
+      "role": "frame"
+    },
+    {
+      "name": "remotion-elements",
+      "betweenness": 0.0389,
+      "degree": 5,
+      "family": "remotion",
+      "role": "build"
+    },
+    {
+      "name": "sanlian-writing",
+      "betweenness": 0.0304,
+      "degree": 11,
+      "family": "writing-engines",
+      "role": "write"
+    },
+    {
+      "name": "deep-research",
+      "betweenness": 0.0259,
+      "degree": 5,
+      "family": "core",
+      "role": "research"
+    },
+    {
+      "name": "remotion-studio",
+      "betweenness": 0.024,
+      "degree": 6,
+      "family": "remotion",
+      "role": "build"
+    },
+    {
+      "name": "teach",
+      "betweenness": 0.0191,
+      "degree": 3,
+      "family": "core",
+      "role": "frame"
+    },
+    {
+      "name": "ljg-constraint",
+      "betweenness": 0.0179,
+      "degree": 5,
+      "family": "ljg",
+      "role": "other"
+    },
+    {
+      "name": "ljg-read",
+      "betweenness": 0.0179,
+      "degree": 4,
+      "family": "ljg",
+      "role": "other"
+    },
+    {
+      "name": "ljg-think",
+      "betweenness": 0.0163,
+      "degree": 6,
+      "family": "ljg",
+      "role": "other"
+    },
+    {
+      "name": "remotion-create",
+      "betweenness": 0.0146,
+      "degree": 7,
+      "family": "remotion",
+      "role": "build"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "acheng-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 313,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.001,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "active-learning",
+      "role": "frame",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 145,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 4,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "agent_tool_preflight",
+      "role": "gate",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 253,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 9,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "anatomy",
+      "role": "build",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 1025,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 10,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "backtest-expert",
+      "role": "other",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 62,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 11,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "cangjie",
+      "role": "analyze",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 154,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0022,
+      "community": 0,
+      "ledger": {
+        "runs": 2,
+        "gains": 1,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "chinese-social-media-research",
+      "role": "research",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 218,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 5,
+      "ledger": {
+        "runs": 1,
+        "gains": 1,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "code-review",
+      "role": "verify",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 107,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 12,
+      "ledger": {
+        "runs": 1,
+        "gains": 1,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "data-quality-checker",
+      "role": "verify",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 74,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 13,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "deep-research",
+      "role": "research",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 182,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0259,
+      "community": 5,
+      "ledger": {
+        "runs": 12,
+        "gains": 8,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "diagnosing-bugs",
+      "role": "verify",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 171,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 6,
+      "ledger": {
+        "runs": 2,
+        "gains": 2,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "drawdown-circuit-breaker",
+      "role": "gate",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 71,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 14,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "edge-strategy-reviewer",
+      "role": "verify",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 74,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 15,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "exposure-coach",
+      "role": "gate",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 72,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 16,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "external_project_borrowing",
+      "role": "research",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 228,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 5,
+      "ledger": {
+        "runs": 3,
+        "gains": 3,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "feature-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 187,
+      "contract_complete": true,
+      "degree": 9,
+      "betweenness": 0.004,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "find-skills",
+      "role": "frame",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 314,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0075,
+      "community": 4,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "fix_verification",
+      "role": "verify",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 154,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0115,
+      "community": 6,
+      "ledger": {
+        "runs": 14,
+        "gains": 12,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "gongwen-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 109,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 0,
+      "ledger": {
+        "runs": 1,
+        "gains": 0,
+        "regressions": 1
+      }
+    },
+    {
+      "name": "grill-me",
+      "role": "frame",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 59,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 17,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "grilling",
+      "role": "frame",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 160,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 18,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "guanfang-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 287,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.006,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "jinyong-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 303,
+      "contract_complete": true,
+      "degree": 4,
+      "betweenness": 0.0001,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "lijuan-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 271,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0007,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-analogy",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 166,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 19,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-blind",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 442,
+      "contract_complete": true,
+      "degree": 4,
+      "betweenness": 0.0064,
+      "community": 3,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-book",
+      "role": "research",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 491,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0075,
+      "community": 3,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-business-model",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 215,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 20,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-card",
+      "role": "visual",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 354,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 21,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-classic",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 174,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 22,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-constraint",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 469,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0179,
+      "community": 3,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-explain",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 187,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 7,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-invest",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 375,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0,
+      "community": 2,
+      "ledger": {
+        "runs": 1,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-is",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 217,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0035,
+      "community": 2,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-learn",
+      "role": "frame",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 469,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0075,
+      "community": 3,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-map",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 179,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 7,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-mechanism",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 195,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 23,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-paper",
+      "role": "research",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 504,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 3,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-present",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 200,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 24,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-push",
+      "role": "gate",
+      "status": "meta",
+      "family": "ljg",
+      "activation_cost": 422,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 25,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-qa",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 472,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 26,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-rank",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 189,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0,
+      "community": 3,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-read",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 165,
+      "contract_complete": true,
+      "degree": 4,
+      "betweenness": 0.0179,
+      "community": 7,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-relationship",
+      "role": "frame",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 407,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 27,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-roundtable",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 238,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 28,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-structure",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 232,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0001,
+      "community": 2,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-teach",
+      "role": "frame",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 232,
+      "contract_complete": true,
+      "degree": 9,
+      "betweenness": 0.0661,
+      "community": 2,
+      "ledger": {
+        "runs": 2,
+        "gains": 0,
+        "regressions": 1
+      }
+    },
+    {
+      "name": "ljg-think",
+      "role": "other",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 308,
+      "contract_complete": true,
+      "degree": 6,
+      "betweenness": 0.0163,
+      "community": 2,
+      "ledger": {
+        "runs": 1,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-word",
+      "role": "frame",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 233,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 2,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "ljg-writes",
+      "role": "write",
+      "status": "active",
+      "family": "ljg",
+      "activation_cost": 138,
+      "contract_complete": true,
+      "degree": 4,
+      "betweenness": 0.0037,
+      "community": 2,
+      "ledger": {
+        "runs": 1,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "luxun-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 243,
+      "contract_complete": true,
+      "degree": 13,
+      "betweenness": 0.0116,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "mao-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 260,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "monid",
+      "role": "research",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 648,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 29,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "motion-design",
+      "role": "build",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 429,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 8,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "pre-trade-discipline-gate",
+      "role": "gate",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 107,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 30,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "reelcue",
+      "role": "build",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 97,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 31,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-best-practices",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 53,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 32,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-captions",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 64,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 33,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-create",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 42,
+      "contract_complete": true,
+      "degree": 7,
+      "betweenness": 0.0146,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-docs",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 42,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-elements",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 372,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0389,
+      "community": 1,
+      "ledger": {
+        "runs": 1,
+        "gains": 0,
+        "regressions": 1
+      }
+    },
+    {
+      "name": "remotion-interactivity",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 179,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-license",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 91,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 34,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-maps",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 45,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0144,
+      "community": 8,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-markup",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 60,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0075,
+      "community": 8,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-multimedia",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 46,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-render",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 88,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-saas",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 39,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0086,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-studio",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 39,
+      "contract_complete": true,
+      "degree": 6,
+      "betweenness": 0.024,
+      "community": 1,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "remotion-upgrade",
+      "role": "build",
+      "status": "active",
+      "family": "remotion",
+      "activation_cost": 54,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 35,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "residual-edge-analyzer",
+      "role": "verify",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 88,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 36,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "sanlian-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 192,
+      "contract_complete": true,
+      "degree": 11,
+      "betweenness": 0.0304,
+      "community": 0,
+      "ledger": {
+        "runs": 1,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "scrapling-official",
+      "role": "research",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 360,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 37,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "signal-postmortem",
+      "role": "verify",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 65,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 38,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "standup-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 254,
+      "contract_complete": true,
+      "degree": 4,
+      "betweenness": 0.001,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "sushi-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 232,
+      "contract_complete": true,
+      "degree": 9,
+      "betweenness": 0.0023,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "tdd",
+      "role": "build",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 120,
+      "contract_complete": true,
+      "degree": 1,
+      "betweenness": 0.0,
+      "community": 6,
+      "ledger": {
+        "runs": 10,
+        "gains": 10,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "teach",
+      "role": "frame",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 66,
+      "contract_complete": true,
+      "degree": 3,
+      "betweenness": 0.0191,
+      "community": 4,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "to-spec",
+      "role": "frame",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 156,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 39,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "trade-hypothesis-ideator",
+      "role": "other",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 90,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 40,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "trader-memory-core",
+      "role": "other",
+      "status": "stopped",
+      "family": "core",
+      "activation_cost": 77,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 41,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "user_entered_values",
+      "role": "gate",
+      "status": "active",
+      "family": "core",
+      "activation_cost": 159,
+      "contract_complete": true,
+      "degree": 0,
+      "betweenness": 0.0,
+      "community": 42,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "versailles-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 219,
+      "contract_complete": true,
+      "degree": 2,
+      "betweenness": 0.0005,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "wangxiaobo-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 264,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0007,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "wangzengqi-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 252,
+      "contract_complete": true,
+      "degree": 4,
+      "betweenness": 0.0012,
+      "community": 0,
+      "ledger": {
+        "runs": 1,
+        "gains": 1,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "yuhua-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 275,
+      "contract_complete": true,
+      "degree": 7,
+      "betweenness": 0.0017,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "zhangailing-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 294,
+      "contract_complete": true,
+      "degree": 5,
+      "betweenness": 0.0,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "name": "zhexuan-writing",
+      "role": "write",
+      "status": "active",
+      "family": "writing-engines",
+      "activation_cost": 212,
+      "contract_complete": true,
+      "degree": 11,
+      "betweenness": 0.0077,
+      "community": 0,
+      "ledger": {
+        "runs": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "cangjie",
+      "target": "deep-research",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "写作引擎18技能安装与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "cangjie",
+      "target": "sanlian-writing",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "写作引擎18技能安装与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "cangjie",
+      "target": "wangzengqi-writing",
+      "type": "complement",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 1 / regression 0 / neutral 0）",
+      "detail": {
+        "runs": 1,
+        "gains": 1,
+        "real_gains": 1,
+        "regressions": 0,
+        "neutrals": 0,
+        "seeds": 0,
+        "tasks": [
+          "SkillsEco三问题修复:写作role/TF-IDF地板/模板剔除"
+        ]
+      }
+    },
+    {
+      "source": "chinese-social-media-research",
+      "target": "deep-research",
+      "type": "complement",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 1 / regression 0 / neutral 0，含种子 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 1,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 0,
+        "seeds": 1,
+        "tasks": [
+          "深度调研reddit等社交媒体痛点"
+        ]
+      }
+    },
+    {
+      "source": "deep-research",
+      "target": "external_project_borrowing",
+      "type": "complement",
+      "directed": false,
+      "weight": 3,
+      "evidence": "medium",
+      "basis": "账本共现 3 次（gain 3 / regression 0 / neutral 0，含种子 2）",
+      "detail": {
+        "runs": 3,
+        "gains": 3,
+        "real_gains": 1,
+        "regressions": 0,
+        "neutrals": 0,
+        "seeds": 2,
+        "tasks": [
+          "现成解决方案调研",
+          "技能自动组合进化类似项目调研",
+          "现成解决方案调研"
+        ]
+      }
+    },
+    {
+      "source": "deep-research",
+      "target": "fix_verification",
+      "type": "complement",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "账本共现 2 次（gain 1 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 2,
+        "gains": 1,
+        "real_gains": 1,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "SkillsEco三臂复测:语境信用vs全局vs无账本",
+          "SkillsEco三臂复测正式版:A无账本/B全局/C语境"
+        ]
+      }
+    },
+    {
+      "source": "deep-research",
+      "target": "sanlian-writing",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "写作引擎18技能安装与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "diagnosing-bugs",
+      "target": "fix_verification",
+      "type": "complement",
+      "directed": false,
+      "weight": 2,
+      "evidence": "medium",
+      "basis": "账本共现 2 次（gain 2 / regression 0 / neutral 0）",
+      "detail": {
+        "runs": 2,
+        "gains": 2,
+        "real_gains": 2,
+        "regressions": 0,
+        "neutrals": 0,
+        "seeds": 0,
+        "tasks": [
+          "SkillsEco配置修复:stopped持久化",
+          "god CI红诊断与修复"
+        ]
+      }
+    },
+    {
+      "source": "fix_verification",
+      "target": "tdd",
+      "type": "complement",
+      "directed": false,
+      "weight": 8,
+      "evidence": "strong",
+      "basis": "账本共现 8 次（gain 8 / regression 0 / neutral 0，含种子 1）",
+      "detail": {
+        "runs": 8,
+        "gains": 8,
+        "real_gains": 7,
+        "regressions": 0,
+        "neutrals": 0,
+        "seeds": 1,
+        "tasks": [
+          "更新开发算力回收仓库",
+          "SkillsEco v0.1最小闭环开发并推送",
+          "SkillsEco语境信用与目标函数修正落地"
+        ]
+      }
+    },
+    {
+      "source": "ljg-invest",
+      "target": "ljg-teach",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "安装26个ljg技能并跑SkillsEco扫描与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "ljg-invest",
+      "target": "ljg-think",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "安装26个ljg技能并跑SkillsEco扫描与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "ljg-invest",
+      "target": "ljg-writes",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "安装26个ljg技能并跑SkillsEco扫描与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "ljg-think",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "安装26个ljg技能并跑SkillsEco扫描与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "ljg-writes",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "安装26个ljg技能并跑SkillsEco扫描与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "remotion-elements",
+      "type": "complement",
+      "directed": false,
+      "weight": -1,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 1 / neutral 0）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 1,
+        "neutrals": 0,
+        "seeds": 0,
+        "tasks": [
+          "ljg组合选择测试探索噪声注入无关技能"
+        ]
+      }
+    },
+    {
+      "source": "ljg-think",
+      "target": "ljg-writes",
+      "type": "complement",
+      "directed": false,
+      "weight": 0,
+      "evidence": "weak",
+      "basis": "账本共现 1 次（gain 0 / regression 0 / neutral 1）",
+      "detail": {
+        "runs": 1,
+        "gains": 0,
+        "real_gains": 0,
+        "regressions": 0,
+        "neutrals": 1,
+        "seeds": 0,
+        "tasks": [
+          "安装26个ljg技能并跑SkillsEco扫描与组合选择测试"
+        ]
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-studio",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.433,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.433（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.433,
+        "overlap": false
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "zhangailing-writing",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.32,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.320（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.32,
+        "overlap": false
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "wangzengqi-writing",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.272,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.272（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.272,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-render",
+      "target": "remotion-studio",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.264,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.264（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.264,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-render",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.233,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.233（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.233,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-interactivity",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.221,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.221（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.221,
+        "overlap": false
+      }
+    },
+    {
+      "source": "ljg-explain",
+      "target": "ljg-read",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.218,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.218（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.218,
+        "overlap": false
+      }
+    },
+    {
+      "source": "find-skills",
+      "target": "teach",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.217,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.217（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.217,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-studio",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.216,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.216（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.216,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-maps",
+      "target": "remotion-markup",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.202,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.202（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.202,
+        "overlap": false
+      }
+    },
+    {
+      "source": "ljg-book",
+      "target": "ljg-paper",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.195,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.195（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.195,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-elements",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.19,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.190（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.19,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-studio",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.182,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.182（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.182,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "teach",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.179,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.179（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.179,
+        "overlap": false
+      }
+    },
+    {
+      "source": "motion-design",
+      "target": "remotion-markup",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.171,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.171（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.171,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-saas",
+      "target": "remotion-studio",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.171,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.171（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.171,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-multimedia",
+      "target": "remotion-saas",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.164,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.164（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.164,
+        "overlap": false
+      }
+    },
+    {
+      "source": "ljg-map",
+      "target": "ljg-read",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.162,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.162（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.162,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-docs",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.161,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.161（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.161,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-saas",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.161,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.161（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.161,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-interactivity",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.16,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.160（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.16,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-saas",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.16,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.160（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.16,
+        "overlap": false
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "zhangailing-writing",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.159,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.159（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.159,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-maps",
+      "target": "remotion-studio",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.158,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.158（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.158,
+        "overlap": false
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-saas",
+      "type": "niche",
+      "directed": false,
+      "weight": 0.151,
+      "evidence": "weak",
+      "basis": "触发描述相似度 0.151（生态位相邻），TF-IDF 词面代理",
+      "detail": {
+        "similarity": 0.151,
+        "overlap": false
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "feature-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.025,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.025",
+      "detail": {
+        "role": "write",
+        "similarity": 0.025
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "gongwen-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.011,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.011",
+      "detail": {
+        "role": "write",
+        "similarity": 0.011
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "guanfang-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.056,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.056",
+      "detail": {
+        "role": "write",
+        "similarity": 0.056
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "jinyong-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.047,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.047",
+      "detail": {
+        "role": "write",
+        "similarity": 0.047
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "lijuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.121,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.121",
+      "detail": {
+        "role": "write",
+        "similarity": 0.121
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "ljg-writes",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.005,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.005",
+      "detail": {
+        "role": "write",
+        "similarity": 0.005
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.033,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.033",
+      "detail": {
+        "role": "write",
+        "similarity": 0.033
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.01,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.010",
+      "detail": {
+        "role": "write",
+        "similarity": 0.01
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.024,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.024",
+      "detail": {
+        "role": "write",
+        "similarity": 0.024
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.077,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.077",
+      "detail": {
+        "role": "write",
+        "similarity": 0.077
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.028,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.028",
+      "detail": {
+        "role": "write",
+        "similarity": 0.028
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.066,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.066",
+      "detail": {
+        "role": "write",
+        "similarity": 0.066
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.083,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.083",
+      "detail": {
+        "role": "write",
+        "similarity": 0.083
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.138,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.138",
+      "detail": {
+        "role": "write",
+        "similarity": 0.138
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.146,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.146",
+      "detail": {
+        "role": "write",
+        "similarity": 0.146
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.06,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.060",
+      "detail": {
+        "role": "write",
+        "similarity": 0.06
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.056,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.056",
+      "detail": {
+        "role": "write",
+        "similarity": 0.056
+      }
+    },
+    {
+      "source": "deep-research",
+      "target": "external_project_borrowing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.131,
+      "evidence": "weak",
+      "basis": "同 role=research（role 为名称推断），相似度 0.131",
+      "detail": {
+        "role": "research",
+        "similarity": 0.131
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "gongwen-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.004,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.004",
+      "detail": {
+        "role": "write",
+        "similarity": 0.004
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "guanfang-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "jinyong-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.047,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.047",
+      "detail": {
+        "role": "write",
+        "similarity": 0.047
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "lijuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "ljg-writes",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.009,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.009",
+      "detail": {
+        "role": "write",
+        "similarity": 0.009
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.025,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.025",
+      "detail": {
+        "role": "write",
+        "similarity": 0.025
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.028,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.028",
+      "detail": {
+        "role": "write",
+        "similarity": 0.028
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.009,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.009",
+      "detail": {
+        "role": "write",
+        "similarity": 0.009
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.005,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.005",
+      "detail": {
+        "role": "write",
+        "similarity": 0.005
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "feature-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.057,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.057",
+      "detail": {
+        "role": "write",
+        "similarity": 0.057
+      }
+    },
+    {
+      "source": "find-skills",
+      "target": "teach",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.217,
+      "evidence": "weak",
+      "basis": "同 role=frame（role 为名称推断），相似度 0.217",
+      "detail": {
+        "role": "frame",
+        "similarity": 0.217
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "guanfang-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "jinyong-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "lijuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "ljg-writes",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.015,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.015",
+      "detail": {
+        "role": "write",
+        "similarity": 0.015
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.015,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.015",
+      "detail": {
+        "role": "write",
+        "similarity": 0.015
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.009,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.009",
+      "detail": {
+        "role": "write",
+        "similarity": 0.009
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.015,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.015",
+      "detail": {
+        "role": "write",
+        "similarity": 0.015
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.007,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.007",
+      "detail": {
+        "role": "write",
+        "similarity": 0.007
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.006,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.006",
+      "detail": {
+        "role": "write",
+        "similarity": 0.006
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.016,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.016",
+      "detail": {
+        "role": "write",
+        "similarity": 0.016
+      }
+    },
+    {
+      "source": "gongwen-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.019,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.019",
+      "detail": {
+        "role": "write",
+        "similarity": 0.019
+      }
+    },
+    {
+      "source": "grill-me",
+      "target": "grilling",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.1,
+      "evidence": "weak",
+      "basis": "同 role=frame（role 为名称推断），相似度 0.100",
+      "detail": {
+        "role": "frame",
+        "similarity": 0.1
+      }
+    },
+    {
+      "source": "grill-me",
+      "target": "to-spec",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.102,
+      "evidence": "weak",
+      "basis": "同 role=frame（role 为名称推断），相似度 0.102",
+      "detail": {
+        "role": "frame",
+        "similarity": 0.102
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "jinyong-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.029,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.029",
+      "detail": {
+        "role": "write",
+        "similarity": 0.029
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "lijuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.052,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.052",
+      "detail": {
+        "role": "write",
+        "similarity": 0.052
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "ljg-writes",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.034,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.034",
+      "detail": {
+        "role": "write",
+        "similarity": 0.034
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.047,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.047",
+      "detail": {
+        "role": "write",
+        "similarity": 0.047
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.053,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.053",
+      "detail": {
+        "role": "write",
+        "similarity": 0.053
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.025,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.025",
+      "detail": {
+        "role": "write",
+        "similarity": 0.025
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.048,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.048",
+      "detail": {
+        "role": "write",
+        "similarity": 0.048
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.042,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.042",
+      "detail": {
+        "role": "write",
+        "similarity": 0.042
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.055,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.055",
+      "detail": {
+        "role": "write",
+        "similarity": 0.055
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.054,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.054",
+      "detail": {
+        "role": "write",
+        "similarity": 0.054
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.067,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.067",
+      "detail": {
+        "role": "write",
+        "similarity": 0.067
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.082,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.082",
+      "detail": {
+        "role": "write",
+        "similarity": 0.082
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "lijuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.023,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.023",
+      "detail": {
+        "role": "write",
+        "similarity": 0.023
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "ljg-writes",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.011,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.011",
+      "detail": {
+        "role": "write",
+        "similarity": 0.011
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.089,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.089",
+      "detail": {
+        "role": "write",
+        "similarity": 0.089
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.054,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.054",
+      "detail": {
+        "role": "write",
+        "similarity": 0.054
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.014,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.014",
+      "detail": {
+        "role": "write",
+        "similarity": 0.014
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.03,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.030",
+      "detail": {
+        "role": "write",
+        "similarity": 0.03
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.069,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.069",
+      "detail": {
+        "role": "write",
+        "similarity": 0.069
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.071,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.071",
+      "detail": {
+        "role": "write",
+        "similarity": 0.071
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.143,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.143",
+      "detail": {
+        "role": "write",
+        "similarity": 0.143
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "ljg-writes",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.046,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.046",
+      "detail": {
+        "role": "write",
+        "similarity": 0.046
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.008,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.008",
+      "detail": {
+        "role": "write",
+        "similarity": 0.008
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.01,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.010",
+      "detail": {
+        "role": "write",
+        "similarity": 0.01
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.078,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.078",
+      "detail": {
+        "role": "write",
+        "similarity": 0.078
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.07,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.070",
+      "detail": {
+        "role": "write",
+        "similarity": 0.07
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.066,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.066",
+      "detail": {
+        "role": "write",
+        "similarity": 0.066
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.095,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.095",
+      "detail": {
+        "role": "write",
+        "similarity": 0.095
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.272,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.272",
+      "detail": {
+        "role": "write",
+        "similarity": 0.272
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.086,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.086",
+      "detail": {
+        "role": "write",
+        "similarity": 0.086
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.077,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.077",
+      "detail": {
+        "role": "write",
+        "similarity": 0.077
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.079,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.079",
+      "detail": {
+        "role": "write",
+        "similarity": 0.079
+      }
+    },
+    {
+      "source": "ljg-book",
+      "target": "ljg-paper",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.195,
+      "evidence": "weak",
+      "basis": "同 role=research（role 为名称推断），相似度 0.195",
+      "detail": {
+        "role": "research",
+        "similarity": 0.195
+      }
+    },
+    {
+      "source": "ljg-learn",
+      "target": "ljg-teach",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.101,
+      "evidence": "weak",
+      "basis": "同 role=frame（role 为名称推断），相似度 0.101",
+      "detail": {
+        "role": "frame",
+        "similarity": 0.101
+      }
+    },
+    {
+      "source": "ljg-learn",
+      "target": "teach",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.117,
+      "evidence": "weak",
+      "basis": "同 role=frame（role 为名称推断），相似度 0.117",
+      "detail": {
+        "role": "frame",
+        "similarity": 0.117
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "luxun-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.01,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.010",
+      "detail": {
+        "role": "write",
+        "similarity": 0.01
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.013,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.013",
+      "detail": {
+        "role": "write",
+        "similarity": 0.013
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.031,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.031",
+      "detail": {
+        "role": "write",
+        "similarity": 0.031
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.008,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.008",
+      "detail": {
+        "role": "write",
+        "similarity": 0.008
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.015,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.015",
+      "detail": {
+        "role": "write",
+        "similarity": 0.015
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.015,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.015",
+      "detail": {
+        "role": "write",
+        "similarity": 0.015
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.037,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.037",
+      "detail": {
+        "role": "write",
+        "similarity": 0.037
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "mao-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.121,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.121",
+      "detail": {
+        "role": "write",
+        "similarity": 0.121
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.029,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.029",
+      "detail": {
+        "role": "write",
+        "similarity": 0.029
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.139,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.139",
+      "detail": {
+        "role": "write",
+        "similarity": 0.139
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.086,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.086",
+      "detail": {
+        "role": "write",
+        "similarity": 0.086
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.048,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.048",
+      "detail": {
+        "role": "write",
+        "similarity": 0.048
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.012,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.012",
+      "detail": {
+        "role": "write",
+        "similarity": 0.012
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.32,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.320",
+      "detail": {
+        "role": "write",
+        "similarity": 0.32
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "sanlian-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.011,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.011",
+      "detail": {
+        "role": "write",
+        "similarity": 0.011
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.037,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.037",
+      "detail": {
+        "role": "write",
+        "similarity": 0.037
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.045,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.045",
+      "detail": {
+        "role": "write",
+        "similarity": 0.045
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.007,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.007",
+      "detail": {
+        "role": "write",
+        "similarity": 0.007
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.094,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.094",
+      "detail": {
+        "role": "write",
+        "similarity": 0.094
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.021,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.021",
+      "detail": {
+        "role": "write",
+        "similarity": 0.021
+      }
+    },
+    {
+      "source": "monid",
+      "target": "scrapling-official",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.126,
+      "evidence": "weak",
+      "basis": "同 role=research（role 为名称推断），相似度 0.126",
+      "detail": {
+        "role": "research",
+        "similarity": 0.126
+      }
+    },
+    {
+      "source": "motion-design",
+      "target": "remotion-maps",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.108,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.108",
+      "detail": {
+        "role": "build",
+        "similarity": 0.108
+      }
+    },
+    {
+      "source": "motion-design",
+      "target": "remotion-markup",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.171,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.171",
+      "detail": {
+        "role": "build",
+        "similarity": 0.171
+      }
+    },
+    {
+      "source": "remotion-best-practices",
+      "target": "remotion-create",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.13,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.130",
+      "detail": {
+        "role": "build",
+        "similarity": 0.13
+      }
+    },
+    {
+      "source": "remotion-best-practices",
+      "target": "remotion-docs",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.138,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.138",
+      "detail": {
+        "role": "build",
+        "similarity": 0.138
+      }
+    },
+    {
+      "source": "remotion-best-practices",
+      "target": "remotion-maps",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.12,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.120",
+      "detail": {
+        "role": "build",
+        "similarity": 0.12
+      }
+    },
+    {
+      "source": "remotion-best-practices",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.13,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.130",
+      "detail": {
+        "role": "build",
+        "similarity": 0.13
+      }
+    },
+    {
+      "source": "remotion-best-practices",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.147,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.147",
+      "detail": {
+        "role": "build",
+        "similarity": 0.147
+      }
+    },
+    {
+      "source": "remotion-best-practices",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.109,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.109",
+      "detail": {
+        "role": "build",
+        "similarity": 0.109
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-docs",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.161,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.161",
+      "detail": {
+        "role": "build",
+        "similarity": 0.161
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-elements",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.19,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.190",
+      "detail": {
+        "role": "build",
+        "similarity": 0.19
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-interactivity",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.221,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.221",
+      "detail": {
+        "role": "build",
+        "similarity": 0.221
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-maps",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.14,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.140",
+      "detail": {
+        "role": "build",
+        "similarity": 0.14
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-render",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.233,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.233",
+      "detail": {
+        "role": "build",
+        "similarity": 0.233
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.151,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.151",
+      "detail": {
+        "role": "build",
+        "similarity": 0.151
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.433,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.433",
+      "detail": {
+        "role": "build",
+        "similarity": 0.433
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.127,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.127",
+      "detail": {
+        "role": "build",
+        "similarity": 0.127
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-interactivity",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.111,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.111",
+      "detail": {
+        "role": "build",
+        "similarity": 0.111
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-maps",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.149,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.149",
+      "detail": {
+        "role": "build",
+        "similarity": 0.149
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.161,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.161",
+      "detail": {
+        "role": "build",
+        "similarity": 0.161
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.182,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.182",
+      "detail": {
+        "role": "build",
+        "similarity": 0.182
+      }
+    },
+    {
+      "source": "remotion-docs",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.135,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.135",
+      "detail": {
+        "role": "build",
+        "similarity": 0.135
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-interactivity",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.16,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.160",
+      "detail": {
+        "role": "build",
+        "similarity": 0.16
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-render",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.116,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.116",
+      "detail": {
+        "role": "build",
+        "similarity": 0.116
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.16,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.160",
+      "detail": {
+        "role": "build",
+        "similarity": 0.16
+      }
+    },
+    {
+      "source": "remotion-elements",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.216,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.216",
+      "detail": {
+        "role": "build",
+        "similarity": 0.216
+      }
+    },
+    {
+      "source": "remotion-interactivity",
+      "target": "remotion-render",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.145,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.145",
+      "detail": {
+        "role": "build",
+        "similarity": 0.145
+      }
+    },
+    {
+      "source": "remotion-interactivity",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.104,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.104",
+      "detail": {
+        "role": "build",
+        "similarity": 0.104
+      }
+    },
+    {
+      "source": "remotion-interactivity",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.118,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.118",
+      "detail": {
+        "role": "build",
+        "similarity": 0.118
+      }
+    },
+    {
+      "source": "remotion-interactivity",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.113,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.113",
+      "detail": {
+        "role": "build",
+        "similarity": 0.113
+      }
+    },
+    {
+      "source": "remotion-maps",
+      "target": "remotion-markup",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.202,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.202",
+      "detail": {
+        "role": "build",
+        "similarity": 0.202
+      }
+    },
+    {
+      "source": "remotion-maps",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.14,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.140",
+      "detail": {
+        "role": "build",
+        "similarity": 0.14
+      }
+    },
+    {
+      "source": "remotion-maps",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.158,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.158",
+      "detail": {
+        "role": "build",
+        "similarity": 0.158
+      }
+    },
+    {
+      "source": "remotion-maps",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.118,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.118",
+      "detail": {
+        "role": "build",
+        "similarity": 0.118
+      }
+    },
+    {
+      "source": "remotion-multimedia",
+      "target": "remotion-saas",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.164,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.164",
+      "detail": {
+        "role": "build",
+        "similarity": 0.164
+      }
+    },
+    {
+      "source": "remotion-render",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.264,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.264",
+      "detail": {
+        "role": "build",
+        "similarity": 0.264
+      }
+    },
+    {
+      "source": "remotion-saas",
+      "target": "remotion-studio",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.171,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.171",
+      "detail": {
+        "role": "build",
+        "similarity": 0.171
+      }
+    },
+    {
+      "source": "remotion-saas",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.127,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.127",
+      "detail": {
+        "role": "build",
+        "similarity": 0.127
+      }
+    },
+    {
+      "source": "remotion-studio",
+      "target": "remotion-upgrade",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.144,
+      "evidence": "weak",
+      "basis": "同 role=build（role 为名称推断），相似度 0.144",
+      "detail": {
+        "role": "build",
+        "similarity": 0.144
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "standup-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.056,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.056",
+      "detail": {
+        "role": "write",
+        "similarity": 0.056
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.012,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.012",
+      "detail": {
+        "role": "write",
+        "similarity": 0.012
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.032,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.032",
+      "detail": {
+        "role": "write",
+        "similarity": 0.032
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.01,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.010",
+      "detail": {
+        "role": "write",
+        "similarity": 0.01
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.033,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.033",
+      "detail": {
+        "role": "write",
+        "similarity": 0.033
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.028,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.028",
+      "detail": {
+        "role": "write",
+        "similarity": 0.028
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "sushi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.027,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.027",
+      "detail": {
+        "role": "write",
+        "similarity": 0.027
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.101,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.101",
+      "detail": {
+        "role": "write",
+        "similarity": 0.101
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.07,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.070",
+      "detail": {
+        "role": "write",
+        "similarity": 0.07
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.069,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.069",
+      "detail": {
+        "role": "write",
+        "similarity": 0.069
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.078,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.078",
+      "detail": {
+        "role": "write",
+        "similarity": 0.078
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.026,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.026",
+      "detail": {
+        "role": "write",
+        "similarity": 0.026
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.058,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.058",
+      "detail": {
+        "role": "write",
+        "similarity": 0.058
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "versailles-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.054,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.054",
+      "detail": {
+        "role": "write",
+        "similarity": 0.054
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.056,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.056",
+      "detail": {
+        "role": "write",
+        "similarity": 0.056
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.011,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.011",
+      "detail": {
+        "role": "write",
+        "similarity": 0.011
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.159,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.159",
+      "detail": {
+        "role": "write",
+        "similarity": 0.159
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "wangxiaobo-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.07,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.070",
+      "detail": {
+        "role": "write",
+        "similarity": 0.07
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.079,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.079",
+      "detail": {
+        "role": "write",
+        "similarity": 0.079
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.069,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.069",
+      "detail": {
+        "role": "write",
+        "similarity": 0.069
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.062,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.062",
+      "detail": {
+        "role": "write",
+        "similarity": 0.062
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "wangzengqi-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.098,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.098",
+      "detail": {
+        "role": "write",
+        "similarity": 0.098
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.09,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.090",
+      "detail": {
+        "role": "write",
+        "similarity": 0.09
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.01,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.010",
+      "detail": {
+        "role": "write",
+        "similarity": 0.01
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.067,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.067",
+      "detail": {
+        "role": "write",
+        "similarity": 0.067
+      }
+    },
+    {
+      "source": "wangzengqi-writing",
+      "target": "yuhua-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.088,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.088",
+      "detail": {
+        "role": "write",
+        "similarity": 0.088
+      }
+    },
+    {
+      "source": "wangzengqi-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.079,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.079",
+      "detail": {
+        "role": "write",
+        "similarity": 0.079
+      }
+    },
+    {
+      "source": "wangzengqi-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.075,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.075",
+      "detail": {
+        "role": "write",
+        "similarity": 0.075
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "zhangailing-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.096,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.096",
+      "detail": {
+        "role": "write",
+        "similarity": 0.096
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.067,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.067",
+      "detail": {
+        "role": "write",
+        "similarity": 0.067
+      }
+    },
+    {
+      "source": "zhangailing-writing",
+      "target": "zhexuan-writing",
+      "type": "substitute",
+      "directed": false,
+      "weight": 0.0,
+      "evidence": "medium",
+      "basis": "同 role=write，选择器一文一声强制替代，相似度 0.000",
+      "detail": {
+        "role": "write",
+        "similarity": 0.0
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "jinyong-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "wangxiaobo-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "wangzengqi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "acheng-writing",
+      "target": "yuhua-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "active-learning",
+      "target": "find-skills",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "gongwen-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "guanfang-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "yuhua-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "jinyong-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "lijuan-writing",
+      "target": "sushi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "ljg-blind",
+      "target": "ljg-constraint",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-blind",
+      "target": "ljg-rank",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-blind",
+      "target": "ljg-read",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-blind",
+      "target": "ljg-think",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-constraint",
+      "target": "ljg-book",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-constraint",
+      "target": "ljg-learn",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-constraint",
+      "target": "ljg-rank",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-constraint",
+      "target": "ljg-think",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-is",
+      "target": "ljg-structure",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-is",
+      "target": "ljg-think",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "ljg-is",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "ljg-learn",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "ljg-read",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "ljg-word",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "teach",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "ljg-writes",
+      "target": "ljg-structure",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "medium",
+      "basis": "触发描述中点名对方（声明关联，未实测）",
+      "detail": {
+        "kind": "mention"
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "sushi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "luxun-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "guanfang-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "mao-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "sanlian-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "standup-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "sushi-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "versailles-writing",
+      "target": "standup-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "sushi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "wangxiaobo-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "wangzengqi-writing",
+      "target": "lijuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "wangzengqi-writing",
+      "target": "sushi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "sushi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "yuhua-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhangailing-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhangailing-writing",
+      "target": "luxun-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhangailing-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhangailing-writing",
+      "target": "sushi-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhangailing-writing",
+      "target": "zhexuan-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhexuan-writing",
+      "target": "feature-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "zhexuan-writing",
+      "target": "sanlian-writing",
+      "type": "cross_ref",
+      "directed": true,
+      "weight": 1,
+      "evidence": "strong",
+      "basis": "作者声明边界：不适用时改用对方（声明证据，未实测）",
+      "detail": {
+        "kind": "redirect"
+      }
+    },
+    {
+      "source": "cangjie",
+      "target": "deep-research",
+      "type": "bridge",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "跨家族（writing-engines↔core）跨 role（analyze↔research）连接，源于 complement 边",
+      "detail": {
+        "via": "complement",
+        "families": [
+          "writing-engines",
+          "core"
+        ],
+        "roles": [
+          "analyze",
+          "research"
+        ]
+      }
+    },
+    {
+      "source": "deep-research",
+      "target": "sanlian-writing",
+      "type": "bridge",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "跨家族（core↔writing-engines）跨 role（research↔write）连接，源于 complement 边",
+      "detail": {
+        "via": "complement",
+        "families": [
+          "core",
+          "writing-engines"
+        ],
+        "roles": [
+          "research",
+          "write"
+        ]
+      }
+    },
+    {
+      "source": "ljg-teach",
+      "target": "remotion-elements",
+      "type": "bridge",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "跨家族（ljg↔remotion）跨 role（frame↔build）连接，源于 complement 边",
+      "detail": {
+        "via": "complement",
+        "families": [
+          "ljg",
+          "remotion"
+        ],
+        "roles": [
+          "frame",
+          "build"
+        ],
+        "warning": "源共现含 regression，该桥接可能是噪声注入而非互补"
+      }
+    },
+    {
+      "source": "remotion-create",
+      "target": "teach",
+      "type": "bridge",
+      "directed": false,
+      "weight": 1,
+      "evidence": "weak",
+      "basis": "跨家族（remotion↔core）跨 role（build↔frame）连接，源于 niche 边",
+      "detail": {
+        "via": "niche",
+        "families": [
+          "remotion",
+          "core"
+        ],
+        "roles": [
+          "build",
+          "frame"
+        ]
+      }
+    }
+  ],
+  "caveats": [
+    "complement 边来自账本共现：稀疏且含选择测试记录，不等于执行增益已被对照验证。",
+    "niche 边在 TF-IDF 降级下是词面相似代理，弱证据；真 embedding 接入后应重算。",
+    "substitute 的 role 为名称推断（write 层除外，一文一声是选择器强制规则）。",
+    "cross_ref 是作者声明的边界，强声明、未实测行为。",
+    "bridge 是派生层（跨家族跨 role 的已有边），不独立增加连通性，证据不强于源边。",
+    "度/中介/社区只算 complement+niche+cross_ref：替代是竞争不是连接，写作团（153 对）不计入枢纽度。",
+    "社区划分是描述性的标签传播结果，随边增减而变，不是生态位真值。"
+  ]
+}
