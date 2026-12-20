@@ -8,7 +8,7 @@ into a species. This module closes that ring, with three honest limits:
 
 1. Eligibility is decided by ledger evidence, not taste: a pair may breed
    only after repeated co-occurrence gains with no co-occurrence
-   regression. One lucky pairing is not heredity.
+   regression. One lucky pairing is not heredity. Seed records never count.
 2. Recombination is an authored act. This module judges eligibility,
    records lineage and renders a scaffold; a human or model still writes
    the offspring body. Nothing here claims automatic evolution.
@@ -18,27 +18,47 @@ into a species. This module closes that ring, with three honest limits:
    as a failed speciation, not marketed as emergence.
 
 Lineage is machine-readable (`parents:` frontmatter) so the selector can
-apply subsumption: when an offspring is selected, its parents are not
+apply subsumption: when an offspring is selected, its ancestors are not
 co-selected — the genes are already in the room.
+
+Consistency (v0.2): `pair_evidence(entries, min_gains)` computes `eligible`
+from the caller's `min_gains`, so a pair's `eligible` flag always agrees
+with `eligible_pairs(entries, min_gains)`. CLI `breed --parents` enforces
+that same gate instead of rendering a scaffold for an unproven pair.
 """
 from __future__ import annotations
 
 from collections import Counter
 from itertools import combinations
 
+from .ledger import classify
+
 MIN_GAINS = 3  # repeated co-occurrence gains before a pair may breed
 
 
-def pair_evidence(entries: list) -> list:
-    """Co-occurrence evidence per skill pair, from real ledger entries."""
+def entry_class(entry: dict) -> str:
+    """Stored class, or classify on the fly for legacy rows."""
+    cls = entry.get("class")
+    if cls:
+        return cls
+    try:
+        return classify(entry)
+    except (KeyError, TypeError):
+        return "neutral"
+
+
+def pair_evidence(entries: list, min_gains: int = MIN_GAINS) -> list:
+    """Co-occurrence evidence per skill pair, from real (non-seed) entries."""
+    if min_gains < 1:
+        raise ValueError("min_gains must be >= 1")
     gains, regressions, runs = Counter(), Counter(), Counter()
     for e in entries:
-        if e.get("seed"):
+        if e.get("seed") or e.get("event_type") == "selection":
             continue
         comp = sorted(set(e.get("composition") or []))
         for pair in combinations(comp, 2):
             runs[pair] += 1
-            cls = e.get("class")
+            cls = entry_class(e)
             if cls == "gain":
                 gains[pair] += 1
             elif cls == "regression":
@@ -47,14 +67,13 @@ def pair_evidence(entries: list) -> list:
     for pair, n in runs.most_common():
         out.append({"pair": list(pair), "runs": n,
                     "gains": gains[pair], "regressions": regressions[pair],
-                    "eligible": gains[pair] >= MIN_GAINS
+                    "eligible": gains[pair] >= min_gains
                     and regressions[pair] == 0})
     return out
 
 
 def eligible_pairs(entries: list, min_gains: int = MIN_GAINS) -> list:
-    return [p for p in pair_evidence(entries)
-            if p["gains"] >= min_gains and p["regressions"] == 0]
+    return [p for p in pair_evidence(entries, min_gains) if p["eligible"]]
 
 
 def render_scaffold(name: str, parents: list, evidence: dict | None = None,

@@ -196,6 +196,7 @@
  },
  "cangjie": {
   "role": "analyze",
+  "family": "writing-engines",
   "trigger_description_append": "拆作者、拆解作者文风、仿写练习。",
   "triggers": [
    "拆作者",
@@ -206,7 +207,7 @@
   ]
  },
  "diagnosing-bugs": {
-  "role": "diagnose",
+  "role": "analyze",
   "trigger_description_append": "诊断排查：只定位不修复、查清 bug 原因与根因、性能回归诊断、debug 找问题出在哪。",
   "triggers": [
    "诊断",
@@ -215,5 +216,33 @@
    "diagnose",
    "debug"
   ]
- }
+ },
+ "_sequences_comment": "Optional directed pipeline-order links (layer 6: sequence). Declared here rather than hardcoded in network.py; only links whose both ends are in the scanned population appear. basis is the author's contract check, not measured co-execution.",
+ "sequences": [
+  {"chain": "思考", "from": "ljg-think", "to": "ljg-rank", "basis": "think 钻到本质根，rank 把领域砍到生成器", "evidence": "medium"},
+  {"chain": "思考", "from": "ljg-rank", "to": "ljg-structure", "basis": "rank 的生成器是 structure 找母题的原料", "evidence": "medium"},
+  {"chain": "思考", "from": "ljg-structure", "to": "ljg-mechanism", "basis": "structure 的母题因果交 mechanism 联网风洞验证", "evidence": "medium"},
+  {"chain": "思考", "from": "ljg-mechanism", "to": "ljg-writes", "basis": "mechanism 的机制+边界是 writes 的观点输入", "evidence": "medium"},
+  {"chain": "思考", "from": "ljg-constraint", "to": "ljg-mechanism", "basis": "constraint 框出解空间，mechanism 解释空间内行为怎样发生", "evidence": "weak"},
+  {"chain": "思考", "from": "ljg-structure", "to": "ljg-analogy", "basis": "structure 抽出的关系是 analogy 结构映射的输入", "evidence": "medium"},
+  {"chain": "思考", "from": "ljg-roundtable", "to": "ljg-writes", "basis": "roundtable 散场笔记是 writes 的观点原料", "evidence": "weak"},
+  {"chain": "思考", "from": "ljg-relationship", "to": "ljg-think", "basis": "relationship 照出结构后，think 纵向深钻", "evidence": "weak"},
+  {"chain": "阅读", "from": "ljg-read", "to": "ljg-qa", "basis": "read 讲透的文本交 qa 抽 Q-A 推理链", "evidence": "medium"},
+  {"chain": "阅读", "from": "ljg-book", "to": "ljg-qa", "basis": "book 整书解读交 qa 复现作者推理", "evidence": "medium"},
+  {"chain": "阅读", "from": "ljg-paper", "to": "ljg-qa", "basis": "paper 结论来路交 qa 抽问答链", "evidence": "medium"},
+  {"chain": "阅读", "from": "ljg-read", "to": "ljg-map", "basis": "read 的概念关系交 map 画形式化地图", "evidence": "weak"},
+  {"chain": "阅读", "from": "ljg-blind", "to": "ljg-book", "basis": "blind 挑出补盲区的书章，book 整书解读", "evidence": "weak"},
+  {"chain": "教学", "from": "ljg-word", "to": "ljg-is", "basis": "word 的词义内核交 is 写成可用理解", "evidence": "weak"},
+  {"chain": "教学", "from": "ljg-is", "to": "ljg-learn", "basis": "is 站稳的概念交 learn 八维解剖", "evidence": "weak"},
+  {"chain": "教学", "from": "ljg-learn", "to": "ljg-explain", "basis": "learn 的顿悟压缩交 explain 讲到能用", "evidence": "weak"},
+  {"chain": "教学", "from": "ljg-explain", "to": "ljg-teach", "basis": "explain 讲清后 teach 用体验局面复测迁移", "evidence": "medium"},
+  {"chain": "教学", "from": "ljg-analogy", "to": "ljg-explain", "basis": "analogy 的类比是 explain 接通情境的载体", "evidence": "weak"},
+  {"chain": "表达", "from": "ljg-writes", "to": "ljg-card", "basis": "writes 的文章交 card 铸成 PNG", "evidence": "strong"},
+  {"chain": "表达", "from": "ljg-writes", "to": "ljg-present", "basis": "writes 的讲稿交 present 制成演讲 HTML", "evidence": "medium"},
+  {"chain": "表达", "from": "ljg-writes", "to": "ljg-map", "basis": "writes 的文稿交 map 画知识地图", "evidence": "weak"},
+  {"chain": "表达", "from": "ljg-qa", "to": "ljg-card", "basis": "qa 的问答链交 card 铸图", "evidence": "weak"},
+  {"chain": "表达", "from": "ljg-explain", "to": "ljg-classic", "basis": "classic 明文借用 explain 的直白中文与理解标准", "evidence": "strong"},
+  {"chain": "表达", "from": "ljg-writes", "to": "ljg-classic", "basis": "classic 明文借用 writes 的条件—机制—结果", "evidence": "strong"},
+  {"chain": "商业", "from": "ljg-business-model", "to": "ljg-invest", "basis": "business-model 画布是 invest 判断秩序机器的输入", "evidence": "weak"}
+ ]
 }

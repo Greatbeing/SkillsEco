@@ -9,19 +9,35 @@ Embeddings are pluggable. Configure an OpenAI-compatible endpoint via
 SKILLSECO_EMBEDDING_BASE_URL / _API_KEY / _MODEL for real semantic
 embeddings. Without one, a TF-IDF embedder runs as an explicitly
 labelled degraded fallback — it is lexical, and the result says so.
+
+Budget semantics: `activation_cost` is the full SKILL.md character count
+loaded into context. `metadata_cost` (name + trigger contract) is what
+the selector reads to score a skill; it is reported separately and is
+not the activation budget.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
 import random
 import re
+import time
+import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
 
+from .dense import center_vectors, shift_vector
+from .io_utils import read_text, write_text
+from .ledger import TASK_TYPES
 from .quarantine import quarantined
 from .registry import ROLE_ORDER
+
+DEFAULT_BUDGET_CHARS = 32000
 
 
 class TfidfEmbedder:
@@ -32,9 +48,8 @@ class TfidfEmbedder:
     name = "tfidf-fallback (lexical, degraded)"
     # Lexical scores run lower and noisier than semantic ones; as the
     # population grows, chance bigram overlap reaches ~0.097 for wholly
-    # unrelated tasks (2026-12-18: quant task spuriously selected
-    # gongwen-writing at 0.097 after 18 writing engines joined). The
-    # degraded embedder therefore carries a higher relevance floor.
+    # unrelated tasks. The degraded embedder therefore carries a higher
+    # relevance floor.
     relevance_floor = 0.10
 
     def __init__(self):
@@ -72,45 +87,240 @@ class TfidfEmbedder:
         return sum(v * b.get(t, 0.0) for t, v in a.items())
 
 
-class OpenAICompatibleEmbedder:
-    """Real semantic embeddings via any OpenAI-compatible /embeddings API."""
-    name = "openai-compatible-embeddings"
+class EmbeddingError(RuntimeError):
+    """The embedding endpoint failed or returned an unusable response."""
 
-    def __init__(self, base_url=None, api_key=None, model=None):
-        self.base_url = (base_url or os.environ.get("SKILLSECO_EMBEDDING_BASE_URL", "")).rstrip("/")
-        self.api_key = api_key or os.environ.get("SKILLSECO_EMBEDDING_API_KEY", "")
-        self.model = model or os.environ.get("SKILLSECO_EMBEDDING_MODEL", "")
+
+class OpenAICompatibleEmbedder:
+    """Real semantic embeddings via any OpenAI-compatible /embeddings API.
+
+    Requests are batched, retried on transient failures, validated, and
+    cached on disk by content hash (the cache never stores plaintext).
+    Note: the endpoint receives skill trigger descriptions and task text.
+    """
+    name = "openai-compatible-embeddings"
+    # Dense-model cosines share a high baseline (on 2026-12-19,
+    # gemini-embedding-001 raw query/doc cosines on the 265-skill local
+    # population ran 0.41-0.77, including unrelated tasks). `select` centers
+    # vectors on the eligible population before cosine; 0.20 is the
+    # calibrated floor for centered scores (see docs/ARCHITECTURE.md).
+    center_embeddings = True
+    relevance_floor = 0.20
+    # Trigger-description pair similarities are also centered. On the
+    # 2026-12-19 265-skill population, raw pair cosines were all >= 0.425
+    # (median 0.566); centered scores matched TF-IDF edge density at
+    # adjacent 0.40 (~231 pairs) and overlap 0.60 (~31 pairs).
+    niche_adjacent = 0.40
+    niche_overlap = 0.60
+    substitute_min = 0.25
+    # 32 inputs and 60 s per batch: Google's OpenAI-compatible endpoint took
+    # ~45 s for 64-input batches on the free tier, while 32-input batches
+    # completed in ~10-12 s; retries resend a whole batch, so smaller is safer.
+    BATCH_SIZE = 32
+    TIMEOUT = 60
+    RETRIES = 2
+    # A 429 from a free tier usually asks for tens of seconds; retrying after
+    # the old 0.5-1 s only burned quota. Honour Retry-After / RetryInfo when
+    # present, and give up instead of sleeping for an hour on a daily cap.
+    RETRY_BASE = 0.5
+    RETRY_MAX_WAIT = 65.0
+
+    def __init__(self, base_url=None, api_key=None, model=None, cache_dir=None):
+        self.base_url = (base_url or os.environ.get("SKILLSECO_EMBEDDING_BASE_URL", "")).strip().rstrip("/")
+        self.api_key = (api_key or os.environ.get("SKILLSECO_EMBEDDING_API_KEY", "")).strip()
+        self.model = (model or os.environ.get("SKILLSECO_EMBEDDING_MODEL", "")).strip()
         if not (self.base_url and self.model):
-            raise ValueError("embedding endpoint not configured")
+            raise ValueError("embedding endpoint not configured "
+                             "(need SKILLSECO_EMBEDDING_BASE_URL and SKILLSECO_EMBEDDING_MODEL)")
+        self.batch_size = self._env_number("SKILLSECO_EMBEDDING_BATCH_SIZE",
+                                           self.BATCH_SIZE, int, 1)
+        self.timeout = self._env_number("SKILLSECO_EMBEDDING_TIMEOUT",
+                                        self.TIMEOUT, float, 0.001)
         self._cache = {}
+        if cache_dir is None:
+            cache_dir = os.environ.get("SKILLSECO_CACHE_DIR") or Path.home() / ".skillseco" / "cache"
+        digest = hashlib.sha256(f"{self.base_url}|{self.model}".encode("utf-8")).hexdigest()[:16]
+        self.cache_path = Path(cache_dir).expanduser() / f"embeddings-{digest}.json"
+        self._load_cache_file()
+
+    @staticmethod
+    def _env_number(name: str, default, cast, minimum):
+        raw = (os.environ.get(name) or "").strip()
+        if not raw:
+            return default
+        try:
+            value = cast(raw)
+        except ValueError as exc:
+            raise ValueError(f"{name} must be a number, got {raw!r}") from exc
+        if value < minimum:
+            raise ValueError(f"{name} must be >= {minimum}, got {value!r}")
+        return value
+
+    @staticmethod
+    def _key(text: str) -> str:
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+    def _load_cache_file(self) -> None:
+        try:
+            data = json.loads(read_text(self.cache_path))
+        except (OSError, ValueError):
+            return
+        if not (isinstance(data, dict) and data.get("base_url") == self.base_url
+                and data.get("model") == self.model and isinstance(data.get("vectors"), dict)):
+            return
+        for key, vec in data["vectors"].items():
+            if isinstance(key, str) and isinstance(vec, list) and vec and all(
+                    isinstance(x, (int, float)) and not isinstance(x, bool) for x in vec):
+                self._cache[key] = [float(x) for x in vec]
+
+    def _save_cache_file(self) -> None:
+        try:
+            payload = json.dumps({
+                "base_url": self.base_url, "model": self.model,
+                "vectors": self._cache,
+            }, ensure_ascii=False)
+            write_text(self.cache_path, payload)
+        except OSError:
+            pass  # cache is best-effort; never fail an embedding call over it
+
+    @staticmethod
+    def _retry_delay(exc: urllib.error.HTTPError, body: str, attempt: int):
+        """Seconds to wait before retrying, or None when the server asks for
+        longer than RETRY_MAX_WAIT (a daily cap is not worth sleeping through)."""
+        hints = []
+        header = exc.headers.get("Retry-After") if exc.headers else None
+        if header:
+            try:
+                hints.append(float(header))
+            except ValueError:
+                try:
+                    when = parsedate_to_datetime(header)
+                    if when.tzinfo is None:
+                        when = when.replace(tzinfo=timezone.utc)
+                    hints.append((when - datetime.now(timezone.utc)).total_seconds())
+                except (TypeError, ValueError, OverflowError):
+                    pass
+        try:
+            payload = json.loads(body)
+        except ValueError:
+            payload = None
+        details = payload.get("error", {}).get("details") if isinstance(payload, dict) else None
+        for detail in details if isinstance(details, list) else []:
+            delay = detail.get("retryDelay") if isinstance(detail, dict) else None
+            match = re.fullmatch(r"(\d+(?:\.\d+)?)s", delay.strip()) if isinstance(delay, str) else None
+            if match:
+                hints.append(float(match.group(1)))
+        if hints:
+            delay = max(0.0, max(hints))
+            return delay if delay <= OpenAICompatibleEmbedder.RETRY_MAX_WAIT else None
+        default = 5.0 if exc.code == 429 else OpenAICompatibleEmbedder.RETRY_BASE
+        return min(OpenAICompatibleEmbedder.RETRY_MAX_WAIT, default * (2 ** attempt))
+
+    def _request(self, texts: list) -> dict:
+        body = json.dumps({"model": self.model, "input": texts}).encode("utf-8")
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        last = None
+        for attempt in range(self.RETRIES + 1):
+            wait = None
+            try:
+                req = urllib.request.Request(f"{self.base_url}/embeddings",
+                                             data=body, headers=headers)
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    return json.load(resp)
+            except urllib.error.HTTPError as exc:
+                raw = ""
+                try:
+                    raw = exc.read(4096).decode("utf-8", "replace")
+                except OSError:
+                    pass
+                detail = " ".join(raw.split())[:1000]
+                last = EmbeddingError(f"embedding request failed: HTTP {exc.code} {detail}".strip())
+                if exc.code not in (408, 409, 425, 429, 500, 502, 503, 504):
+                    raise last from exc
+                wait = self._retry_delay(exc, raw, attempt)
+                if wait is None:
+                    raise last from exc
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last = EmbeddingError(f"embedding request failed: {exc}")
+                wait = self.RETRY_BASE * (2 ** attempt)
+            if attempt < self.RETRIES:
+                time.sleep(wait)
+        raise last
+
+    def _fetch(self, batch: list) -> list:
+        data = self._request(batch)
+        items = data.get("data") if isinstance(data, dict) else None
+        if not isinstance(items, list) or len(items) != len(batch):
+            raise EmbeddingError("embedding response invalid: expected 'data' with one item per input")
+        indexed = []
+        for position, item in enumerate(items):
+            if not isinstance(item, dict) or not isinstance(item.get("embedding"), list):
+                raise EmbeddingError("embedding response invalid: item has no 'embedding' list")
+            # OpenAI always sends `index`; Google's OpenAI-compatible endpoint
+            # omits it for item 0 (proto3 default) and keeps 1, 2, ... An
+            # omitted index therefore means "this item's position".
+            index = item.get("index")
+            if index is None:
+                index = position
+            if not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(batch):
+                raise EmbeddingError("embedding response invalid: missing or out-of-range 'index'")
+            vec = item["embedding"]
+            if not vec or not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in vec):
+                raise EmbeddingError("embedding response invalid: vector must be non-empty numbers")
+            indexed.append((index, [float(x) for x in vec]))
+        indexed.sort(key=lambda pair: pair[0])
+        if [i for i, _ in indexed] != list(range(len(batch))):
+            raise EmbeddingError("embedding response invalid: duplicate or missing indices")
+        vectors = [v for _, v in indexed]
+        dims = {len(v) for v in vectors}
+        if len(dims) != 1:
+            raise EmbeddingError("embedding response invalid: inconsistent vector dimensions")
+        if self._cache:
+            cached_dim = len(next(iter(self._cache.values())))
+            if cached_dim != next(iter(dims)):
+                raise EmbeddingError("embedding dimension changed for this endpoint/model; "
+                                   "clear the embedding cache and retry")
+        return vectors
 
     def embed(self, texts: list) -> list:
-        todo = [t for t in texts if t not in self._cache]
-        if todo:
-            req = urllib.request.Request(
-                f"{self.base_url}/embeddings",
-                data=json.dumps({"model": self.model, "input": todo}).encode(),
-                headers={"Content-Type": "application/json",
-                         **({"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})},
-            )
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                data = json.load(resp)
-            for text, item in zip(todo, sorted(data["data"], key=lambda d: d["index"])):
-                self._cache[text] = item["embedding"]
-        return [self._cache[t] for t in texts]
+        texts = list(texts)
+        if not texts:
+            return []
+        keys = [self._key(t) for t in texts]
+        missing, seen = [], set()
+        for t, k in zip(texts, keys):
+            if k not in self._cache and k not in seen:
+                seen.add(k)
+                missing.append(t)
+        for start in range(0, len(missing), self.batch_size):
+            batch = missing[start:start + self.batch_size]
+            vectors = self._fetch(batch)
+            for t, vec in zip(batch, vectors):
+                self._cache[self._key(t)] = vec
+            # Persist after every batch: rate limits commonly interrupt a
+            # 265-skill warm-up midway, and losing completed work would make
+            # the next attempt pay for the same embeddings again.
+            self._save_cache_file()
+        return [self._cache[k] for k in keys]
 
     def embed_query(self, text: str):
         return self.embed([text])[0]
 
     @staticmethod
     def cosine(a: list, b: list) -> float:
+        if len(a) != len(b):
+            raise ValueError(f"embedding dimension mismatch: {len(a)} vs {len(b)}")
         dot = sum(x * y for x, y in zip(a, b))
         na = math.sqrt(sum(x * x for x in a)) or 1.0
         nb = math.sqrt(sum(y * y for y in b)) or 1.0
         return dot / (na * nb)
 
 
-def default_embedder():
+def default_embedder(prefer: str | None = None):
+    if prefer == "tfidf":
+        return TfidfEmbedder()
     try:
         return OpenAICompatibleEmbedder()
     except ValueError:
@@ -118,187 +328,256 @@ def default_embedder():
 
 
 def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = None,
-           budget_chars: int = 4000, exploration_rate: float = 0.1,
+           budget_chars: int = DEFAULT_BUDGET_CHARS, exploration_rate: float = 0.1,
            seed: int | None = None, threshold: float = 0.08,
            task_type: str | None = None, host_model: str | None = None,
            evidence_stats: dict | None = None) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
-    history breaks ties, it never overrides a clear relevance gap — that
-    bound is the guard against the ledger reinforcing itself. Relevance
-    gates (threshold, strong set, exploration) judge the *raw* score:
-    credit can neither create relevance for an unrelated skill nor destroy
-    it for a relevant one (one regression record otherwise wiped 0.05 off
-    gongwen-writing and nearly un-selected it for an actual 公文 task).
+    history breaks ties, it never overrides a clear relevance gap. Relevance
+    gates (threshold, strong set, exploration) judge the *raw* score: credit
+    can neither create relevance for an unrelated skill nor destroy it for a
+    relevant one. Pass contextual credit (Ledger.contextual_credit(task_type,
+    host_model)) as ledger_stats; when it is None no credit is spent at all —
+    unconditional global credit was falsified and is never a silent default.
+
     The effective threshold is max(threshold, embedder.relevance_floor):
-    the TF-IDF fallback's floor is higher because lexical noise grows with
-    population size. Callers must
-    pass contextual credit (Ledger.contextual_credit(task_type, host_model)),
-    not global credit: unconditional credit was falsified 2026-12-18
-    (seed credit squeezed into unrelated tasks).
+    the TF-IDF fallback uses 0.10; a centered dense embedder uses 0.20.
+    Embedders with `center_embeddings` subtract the candidate-population
+    mean before cosine, and the result reports `score_calibration`.
+
     Exploration: with probability exploration_rate, one under-sampled skill
-    (fewer than 3 recorded runs) joins the composition, marked as such —
-    but only if it clears a relevance gate (score >= max(threshold,
-    0.4 * top)). Ungated exploration injected unrelated skills into real
-    tasks (2026-12-18 ljg test: noise in CI-fix and teaching tasks);
-    diversity protection must not become negative transfer. Strong
-    selection without exploration kills diversity; exploration without
-    relevance kills trust.
-    Quarantine (RSI lane, 2026-12-19): self-generated skills without
-    ledger evidence (evidence_stats = Ledger.report()["per_skill"])
-    never enter the strong set or the primary slot — a generator that
-    writes its own perfect contract and widest trigger description
-    must not win selection on declarations. They may join only via
-    the exploration quota, marked quarantine_trial, until they
-    graduate on recorded outcomes. Without evidence_stats a
-    self-generated skill stays quarantined: absence of evidence is
-    the condition, not an excuse to skip the lane.
+    (fewer than 3 recorded non-seed runs) joins the composition, marked as
+    such — but only if it clears a relevance gate (score >= max(threshold,
+    0.4 * top)) and fits the remaining context budget. Ungated exploration
+    injected unrelated skills into real tasks; diversity protection must not
+    become negative transfer.
+
+    Quarantine (RSI lane): self-generated skills without ledger evidence
+    (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
+    set or the primary slot. They may join only via the exploration quota,
+    marked quarantine_trial, until they graduate on recorded non-seed
+    outcomes. If no eligible skill clears the threshold, a quarantine trial
+    may still be surfaced through the exploration quota so a population of
+    self-generated skills is not deadlocked.
     """
     if budget_chars < 0:
         raise ValueError("budget_chars must be non-negative")
     if not (0 <= exploration_rate <= 1):
         raise ValueError("exploration_rate must be between 0 and 1")
+    if task_type is not None and task_type not in TASK_TYPES:
+        raise ValueError(f"task_type must be one of {TASK_TYPES}, got {task_type!r}")
     embedder = embedder or default_embedder()
     active = [s for s in skills if s.status == "active"]
+    rng = random.Random(seed)
+    base = {"task": task, "task_type": task_type, "host_model": host_model,
+            "embedder": embedder.name,
+            "score_calibration": ("centered-cosine" if getattr(
+                embedder, "center_embeddings", False) else "raw-cosine"),
+            "budget_chars": budget_chars,
+            "credit_mode": "contextual" if ledger_stats else "none"}
     if not active:
-        return {"task": task, "task_type": task_type, "host_model": host_model,
-                "complexity": "unknown", "composition": [],
-                "embedder": embedder.name, "note": "no active skills in registry"}
+        return {**base, "complexity": "unknown", "composition": [],
+                "activation_chars": 0, "metadata_chars": 0,
+                "subsumed_parents": [], "quarantine_candidates": [],
+                "note": "no active skills in registry"}
+
+    def meta_cost(s) -> int:
+        return getattr(s, "metadata_cost",
+                       len(getattr(s, "trigger_description", "")) + len(s.name))
+
+    def act_cost(s) -> int:
+        return getattr(s, "activation_cost", meta_cost(s))
+
+    by_name = {s.name: s for s in active}
     # Quarantined skills are scored but never fitted: under the lexical
-    # fallback, 60 wide-trigger generated skills entering the TF-IDF
-    # corpus diluted idf until curated skills fell below threshold and
-    # tasks selected nothing (flood test, 2026-12-19). Coordinate
+    # fallback, wide-trigger generated skills entering the TF-IDF corpus
+    # dilute idf until curated skills fall below threshold. Coordinate
     # inflation must not tax the eligible population's coordinates.
     held_names = {s.name for s in active if quarantined(s, evidence_stats)}
     eligible_skills = [s for s in active if s.name not in held_names]
     vecs = embedder.embed([f"{s.name} {s.trigger_description} {' '.join(s.triggers)}"
-                           for s in eligible_skills])
+                           for s in eligible_skills]) if eligible_skills else []
+    raw_by_name = {s.name: v for s, v in zip(eligible_skills, vecs)}
     q = embedder.embed_query(task)
-    vec_by_name = {s.name: v for s, v in zip(eligible_skills, vecs)}
     for s in active:
         if s.name in held_names:
-            vec_by_name[s.name] = embedder.embed_query(
+            raw_by_name[s.name] = embedder.embed_query(
                 f"{s.name} {s.trigger_description} {' '.join(s.triggers)}")
+    if getattr(embedder, "center_embeddings", False) and raw_by_name:
+        # Center on the eligible population (never let quarantined skills
+        # shift the reference), then apply the same mean to every vector.
+        basis = ([raw_by_name[s.name] for s in eligible_skills]
+                 or list(raw_by_name.values()))
+        _, mean = center_vectors(basis)
+        q = shift_vector(q, mean)
+        vec_by_name = {name: shift_vector(v, mean)
+                       for name, v in raw_by_name.items()}
+    else:
+        vec_by_name = raw_by_name
+
     eff_threshold = max(threshold, getattr(embedder, "relevance_floor", 0.0))
     scored = []  # (adjusted, raw, skill); gates use raw, ordering adjusted
     for s in active:
-        v = vec_by_name[s.name]
-        raw = embedder.cosine(q, v)
+        raw = embedder.cosine(q, vec_by_name[s.name])
         score = raw
-        if ledger_stats and s.name in ledger_stats and ledger_stats[s.name]["runs"]:
-            credit = ledger_stats[s.name]["credit"]
-            score += max(-0.05, min(0.05, 0.05 * credit))
+        if ledger_stats and s.name in ledger_stats:
+            st = ledger_stats[s.name] or {}
+            if st.get("runs", st.get("real_runs", 0)):
+                credit = st.get("credit", 0.0)
+                score += max(-0.05, min(0.05, 0.05 * credit))
         scored.append((score, raw, s))
-    scored.sort(key=lambda x: -x[0])
-    held = held_names
-    eligible = [(sc, raw, s) for sc, raw, s in scored if s.name not in held]
+    scored.sort(key=lambda x: (-x[0], x[2].name))
+
+    def sorted_by_raw(rows):
+        return sorted(rows, key=lambda x: (-x[1], -x[0], x[2].name))
+
+    eligible = [(adj, raw, s) for adj, raw, s in scored if s.name not in held_names]
+    hold_candidates = [
+        {"skill": s.name, "score": round(raw, 3)}
+        for _, raw, s in sorted_by_raw(
+            [(adj, raw, s) for adj, raw, s in scored if s.name in held_names])
+        if raw >= eff_threshold][:3]
     top_raw = max((raw for _, raw, _ in eligible), default=0.0)
+    nearest = [{"skill": s.name, "score": round(raw, 3)}
+               for _, raw, s in sorted_by_raw(eligible)[:3]]
+
+    def result(composition, complexity, **extra):
+        out = {**base, "complexity": complexity if composition else "unknown",
+               "composition": composition,
+               "activation_chars": sum(act_cost(by_name[c["skill"]]) for c in composition),
+               "metadata_chars": sum(meta_cost(by_name[c["skill"]]) for c in composition),
+               "subsumed_parents": extra.pop("subsumed_parents", []),
+               "quarantine_candidates": hold_candidates}
+        out.update(extra)
+        return out
+
     if top_raw < eff_threshold:
-        return {"task": task, "task_type": task_type, "host_model": host_model,
-                "complexity": "unknown", "composition": [],
-                "embedder": embedder.name,
-                "note": "no skill cleared the relevance threshold; candidate for a new skill",
-                "nearest": [{"skill": s.name, "score": round(raw, 3)}
-                            for _, raw, s in sorted(eligible, key=lambda x: -x[1])[:3]],
-                "quarantine_candidates": [
-                    {"skill": s.name, "score": round(raw, 3)}
-                    for _, raw, s in sorted(scored, key=lambda x: -x[1])
-                    if s.name in held and raw >= eff_threshold][:3]}
-    # Secondary members clear a relative bar (half the top raw score) with a
-    # lower absolute floor: a decompose-then-write task's second member
-    # (zhangailing-writing, raw 0.066 behind cangjie 0.098) is genuinely
-    # complementary yet below the primary threshold. The primary itself
-    # already cleared eff_threshold, so population noise cannot enter here
-    # without a relevant anchor.
-    strong = [(sc, s) for sc, raw, s in eligible
-              if raw >= max(0.5 * eff_threshold, 0.5 * top_raw)]
+        if exploration_rate > 0 and rng.random() < exploration_rate:
+            trials = [(adj, raw, s) for adj, raw, s in scored
+                      if s.name in held_names and raw >= eff_threshold
+                      and act_cost(s) <= budget_chars]
+            if trials:
+                trials.sort(key=lambda x: (-x[1], x[2].name))
+                _, raw, pick = rng.choice(trials)
+                comp = [{"skill": pick.name, "role": pick.role,
+                         "score": round(raw, 3), "exploration": True,
+                         "quarantine_trial": True}]
+                return result(comp, "simple",
+                              note="no eligible skill cleared the relevance threshold; "
+                                   "quarantine trial via exploration quota")
+        return result([], "unknown",
+                      note="no skill cleared the relevance threshold; candidate for a new skill",
+                      nearest=nearest)
+
+    # Secondary members clear both the absolute relevance floor and half
+    # the top raw score: a genuinely complementary second member may sit
+    # below the primary bar, but never below the relevance floor itself.
+    strong = [(adj, s) for adj, raw, s in eligible
+              if raw >= max(eff_threshold, 0.5 * top_raw)]
+    strong.sort(key=lambda x: (-x[0], x[1].name))
     # Substitute roles keep only their best member: style engines compete
-    # for one voice, so cangjie + three writing engines is noise, while
-    # cangjie (analyze) + one engine (write) is the real composition.
-    deduped, seen_roles = [], set()
-    for sc, s in strong:
+    # for one voice, so several writing engines in one composition is noise.
+    deduped, seen_write = [], False
+    for adj, s in strong:
         if s.role == "write":
-            if "write" in seen_roles:
+            if seen_write:
                 continue
-            seen_roles.add("write")
-        deduped.append((sc, s))
+            seen_write = True
+        deduped.append((adj, s))
     strong = deduped
-    # Lineage subsumption (speciation, 2026-12-19): an offspring bred from
-    # two parents already carries their inherited genes, so co-selecting a
-    # parent beside its offspring pays activation twice for one capability
-    # (first speciation test: verified-repair main-selected, yet
-    # fix_verification still co-selected). When an offspring is in the
-    # strong set, its parents leave it; parents keep their own niches for
-    # tasks where the offspring does not clear the bar.
-    subsumed = []
-    offspring_parents = {par for _, s in strong for par in (getattr(s, "parents", None) or [])}
-    if offspring_parents:
-        kept = []
-        for sc, s in strong:
-            if s.name in offspring_parents and not getattr(s, "parents", None):
-                subsumed.append(s.name)
-            else:
-                kept.append((sc, s))
-        strong = kept
+
+    # Lineage subsumption: an offspring already carries its ancestors' genes,
+    # so co-selecting an ancestor beside a selected descendant pays activation
+    # twice for one capability. Transitive across generations; ancestors keep
+    # their own niches for tasks where the descendant does not clear the bar.
+    def ancestors(name: str) -> set:
+        out, stack, visiting = set(), list(getattr(by_name.get(name), "parents", None) or []), {name}
+        while stack:
+            p = stack.pop()
+            if p in out or p in visiting:
+                continue
+            out.add(p)
+            par = by_name.get(p)
+            if par is not None:
+                stack.extend(getattr(par, "parents", None) or [])
+        return out
+
+    member_names = {s.name for _, s in strong}
+    subsumed = set()
+    for _, s in strong:
+        for anc in ancestors(s.name):
+            if anc in member_names and anc != s.name and s.name not in ancestors(anc):
+                subsumed.add(anc)
+    strong = [(adj, s) for adj, s in strong if s.name not in subsumed]
+    subsumed_sorted = sorted(subsumed)
+
     roles = {s.role for _, s in strong}
-    # Complex = role-diverse strong matches, or a second skill nearly as
-    # relevant as the first (complementary niches within one role).
+    relevant = [(adj, raw, s) for adj, raw, s in eligible
+                if raw >= eff_threshold and s.name not in subsumed]
+    relevant.sort(key=lambda x: (-x[0], x[2].name))
     if len(strong) >= 2 and (len(roles) >= 2 or strong[1][0] >= 0.75 * strong[0][0]):
-        chosen, complexity = strong[:4], "complex"
+        chosen, complexity = list(strong[:4]), "complex"
     else:
-        # Subsumed parents stay out of the simple fallback too, or the
-        # parent re-enters as top-1 through the back door (first
-        # speciation test, CI-fix task).
-        relevant = [(sc, s) for sc, raw, s in eligible
-                    if raw >= eff_threshold and s.name not in subsumed]
-        chosen, complexity = relevant[:1], "simple"
-    # Context budget is a hard cap, exploration included: drop
-    # lowest-scoring members until within budget; if even the best
-    # single skill does not fit, activate nothing rather than overflow.
-    while chosen and sum(s.activation_cost for _, s in chosen) > budget_chars:
+        chosen, complexity = [(adj, s) for adj, _, s in relevant[:1]], "simple"
+
+    # Context budget is a hard cap, exploration included: drop the
+    # lowest-scoring members until within budget; if nothing in the chosen
+    # set fits, try the best affordable relevant skill.
+    while chosen and sum(act_cost(s) for _, s in chosen) > budget_chars:
         chosen.pop()
     if not chosen:
-        return {"task": task, "task_type": task_type, "host_model": host_model,
-                "complexity": "unknown", "composition": [],
-                "embedder": embedder.name, "activation_chars": 0,
-                "budget_chars": budget_chars,
-                "note": "no relevant skill fits within the context budget",
-                "nearest": [{"skill": s.name, "score": round(raw, 3)}
-                            for _, raw, s in sorted(scored, key=lambda x: -x[1])[:3]]}
-    composition = [{"skill": s.name, "role": s.role, "score": round(sc, 3),
+        affordable = sorted(
+            [(adj, s) for adj, raw, s in eligible
+             if raw >= eff_threshold and s.name not in subsumed
+             and act_cost(s) <= budget_chars],
+            key=lambda x: (-x[0], x[1].name))
+        if affordable:
+            chosen, complexity = affordable[:1], "simple"
+    if len(chosen) == 1:
+        complexity = "simple"  # budget trimming reduced a composition to one
+    if not chosen:
+        return result([], "unknown",
+                      note="no relevant skill fits within the context budget",
+                      nearest=nearest, subsumed_parents=subsumed_sorted)
+
+    composition = [{"skill": s.name, "role": s.role, "score": round(adj, 3),
                     "exploration": False, "quarantine_trial": False}
-                   for sc, s in chosen]
-    # Exploration quota (diversity protection).
-    rng = random.Random(seed)
+                   for adj, s in chosen]
+
+    # Exploration quota (diversity protection): only genuinely unused budget,
+    # only skills clearing the relevance gate, only under-sampled skills.
     if exploration_rate > 0 and rng.random() < exploration_rate:
         chosen_names = {c["skill"] for c in composition}
-        used = sum(c_cost for c_cost in
-                   [next(s.activation_cost for s in active if s.name == c["skill"])
-                    for c in composition])
+        used = sum(act_cost(by_name[c["skill"]]) for c in composition)
         gate = max(eff_threshold, 0.4 * top_raw)
-        score_by_name = {s.name: raw for _, raw, s in scored}
-        under = [s for s in active if s.name not in chosen_names
-                 and score_by_name[s.name] >= gate
-                 and used + s.activation_cost <= budget_chars
-                 and (s.name in held
-                      or not ledger_stats
-                      or ledger_stats.get(s.name, {}).get("runs", 0) < 3)]
+        raw_by_name = {s.name: raw for _, raw, s in scored}
+        adj_by_name = {s.name: adj for adj, _, s in scored}
+        under = []
+        for s in active:
+            if s.name in chosen_names or raw_by_name[s.name] < gate:
+                continue
+            if used + act_cost(s) > budget_chars:
+                continue
+            if s.name in held_names:
+                under.append(s)
+                continue
+            st = (ledger_stats or {}).get(s.name)
+            if not ledger_stats:
+                under.append(s)
+            elif st is not None:
+                if st.get("real_runs", st.get("runs", 0)) < 3:
+                    under.append(s)
+            else:
+                under.append(s)
         if under:
             pick = rng.choice(under)
             composition.append({"skill": pick.name, "role": pick.role,
-                                "score": round(score_by_name[pick.name], 3),
+                                "score": round(adj_by_name[pick.name], 3),
                                 "exploration": True,
-                                "quarantine_trial": pick.name in held})
-    composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 2))
-    return {"task": task, "task_type": task_type, "host_model": host_model,
-            "complexity": complexity, "composition": composition,
-            "subsumed_parents": subsumed,
-            "quarantine_candidates": [
-                {"skill": s.name, "score": round(raw, 3)}
-                for _, raw, s in sorted(scored, key=lambda x: -x[1])
-                if s.name in held and raw >= eff_threshold][:3],
-            "embedder": embedder.name,
-            "budget_chars": budget_chars,
-            "activation_chars": sum(next(s.activation_cost for s in active
-                                         if s.name == c["skill"]) for c in composition)}
+                                "quarantine_trial": pick.name in held_names})
+
+    composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 3))
+    return result(composition, complexity, subsumed_parents=subsumed_sorted,
+                  quarantine_candidates=hold_candidates)

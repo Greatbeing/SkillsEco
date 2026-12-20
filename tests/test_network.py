@@ -8,8 +8,19 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from skillseco.network import (bridge_edges, build_network, complement_edges,
                                cross_ref_edges, family_of, render_html,
                                sequence_edges, substitute_edges)
-from skillseco.registry import Skill
+from skillseco.registry import (Skill, load_overlay, load_sequences,
+                                pair_similarities)
 from skillseco.selector import TfidfEmbedder
+
+# Sequence links are population config (overlay), not hardcoded in network.py.
+SEQUENCES = [
+    ("思考", "ljg-think", "ljg-rank", "think 钻到本质根，rank 把领域砍到生成器", "medium"),
+    ("思考", "ljg-rank", "ljg-structure", "rank 的生成器是 structure 找母题的原料", "medium"),
+    ("思考", "ljg-structure", "ljg-mechanism", "structure 的母题因果交 mechanism 联网风洞验证", "medium"),
+    ("思考", "ljg-mechanism", "ljg-writes", "mechanism 的机制+边界是 writes 的观点输入", "medium"),
+    ("表达", "ljg-writes", "ljg-card", "writes 的文章交 card 铸成 PNG", "strong"),
+    ("表达", "ljg-explain", "ljg-classic", "classic 明文借用 explain 的直白中文与理解标准", "strong"),
+]
 
 
 def skill(name, desc="", role="other", status="active"):
@@ -48,12 +59,71 @@ ENTRIES = [
 
 
 class NetworkTest(unittest.TestCase):
+    def test_dense_pair_similarity_is_centered(self):
+        class DensePairStub:
+            name = "dense-pair-stub"
+            center_embeddings = True
+            VECTORS = {"a": [1.0, 0.5], "b": [1.0, -0.5]}
+
+            def embed(self, texts):
+                return [list(self.VECTORS[t]) for t in texts]
+
+            @staticmethod
+            def cosine(x, y):
+                import math
+                dot = sum(i * j for i, j in zip(x, y))
+                nx = math.sqrt(sum(i * i for i in x)) or 1.0
+                ny = math.sqrt(sum(j * j for j in y)) or 1.0
+                return dot / (nx * ny)
+
+        skills = [skill("a", "a"), skill("b", "b")]
+        pairs = pair_similarities(skills, DensePairStub())
+        # Raw cosine is 0.6; centered vectors are opposite -> -1.0.
+        self.assertAlmostEqual(pairs[0]["similarity"], -1.0)
+
+    def test_dense_network_uses_calibrated_thresholds(self):
+        class DenseStub:
+            name = "dense-network-stub"
+            center_embeddings = True
+            niche_adjacent = 0.40
+            niche_overlap = 0.60
+            substitute_min = 0.25
+            VECTORS = {"a": [1.0, 0.0, 0.0], "b": [0.9, 0.435, 0.0],
+                       "c": [0.0, 1.0, 0.0]}
+
+            def embed(self, texts):
+                return [list(self.VECTORS[t]) for t in texts]
+
+            @staticmethod
+            def cosine(x, y):
+                import math
+                dot = sum(i * j for i, j in zip(x, y))
+                nx = math.sqrt(sum(i * i for i in x)) or 1.0
+                ny = math.sqrt(sum(j * j for j in y)) or 1.0
+                return dot / (nx * ny)
+
+        net = build_network([skill("a", "a"), skill("b", "b"),
+                             skill("c", "c")], [], DenseStub())
+        self.assertEqual(net["summary"]["min_similarity"], 0.40)
+        niche = [e for e in net["edges"] if e["type"] == "niche"]
+        self.assertEqual(len(niche), 1)
+        self.assertTrue(niche[0]["detail"]["overlap"])
+
     def test_family_of(self):
+        # Generic naming-convention heuristic; library-specific families
+        # (e.g. a lone `cangjie` -> writing-engines) come from the overlay.
         self.assertEqual(family_of("ljg-think"), "ljg")
         self.assertEqual(family_of("remotion-create"), "remotion")
         self.assertEqual(family_of("luxun-writing"), "writing-engines")
-        self.assertEqual(family_of("cangjie"), "writing-engines")
+        self.assertEqual(family_of("cangjie"), "core")
         self.assertEqual(family_of("tdd"), "core")
+        # overlay-declared family (Skill.family) overrides the heuristic
+        pop = [Skill("cangjie", "x", trigger_description="拆作者", triggers=["拆作者"],
+                     role="analyze", family="writing-engines"),
+               skill("other", "d")]
+        net = build_network(pop, [], TfidfEmbedder())
+        node = next(n for n in net["nodes"] if n["name"] == "cangjie")
+        self.assertEqual(node["family"], "writing-engines")
 
     def test_complement_evidence_grades(self):
         edges = complement_edges(POP, ENTRIES)
@@ -108,7 +178,9 @@ class NetworkTest(unittest.TestCase):
         self.assertTrue(net["caveats"])
 
     def test_sequence_ljg_chain_directed(self):
-        edges = sequence_edges(POP)
+        # Without a declaration there is no hardcoded sequence layer.
+        self.assertEqual(sequence_edges(POP), [])
+        edges = sequence_edges(POP, SEQUENCES)
         pairs = {(e["source"], e["target"]) for e in edges}
         # thinking chain order think -> rank -> structure -> mechanism -> writes
         self.assertIn(("ljg-think", "ljg-rank"), pairs)
@@ -116,26 +188,71 @@ class NetworkTest(unittest.TestCase):
         self.assertIn(("ljg-structure", "ljg-mechanism"), pairs)
         self.assertIn(("ljg-mechanism", "ljg-writes"), pairs)
         self.assertIn(("ljg-writes", "ljg-card"), pairs)
-        # directed, no reverse, absent skills dropped, push never a step
+        # directed, no reverse, absent skills dropped
         self.assertNotIn(("ljg-rank", "ljg-think"), pairs)
+        self.assertNotIn(("ljg-explain", "ljg-classic"), pairs)  # not in POP
         self.assertTrue(all(e["directed"] for e in edges))
-        self.assertFalse(any("ljg-push" in (e["source"], e["target"])
-                             for e in edges))
-        net = build_network(POP, ENTRIES, TfidfEmbedder())
+        net = build_network(POP, ENTRIES, TfidfEmbedder(), sequences=SEQUENCES)
         self.assertGreaterEqual(net["summary"]["edges_by_type"]["sequence"], 5)
         self.assertIn("思考", net["summary"]["sequence_chains"])
         # chain membership connects previously isolated ljg nodes
         node = next(n for n in net["nodes"] if n["name"] == "ljg-mechanism")
         self.assertGreaterEqual(node["degree"], 2)
 
+    def test_example_overlay_declares_sequences(self):
+        root = Path(__file__).resolve().parent.parent / "examples" / "trigger-overlay.json"
+        seqs = load_sequences(root)
+        self.assertGreaterEqual(len(seqs), 20)
+        pairs = {(s["from"], s["to"]) for s in seqs}
+        self.assertIn(("ljg-think", "ljg-rank"), pairs)
+        self.assertIn(("ljg-writes", "ljg-card"), pairs)
+        # sequences are config, not a fake skill entry
+        overlay = load_overlay(root)
+        self.assertNotIn("sequences", overlay)
+        self.assertEqual(overlay["diagnosing-bugs"]["role"], "analyze")
+        self.assertEqual(overlay["cangjie"]["family"], "writing-engines")
+
     def test_render_html_self_contained(self):
-        net = build_network(POP, ENTRIES, TfidfEmbedder())
+        net = build_network(POP, ENTRIES, TfidfEmbedder(), sequences=SEQUENCES)
         html = render_html(net)
         self.assertIn("luxun-writing", html)
         self.assertNotIn("http://", html)
         self.assertNotIn("https://cdn", html)
         # embedded data round-trips
         self.assertIn(json.dumps("complement"), html)
+
+    def test_render_html_escapes_script_injection_and_title(self):
+        evil_task = "</script><script>alert('xss')</script>"
+        evil_skill = skill("evil</script><script>alert(2)</script>",
+                           "desc </script> <!-- comment", role="build")
+        pop = POP + [evil_skill]
+        entries = ENTRIES + [{"task": evil_task,
+                              "composition": ["tdd", evil_skill.name],
+                              "outcome": "negative_transfer", "class": "regression"}]
+        net = build_network(pop, entries, TfidfEmbedder(), sequences=SEQUENCES)
+        page = render_html(net, title="<img src=x onerror=alert(3)>")
+        self.assertNotIn("<script>alert", page)
+        self.assertNotIn("</script><script>", page)
+        self.assertNotIn("<img src=x", page)
+        self.assertIn("&lt;img src=x onerror=alert(3)&gt;", page)
+        # only the page's own closing script tag remains
+        self.assertEqual(page.count("</script>"), 1)
+        self.assertIn("\\u003c/script\\u003e", page)
+        # front end never assigns innerHTML for dynamic data
+        self.assertNotIn("innerHTML", page)
+        self.assertIn("textContent", page)
+
+    def test_edge_caps_and_truncation_reported(self):
+        net = build_network(POP, ENTRIES, TfidfEmbedder(), sequences=SEQUENCES,
+                            max_edges=1)
+        s = net["summary"]
+        for t, n in s["edges_by_type"].items():
+            self.assertLessEqual(n, 1, t)
+        self.assertEqual(s["edges"], sum(s["edges_by_type"].values()))
+        self.assertTrue(s["edges_truncated"])
+        self.assertTrue(any("截断" in c for c in net["caveats"]))
+        with self.assertRaises(ValueError):
+            build_network(POP, ENTRIES, TfidfEmbedder(), max_edges={"niche": -1})
 
 
 if __name__ == "__main__":

@@ -88,7 +88,7 @@ class QuarantineTest(unittest.TestCase):
             d.mkdir()
             (d / "SKILL.md").write_text(
                 "---\nname: gen-one\norigin: self-generated\n"
-                "description: 修复 bug 验证 fix verify\n---\nbody\n")
+                "description: 修复 bug 验证 fix verify\n---\nbody\n", encoding="utf-8")
             reg = scan([td])
             self.assertEqual(reg["skills"][0].origin, "self-generated")
             self.assertEqual(reg["summary"]["origins"], {"self-generated": 1})

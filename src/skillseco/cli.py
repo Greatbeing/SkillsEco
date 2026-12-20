@@ -1,7 +1,11 @@
 """SkillsEco CLI: scan / select / record / report / policy / network / breed.
 
-Policy output includes the RSI quarantine lane: self-generated skills
-without ledger evidence, held to exploration-only trials.
+v0.2 evidence integrity: `select` persists its recommendation as a
+selection event and prints a `run_id`; `record --run-id` links the actual
+executed composition and outcome to that recommendation. `record` also
+validates composition names against the scanned population (ghost skills
+need --allow-unknown). `breed --parents` enforces the same eligibility
+gate as `breed` listing. All text I/O is explicit UTF-8.
 """
 from __future__ import annotations
 
@@ -10,49 +14,76 @@ import json
 import sys
 from pathlib import Path
 
-from .breed import eligible_pairs, pair_evidence, render_scaffold
-from .ledger import Ledger
+from . import __version__
+from .breed import MIN_GAINS, eligible_pairs, pair_evidence, render_scaffold
+from .io_utils import configure_stdio, read_text, write_text
+from .ledger import Ledger, OUTCOMES
 from .network import build_network, render_html
 from .policy import evaluate
-from .registry import load_overlay, nearest_niche_pairs, niche_overlaps, scan
-from .selector import default_embedder, select
+from .registry import (load_overlay, load_sequences, niche_overlaps,
+                       pair_similarities, scan)
+from .selector import (DEFAULT_BUDGET_CHARS, EmbeddingError, default_embedder,
+                       select)
 
 DEFAULT_ROOTS = ["~/.claude/skills", "~/.agents/skills", "~/.codex/skills",
-                 "~/workspace/custom-skills"]
+                 "~/.config/opencode/skills", "~/workspace/custom-skills"]
 DEFAULT_CONFIG = "~/.skillseco/config.json"
 DEFAULT_LEDGER = "~/.skillseco/ledger.jsonl"
 
 
+class _CliError(Exception):
+    """User-facing command error (printed as `error: ...`, exit code 2)."""
+
+
 def load_config(path=None) -> dict:
-    """Persistent population config: {roots, overlay, stopped, ledger}.
+    """Persistent population config: {roots, overlay, stopped, meta, ledger}.
 
     Stopped/retired status is a standing decision about a population, not a
     per-invocation flag: without a config home, every scan that forgets
-    --stopped silently resurrects stopped skills into selection."""
+    --stopped silently resurrects stopped skills into selection.
+    """
     p = Path(path or DEFAULT_CONFIG).expanduser()
     if not p.exists():
         return {}
-    data = json.loads(p.read_text())
+    data = json.loads(read_text(p))
     if not isinstance(data, dict):
         raise ValueError(f"config must be a JSON object: {p}")
     return data
 
 
+def _names(value) -> list:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        items = value.replace("\n", ",").split(",")
+    else:
+        try:
+            items = list(value)
+        except TypeError:
+            items = [value]
+    out = []
+    for item in items:
+        for piece in str(item).replace("\n", ",").split(","):
+            s = piece.strip()
+            if s and s not in out:
+                out.append(s)
+    return out
+
+
 def resolve_settings(args, config: dict) -> dict:
-    """CLI flags override config, except stopped which unions: a flag can
-    stop more skills, never silently un-stop a configured one."""
-    stopped = set(config.get("stopped") or [])
-    if getattr(args, "stopped", None):
-        stopped |= {s.strip() for s in args.stopped.split(",") if s.strip()}
-    meta = set(config.get("meta") or [])
-    if getattr(args, "meta", None):
-        meta |= {s.strip() for s in args.meta.split(",") if s.strip()}
+    """CLI flags override config, except stopped/meta which union: a flag
+    can stop more skills, never silently un-stop a configured one."""
+    stopped = set(_names(config.get("stopped"))) | set(_names(getattr(args, "stopped", None)))
+    meta = set(_names(config.get("meta"))) | set(_names(getattr(args, "meta", None)))
+    roots = getattr(args, "roots", None) or config.get("roots") or DEFAULT_ROOTS
+    if isinstance(roots, str):
+        roots = [roots]
     return {
-        "roots": args.roots or config.get("roots") or DEFAULT_ROOTS,
-        "overlay": args.overlay or config.get("overlay"),
+        "roots": [str(r) for r in roots],
+        "overlay": getattr(args, "overlay", None) or config.get("overlay"),
         "stopped": stopped,
         "meta": meta,
-        "ledger": args.ledger or config.get("ledger") or DEFAULT_LEDGER,
+        "ledger": getattr(args, "ledger", None) or config.get("ledger") or DEFAULT_LEDGER,
     }
 
 
@@ -62,48 +93,55 @@ def _registry(settings):
                 meta=settings.get("meta"))
 
 
-def main(argv=None) -> int:
+def _split_csv(value) -> list:
+    return [x.strip() for x in str(value or "").split(",") if x.strip()]
+
+
+def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="skillseco",
                                 description="AI skills ecosystem management")
+    p.add_argument("--version", action="version", version=f"skillseco {__version__}")
     p.add_argument("--config", help="population config JSON "
-                                     "(default ~/.skillseco/config.json if present)")
-    p.add_argument("--roots", nargs="*", help="skill directories to scan")
+                                    "(default ~/.skillseco/config.json if present)")
+    p.add_argument("--roots", action="append", metavar="DIR",
+                   help="skill directory to scan; repeat for multiple roots")
     p.add_argument("--overlay", help="trigger-description overlay JSON")
     p.add_argument("--stopped", help="comma-separated stopped-line skill names "
-                                      "(added to any configured stopped list)")
+                                     "(added to any configured stopped list)")
     p.add_argument("--meta", help="comma-separated maintenance-only skill names "
                                   "(registered, never selected; added to config list)")
     p.add_argument("--ledger", help="ledger JSONL path")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("scan", help="population registry + niche overlaps")
-    ps = sub.add_parser("select", help="activation selection for a task")
+
+    ps = sub.add_parser("select", help="activation selection for a task "
+                                       "(records a selection event unless --no-record)")
     ps.add_argument("task")
-    ps.add_argument("--budget-chars", type=int, default=4000)
+    ps.add_argument("--budget-chars", type=int, default=DEFAULT_BUDGET_CHARS,
+                    help="context budget in characters of full SKILL.md activation "
+                         f"(default {DEFAULT_BUDGET_CHARS})")
     ps.add_argument("--exploration-rate", type=float, default=0.1)
     ps.add_argument("--seed", type=int, default=None)
     ps.add_argument("--task-type", default=None,
-                    help="context label for credit shrinkage (research/build/review/write/visual/ops)")
+                    help="context label for credit shrinkage "
+                         "(research/build/review/write/visual/ops)")
     ps.add_argument("--host-model", default=None)
-    ps.add_argument("--model", default=None, help="model identifier for this selection run")
-    ps.add_argument("--harness", default=None, help="Agent/Harness identifier and version")
     ps.add_argument("--no-record", action="store_true",
-                    help="do not persist this selection event in the ledger")
-    pr = sub.add_parser("record", help="record an actual fulfillment outcome")
-    pr.add_argument("task")
-    pr.add_argument("--composition", required=True, help="comma-separated skill names")
-    pr.add_argument("--outcome", required=True,
-                    choices=["success", "partial", "failure", "negative_transfer"])
-    pr.add_argument("--baseline-outcome", default=None)
-    pr.add_argument("--baseline-run-id", default=None)
+                    help="do not persist a selection event / run_id")
+
+    pr = sub.add_parser("record", help="record an executed fulfillment outcome")
+    pr.add_argument("task", nargs="?", default=None,
+                    help="task text (optional when --run-id supplies it)")
+    pr.add_argument("--composition", required=True,
+                    help="comma-separated ACTUAL executed skill names")
+    pr.add_argument("--outcome", required=True, choices=list(OUTCOMES))
+    pr.add_argument("--baseline-outcome", default=None, choices=list(OUTCOMES))
     pr.add_argument("--run-id", default=None,
-                    help="run_id returned by select; links actual execution to recommendation")
+                    help="selection run_id from `select`; links recommendation to execution")
+    pr.add_argument("--baseline-run-id", default=None,
+                    help="run_id of a recorded linked evaluation used as the baseline")
     pr.add_argument("--review-burden", type=float, default=None)
-    pr.add_argument("--exploration", action="store_true")
-    pr.add_argument("--model", default=None)
-    pr.add_argument("--harness", default=None)
-    pr.add_argument("--evaluation-source", default="manual",
-                    help="manual, test, validator, or another named evaluator")
     pr.add_argument("--note", default="")
     pr.add_argument("--task-type", default=None)
     pr.add_argument("--host-model", default=None)
@@ -113,17 +151,29 @@ def main(argv=None) -> int:
                     help="C: context chars activated")
     pr.add_argument("--risk-note", default="",
                     help="R: realized risk, recorded after the fact")
+    pr.add_argument("--harness", default=None,
+                    help="which host agent executed the run (claude-code/codex/opencode/...)")
+    pr.add_argument("--evaluation-source", default="manual",
+                    help="who judged the outcome (default: manual)")
     pr.add_argument("--seed", action="store_true",
-                    help="mark as seed record (credit discounted, expires)")
-    sub.add_parser("report", help="gain/regression dual report")
+                    help="mark as seed record (credit discounted, never counts toward thresholds)")
+    pr.add_argument("--allow-unknown", action="store_true",
+                    help="skip validation of composition skill names against the registry")
+
+    sub.add_parser("report", help="gain/regression dual report + evidence linkage")
+
     sub.add_parser("policy", help="selection-pressure proposals")
+
     pn = sub.add_parser("network", help="skills relationship network "
                                         "(complement/niche/substitute/"
-                                        "cross_ref/bridge layers)")
+                                        "cross_ref/bridge/lineage/sequence layers)")
     pn.add_argument("--format", choices=["json", "html"], default="json")
     pn.add_argument("--out", help="write to file instead of stdout")
-    pn.add_argument("--min-similarity", type=float, default=0.15,
-                    help="niche-adjacency similarity floor")
+    pn.add_argument("--min-similarity", type=float, default=None,
+                    help="niche-adjacency similarity floor "
+                         "(default: embedder-calibrated; TF-IDF 0.15, dense 0.40)")
+    pn.add_argument("--max-edges", type=int, default=None,
+                    help="override the per-layer edge cap (default built into network.py)")
 
     pb = sub.add_parser("breed", help="speciation: pairs eligible to breed "
                                       "into an offspring skill, or render an "
@@ -131,61 +181,93 @@ def main(argv=None) -> int:
     pb.add_argument("--parents", help="comma-separated parent pair; renders "
                                       "the offspring scaffold instead of listing")
     pb.add_argument("--name", help="offspring skill name (with --parents)")
-    pb.add_argument("--min-gains", type=int, default=3)
+    pb.add_argument("--min-gains", type=int, default=MIN_GAINS)
+    return p
 
-    args = p.parse_args(argv)
-    settings = resolve_settings(args, load_config(args.config))
+
+def _run(argv=None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        settings = resolve_settings(args, load_config(args.config))
+    except (ValueError, OSError) as exc:
+        raise _CliError(str(exc)) from exc
     ledger = Ledger(Path(settings["ledger"]).expanduser())
 
     if args.cmd == "record":
-        actual = [name.strip() for name in args.composition.split(",") if name.strip()]
-        environment = {k: v for k, v in {
-            "model": args.model, "harness": args.harness
-        }.items() if v}
-        entry = ledger.record(
-            args.task, actual, args.outcome,
-            review_burden=args.review_burden,
-            baseline_outcome=args.baseline_outcome,
-            context_chars=args.context_chars,
-            note=args.note,
-            exploration=args.exploration,
-            run_id=args.run_id,
-            baseline_run_id=args.baseline_run_id,
-            environment=environment,
-            evaluation_source=args.evaluation_source,
-            task_type=args.task_type,
-            host_model=args.host_model,
-            elapsed_min=args.elapsed_min,
-            risk_note=args.risk_note,
-            seed=args.seed,
-        )
+        composition = _split_csv(args.composition)
+        if not composition:
+            raise _CliError("--composition needs at least one skill name")
+        if not args.allow_unknown:
+            reg = _registry(settings)
+            known = {s.name for s in reg["skills"]}
+            unknown = sorted(set(composition) - known)
+            if unknown:
+                raise _CliError(
+                    "unknown skill(s) in composition: " + ", ".join(unknown)
+                    + " (not in scanned roots; fix the name, add the root, or pass "
+                      "--allow-unknown to record an out-of-registry skill)")
+        try:
+            entry = ledger.record(
+                args.task, composition, args.outcome,
+                review_burden=args.review_burden,
+                baseline_outcome=args.baseline_outcome,
+                context_chars=args.context_chars, note=args.note,
+                task_type=args.task_type, host_model=args.host_model,
+                elapsed_min=args.elapsed_min, risk_note=args.risk_note,
+                seed=args.seed, run_id=args.run_id,
+                baseline_run_id=args.baseline_run_id,
+                harness=args.harness, evaluation_source=args.evaluation_source)
+        except ValueError as exc:
+            raise _CliError(str(exc)) from exc
         print(json.dumps(entry, ensure_ascii=False, indent=2))
         return 0
+
     if args.cmd == "report":
         print(json.dumps(ledger.report(), ensure_ascii=False, indent=2))
         return 0
 
     if args.cmd == "breed":
-        entries = ledger.entries()
+        entries = ledger.evaluations()
         if args.parents:
-            parents = [x.strip() for x in args.parents.split(",") if x.strip()]
-            ev = next((e for e in pair_evidence(entries)
-                       if e["pair"] == sorted(parents)), None)
-            print(render_scaffold(args.name or "offspring", parents, ev))
+            parents = sorted(dict.fromkeys(_split_csv(args.parents)))
+            if len(parents) != 2:
+                raise _CliError("--parents needs exactly two distinct skill names")
+            name = (args.name or "offspring").strip()
+            if not name or any(c.isspace() or c == "," for c in name):
+                raise _CliError("--name must be a single skill name without spaces or commas")
+            ev = next((e for e in pair_evidence(entries, args.min_gains)
+                       if e["pair"] == parents), None)
+            if not ev or not ev["eligible"]:
+                detail = ("no non-seed co-occurrence evidence for this pair"
+                          if ev is None else
+                          f"{ev['gains']} gain / {ev['regressions']} regression "
+                          f"in {ev['runs']} runs (need >={args.min_gains} gains, 0 regressions)")
+                raise _CliError(
+                    f"parents not eligible to breed: {', '.join(parents)} — {detail}")
+            print(render_scaffold(name, parents, ev))
         else:
-            print(json.dumps({"eligible": eligible_pairs(entries, args.min_gains),
-                              "all_pairs": pair_evidence(entries)},
+            print(json.dumps({"min_gains": args.min_gains,
+                              "eligible": eligible_pairs(entries, args.min_gains),
+                              "all_pairs": pair_evidence(entries, args.min_gains)},
                              ensure_ascii=False, indent=2))
         return 0
 
     reg = _registry(settings)
     if args.cmd == "scan":
         embedder = default_embedder()
+        pairs = pair_similarities(reg["skills"], embedder)
+        overlap_floor = getattr(embedder, "niche_overlap", 0.45)
         print(json.dumps({
-            "summary": reg["summary"], "duplicates": reg["duplicates"],
+            "roots": settings["roots"],
+            "summary": reg["summary"],
+            "duplicates": reg["duplicates"],
+            "warnings": reg["warnings"],
+            "encoding_errors": reg["encoding_errors"],
             "skills": [s.to_dict() for s in reg["skills"]],
-            "niche_overlaps": niche_overlaps(reg["skills"], embedder),
-            "nearest_niche_pairs": nearest_niche_pairs(reg["skills"], embedder),
+            "niche_overlaps": [p for p in pairs
+                               if p["similarity"] >= overlap_floor],
+            "nearest_niche_pairs": pairs[:5],
             "embedder": embedder.name,
         }, ensure_ascii=False, indent=2))
     elif args.cmd == "select":
@@ -199,11 +281,10 @@ def main(argv=None) -> int:
             result["run_id"] = None
             result["selection_persisted"] = False
         else:
-            environment = {k: v for k, v in {
-                "model": args.model, "harness": args.harness
-            }.items() if v}
-            event = ledger.record_selection(args.task, result,
-                                            environment=environment)
+            event = ledger.record_selection(
+                args.task, result, task_type=args.task_type,
+                host_model=args.host_model,
+                environment={"harness": "cli", "skillseco_version": __version__})
             result["run_id"] = event["run_id"]
             result["selection_persisted"] = True
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -213,18 +294,35 @@ def main(argv=None) -> int:
         print(json.dumps(evaluate(reg["skills"], ledger.report(), overlaps),
                          ensure_ascii=False, indent=2))
     elif args.cmd == "network":
-        net = build_network(reg["skills"], ledger.entries(),
+        sequences = load_sequences(settings["overlay"])
+        net = build_network(reg["skills"], ledger.evaluations(),
                             default_embedder(),
-                            min_similarity=args.min_similarity)
+                            min_similarity=args.min_similarity,
+                            sequences=sequences, max_edges=args.max_edges)
         text = (render_html(net) if args.format == "html"
                 else json.dumps(net, ensure_ascii=False, indent=2))
         if args.out:
-            Path(args.out).expanduser().write_text(text)
-            print(json.dumps({"written": args.out, **net["summary"]},
+            out = write_text(args.out, text)
+            print(json.dumps({"written": str(out), **net["summary"]},
                              ensure_ascii=False, indent=2))
         else:
             print(text)
     return 0
+
+
+def main(argv=None) -> int:
+    configure_stdio()
+    try:
+        return _run(argv)
+    except _CliError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except EmbeddingError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except (ValueError, OSError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

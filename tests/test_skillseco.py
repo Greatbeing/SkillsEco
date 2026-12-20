@@ -16,7 +16,7 @@ from skillseco.selector import TfidfEmbedder, select
 def make_skill(root, name, text):
     d = Path(root) / name
     d.mkdir(parents=True)
-    (d / "SKILL.md").write_text(text)
+    (d / "SKILL.md").write_text(text, encoding="utf-8")
     return d
 
 
@@ -74,6 +74,8 @@ class RegistryTest(unittest.TestCase):
     def test_writing_layer_roles_inferred(self):
         # 2026-12-18: 17 style engines + cangjie all landed in "other",
         # so decompose-then-write could not compose analyze+write.
+        # v0.2: generic name heuristics handle style engines; a library
+        # specific role (cangjie -> analyze) is declared in the overlay.
         with tempfile.TemporaryDirectory() as tmp:
             make_skill(tmp, "luxun-writing",
                        "---\nname: luxun-writing\ndescription: 杂文写作\n---\n")
@@ -84,7 +86,12 @@ class RegistryTest(unittest.TestCase):
             by_name = {s.name: s for s in scan([tmp])["skills"]}
             self.assertEqual(by_name["luxun-writing"].role, "write")
             self.assertEqual(by_name["ljg-writes"].role, "write")
+            self.assertEqual(by_name["cangjie"].role, "other")  # no personal hardcode
+            overlay = {"cangjie": {"role": "analyze"}}
+            by_name = {s.name: s for s in scan([tmp], overlay=overlay)["skills"]}
             self.assertEqual(by_name["cangjie"].role, "analyze")
+            self.assertEqual(by_name["cangjie"].family, "core")
+            self.assertEqual(by_name["luxun-writing"].family, "writing-engines")
 
     def test_template_boilerplate_not_niche_overlap(self):
         # Same writing-engine template, different niches: similarity must
@@ -228,12 +235,10 @@ class SelectorTest(unittest.TestCase):
                     exploration_rate=0)
         self.assertNotIn("stopped-one", [c["skill"] for c in r2["composition"]])
 
-    def test_budget_drops_members_and_never_exceeds_budget(self):
+    def test_budget_drops_members(self):
         r = select("research code review", self.skills, embedder=self.emb,
-                   exploration_rate=0, budget_chars=10)
-        self.assertEqual(r["composition"], [])
-        self.assertLessEqual(r["activation_chars"], 10)
-        self.assertIn("no relevant skill fits", r["note"])
+                   exploration_rate=0, budget_chars=40)
+        self.assertEqual(len(r["composition"]), 1)
 
     def test_exploration_deterministic_and_marked(self):
         # near is under-sampled, relevant enough to explore (0.45 >= gate

@@ -28,6 +28,26 @@ class BreedTests(unittest.TestCase):
         assert eligible_pairs(entries) == []
         assert pair_evidence(entries) == []
 
+    def test_eligible_flag_respects_min_gains(self):
+        entries = [entry(["a", "b"])] * 3
+        self.assertTrue(pair_evidence(entries, 3)[0]["eligible"])
+        self.assertFalse(pair_evidence(entries, 5)[0]["eligible"])
+        self.assertEqual(len(eligible_pairs(entries, 3)), 1)
+        self.assertEqual(eligible_pairs(entries, 5), [])
+        with self.assertRaises(ValueError):
+            pair_evidence(entries, 0)
+
+    def test_selection_events_ignored_and_legacy_class_inferred(self):
+        entries = [
+            {"event_type": "selection", "task": "t", "recommended_composition": ["a", "b"]},
+            {"task": "legacy", "composition": ["a", "b"], "outcome": "success"},
+            {"task": "legacy2", "composition": ["a", "b"], "outcome": "partial",
+             "baseline_outcome": "failure"},
+        ]
+        pairs = pair_evidence(entries, 1)
+        self.assertEqual(pairs, [{"pair": ["a", "b"], "runs": 2, "gains": 2,
+                                  "regressions": 0, "eligible": True}])
+
 
     def test_scaffold_carries_machine_readable_lineage(self):
         text = render_scaffold("kid", ["a", "b"],
