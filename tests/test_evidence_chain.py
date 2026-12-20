@@ -60,10 +60,15 @@ class EvidenceChainLedgerTest(unittest.TestCase):
         self.assertEqual(self.ledger.evaluations(), [])
 
     def test_linked_record_inherits_and_matches_context(self):
+        ev_base = self._select("task one", composition=("a",), task_type="build",
+                               host_model="m9")
+        self.ledger.record(run_id=ev_base["run_id"], composition=["a"],
+                           outcome="partial")
         ev = self._select("task one", composition=("a", "b"), task_type="build",
                           host_model="m9")
         rec = self.ledger.record(run_id=ev["run_id"], composition=["a"],
-                                 outcome="success", baseline_outcome="partial",
+                                 outcome="success",
+                                 baseline_run_id=ev_base["run_id"],
                                  review_burden=2, elapsed_min=12)
         self.assertEqual(rec["task"], "task one")
         self.assertEqual(rec["task_type"], "build")
@@ -73,7 +78,8 @@ class EvidenceChainLedgerTest(unittest.TestCase):
         self.assertEqual(rec["recommended_composition"], ["a", "b"])
         self.assertFalse(rec["followed_recommendation"])
         self.assertEqual(rec["class"], "gain")
-        self.assertEqual(rec["baseline_source"], "reported_claim")
+        self.assertEqual(rec["baseline_source"], "linked_evaluation")
+        self.assertEqual(rec["baseline_outcome"], "partial")
         self.assertEqual(rec["environment"].get("harness"), "test")
 
         with self.assertRaisesRegex(ValueError, "already has an evaluation"):
@@ -93,6 +99,66 @@ class EvidenceChainLedgerTest(unittest.TestCase):
             self.ledger.record(run_id=ev2["run_id"], composition=["a"],
                                outcome="success", host_model="m2")
 
+    def test_unknown_run_id_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown run_id"):
+            self.ledger.record(run_id="deadbeefdeadbeef", composition=["a"],
+                               outcome="success")
+
+    def test_task_mismatch_is_rejected(self):
+        ev = self._select("task one")
+        with self.assertRaisesRegex(ValueError, "task does not match"):
+            self.ledger.record("another task", run_id=ev["run_id"],
+                               composition=["a"], outcome="success")
+
+    def test_duplicate_evaluation_for_same_run_is_rejected(self):
+        ev = self._select("task one")
+        self.ledger.record(run_id=ev["run_id"], composition=["a"],
+                           outcome="success")
+        with self.assertRaisesRegex(ValueError, "already has an evaluation"):
+            self.ledger.record(run_id=ev["run_id"], composition=["a"],
+                               outcome="failure")
+
+    def test_linked_run_requires_baseline_run_reference_for_baseline_label(self):
+        # PR #1 rule: on a linked run a self-reported baseline_outcome is
+        # rejected; only baseline_run_id pointing at a recorded same-task
+        # evaluation can support an incremental-gain claim.
+        ev = self._select("task one")
+        with self.assertRaisesRegex(
+                ValueError, "baseline_outcome requires baseline_run_id"):
+            self.ledger.record(run_id=ev["run_id"], composition=["a"],
+                               outcome="success", baseline_outcome="partial")
+        # the rejected attempt must not consume the run_id
+        rec = self.ledger.record(run_id=ev["run_id"], composition=["a"],
+                                 outcome="success")
+        self.assertEqual(rec["class"], "neutral")
+        # legacy unlinked records may still carry a reported_claim baseline
+        legacy = self.ledger.record("task one", ["a"], "success",
+                                    baseline_outcome="partial")
+        self.assertEqual(legacy["baseline_source"], "reported_claim")
+        self.assertEqual(legacy["linkage"], "legacy_unlinked")
+
+    def test_baseline_must_reference_same_task_evaluation(self):
+        ev1 = self._select("task one")
+        self.ledger.record(run_id=ev1["run_id"], composition=["a"],
+                           outcome="partial")
+        ev2 = self._select("task two")
+        with self.assertRaisesRegex(ValueError, "baseline task must match"):
+            self.ledger.record(run_id=ev2["run_id"], composition=["a"],
+                               outcome="success",
+                               baseline_run_id=ev1["run_id"])
+
+    def test_conflicting_baseline_label_is_rejected(self):
+        ev1 = self._select("task one")
+        self.ledger.record(run_id=ev1["run_id"], composition=["a"],
+                           outcome="partial")
+        ev2 = self._select("task one")
+        with self.assertRaisesRegex(
+                ValueError, "conflicts with the referenced baseline_run_id"):
+            self.ledger.record(run_id=ev2["run_id"], composition=["a"],
+                               outcome="success",
+                               baseline_run_id=ev1["run_id"],
+                               baseline_outcome="failure")
+
     def test_linked_success_without_baseline_is_neutral(self):
         ev = self._select("task one")
         self.ledger.record(run_id=ev["run_id"], composition=["a"],
@@ -109,8 +175,9 @@ class EvidenceChainLedgerTest(unittest.TestCase):
     def test_baseline_run_id_links_to_recorded_evaluation(self):
         ev1 = self._select("same task")
         e1 = self.ledger.record(run_id=ev1["run_id"], composition=["a"],
-                                outcome="success", baseline_outcome="partial")
-        self.assertEqual(e1["class"], "gain")
+                                outcome="success")
+        # linked success with no traceable baseline is neutral, not a gain
+        self.assertEqual(e1["class"], "neutral")
         ev2 = self._select("same task")
         e2 = self.ledger.record(run_id=ev2["run_id"], composition=["a"],
                                 outcome="failure", baseline_run_id=ev1["run_id"])
@@ -135,7 +202,8 @@ class EvidenceChainLedgerTest(unittest.TestCase):
         self.assertEqual(r["runs"], 2)
         self.assertEqual(r["linked_runs"], 2)
         self.assertEqual(r["baseline_linked_runs"], 1)
-        self.assertEqual(r["baseline_claimed_runs"], 1)
+        # linked runs can no longer carry a self-reported baseline claim
+        self.assertEqual(r["baseline_claimed_runs"], 0)
 
     def test_legacy_unlinked_records_keep_classification(self):
         e = self.ledger.record("t", ["a"], "success", baseline_outcome="partial")
@@ -372,9 +440,20 @@ class CliE2ETest(unittest.TestCase):
         rep = json.loads(out)
         self.assertEqual((rep["runs"], rep["selection_events"]), (0, 1))
 
+        # a traceable baseline: an earlier recorded evaluation of the same
+        # task (a self-reported --baseline-outcome is rejected on linked runs)
+        code, out, err = self.run_cli("select", self.TASK, "--task-type",
+                                      "research", "--seed", "7")
+        self.assertEqual(code, 0, err)
+        baseline_run_id = json.loads(out)["run_id"]
+        code, out, err = self.run_cli(
+            "record", "--run-id", baseline_run_id, "--composition",
+            ",".join(names), "--outcome", "partial")
+        self.assertEqual(code, 0, err)
+
         code, out, err = self.run_cli(
             "record", "--run-id", run_id, "--composition", ",".join(names),
-            "--outcome", "success", "--baseline-outcome", "partial",
+            "--outcome", "success", "--baseline-run-id", baseline_run_id,
             "--review-burden", "2", "--elapsed-min", "12", "--harness", "claude-code")
         self.assertEqual(code, 0, err)
         rec = json.loads(out)
@@ -388,12 +467,13 @@ class CliE2ETest(unittest.TestCase):
 
         code, out, err = self.run_cli("report")
         rep = json.loads(out)
-        self.assertEqual(rep["runs"], 1)
-        self.assertEqual(rep["selection_events"], 1)
-        self.assertEqual(rep["linked_runs"], 1)
+        self.assertEqual(rep["runs"], 2)
+        self.assertEqual(rep["selection_events"], 2)
+        self.assertEqual(rep["linked_runs"], 2)
         self.assertEqual(rep["unlinked_runs"], 0)
         self.assertEqual(rep["gains"], 1)
-        self.assertEqual(rep["baseline_claimed_runs"], 1)
+        self.assertEqual(rep["baseline_linked_runs"], 1)
+        self.assertEqual(rep["baseline_claimed_runs"], 0)
         self.assertAlmostEqual(rep["objective_vector"]["T_elapsed_min"]["total"], 12)
 
         # duplicate evaluation for the same run is rejected and does not append
@@ -427,8 +507,8 @@ class CliE2ETest(unittest.TestCase):
         self.assertEqual(rec3["class"], "regression")
         code, out, err = self.run_cli("report")
         rep = json.loads(out)
-        self.assertEqual(rep["runs"], 2)
-        self.assertEqual(rep["baseline_linked_runs"], 1)
+        self.assertEqual(rep["runs"], 3)
+        self.assertEqual(rep["baseline_linked_runs"], 2)
         self.assertEqual(rep["regressions"], 1)
 
         # linked success without baseline is neutral, not a measured gain

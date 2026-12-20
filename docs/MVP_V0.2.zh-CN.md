@@ -79,7 +79,7 @@ skillseco breed
 - **未实现**：记忆种群、宿主内传感器、冲突检测、Shapley 边际信用、策略自动执行（仍只出提案）、跨用户脱敏数据、浏览器端大图（>几百节点）布局性能。
 - **overlay 是作者示例**：`examples/trigger-overlay.json` 中的 role/family/trigger 修复与 25 条 `sequences` 是作者声明（契约核实、未实测连跑）；本机只有 7 条 overlay 描述修复和 14 条 sequence 边实际命中。要让本机其他技能获得正确 role/family，请在 overlay 里补充（不要改源码）。
 - **性能**：`record` 默认要扫描 roots 校验技能名（本机约 4 秒）；`select` 热缓存约 0.4–0.8 秒；`scan` 约 34.6 秒、`network` 约 39.9 秒、`policy` 约 50 秒（265 技能两两相似度 O(n²) 纯 Python）。真实账本增长后若嫌慢，可加缓存/索引或向量化，这是下一步优化点。
-- **账本口径**：linked 成功但没写 `--baseline-outcome` 且没有 `--baseline-run-id` 时记为 `neutral`（不冒充已测增益）；`--baseline-outcome` 是自报基线（`reported_claim`），只有 `--baseline-run-id` 才是已记录对照（`linked_evaluation`）。`record` 目前不强制失败/负迁移必须带 `--risk-note`（协议要求，代码未硬校验）。
+- **账本口径**：linked 成功但没写 `--baseline-outcome` 且没有 `--baseline-run-id` 时记为 `neutral`（不冒充已测增益）；`--baseline-outcome` 是自报基线（`reported_claim`，合并 PR #1 规则后只接受于 legacy 无关联记录，linked 记录上拒绝），只有 `--baseline-run-id` 才是已记录对照（`linked_evaluation`）。`record` 目前不强制失败/负迁移必须带 `--risk-note`（协议要求，代码未硬校验）。
 - **git 状态**：所有改动在 `mvp-v0.2` 分支，未推送远端；请审阅后决定是否合并/推送。
 
 ## 下一步迭代建议（按优先级）

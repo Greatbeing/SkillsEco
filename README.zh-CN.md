@@ -22,7 +22,7 @@ skillseco scan        # 默认扫描 ~/.claude/skills、~/.agents/skills、~/.co
 skillseco select "深度调研社交媒体痛点" --task-type research
 # 2) 实际执行后凭 run_id 记账：未给 task 时沿用选择时的任务文本
 skillseco record --run-id <run_id> --composition social-research \
-  --outcome success --baseline-outcome partial --review-burden 2 \
+  --outcome success --baseline-run-id <baseline_run_id> --review-burden 2 \
   --elapsed-min 30 --harness claude-code
 # 无 run_id 的手工记账（标记 legacy_unlinked；种子记录永不计入门槛）
 skillseco record "该任务" --composition deep-research --outcome success \
@@ -37,6 +37,8 @@ skillseco breed --parents a,b --name offspring  # 已达标亲本才有子代脚
 
 持久配置在 `~/.skillseco/config.json`（`roots` / `overlay` / `stopped` / `meta` / `ledger`），格式见 `examples/config.example.json`；`--overlay` 可声明触发描述修复、role/family 与可选 `sequences`（链式先后），个人技能分类不再硬编码在源码里。
 `record` 默认校验组合里的技能名已在扫描种群中，防幽灵技能；确需记录种群外技能时加 `--allow-unknown`。
+
+证据链（`run_id`）：正常 `select` 会把本次推荐写成 selection 事件并返回 `run_id`（确需不记时用 `select --no-record`）；实际执行后用 `record --run-id <run_id>` 把**实际执行**的组合关联到该推荐，未知 run_id、任务不匹配、同一 run 重复评估都会被拒绝。linked 成功但无基线只是任务成功、不是实测增益（记为 `neutral`）：linked 记录的基线标签必须用 `--baseline-run-id` 指向同任务的已记录评估，自报的 `--baseline-outcome`（`reported_claim`）只接受于 legacy 无关联记录；这类记录保持可读，并在报告中单独计为 unlinked 证据。
 
 语义选择走任意 OpenAI 兼容 embedding 端点（`SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`）；未配置时 TF-IDF 降级运行，结果中明示。见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 

@@ -26,8 +26,10 @@ Status: **effective 2026-12-19** (owner-approved); v0.2 adds the evidence-link f
      `--elapsed-min`, `--review-burden` estimated from actual rework,
      `--harness` executing host, and `--risk-note` mandatory for failure or
      negative transfer. When a recorded baseline evaluation of the same task
-     exists, link it with `--baseline-run-id <its run_id>`; otherwise
-     `--baseline-outcome` is only a self-reported baseline (`reported_claim`).
+     exists, link it with `--baseline-run-id <its run_id>`. On a linked run
+     (`--run-id`) a baseline label requires that reference — a self-reported
+     `--baseline-outcome` (`reported_claim`) is rejected there and accepted
+     only on legacy unlinked records.
    - **Failures and regressions are recorded with the same priority as
      successes — never only the good ones.**
 4. **What is never recorded.** No confidential work content, no

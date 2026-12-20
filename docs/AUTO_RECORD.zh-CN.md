@@ -20,8 +20,9 @@
      `--task-type` 语境标签（账本校验取值）、`--host-model`、`--elapsed-min`、
      `--review-burden` 按实际返工估、`--harness` 执行宿主、失败或负迁移必须写
      `--risk-note`。有同任务的已记录对照（另一条 evaluation）时，用
-     `--baseline-run-id <其 run_id>` 关联基线；否则 `--baseline-outcome` 只是
-     自报基线（记为 `reported_claim`）。
+     `--baseline-run-id <其 run_id>` 关联基线。linked 记录（带 `--run-id`）的
+     基线标签必须有此关联，自报的 `--baseline-outcome`（`reported_claim`）
+     在 linked 记录上会被拒绝，只接受于 legacy 无关联记录。
    - **失败与 regression 与成功同等优先，不许只记好的。**
 4. **不记什么**：不记工作保密内容、不记凭据；task 脱敏到任务类型层面。
 5. **何时汇报**：静默积累，只在两个时点出声——(a) 复测触发（真实 ≥20 条

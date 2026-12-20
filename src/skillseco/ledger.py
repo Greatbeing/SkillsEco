@@ -270,6 +270,14 @@ class Ledger:
                 names.append(name)
         if seed and run_id:
             raise ValueError("seed records cannot link to a selection run")
+        if run_id and baseline_outcome is not None and not baseline_run_id:
+            # PR #1 evidence-integrity rule, kept in the v0.2 merge: a linked
+            # run may only claim a baseline that points at a recorded
+            # evaluation. A self-reported baseline_outcome (reported_claim)
+            # remains available to legacy unlinked records only, so it can
+            # never support an incremental-gain claim on a linked run.
+            raise ValueError(
+                "baseline_outcome requires baseline_run_id for linked runs")
 
         selection = None
         if run_id:

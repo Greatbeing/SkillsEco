@@ -22,7 +22,7 @@ skillseco scan        # default roots: ~/.claude/skills, ~/.agents/skills, ~/.co
 skillseco select "deep research on social-media pain points" --task-type research
 # 2) after execution, record against that run_id (task is inherited if omitted)
 skillseco record --run-id <run_id> --composition social-research \
-  --outcome success --baseline-outcome partial --review-burden 2 \
+  --outcome success --baseline-run-id <baseline_run_id> --review-burden 2 \
   --elapsed-min 30 --harness claude-code
 # manual record without run_id (marked legacy_unlinked; seed records never count toward thresholds)
 skillseco record "that task" --composition deep-research --outcome success \
@@ -37,6 +37,8 @@ skillseco breed --parents a,b --name offspring  # scaffold only for eligible par
 
 Persistent config lives in `~/.skillseco/config.json` (`roots` / `overlay` / `stopped` / `meta` / `ledger`), format in `examples/config.example.json`. `--overlay` declares contract repairs, role/family, and optional `sequences` (directed pipeline links); library-specific taxonomies are config, not source code.
 `record` validates composition skill names against the scanned population to reject ghost skills; pass `--allow-unknown` only when intentionally recording an out-of-registry skill.
+
+Evidence chain (`run_id`): a normal `select` persists a selection event and returns a `run_id` (use `select --no-record` only to opt out deliberately). After execution, `record --run-id <run_id>` links the **actual** executed composition to that recommendation; unknown run IDs, task mismatches and duplicate evaluations are rejected. A linked success without a baseline is task success, not measured incremental gain (`neutral`): on linked runs a baseline label requires `--baseline-run-id` pointing at a recorded evaluation of the same task, while a self-reported `--baseline-outcome` (`reported_claim`) is accepted only on legacy unlinked records, which stay readable and are counted separately as unlinked evidence.
 
 Semantic selection uses any OpenAI-compatible embedding endpoint via
 `SKILLSECO_EMBEDDING_BASE_URL/_API_KEY/_MODEL`; without one, a TF-IDF
