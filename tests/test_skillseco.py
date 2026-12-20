@@ -16,7 +16,7 @@ from skillseco.selector import TfidfEmbedder, select
 def make_skill(root, name, text):
     d = Path(root) / name
     d.mkdir(parents=True)
-    (d / "SKILL.md").write_text(text)
+    (d / "SKILL.md").write_text(text, encoding="utf-8")
     return d
 
 
