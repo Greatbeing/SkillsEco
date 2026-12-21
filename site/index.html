@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillsEco - Every skill has a niche</title>
+  <meta name="description" content="SkillsEco is a zero-dependency Python CLI that inventories your agent skills, selects what fits a task, and records what actually helped in an auditable ledger.">
+  <meta name="theme-color" content="#eef0e6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillsEco">
+  <meta property="og:title" content="SkillsEco - Every skill has a niche">
+  <meta property="og:description" content="A fulfillment ledger and selection system for agent skills. Inventory the population, choose under budget, record what actually helped.">
+  <meta property="og:url" content="https://greatbeing.github.io/SkillsEco/">
+  <meta property="og:image" content="https://greatbeing.github.io/SkillsEco/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SkillsEco - Every skill has a niche. A 90-node skill network drawn on pale paper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SkillsEco - Every skill has a niche">
+  <meta name="twitter:description" content="A fulfillment ledger and selection system for agent skills. Inventory the population, choose under budget, record what actually helped.">
+  <meta name="twitter:image" content="https://greatbeing.github.io/SkillsEco/assets/og-cover.png">
+  <link rel="canonical" href="https://greatbeing.github.io/SkillsEco/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 256 256"><path fill="currentColor" d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 256 256"><path fill="currentColor" d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 256 256"><path fill="currentColor" d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 256 256"><path fill="currentColor" d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="SkillsEco home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SkillsEco</span>
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary" data-i18n-aria="nav.primary">
+        <a href="#loop" data-i18n="nav.loop">The loop</a>
+        <a href="#network" data-i18n="nav.map">Live map</a>
+        <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/tree/main/docs" target="_blank" rel="noopener" data-i18n="nav.docs">Docs</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://github.com/Greatbeing/SkillsEco" target="_blank" rel="noopener" aria-label="SkillsEco on GitHub" data-i18n-aria="nav.githubAria">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Chinese" data-i18n-aria="nav.langToggleAria">
+          <span id="lang-toggle-label" data-i18n="nav.langToggleLabel">中文</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation" data-i18n-aria="nav.menuAria">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use id="nav-toggle-icon" href="#i-list"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">AI skill ecosystem management</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-line"><span data-i18n="hero.h1a">Every skill</span></span>
+            <span class="title-line"><span data-i18n="hero.h1b1">has a </span><span class="accent-word" data-i18n="hero.h1b2">niche.</span></span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero.sub">SkillsEco inventories your agent skills, selects a composition that fits the task, and records what actually worked.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary copy-btn" type="button" data-copy="pip install skillseco" data-copy-idle="hero.ctaPrimary" data-copy-done="copy.copied">
+              <span class="copy-label" data-i18n="hero.ctaPrimary">Install skillseco</span>
+              <svg class="icon btn-icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>
+            </button>
+            <a class="text-link hero-link" href="#network">
+              <span data-i18n="hero.ctaSecondary">Explore the real map</span>
+              <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-figure" aria-labelledby="hero-figure-caption">
+          <div class="figure-head">
+            <span data-i18n="hero.figTopLeft">A real skill population</span>
+            <span class="figure-date" data-i18n="hero.figTopRight">Audit 2026-12-19</span>
+          </div>
+          <div class="map-stage hero-stage" data-map="hero" role="img" aria-label="Network map of 90 skills; the lineage path from tdd and fix_verification to verified-repair is highlighted." data-i18n-aria="hero.mapAria" id="hero-map">
+            <div class="map-loading" data-map-loading data-i18n="hero.loading">Waking the map...</div>
+          </div>
+          <figcaption id="hero-figure-caption" class="figure-foot">
+            <span class="figure-numbers" data-i18n="hero.figNumbers">90 skills / 345 relations / 7 layers</span>
+            <span class="figure-hint" data-i18n="hero.hint">Hover or tap a node to inspect it.</span>
+          </figcaption>
+          <p class="hero-readout" id="hero-readout" aria-live="polite"></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Audit numbers" data-i18n-aria="strip.aria">
+      <div class="wrap">
+        <div class="proof-grid">
+          <div class="proof-cell" data-reveal>
+            <p class="proof-num">70</p>
+            <p class="proof-label" data-i18n="strip.1.label">skills in the first health audit</p>
+            <p class="proof-note" data-i18n="strip.1.note">60 active, 9 stopped, 1 meta</p>
+          </div>
+          <div class="proof-cell" data-reveal style="--delay: 70ms">
+            <p class="proof-num">345</p>
+            <p class="proof-label" data-i18n="strip.2.label">relations mapped across 90 skills</p>
+            <p class="proof-note" data-i18n="strip.2.note">Network audit, 7 evidence layers</p>
+          </div>
+          <div class="proof-cell" data-reveal style="--delay: 140ms">
+            <p class="proof-num">13,590</p>
+            <p class="proof-label" data-i18n="strip.3.label">characters of active skill text</p>
+            <p class="proof-note" data-i18n="strip.3.note">The bill if every skill goes into context at once</p>
+          </div>
+          <div class="proof-cell" data-reveal style="--delay: 210ms">
+            <p class="proof-num">0</p>
+            <p class="proof-label" data-i18n="strip.4.label">runtime dependencies</p>
+            <p class="proof-note" data-i18n="strip.4.note">Python 3.10+, MIT licensed</p>
+          </div>
+        </div>
+        <p class="proof-foot" data-i18n="strip.foot">From the project's own audits. A sample, not a benchmark.</p>
+      </div>
+    </section>
+
+    <section class="why section" id="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <figure class="why-figure" data-reveal>
+          <img src="./assets/plate-herbarium.webp"
+               srcset="./assets/plate-herbarium-900.webp 900w, ./assets/plate-herbarium.webp 1014w"
+               sizes="(max-width: 900px) 92vw, 40vw"
+               width="1014" height="1184" loading="lazy" decoding="async"
+               alt="Pressed ferns and fine roots on pale paper, crossed by a single vermilion thread."
+               data-i18n-alt="why.imageAlt">
+          <figcaption data-i18n="why.caption">A niche is a claim. Evidence is what occupies it.</figcaption>
+        </figure>
+        <div class="why-copy">
+          <h2 class="display-2" id="why-title" data-reveal data-i18n="why.h2">A folder is not a system.</h2>
+          <p class="lead" data-reveal style="--delay: 70ms" data-i18n="why.p1">Installing skills is cheap. Knowing which ones still earn their context is not.</p>
+          <p data-reveal style="--delay: 120ms" data-i18n="why.p2">Every skill claims a niche. Some niches get crowded. Some skills quietly stop earning their keep.</p>
+          <p data-reveal style="--delay: 160ms" data-i18n="why.p3">SkillsEco treats your skill folders as a population: inventory it, select under a real budget, and put every outcome on the record.</p>
+          <aside class="why-note" data-reveal style="--delay: 210ms">
+            <p class="why-note-label" data-i18n="why.noteLabel">Why selection matters</p>
+            <p data-i18n="why.note">In a 2025 tool-selection study (RAG-MCP), retrieving a relevant subset scored 43.13% accuracy versus 13.62% when all tool descriptions were stuffed into context.</p>
+            <a class="text-link small-link" href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">
+              <span data-i18n="why.noteSource">Source: arXiv:2505.03275</span>
+              <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="loop section" id="loop" aria-labelledby="loop-title">
+      <div class="wrap">
+        <div class="section-intro loop-intro" data-reveal>
+          <h2 class="display-2" id="loop-title">
+            <span data-i18n="loop.h2a">From ‘I think this helps’</span><br>
+            <span data-i18n="loop.h2b">to ‘the ledger says it did.’</span>
+          </h2>
+          <p class="section-sub" data-i18n="loop.intro">Seven CLI commands. One evidence chain. Every policy change waits for a human.</p>
+        </div>
+
+        <ol class="loop-list">
+          <li class="loop-row" data-reveal>
+            <div class="loop-verb" aria-hidden="true">scan</div>
+            <div class="loop-main">
+              <h3 data-i18n="loop.s1.title">Inventory the population</h3>
+              <p data-i18n="loop.s1.body">Walk every skill root, read each SKILL.md, measure real activation cost, and flag missing contracts, duplicates and crowded niches.</p>
+              <ul class="loop-facts">
+                <li data-i18n="loop.s1.f1">70 skills, 0 duplicates in the first audit</li>
+                <li data-i18n="loop.s1.f2">Cost is full SKILL.md length, not just metadata</li>
+              </ul>
+            </div>
+            <div class="loop-cmd">
+              <code>skillseco scan</code>
+              <button class="icon-btn copy-btn" type="button" data-copy="skillseco scan" aria-label="Copy command: skillseco scan">
+                <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="loop-row" data-reveal>
+            <div class="loop-verb" aria-hidden="true">select</div>
+            <div class="loop-main">
+              <h3 data-i18n="loop.s2.title">Choose under pressure</h3>
+              <p data-i18n="loop.s2.body">Rank candidates by task relevance within a context budget, reserve an exploration quota, and persist the selection as a run_id.</p>
+              <ul class="loop-facts">
+                <li data-i18n="loop.s2.f1">Budget is enforced in characters of real skill text</li>
+                <li data-i18n="loop.s2.f2">Embeddings optional; TF-IDF fallback is labelled degraded</li>
+              </ul>
+            </div>
+            <div class="loop-cmd">
+              <code>skillseco select "deep research on social-media pain points" --task-type research</code>
+              <button class="icon-btn copy-btn" type="button" data-copy='skillseco select "deep research on social-media pain points" --task-type research' aria-label="Copy command: skillseco select">
+                <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="loop-row" data-reveal>
+            <div class="loop-verb" aria-hidden="true">record</div>
+            <div class="loop-main">
+              <h3 data-i18n="loop.s3.title">Put the outcome on the record</h3>
+              <p data-i18n="loop.s3.body">Link what actually ran to the recommendation. Unknown, mismatched or duplicate run_ids are rejected. Outcomes are recorded by you or a host, never auto-captured.</p>
+              <ul class="loop-facts">
+                <li data-i18n="loop.s3.f1">Append-only JSONL ledger with a run_id evidence chain</li>
+                <li data-i18n="loop.s3.f2">No baseline means a linked success stays neutral</li>
+              </ul>
+            </div>
+            <div class="loop-cmd">
+              <code>skillseco record "&lt;task&gt;" --composition &lt;skills&gt; --run-id &lt;run_id&gt; --outcome success --baseline-outcome partial</code>
+              <button class="icon-btn copy-btn" type="button" data-copy='skillseco record "<task>" --composition <skills> --run-id <run_id> --outcome success --baseline-outcome partial' aria-label="Copy command: skillseco record">
+                <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="loop-row" data-reveal>
+            <div class="loop-verb" aria-hidden="true">report</div>
+            <div class="loop-main">
+              <h3 data-i18n="loop.s4.title">Let evidence argue</h3>
+              <p data-i18n="loop.s4.body">Read gains and regressions side by side. Promote, demote and retire stay proposals behind an approval gate, with cold-start protection under three runs.</p>
+              <ul class="loop-facts">
+                <li data-i18n="loop.s4.f1">Nothing is applied automatically</li>
+                <li data-i18n="loop.s4.f2">Q/T/C/L/R stay a vector, never blended into one score</li>
+              </ul>
+            </div>
+            <div class="loop-cmd loop-cmd-pair">
+              <div class="loop-cmd-line">
+                <code>skillseco report</code>
+                <button class="icon-btn copy-btn" type="button" data-copy="skillseco report" aria-label="Copy command: skillseco report">
+                  <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+              <div class="loop-cmd-line">
+                <code>skillseco policy</code>
+                <button class="icon-btn copy-btn" type="button" data-copy="skillseco policy" aria-label="Copy command: skillseco policy">
+                  <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="kit" data-reveal>
+          <p class="kit-label" data-i18n="loop.alsoLabel">Also in the kit</p>
+          <div class="kit-grid">
+            <div class="kit-item">
+              <h3><code>network</code></h3>
+              <p data-i18n="loop.network.body">Map seven relation layers, including sequence and lineage.</p>
+            </div>
+            <div class="kit-item">
+              <h3><code>breed</code></h3>
+              <p data-i18n="loop.breed.body">Scaffold offspring from pairs with ledger-earned gain evidence.</p>
+            </div>
+            <div class="kit-item">
+              <h3><code>policy</code> <span class="kit-trail">→ quarantine</span></h3>
+              <p data-i18n="loop.quarantine.body">A lane inside policy: self-generated skills stay in exploration until they graduate.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="proof-details" data-reveal>
+          <summary data-i18n="loop.proofSummary">Real policy output (3-skill demo, trimmed)</summary>
+          <div class="proof-details-body">
+            <pre><code>$ skillseco policy
+{
+  "quarantine": { "quarantined": [], "graduated": [],
+    "bar": { "min_runs": 3, "min_success_rate": 0.8, "max_regressions": 0 } },
+  "actions": [
+    { "action": "niche_overlap", "a": "alpha-research", "b": "beta-research",
+      "similarity": 0.612,
+      "reason": "near-duplicate trigger descriptions: merge or differentiate" }
+  ],
+  "approval_gate": "all actions are proposals; nothing is applied automatically"
+}</code></pre>
+            <p data-i18n="loop.proofCaption">From the README. The approval gate is part of the output.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="network section" id="network" aria-labelledby="network-title">
+      <div class="wrap network-grid">
+        <div class="network-copy" data-reveal>
+          <h2 class="display-2" id="network-title">
+            <span data-i18n="net.h2a">See the ecosystem,</span><br>
+            <span data-i18n="net.h2b">including its gaps.</span>
+          </h2>
+          <p class="section-sub" data-i18n="net.intro">A real 90-skill audit, rendered from the JSON the CLI emits. Switch relation layers, pick a skill, and read what each edge is based on.</p>
+          <div class="net-points">
+            <div class="net-point">
+              <h3 data-i18n="net.point1Title">26 skills are unlinked.</h3>
+              <p data-i18n="net.point1Body">No recorded relation yet. That is a finding worth seeing, not a rendering bug.</p>
+            </div>
+            <div class="net-point">
+              <h3 data-i18n="net.point2Title">200 edges are competition.</h3>
+              <p data-i18n="net.point2Body">Substitute edges dominate the count, so they are off by default. Turn them on to see role overlap.</p>
+            </div>
+            <div class="net-point">
+              <h3 data-i18n="net.point3Title">Niche edges are a lexical proxy.</h3>
+              <p data-i18n="net.point3Body">This run used TF-IDF fallback. Every weak signal is labelled, not dressed up as fact.</p>
+            </div>
+          </div>
+          <div class="network-links">
+            <a class="text-link small-link" href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/reports/skills-network-20261219.json" target="_blank" rel="noopener">
+              <span data-i18n="net.jsonLink">Raw audit JSON</span>
+              <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="text-link small-link" href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/reports/skills-network-20261219.md" target="_blank" rel="noopener">
+              <span data-i18n="net.reportLink">Generated network report</span>
+              <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="atlas" id="atlas" data-reveal>
+          <div class="atlas-head">
+            <div>
+              <h3 class="atlas-title" data-i18n="net.panelTitle">Skill population explorer</h3>
+              <p class="atlas-meta" data-i18n="net.panelMeta">90 nodes / 345 edges / audit 2026-12-19</p>
+            </div>
+            <button class="atlas-reset" id="layer-reset" type="button" aria-label="Reset layers" data-i18n-aria="net.reset">
+              <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-reset"></use></svg>
+              <span data-i18n="net.reset">Reset layers</span>
+            </button>
+          </div>
+
+          <div class="layer-bar" id="layer-bar" role="group" aria-label="Relation layers" data-i18n-aria="net.layersLabel"></div>
+
+          <div class="atlas-toolbar">
+            <label class="skill-picker" for="skill-select">
+              <span data-i18n="net.selectLabel">Jump to a skill</span>
+              <span class="select-wrap">
+                <select id="skill-select" aria-label="Jump to a skill" data-i18n-aria="net.selectLabel"></select>
+              </span>
+            </label>
+            <p class="atlas-status" id="atlas-status" aria-live="polite"></p>
+          </div>
+
+          <div class="atlas-body">
+            <div class="atlas-graph" id="atlas-graph" data-atlas-map>
+              <div class="map-loading map-loading-dark" data-map-loading data-i18n="net.loading">Loading the real audit map...</div>
+              <div class="atlas-empty" id="atlas-empty" hidden data-i18n="net.empty">No relation layers are on. Turn on a layer above to see edges.</div>
+            </div>
+            <aside class="atlas-detail" id="atlas-detail" aria-live="polite" aria-label="Skill details" data-i18n-aria="detail.aside"></aside>
+          </div>
+
+          <div class="atlas-relations" id="atlas-relations" aria-live="polite"></div>
+
+          <div class="atlas-legend" id="atlas-legend" aria-label="Skill families" data-i18n-aria="net.legendLabel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence section" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <div class="poster" data-reveal>
+          <img src="./assets/plate-mycelium.webp"
+               srcset="./assets/plate-mycelium-900.webp 900w, ./assets/plate-mycelium.webp 1524w"
+               sizes="100vw"
+               width="1524" height="924" loading="lazy" decoding="async"
+               alt="Pale mycelium threads branching over dark forest-green bark, with a single vermilion filament."
+               data-i18n-alt="ev.posterAlt">
+          <h2 class="poster-title" id="evidence-title">
+            <span data-i18n="ev.h2a">We kept the</span><br>
+            <span data-i18n="ev.h2b">results that</span><br>
+            <span data-i18n="ev.h2c">said no.</span>
+          </h2>
+          <p class="poster-side" data-i18n="ev.posterCaption">Illustration for the ecological metaphor. Evidence still has to come from the ledger.</p>
+        </div>
+
+        <div class="evidence-body">
+          <p class="lead evidence-intro" data-reveal data-i18n="ev.intro">A project about evidence should show its own failures. These results from the author's early experiments changed the roadmap.</p>
+
+          <div class="result-list">
+            <article class="result-row" data-reveal>
+              <div class="result-metric">
+                <p class="result-tag" data-i18n="ev.row1.tag">Falsified</p>
+                <p class="result-number">0.917 &lt; 1.000</p>
+              </div>
+              <div class="result-copy">
+                <h3 data-i18n="ev.row1.title">Contract processing did not pay.</h3>
+                <p data-i18n="ev.row1.body">Processing skills into contract assets scored below plain progressive disclosure, with a heavier review burden. That line was stopped.</p>
+              </div>
+            </article>
+
+            <article class="result-row" data-reveal>
+              <div class="result-metric">
+                <p class="result-tag" data-i18n="ev.row2.tag">Falsified, then repaired</p>
+                <p class="result-number">-0.125</p>
+              </div>
+              <div class="result-copy">
+                <h3 data-i18n="ev.row2.title">Unconditional ledger credit hurt.</h3>
+                <p data-i18n="ev.row2.body">Seed credit reinforced itself. After discounting, expiry and real records, a 10-task retest turned positive (+0.500). Contextual credit still lost to simple global credit (-0.075), so the simple version stays.</p>
+              </div>
+            </article>
+
+            <article class="result-row" data-reveal>
+              <div class="result-metric">
+                <p class="result-tag" data-i18n="ev.row3.tag">Synthetic test</p>
+                <p class="result-number result-number-wide">3/10 → 0/10</p>
+              </div>
+              <div class="result-copy">
+                <h3 data-i18n="ev.row3.title">Quarantine stopped the flood.</h3>
+                <p data-i18n="ev.row3.body">60 wide-trigger self-generated skills hijacked 3 of 10 tasks without quarantine and 0 of 10 with it. Synthetic evidence only; no general effect size is claimed.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="evidence-foot" data-reveal>
+            <p data-i18n="ev.foot">Historical experiments, reported by the author; not third-party benchmarks. Some raw data and scripts are not in this repository. Not claimed: memory population, in-host sensors, automatic policy application, or proven self-evolution.</p>
+            <a class="text-link small-link" href="https://github.com/Greatbeing/SkillsEco#evidence--including-what-falsified-our-own-design" target="_blank" rel="noopener">
+              <span data-i18n="ev.link">Read the evidence in the README</span>
+              <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="start section" id="start" aria-labelledby="start-title">
+      <div class="wrap start-grid">
+        <div class="start-copy" data-reveal>
+          <h2 class="display-2 start-title" id="start-title">
+            <span data-i18n="start.h2a">Give your skills</span><br>
+            <span data-i18n="start.h2b">a performance review.</span>
+          </h2>
+          <p class="start-sub" data-i18n="start.p">One install. One scan. Then the ledger starts telling you what actually helped.</p>
+          <div class="start-links">
+            <a class="start-link" href="https://pypi.org/project/skillseco/" target="_blank" rel="noopener">
+              <span data-i18n="start.linkPyPI">PyPI package</span>
+              <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="start-link" href="https://github.com/Greatbeing/SkillsEco" target="_blank" rel="noopener">
+              <span data-i18n="start.linkGitHub">GitHub source</span>
+              <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="start-link" href="https://www.skills.sh/greatbeing/skillseco/skillseco" target="_blank" rel="noopener">
+              <span data-i18n="start.linkSkills">skills.sh listing</span>
+              <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="start-link" href="https://github.com/Greatbeing/SkillsEco/tree/main/docs" target="_blank" rel="noopener">
+              <span data-i18n="start.linkDocs">Documentation</span>
+              <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="cmd-card" data-reveal style="--delay: 90ms">
+          <div class="cmd-card-head">
+            <span class="cmd-card-label" data-i18n="start.cardTitle">Copy and run</span>
+            <span class="cmd-card-plat">Python 3.10+ / MIT</span>
+          </div>
+          <div class="cmd-list">
+            <div class="cmd-row">
+              <div class="cmd-row-copy">
+                <span class="cmd-note" data-i18n="start.c1">Install from PyPI</span>
+                <code>pip install skillseco</code>
+              </div>
+              <button class="icon-btn icon-btn-dark copy-btn" type="button" data-copy="pip install skillseco" aria-label="Copy command: pip install skillseco">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div class="cmd-row">
+              <div class="cmd-row-copy">
+                <span class="cmd-note" data-i18n="start.c2">First health check</span>
+                <code>skillseco scan</code>
+              </div>
+              <button class="icon-btn icon-btn-dark copy-btn" type="button" data-copy="skillseco scan" aria-label="Copy command: skillseco scan">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div class="cmd-row">
+              <div class="cmd-row-copy">
+                <span class="cmd-note" data-i18n="start.c3">One-shot, no install</span>
+                <code>uvx --from skillseco skillseco scan</code>
+              </div>
+              <button class="icon-btn icon-btn-dark copy-btn" type="button" data-copy="uvx --from skillseco skillseco scan" aria-label="Copy command: uvx --from skillseco skillseco scan">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div class="cmd-row">
+              <div class="cmd-row-copy">
+                <span class="cmd-note" data-i18n="start.c4">Give your agent the wrapper skill</span>
+                <code>npx skills add Greatbeing/SkillsEco --skill skillseco</code>
+              </div>
+              <button class="icon-btn icon-btn-dark copy-btn" type="button" data-copy="npx skills add Greatbeing/SkillsEco --skill skillseco" aria-label="Copy command: npx skills add Greatbeing/SkillsEco --skill skillseco">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+          <p class="cmd-card-foot" data-i18n="start.cardFoot">Python 3.10+ / zero runtime dependencies / MIT</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-footer" href="#top" aria-label="SkillsEco home">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>SkillsEco</span>
+        </a>
+        <p class="footer-tagline" data-i18n="foot.tagline">Skills should self-organize, continuously evolve, and emerge. Like an ecosystem.</p>
+        <p class="footer-blurb" data-i18n="foot.blurb">A fulfillment ledger and selection system for agent skills. Zero runtime dependencies, built in the open.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product" data-i18n-aria="foot.productNav">
+        <h3 data-i18n="foot.product">Product</h3>
+        <a href="https://pypi.org/project/skillseco/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/Greatbeing/SkillsEco" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/issues" target="_blank" rel="noopener" data-i18n="foot.issues">Issues</a>
+      </nav>
+      <nav class="footer-col" aria-label="Documentation" data-i18n-aria="foot.docsNav">
+        <h3 data-i18n="foot.docs">Docs</h3>
+        <a href="https://github.com/Greatbeing/SkillsEco#readme" target="_blank" rel="noopener">README</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" data-i18n="foot.architecture">Architecture</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/EVOLUTION.md" target="_blank" rel="noopener" data-i18n="foot.evolution">Evolution</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/tree/main/docs/reports" target="_blank" rel="noopener" data-i18n="foot.reports">Experiment reports</a>
+      </nav>
+      <nav class="footer-col" aria-label="Elsewhere" data-i18n-aria="foot.elsewhereNav">
+        <h3 data-i18n="foot.elsewhere">Elsewhere</h3>
+        <a href="https://www.skills.sh/greatbeing/skillseco/skillseco" target="_blank" rel="noopener">skills.sh</a>
+        <a href="https://github.com/Greatbeing/SkillsEco/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/Greatbeing" target="_blank" rel="noopener" data-i18n="foot.author">Author on GitHub</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <p data-i18n="foot.bottom">MIT licensed. Built in the open.</p>
+      <p>© 2026 Greatbeing</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="./data/ecosystem.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
