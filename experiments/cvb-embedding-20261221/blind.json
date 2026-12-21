@@ -1,0 +1,275 @@
+[
+  {
+    "id": 0,
+    "task": "审查一个分支的代码变更是否符合规格，并核查其对外宣称与实现是否一致",
+    "options": {
+      "X": [
+        "external_project_borrowing",
+        "product_name_collision_check",
+        "code-review",
+        "data-quality-checker"
+      ],
+      "Y": [
+        "external_project_borrowing",
+        "diagnosing-bugs",
+        "code-review",
+        "data-quality-checker"
+      ],
+      "Z": [
+        "external_project_borrowing",
+        "product_name_collision_check",
+        "code-review",
+        "data-quality-checker"
+      ]
+    }
+  },
+  {
+    "id": 1,
+    "task": "对照代码逐条审计一份原则文档的主张，找出写成现状的愿望",
+    "options": {
+      "X": [
+        "cangjie",
+        "ljg-invest",
+        "feature-writing",
+        "code-review"
+      ],
+      "Y": [
+        "cangjie",
+        "ljg-invest",
+        "feature-writing",
+        "code-review"
+      ],
+      "Z": [
+        "cangjie",
+        "ljg-invest",
+        "ljg-present",
+        "feature-writing"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "task": "评审一个外部技能包的源码安全性与生态位重叠，给装或不装的裁决",
+    "options": {
+      "X": [
+        "external_project_borrowing",
+        "ljg-rank",
+        "feature-writing",
+        "code-review"
+      ],
+      "Y": [
+        "to-spec",
+        "external_project_borrowing",
+        "ljg-rank",
+        "feature-writing"
+      ],
+      "Z": [
+        "external_project_borrowing",
+        "ljg-rank",
+        "feature-writing",
+        "code-review"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "task": "把一篇长文提炼核心论点，改写成结构清晰、有判断的中文报告",
+    "options": {
+      "X": [
+        "chinese-social-media-research",
+        "cangjie",
+        "ljg-invest",
+        "wangzengqi-writing"
+      ],
+      "Y": [
+        "chinese-social-media-research",
+        "cangjie",
+        "ljg-invest",
+        "wangxiaobo-writing"
+      ],
+      "Z": [
+        "chinese-social-media-research",
+        "cangjie",
+        "ljg-invest",
+        "wangxiaobo-writing"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "task": "用汪曾祺的文风写一篇吃食散文，先拆解其风格再动笔",
+    "options": {
+      "X": [
+        "cangjie",
+        "ljg-classic",
+        "sushi-writing",
+        "ljg-card"
+      ],
+      "Y": [
+        "cangjie",
+        "ljg-classic",
+        "sushi-writing",
+        "ljg-card"
+      ],
+      "Z": [
+        "cangjie",
+        "ljg-classic",
+        "wangzengqi-writing",
+        "ljg-card"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "task": "把一个复杂概念讲到能用：写一篇有类比、有例子、能落地的教学文章",
+    "options": {
+      "X": [
+        "teach",
+        "ljg-learn",
+        "cangjie",
+        "zhexuan-writing"
+      ],
+      "Y": [
+        "teach",
+        "ljg-learn",
+        "cangjie",
+        "zhexuan-writing"
+      ],
+      "Z": [
+        "teach",
+        "ljg-learn",
+        "cangjie",
+        "zhexuan-writing"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "task": "做一个交互式等距 SVG 说明图，解释技能选择系统，带动画和实时读数",
+    "options": {
+      "X": [
+        "teach",
+        "anatomy",
+        "motion-design",
+        "remotion-maps"
+      ],
+      "Y": [
+        "teach",
+        "anatomy",
+        "ljg-map",
+        "motion-design"
+      ],
+      "Z": [
+        "teach",
+        "anatomy",
+        "ljg-map",
+        "motion-design"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "task": "把技能关系网络做成力导向可视化页面，节点按生态位分组",
+    "options": {
+      "X": [
+        "teach",
+        "active-learning",
+        "monid",
+        "anatomy"
+      ],
+      "Y": [
+        "teach",
+        "active-learning",
+        "monid",
+        "anatomy"
+      ],
+      "Z": [
+        "teach",
+        "active-learning",
+        "monid",
+        "anatomy"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "task": "把一份生态体检数据做成可分享的深色报告页面，带芯片图与时间线",
+    "options": {
+      "X": [
+        "to-spec",
+        "monid",
+        "deep-research",
+        "anatomy"
+      ],
+      "Y": [
+        "to-spec",
+        "monid",
+        "deep-research",
+        "anatomy"
+      ],
+      "Z": [
+        "to-spec",
+        "monid",
+        "anatomy",
+        "remotion-docs"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "task": "系统调研 AI 技能与记忆管理的最新研究，提炼可借鉴与避坑清单",
+    "options": {
+      "X": [
+        "active-learning",
+        "monid",
+        "deep-research",
+        "diagnosing-bugs"
+      ],
+      "Y": [
+        "active-learning",
+        "find-skills",
+        "monid",
+        "diagnosing-bugs"
+      ],
+      "Z": [
+        "active-learning",
+        "monid",
+        "deep-research",
+        "diagnosing-bugs"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "task": "给现有 Python CLI 增加持久配置：先写测试、实现、端到端验证",
+    "options": {
+      "X": [],
+      "Y": [],
+      "Z": []
+    }
+  },
+  {
+    "id": 11,
+    "task": "诊断 CI 文档审计连续失败的根因，修复索引并验证后推送",
+    "options": {
+      "X": [
+        "diagnosing-bugs",
+        "remotion-docs",
+        "ljg-invest",
+        "verified-repair"
+      ],
+      "Y": [
+        "diagnosing-bugs",
+        "remotion-docs",
+        "ljg-invest",
+        "verified-repair"
+      ],
+      "Z": [
+        "diagnosing-bugs",
+        "remotion-docs",
+        "feature-writing",
+        "verified-repair"
+      ]
+    }
+  }
+]
