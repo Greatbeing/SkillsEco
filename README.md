@@ -11,7 +11,6 @@ which skills you have, which ones actually help, and which should retire.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/pypi/pyversions/skillseco)](https://pypi.org/project/skillseco/)
 [![PyPI](https://img.shields.io/pypi/v/skillseco)](https://pypi.org/project/skillseco/)
-[![Downloads](https://img.shields.io/pypi/dm/skillseco)](https://pypi.org/project/skillseco/)
 [![Stars](https://img.shields.io/github/stars/Greatbeing/SkillsEco?style=flat)](https://github.com/Greatbeing/SkillsEco/stargazers)
 
 **English** | [中文](README.zh-CN.md)

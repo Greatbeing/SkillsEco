@@ -8,6 +8,6 @@ from .policy import evaluate
 from .registry import Skill, load_overlay, load_sequences, scan
 from .selector import select
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["Ledger", "Skill", "load_overlay", "load_sequences", "scan",
            "select", "evaluate", "__version__"]
