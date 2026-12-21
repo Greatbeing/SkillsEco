@@ -33,6 +33,25 @@ from .io_utils import read_text
 ROLE_ORDER = {"frame": 0, "research": 1, "analyze": 2, "build": 3, "write": 4,
               "visual": 5, "verify": 6, "gate": 7, "other": 3}
 ROLES = tuple(ROLE_ORDER)
+# Legacy overlay/frontmatter role names from earlier taxonomies. Old user
+# configs must keep working: aliases map onto the current role set instead
+# of failing the whole scan (Experiment 001 found `diagnose` breaking
+# `select` out of the box for the existing user config).
+ROLE_ALIASES = {
+    "diagnose": "analyze", "diagnosis": "analyze", "debug": "analyze",
+    "debugging": "analyze", "investigate": "research",
+    "planning": "frame", "plan": "frame", "writing": "write",
+    "coding": "build", "implement": "build", "review": "verify",
+    "testing": "verify", "design": "visual",
+}
+
+
+def _normalize_role(raw: str) -> str:
+    """Map a declared role onto ROLES, or '' if unknown."""
+    raw = (raw or "").strip().lower()
+    if raw in ROLE_ORDER:
+        return raw
+    return ROLE_ALIASES.get(raw, "")
 STATUSES = ("active", "stopped", "retired", "meta")
 
 # Generic name heuristics only. Library-specific roles belong in the
@@ -71,6 +90,8 @@ class Skill:
     chars: int = 0  # total SKILL.md characters (what activation loads)
     parents: list = field(default_factory=list)  # speciation lineage, if bred
     origin: str = "unknown"  # curated | external | bred | self-generated | unknown (RSI quarantine lane)
+    body: str = ""  # SKILL.md body after frontmatter; body-aware retrieval
+    # index (Experiment 003). Never serialized: to_dict drops it.
 
     @property
     def contract_complete(self) -> bool:
@@ -91,6 +112,7 @@ class Skill:
 
     def to_dict(self) -> dict:
         d = asdict(self)
+        d.pop("body", None)
         d["contract_complete"] = self.contract_complete
         d["metadata_cost"] = self.metadata_cost
         d["activation_cost"] = self.activation_cost
@@ -263,14 +285,23 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
 
         role_raw = _overlay_string(ov, "role", name).lower()
         fm_role = str(fm.get("role") or "").strip().lower()
+        # Declared roles are taxonomy hints, not safety controls: a legacy
+        # alias maps onto the current set and an unknown value warns and
+        # falls back to inference. Neither may break the whole scan --
+        # config drift must degrade visibly, not fail selection outright.
         if role_raw:
-            if role_raw not in ROLE_ORDER:
-                raise ValueError(f"overlay role for {name!r} must be one of {ROLES}, got {role_raw!r}")
-            role = role_raw
+            role = _normalize_role(role_raw)
+            if not role:
+                warnings.append(
+                    f"{name}: unknown overlay role {role_raw!r} "
+                    f"(expected one of {ROLES}); inferred instead")
+                role = _infer_role(name)
+            elif role != role_raw:
+                warnings.append(
+                    f"{name}: legacy overlay role {role_raw!r} mapped to {role!r}")
         elif fm_role:
-            if fm_role in ROLE_ORDER:
-                role = fm_role
-            else:
+            role = _normalize_role(fm_role)
+            if not role:
                 warnings.append(f"{name}: unknown frontmatter role {fm_role!r}; inferred instead")
                 role = _infer_role(name)
         else:
@@ -283,7 +314,11 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
         status = _overlay_string(ov, "status", name) or (
             "meta" if name in meta else "stopped" if name in stopped else "active")
         if status not in STATUSES:
-            raise ValueError(f"status for {name!r} must be one of {STATUSES}, got {status!r}")
+            warnings.append(
+                f"{name}: unknown status {status!r} "
+                f"(expected one of {STATUSES}); treated as stopped "
+                "(fail-safe: never selected until fixed)")
+            status = "stopped"
 
         parents = _split_names(ov.get("parents")) if ov.get("parents") is not None else _split_names(fm.get("parents"))
         origin = str(ov.get("origin") or fm.get("origin") or fm.get("provenance")
@@ -294,6 +329,8 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
             role=role, family=family, status=status,
             description_source=source, chars=len(text),
             parents=parents, origin=origin,
+            body=text[text.find("\n---", 3) + 4:] if text.startswith("---")
+            and text.find("\n---", 3) != -1 else text,
         ))
 
     summary = {

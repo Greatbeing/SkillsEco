@@ -1,0 +1,2253 @@
+{
+ "seed": 20261221,
+ "population": 507,
+ "core_skills": 35,
+ "chosen_weight": 0.7,
+ "calibration_body_hit5_by_weight": {
+  "0.3": 0.029,
+  "0.5": 0.029,
+  "0.7": 0.086
+ },
+ "exp003_weight": 0.7,
+ "exp002_weight": 0.7,
+ "calibration_body_hit5_C_by_weight": {
+  "0.3": 0.029,
+  "0.5": 0.143,
+  "0.7": 0.429
+ },
+ "median_chars": {
+  "metadata": 411,
+  "body": 7261,
+  "rerank_reads_20_bodies": 145220
+ },
+ "summary": {
+  "calibration/body": {
+   "M": {
+    "n": 35,
+    "hit@1": 0,
+    "hit@5": 0,
+    "mrr@10": 0.003,
+    "false_top1": 1,
+    "median_ms": 2.95
+   },
+   "B": {
+    "n": 35,
+    "hit@1": 0,
+    "hit@5": 0.086,
+    "mrr@10": 0.022,
+    "false_top1": 1,
+    "median_ms": 2.95
+   },
+   "F": {
+    "n": 35,
+    "hit@1": 0.343,
+    "hit@5": 0.686,
+    "mrr@10": 0.463,
+    "false_top1": 0.657,
+    "median_ms": 2.95
+   },
+   "C": {
+    "n": 35,
+    "hit@1": 0.171,
+    "hit@5": 0.429,
+    "mrr@10": 0.274,
+    "false_top1": 0.829,
+    "median_ms": 2.95
+   }
+  },
+  "calibration/metadata": {
+   "M": {
+    "n": 17,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "median_ms": 4.72
+   },
+   "B": {
+    "n": 17,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "median_ms": 4.72
+   },
+   "F": {
+    "n": 17,
+    "hit@1": 0.588,
+    "hit@5": 0.882,
+    "mrr@10": 0.719,
+    "false_top1": 0.412,
+    "median_ms": 4.72
+   },
+   "C": {
+    "n": 17,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "median_ms": 4.72
+   }
+  },
+  "heldout/body": {
+   "M": {
+    "n": 40,
+    "hit@1": 0,
+    "hit@5": 0.025,
+    "mrr@10": 0.015,
+    "false_top1": 1,
+    "median_ms": 3.01
+   },
+   "B": {
+    "n": 40,
+    "hit@1": 0.1,
+    "hit@5": 0.125,
+    "mrr@10": 0.113,
+    "false_top1": 0.9,
+    "median_ms": 3.01
+   },
+   "F": {
+    "n": 40,
+    "hit@1": 0.55,
+    "hit@5": 0.675,
+    "mrr@10": 0.618,
+    "false_top1": 0.45,
+    "median_ms": 3.01
+   },
+   "C": {
+    "n": 40,
+    "hit@1": 0.25,
+    "hit@5": 0.575,
+    "mrr@10": 0.39,
+    "false_top1": 0.75,
+    "median_ms": 3.01
+   }
+  },
+  "heldout/metadata": {
+   "M": {
+    "n": 18,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "median_ms": 4.23
+   },
+   "B": {
+    "n": 18,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "median_ms": 4.23
+   },
+   "F": {
+    "n": 18,
+    "hit@1": 0.611,
+    "hit@5": 0.722,
+    "mrr@10": 0.682,
+    "false_top1": 0.389,
+    "median_ms": 4.23
+   },
+   "C": {
+    "n": 18,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "median_ms": 4.23
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "brainstorming",
+   "task": "Help me with the following: The Written Design",
+   "ranks": {
+    "M": 406,
+    "B": 406,
+    "F": 5,
+    "C": 16
+   },
+   "top1": {
+    "M": "interview",
+    "B": "cs-content-creator",
+    "F": "frontend-design",
+    "C": "frontend-design"
+   },
+   "ms": 2.97
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "brainstorming",
+   "task": "Help me with the following: First: What Do You Actually Know?",
+   "ranks": {
+    "M": 36,
+    "B": 36,
+    "F": 2,
+    "C": 4
+   },
+   "top1": {
+    "M": "tech-debt-tracker",
+    "B": "tech-debt-tracker",
+    "F": "board-prep",
+    "C": "tech-debt-tracker"
+   },
+   "ms": 3.61
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "brainstorming",
+   "task": "Help me with the following: Play It Back",
+   "ranks": {
+    "M": 402,
+    "B": 402,
+    "F": 3,
+    "C": 10
+   },
+   "top1": {
+    "M": "app-store-optimization",
+    "B": "mobile-release",
+    "F": "mobile-release",
+    "C": "mobile-release"
+   },
+   "ms": 2.76
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "brainstorming",
+   "task": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 3,
+    "C": 1
+   },
+   "top1": {
+    "M": "brainstorming",
+    "B": "brainstorming",
+    "F": "Solo Founder",
+    "C": "brainstorming"
+   },
+   "ms": 6.73
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "diagnosing-superpowers",
+   "task": "Use when a superpowers session went wrong and your human partner wants to know why \u2014 repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" \u2014 or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "diagnosing-superpowers",
+    "B": "diagnosing-superpowers",
+    "F": "diagnosing-superpowers",
+    "C": "diagnosing-superpowers"
+   },
+   "ms": 9.57
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "dispatching-parallel-agents",
+   "task": "Help me with the following: Review and Integrate",
+   "ranks": {
+    "M": 482,
+    "B": 482,
+    "F": 1,
+    "C": 5
+   },
+   "top1": {
+    "M": "finishing-a-development-branch",
+    "B": "finishing-a-development-branch",
+    "F": "dispatching-parallel-agents",
+    "C": "finishing-a-development-branch"
+   },
+   "ms": 3.48
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "dispatching-parallel-agents",
+   "task": "Help me with the following: Agent Prompt Structure",
+   "ranks": {
+    "M": 448,
+    "B": 448,
+    "F": 12,
+    "C": 37
+   },
+   "top1": {
+    "M": "interview",
+    "B": "write-a-skill",
+    "F": "spawn",
+    "C": "write-a-skill"
+   },
+   "ms": 3.22
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "dispatching-parallel-agents",
+   "task": "Help me with the following: Dispatch in Parallel",
+   "ranks": {
+    "M": 441,
+    "B": 441,
+    "F": 2,
+    "C": 3
+   },
+   "top1": {
+    "M": "git-worktree-manager",
+    "B": "agenthub",
+    "F": "spawn",
+    "C": "agenthub"
+   },
+   "ms": 2.82
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "dispatching-parallel-agents",
+   "task": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "dispatching-parallel-agents",
+    "B": "dispatching-parallel-agents",
+    "F": "dispatching-parallel-agents",
+    "C": "dispatching-parallel-agents"
+   },
+   "ms": 4.58
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "executing-plans",
+   "task": "Help me with the following: Work the steps",
+   "ranks": {
+    "M": 168,
+    "B": 168,
+    "F": 8,
+    "C": 18
+   },
+   "top1": {
+    "M": "database-schema-designer",
+    "B": "onboarding-cro",
+    "F": "theme-factory",
+    "C": "onboarding-cro"
+   },
+   "ms": 2.95
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "executing-plans",
+   "task": "Help me with the following: Complete the task",
+   "ranks": {
+    "M": 144,
+    "B": 144,
+    "F": 5,
+    "C": 14
+   },
+   "top1": {
+    "M": "finishing-a-development-branch",
+    "B": "finishing-a-development-branch",
+    "F": "theme-factory",
+    "C": "finishing-a-development-branch"
+   },
+   "ms": 2.84
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "executing-plans",
+   "task": "Help me with the following: The completion contract",
+   "ranks": {
+    "M": 139,
+    "B": 139,
+    "F": 3,
+    "C": 5
+   },
+   "top1": {
+    "M": "interview",
+    "B": "boost-asio-pro",
+    "F": "onboarding-cro",
+    "C": "onboarding-cro"
+   },
+   "ms": 2.77
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "executing-plans",
+   "task": "Use when executing an implementation plan in the current session as the implementer yourself \u2014 your human partner chose inline execution, or no subagent tool is available",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 2,
+    "C": 1
+   },
+   "top1": {
+    "M": "executing-plans",
+    "B": "executing-plans",
+    "F": "subagent-driven-development",
+    "C": "executing-plans"
+   },
+   "ms": 5.61
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "finishing-a-development-branch",
+   "task": "Help me with the following: Option 2: Push and Create PR",
+   "ranks": {
+    "M": 122,
+    "B": 122,
+    "F": 1,
+    "C": 3
+   },
+   "top1": {
+    "M": "hard-call",
+    "B": "testrail",
+    "F": "finishing-a-development-branch",
+    "C": "testrail"
+   },
+   "ms": 3.22
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "finishing-a-development-branch",
+   "task": "Help me with the following: If your human partner asks to discard the work",
+   "ranks": {
+    "M": 16,
+    "B": 3,
+    "F": 1,
+    "C": 3
+   },
+   "top1": {
+    "M": "executing-plans",
+    "B": "diagnosing-superpowers",
+    "F": "finishing-a-development-branch",
+    "C": "diagnosing-superpowers"
+   },
+   "ms": 3.38
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "finishing-a-development-branch",
+   "task": "Help me with the following: Never-committed files are not yours to delete",
+   "ranks": {
+    "M": 233,
+    "B": 233,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "ma-playbook",
+    "B": "ma-playbook",
+    "F": "finishing-a-development-branch",
+    "C": "finishing-a-development-branch"
+   },
+   "ms": 3.56
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "finishing-a-development-branch",
+   "task": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 7,
+    "C": 1
+   },
+   "top1": {
+    "M": "finishing-a-development-branch",
+    "B": "finishing-a-development-branch",
+    "F": "dispatching-parallel-agents",
+    "C": "finishing-a-development-branch"
+   },
+   "ms": 4.72
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "receiving-code-review",
+   "task": "Help me with the following: The Response Pattern",
+   "ranks": {
+    "M": 479,
+    "B": 479,
+    "F": 96,
+    "C": 192
+   },
+   "top1": {
+    "M": "interview",
+    "B": "promote",
+    "F": "caveman",
+    "C": "promote"
+   },
+   "ms": 2.84
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "receiving-code-review",
+   "task": "Help me with the following: Gracefully Correcting Your Pushback",
+   "ranks": {
+    "M": 478,
+    "B": 478,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "interview",
+    "B": "executing-plans",
+    "F": "receiving-code-review",
+    "C": "receiving-code-review"
+   },
+   "ms": 3.02
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "receiving-code-review",
+   "task": "Help me with the following: From your human partner",
+   "ranks": {
+    "M": 479,
+    "B": 479,
+    "F": 2,
+    "C": 5
+   },
+   "top1": {
+    "M": "executing-plans",
+    "B": "diagnosing-superpowers",
+    "F": "diagnosing-superpowers",
+    "C": "diagnosing-superpowers"
+   },
+   "ms": 3.06
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "receiving-code-review",
+   "task": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "receiving-code-review",
+    "B": "receiving-code-review",
+    "F": "receiving-code-review",
+    "C": "receiving-code-review"
+   },
+   "ms": 6.17
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "requesting-code-review",
+   "task": "Help me with the following: How to Request",
+   "ranks": {
+    "M": 481,
+    "B": 481,
+    "F": 3,
+    "C": 22
+   },
+   "top1": {
+    "M": "interview",
+    "B": "business-growth-skills",
+    "F": "finance-skills",
+    "C": "business-growth-skills"
+   },
+   "ms": 2.79
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "requesting-code-review",
+   "task": "Help me with the following: When to Request Review",
+   "ranks": {
+    "M": 304,
+    "B": 304,
+    "F": 2,
+    "C": 7
+   },
+   "top1": {
+    "M": "interview",
+    "B": "business-growth-skills",
+    "F": "business-growth-skills",
+    "C": "business-growth-skills"
+   },
+   "ms": 2.87
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "requesting-code-review",
+   "task": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 4,
+    "C": 1
+   },
+   "top1": {
+    "M": "requesting-code-review",
+    "B": "requesting-code-review",
+    "F": "karpathy-coder",
+    "C": "requesting-code-review"
+   },
+   "ms": 4.02
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "subagent-driven-development",
+   "task": "Help me with the following: The Task Loop",
+   "ranks": {
+    "M": 27,
+    "B": 27,
+    "F": 17,
+    "C": 19
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview-system-designer",
+    "F": "onboarding-cro",
+    "C": "interview-system-designer"
+   },
+   "ms": 2.73
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "subagent-driven-development",
+   "task": "Help me with the following: Dispatch the implementer",
+   "ranks": {
+    "M": 7,
+    "B": 2,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "executing-plans",
+    "B": "executing-plans",
+    "F": "subagent-driven-development",
+    "C": "executing-plans"
+   },
+   "ms": 2.65
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "subagent-driven-development",
+   "task": "Help me with the following: Review the task",
+   "ranks": {
+    "M": 55,
+    "B": 55,
+    "F": 29,
+    "C": 29
+   },
+   "top1": {
+    "M": "interview",
+    "B": "writing-plans",
+    "F": "requesting-code-review",
+    "C": "writing-plans"
+   },
+   "ms": 2.67
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "subagent-driven-development",
+   "task": "Use when executing implementation plans with independent tasks in the current session",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 2,
+    "C": 1
+   },
+   "top1": {
+    "M": "subagent-driven-development",
+    "B": "subagent-driven-development",
+    "F": "dispatching-parallel-agents",
+    "C": "subagent-driven-development"
+   },
+   "ms": 3.65
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "systematic-debugging",
+   "task": "Help me with the following: Phase 1: Root Cause Investigation",
+   "ranks": {
+    "M": 493,
+    "B": 493,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "capa-officer",
+    "B": "capa-officer",
+    "F": "systematic-debugging",
+    "C": "capa-officer"
+   },
+   "ms": 3.07
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "systematic-debugging",
+   "task": "Help me with the following: The Iron Law",
+   "ranks": {
+    "M": 493,
+    "B": 493,
+    "F": 3,
+    "C": 8
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "verification-before-completion",
+    "C": "interview"
+   },
+   "ms": 2.69
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "systematic-debugging",
+   "task": "Help me with the following: When Process Reveals \"No Root Cause\"",
+   "ranks": {
+    "M": 261,
+    "B": 261,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "capa-officer",
+    "B": "capa-officer",
+    "F": "systematic-debugging",
+    "C": "capa-officer"
+   },
+   "ms": 4.51
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "systematic-debugging",
+   "task": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "systematic-debugging",
+    "B": "systematic-debugging",
+    "F": "systematic-debugging",
+    "C": "systematic-debugging"
+   },
+   "ms": 4.71
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "test-driven-development",
+   "task": "Help me with the following: RED - Write Failing Test",
+   "ranks": {
+    "M": 496,
+    "B": 496,
+    "F": 2,
+    "C": 6
+   },
+   "top1": {
+    "M": "fix",
+    "B": "red-green-proof",
+    "F": "red-green-proof",
+    "C": "red-green-proof"
+   },
+   "ms": 3.56
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "test-driven-development",
+   "task": "Help me with the following: REFACTOR - Clean Up",
+   "ranks": {
+    "M": 496,
+    "B": 496,
+    "F": 2,
+    "C": 6
+   },
+   "top1": {
+    "M": "tech-debt-tracker",
+    "B": "merge",
+    "F": "karpathy-coder",
+    "C": "merge"
+   },
+   "ms": 2.79
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "test-driven-development",
+   "task": "Help me with the following: Red Flags - STOP and Start Over",
+   "ranks": {
+    "M": 502,
+    "B": 502,
+    "F": 3,
+    "C": 11
+   },
+   "top1": {
+    "M": "interview",
+    "B": "red-green-proof",
+    "F": "spec-driven-workflow",
+    "C": "spec-driven-workflow"
+   },
+   "ms": 3.8
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "test-driven-development",
+   "task": "Use when implementing any feature or bugfix, before writing implementation code",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 6,
+    "C": 1
+   },
+   "top1": {
+    "M": "test-driven-development",
+    "B": "test-driven-development",
+    "F": "receiving-code-review",
+    "C": "test-driven-development"
+   },
+   "ms": 4.0
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "using-git-worktrees",
+   "task": "Help me with the following: Verify Clean Baseline",
+   "ranks": {
+    "M": 498,
+    "B": 498,
+    "F": 3,
+    "C": 11
+   },
+   "top1": {
+    "M": "hub-run",
+    "B": "hub-run",
+    "F": "hub-init",
+    "C": "hub-run"
+   },
+   "ms": 3.78
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "using-git-worktrees",
+   "task": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "using-git-worktrees",
+    "B": "using-git-worktrees",
+    "F": "using-git-worktrees",
+    "C": "using-git-worktrees"
+   },
+   "ms": 6.38
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "using-superpowers",
+   "task": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "using-superpowers",
+    "B": "using-superpowers",
+    "F": "using-superpowers",
+    "C": "using-superpowers"
+   },
+   "ms": 5.3
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "verification-before-completion",
+   "task": "Help me with the following: The Gate Function",
+   "ranks": {
+    "M": 500,
+    "B": 500,
+    "F": 15,
+    "C": 37
+   },
+   "top1": {
+    "M": "interview",
+    "B": "cs-content-creator",
+    "F": "cs-content-creator",
+    "C": "cs-content-creator"
+   },
+   "ms": 2.79
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "verification-before-completion",
+   "task": "Help me with the following: The Iron Law",
+   "ranks": {
+    "M": 500,
+    "B": 500,
+    "F": 1,
+    "C": 4
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "verification-before-completion",
+    "C": "interview"
+   },
+   "ms": 2.67
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "verification-before-completion",
+   "task": "Help me with the following: Red Flags - STOP",
+   "ranks": {
+    "M": 500,
+    "B": 500,
+    "F": 13,
+    "C": 29
+   },
+   "top1": {
+    "M": "red-team",
+    "B": "red-team",
+    "F": "cs-onboard",
+    "C": "red-team"
+   },
+   "ms": 3.09
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "verification-before-completion",
+   "task": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "verification-before-completion",
+    "B": "verification-before-completion",
+    "F": "verification-before-completion",
+    "C": "verification-before-completion"
+   },
+   "ms": 6.38
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "writing-plans",
+   "task": "Help me with the following: Plan Document Header",
+   "ranks": {
+    "M": 506,
+    "B": 506,
+    "F": 1,
+    "C": 5
+   },
+   "top1": {
+    "M": "wiki-log",
+    "B": "wiki-log",
+    "F": "writing-plans",
+    "C": "wiki-log"
+   },
+   "ms": 2.94
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "writing-plans",
+   "task": "Help me with the following: What a Step Contains",
+   "ranks": {
+    "M": 505,
+    "B": 505,
+    "F": 10,
+    "C": 40
+   },
+   "top1": {
+    "M": "interview",
+    "B": "memory-review",
+    "F": "onboarding-cro",
+    "C": "memory-review"
+   },
+   "ms": 3.01
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "writing-plans",
+   "task": "Use when you have a spec or requirements for a multi-step task, before touching code",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "writing-plans",
+    "B": "writing-plans",
+    "F": "writing-plans",
+    "C": "writing-plans"
+   },
+   "ms": 4.46
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "writing-skills",
+   "task": "Help me with the following: \u274c Narrative Example",
+   "ranks": {
+    "M": 506,
+    "B": 506,
+    "F": 7,
+    "C": 17
+   },
+   "top1": {
+    "M": "interview",
+    "B": "board-deck-builder",
+    "F": "internal-narrative",
+    "C": "board-deck-builder"
+   },
+   "ms": 2.8
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "writing-skills",
+   "task": "Help me with the following: GREEN: Write Minimal Skill",
+   "ranks": {
+    "M": 506,
+    "B": 506,
+    "F": 6,
+    "C": 15
+   },
+   "top1": {
+    "M": "internal-comms",
+    "B": "tdd",
+    "F": "test-driven-development",
+    "C": "tdd"
+   },
+   "ms": 3.18
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "writing-skills",
+   "task": "Help me with the following: Discipline-Enforcing Skills rules/requirements",
+   "ranks": {
+    "M": 5,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "writing-plans",
+    "B": "writing-skills",
+    "F": "writing-skills",
+    "C": "writing-skills"
+   },
+   "ms": 3.15
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "writing-skills",
+   "task": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 34,
+    "C": 1
+   },
+   "top1": {
+    "M": "writing-skills",
+    "B": "writing-skills",
+    "F": "copy-editing",
+    "C": "writing-skills"
+   },
+   "ms": 3.82
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "academy-guide",
+   "task": "Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product \u2014 it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "academy-guide",
+    "B": "academy-guide",
+    "F": "academy-guide",
+    "C": "academy-guide"
+   },
+   "ms": 6.36
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "algorithmic-art",
+   "task": "Help me with the following: DEDUCING THE CONCEPTUAL SEED",
+   "ranks": {
+    "M": 372,
+    "B": 372,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "algorithmic-art",
+    "C": "interview"
+   },
+   "ms": 2.85
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "algorithmic-art",
+   "task": "Help me with the following: CRITICAL: WHAT'S FIXED VS VARIABLE",
+   "ranks": {
+    "M": 326,
+    "B": 326,
+    "F": 1,
+    "C": 4
+   },
+   "top1": {
+    "M": "jira-expert",
+    "B": "verification-before-completion",
+    "F": "algorithmic-art",
+    "C": "verification-before-completion"
+   },
+   "ms": 3.19
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "algorithmic-art",
+   "task": "Help me with the following: \u26a0\ufe0f STEP 0: READ THE TEMPLATE FIRST \u26a0\ufe0f",
+   "ranks": {
+    "M": 374,
+    "B": 374,
+    "F": 53,
+    "C": 95
+   },
+   "top1": {
+    "M": "interview",
+    "B": "programmatic-seo",
+    "F": "onboarding-cro",
+    "C": "programmatic-seo"
+   },
+   "ms": 3.18
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "algorithmic-art",
+   "task": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "algorithmic-art",
+    "B": "algorithmic-art",
+    "F": "algorithmic-art",
+    "C": "algorithmic-art"
+   },
+   "ms": 3.67
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "brand-guidelines",
+   "task": "Help me with the following: Smart Font Application",
+   "ranks": {
+    "M": 403,
+    "B": 403,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "senior-secops",
+    "B": "senior-secops",
+    "F": "brand-guidelines",
+    "C": "brand-guidelines"
+   },
+   "ms": 2.84
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "brand-guidelines",
+   "task": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "brand-guidelines",
+    "B": "brand-guidelines",
+    "F": "brand-guidelines",
+    "C": "brand-guidelines"
+   },
+   "ms": 4.65
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "canvas-design",
+   "task": "Help me with the following: DEDUCING THE SUBTLE REFERENCE",
+   "ranks": {
+    "M": 297,
+    "B": 297,
+    "F": 1,
+    "C": 3
+   },
+   "top1": {
+    "M": "extract",
+    "B": "extract",
+    "F": "canvas-design",
+    "C": "extract"
+   },
+   "ms": 2.86
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "canvas-design",
+   "task": "Help me with the following: THE CRITICAL UNDERSTANDING",
+   "ranks": {
+    "M": 296,
+    "B": 296,
+    "F": 33,
+    "C": 44
+   },
+   "top1": {
+    "M": "grill-me",
+    "B": "grill-me",
+    "F": "grill-me",
+    "C": "grill-me"
+   },
+   "ms": 2.78
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "canvas-design",
+   "task": "Create beautiful visual art in .png and .pdf documents using design philosophy.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "canvas-design",
+    "B": "canvas-design",
+    "F": "canvas-design",
+    "C": "canvas-design"
+   },
+   "ms": 3.72
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "claude-api",
+   "task": "Help me with the following: Context Editing Quick Reference",
+   "ranks": {
+    "M": 14,
+    "B": 4,
+    "F": 40,
+    "C": 8
+   },
+   "top1": {
+    "M": "writing-skills",
+    "B": "extract",
+    "F": "copy-editing",
+    "C": "copy-editing"
+   },
+   "ms": 3.07
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "claude-api",
+   "task": "Help me with the following: Current Models cached: 2026-11-03",
+   "ranks": {
+    "M": 188,
+    "B": 188,
+    "F": 12,
+    "C": 33
+   },
+   "top1": {
+    "M": "subagent-driven-development",
+    "B": "cross-eval",
+    "F": "llm-cost-optimizer",
+    "C": "cross-eval"
+   },
+   "ms": 2.89
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "claude-api",
+   "task": "Help me with the following: Message Threads Quick Reference",
+   "ranks": {
+    "M": 9,
+    "B": 5,
+    "F": 22,
+    "C": 7
+   },
+   "top1": {
+    "M": "x-twitter-growth",
+    "B": "x-twitter-growth",
+    "F": "x-twitter-growth",
+    "C": "x-twitter-growth"
+   },
+   "ms": 5.06
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "claude-api",
+   "task": "Reference for the Claude API / Anthropic SDK \u2014 model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 2,
+    "C": 1
+   },
+   "top1": {
+    "M": "claude-api",
+    "B": "claude-api",
+    "F": "mcp-builder",
+    "C": "claude-api"
+   },
+   "ms": 7.49
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "discernment-nudge",
+   "task": "Help me with the following: When to offer the nudge",
+   "ranks": {
+    "M": 8,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "marketing-psychology",
+    "B": "discernment-nudge",
+    "F": "discernment-nudge",
+    "C": "discernment-nudge"
+   },
+   "ms": 3.13
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "discernment-nudge",
+   "task": "Help me with the following: When not to",
+   "ranks": {
+    "M": 16,
+    "B": 11,
+    "F": 156,
+    "C": 25
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "theme-factory",
+    "C": "interview"
+   },
+   "ms": 2.77
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "discernment-nudge",
+   "task": "Help me with the following: Why this exists",
+   "ranks": {
+    "M": 13,
+    "B": 12,
+    "F": 119,
+    "C": 20
+   },
+   "top1": {
+    "M": "internal-comms",
+    "B": "diagnosing-superpowers",
+    "F": "theme-factory",
+    "C": "diagnosing-superpowers"
+   },
+   "ms": 3.13
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "discernment-nudge",
+   "task": "After you give a substantive answer or draft that the user may act on \u2014 advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates or projections, analysis or interpretation of data, factual claims they may rely on, or a multi-step argument \u2014 invoke this skill BEFORE finalizing your reply and then, if it applies, append 2-3 short follow-up questions, each tied to something specific in what you just produced, that help the user check key facts, probe the reasoning or assumptions, and notice missing context.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "discernment-nudge",
+    "B": "discernment-nudge",
+    "F": "discernment-nudge",
+    "C": "discernment-nudge"
+   },
+   "ms": 10.88
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "doc-coauthoring",
+   "task": "Help me with the following: Stage 3: Reader Testing",
+   "ranks": {
+    "M": 391,
+    "B": 391,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "interview",
+    "B": "iso27001-audit-prep",
+    "F": "doc-coauthoring",
+    "C": "doc-coauthoring"
+   },
+   "ms": 2.92
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "doc-coauthoring",
+   "task": "Help me with the following: Stage 2: Refinement & Structure",
+   "ranks": {
+    "M": 396,
+    "B": 396,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "interview",
+    "B": "cs-agile-product-owner",
+    "F": "doc-coauthoring",
+    "C": "cs-agile-product-owner"
+   },
+   "ms": 2.85
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "doc-coauthoring",
+   "task": "Help me with the following: Report and Fix",
+   "ranks": {
+    "M": 414,
+    "B": 414,
+    "F": 78,
+    "C": 128
+   },
+   "top1": {
+    "M": "interview",
+    "B": "report",
+    "F": "diagnosing-superpowers",
+    "C": "report"
+   },
+   "ms": 2.98
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "doc-coauthoring",
+   "task": "Guide users through a structured workflow for co-authoring documentation.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "doc-coauthoring",
+    "B": "doc-coauthoring",
+    "F": "doc-coauthoring",
+    "C": "doc-coauthoring"
+   },
+   "ms": 3.34
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "docx",
+   "task": "Help me with the following: Verify the output",
+   "ranks": {
+    "M": 134,
+    "B": 134,
+    "F": 155,
+    "C": 141
+   },
+   "top1": {
+    "M": "interview",
+    "B": "verification-before-completion",
+    "F": "theme-factory",
+    "C": "verification-before-completion"
+   },
+   "ms": 2.73
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "docx",
+   "task": "Help me with the following: Creating with docx-js \u2014 gotchas",
+   "ranks": {
+    "M": 170,
+    "B": 170,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "docx",
+    "C": "docx"
+   },
+   "ms": 2.86
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "docx",
+   "task": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (. files) or Word templates (.dotx files).",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 2,
+    "C": 1
+   },
+   "top1": {
+    "M": "docx",
+    "B": "docx",
+    "F": "sample-text-processor",
+    "C": "docx"
+   },
+   "ms": 4.58
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "frontend-design",
+   "task": "Help me with the following: Process: plan, review against the brief, build, critique",
+   "ranks": {
+    "M": 390,
+    "B": 390,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "interview",
+    "B": "brief",
+    "F": "frontend-design",
+    "C": "frontend-design"
+   },
+   "ms": 3.66
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "frontend-design",
+   "task": "Help me with the following: Ground your designs in the subject matter",
+   "ranks": {
+    "M": 359,
+    "B": 359,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "gdpr-dsgvo-expert",
+    "B": "gdpr-dsgvo-expert",
+    "F": "frontend-design",
+    "C": "frontend-design"
+   },
+   "ms": 3.19
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "frontend-design",
+   "task": "Help me with the following: Restraint and self-critique",
+   "ranks": {
+    "M": 229,
+    "B": 229,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "frontend-design",
+    "C": "interview"
+   },
+   "ms": 2.84
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "frontend-design",
+   "task": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "frontend-design",
+    "B": "frontend-design",
+    "F": "frontend-design",
+    "C": "frontend-design"
+   },
+   "ms": 4.23
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "internal-comms",
+   "task": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "internal-comms",
+    "B": "internal-comms",
+    "F": "internal-comms",
+    "C": "internal-comms"
+   },
+   "ms": 4.64
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "mcp-builder",
+   "task": "Help me with the following: Phase 4: Create Evaluations",
+   "ranks": {
+    "M": 313,
+    "B": 313,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "arquiteto-de-empresa",
+    "B": "arquiteto-de-empresa",
+    "F": "mcp-builder",
+    "C": "arquiteto-de-empresa"
+   },
+   "ms": 2.95
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "mcp-builder",
+   "task": "Help me with the following: Phase 1: Deep Research and Planning",
+   "ranks": {
+    "M": 379,
+    "B": 379,
+    "F": 4,
+    "C": 24
+   },
+   "top1": {
+    "M": "cs-ux-researcher",
+    "B": "arquiteto-de-empresa",
+    "F": "meta-research",
+    "C": "meta-research"
+   },
+   "ms": 3.28
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "mcp-builder",
+   "task": "Help me with the following: \ud83d\ude80 High-Level Workflow",
+   "ranks": {
+    "M": 316,
+    "B": 316,
+    "F": 4,
+    "C": 13
+   },
+   "top1": {
+    "M": "interview",
+    "B": "flag-cleanup",
+    "F": "frontend-design",
+    "C": "flag-cleanup"
+   },
+   "ms": 2.7
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "mcp-builder",
+   "task": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "mcp-builder",
+    "B": "mcp-builder",
+    "F": "mcp-builder",
+    "C": "mcp-builder"
+   },
+   "ms": 5.31
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "pdf",
+   "task": "Help me with the following: pdfplumber - Text and Table Extraction",
+   "ranks": {
+    "M": 7,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "database-schema-designer",
+    "B": "pdf",
+    "F": "pdf",
+    "C": "pdf"
+   },
+   "ms": 3.41
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "pdf",
+   "task": "Help me with the following: pdftk if available",
+   "ranks": {
+    "M": 83,
+    "B": 83,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "executing-plans",
+    "B": "executing-plans",
+    "F": "pdf",
+    "C": "pdf"
+   },
+   "ms": 2.72
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "pdf",
+   "task": "Help me with the following: pypdf - Basic Operations",
+   "ranks": {
+    "M": 89,
+    "B": 89,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "interview",
+    "B": "sample-text-processor",
+    "F": "pdf",
+    "C": "sample-text-processor"
+   },
+   "ms": 2.83
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "pdf",
+   "task": "Use this skill whenever the user wants to do anything with  files.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 451,
+    "C": 1
+   },
+   "top1": {
+    "M": "pdf",
+    "B": "pdf",
+    "F": "minimalist",
+    "C": "pdf"
+   },
+   "ms": 3.8
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "pptx",
+   "task": "Help me with the following: Visual QA required",
+   "ranks": {
+    "M": 124,
+    "B": 124,
+    "F": 30,
+    "C": 30
+   },
+   "top1": {
+    "M": "schema-markup",
+    "B": "frontend-design",
+    "F": "theme-factory",
+    "C": "frontend-design"
+   },
+   "ms": 2.67
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "pptx",
+   "task": "Help me with the following: Converting to Images",
+   "ranks": {
+    "M": 123,
+    "B": 123,
+    "F": 3,
+    "C": 11
+   },
+   "top1": {
+    "M": "interview",
+    "B": "page-cro",
+    "F": "page-cro",
+    "C": "page-cro"
+   },
+   "ms": 2.62
+  },
+  {
+   "kind": "body",
+   "split": "calibration",
+   "skill": "pptx",
+   "task": "Help me with the following: Avoid Common Mistakes",
+   "ranks": {
+    "M": 126,
+    "B": 126,
+    "F": 47,
+    "C": 47
+   },
+   "top1": {
+    "M": "slo-architect",
+    "B": "slo-architect",
+    "F": "programmatic-seo",
+    "C": "slo-architect"
+   },
+   "ms": 3.03
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "pptx",
+   "task": "Use this skill any time a . or .potx file is involved in any way \u2014 as input, output, or both.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "pptx",
+    "B": "pptx",
+    "F": "pptx",
+    "C": "pptx"
+   },
+   "ms": 4.4
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "skill-creator",
+   "task": "Help me with the following: The iteration loop",
+   "ranks": {
+    "M": 369,
+    "B": 369,
+    "F": 7,
+    "C": 19
+   },
+   "top1": {
+    "M": "ar-run",
+    "B": "ar-run",
+    "F": "grade-iterate",
+    "C": "ar-run"
+   },
+   "ms": 2.7
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "skill-creator",
+   "task": "Help me with the following: Commit message format",
+   "ranks": {
+    "M": 284,
+    "B": 284,
+    "F": 85,
+    "C": 93
+   },
+   "top1": {
+    "M": "commit-craft",
+    "B": "commit-craft",
+    "F": "commit-craft",
+    "C": "commit-craft"
+   },
+   "ms": 2.97
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "skill-creator",
+   "task": "Help me with the following: Review with user",
+   "ranks": {
+    "M": 329,
+    "B": 329,
+    "F": 71,
+    "C": 136
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "theme-factory",
+    "C": "interview"
+   },
+   "ms": 2.81
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "skill-creator",
+   "task": "Create new skills, modify and improve existing skills, and measure skill performance.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 9,
+    "C": 1
+   },
+   "top1": {
+    "M": "skill-creator",
+    "B": "skill-creator",
+    "F": "autoresearch-agent",
+    "C": "skill-creator"
+   },
+   "ms": 3.94
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "slack-gif-creator",
+   "task": "Help me with the following: Easing Functions core.easing",
+   "ranks": {
+    "M": 487,
+    "B": 487,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "slack-gif-creator",
+    "C": "slack-gif-creator"
+   },
+   "ms": 3.01
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "slack-gif-creator",
+   "task": "Help me with the following: Working with User-Uploaded Images",
+   "ranks": {
+    "M": 487,
+    "B": 487,
+    "F": 1,
+    "C": 3
+   },
+   "top1": {
+    "M": "interview",
+    "B": "interview",
+    "F": "slack-gif-creator",
+    "C": "interview"
+   },
+   "ms": 2.84
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "slack-gif-creator",
+   "task": "Help me with the following: Making Graphics Look Good",
+   "ranks": {
+    "M": 488,
+    "B": 488,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "pr-review-expert",
+    "B": "figure-view",
+    "F": "slack-gif-creator",
+    "C": "slack-gif-creator"
+   },
+   "ms": 3.56
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "slack-gif-creator",
+   "task": "Knowledge and utilities for creating animated GIFs optimized for Slack.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "slack-gif-creator",
+    "B": "slack-gif-creator",
+    "F": "slack-gif-creator",
+    "C": "slack-gif-creator"
+   },
+   "ms": 3.6
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "theme-factory",
+   "task": "Toolkit for styling artifacts with a theme.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "theme-factory",
+    "B": "theme-factory",
+    "F": "theme-factory",
+    "C": "theme-factory"
+   },
+   "ms": 2.94
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "web-artifacts-builder",
+   "task": "Help me with the following: Develop Your Artifact",
+   "ranks": {
+    "M": 504,
+    "B": 504,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "interview",
+    "B": "theme-factory",
+    "F": "web-artifacts-builder",
+    "C": "web-artifacts-builder"
+   },
+   "ms": 3.05
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "web-artifacts-builder",
+   "task": "Help me with the following: Bundle to Single HTML File",
+   "ranks": {
+    "M": 25,
+    "B": 25,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "markdown-html-orchestrator",
+    "B": "senior-frontend",
+    "F": "web-artifacts-builder",
+    "C": "web-artifacts-builder"
+   },
+   "ms": 3.24
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "web-artifacts-builder",
+   "task": "Help me with the following: Share Artifact with User",
+   "ranks": {
+    "M": 504,
+    "B": 504,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "interview",
+    "B": "theme-factory",
+    "F": "web-artifacts-builder",
+    "C": "theme-factory"
+   },
+   "ms": 3.03
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "web-artifacts-builder",
+   "task": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "web-artifacts-builder",
+    "B": "web-artifacts-builder",
+    "F": "web-artifacts-builder",
+    "C": "web-artifacts-builder"
+   },
+   "ms": 5.1
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "webapp-testing",
+   "task": "Help me with the following: Decision Tree: Choosing Your Approach",
+   "ranks": {
+    "M": 294,
+    "B": 294,
+    "F": 1,
+    "C": 2
+   },
+   "top1": {
+    "M": "grill-me",
+    "B": "grill-me",
+    "F": "webapp-testing",
+    "C": "grill-me"
+   },
+   "ms": 4.44
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "webapp-testing",
+   "task": "Toolkit for interacting with and testing local web applications using Playwright.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 2,
+    "C": 1
+   },
+   "top1": {
+    "M": "webapp-testing",
+    "B": "webapp-testing",
+    "F": "fix",
+    "C": "webapp-testing"
+   },
+   "ms": 3.99
+  },
+  {
+   "kind": "body",
+   "split": "heldout",
+   "skill": "xlsx",
+   "task": "Help me with the following: Choosing formulas that survive verification",
+   "ranks": {
+    "M": 15,
+    "B": 1,
+    "F": 1,
+    "C": 1
+   },
+   "top1": {
+    "M": "Finance Lead",
+    "B": "xlsx",
+    "F": "xlsx",
+    "C": "xlsx"
+   },
+   "ms": 3.71
+  },
+  {
+   "kind": "metadata",
+   "split": "heldout",
+   "skill": "xlsx",
+   "task": "Use this skill any time a spreadsheet file is the primary input or output.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 288,
+    "C": 1
+   },
+   "top1": {
+    "M": "xlsx",
+    "B": "xlsx",
+    "F": "agent-harness",
+    "C": "xlsx"
+   },
+   "ms": 4.54
+  },
+  {
+   "kind": "metadata",
+   "split": "calibration",
+   "skill": "template-skill",
+   "task": "Replace with description of the skill and when Claude should use it.",
+   "ranks": {
+    "M": 1,
+    "B": 1,
+    "F": 507,
+    "C": 1
+   },
+   "top1": {
+    "M": "template-skill",
+    "B": "template-skill",
+    "F": "extract",
+    "C": "template-skill"
+   },
+   "ms": 3.97
+  }
+ ]
+}
