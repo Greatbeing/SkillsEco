@@ -376,7 +376,7 @@ class CliE2ETest(unittest.TestCase):
         with redirect_stdout(out), self.assertRaises(SystemExit) as cm:
             main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertIn("skillseco 0.2.1", out.getvalue())
+        self.assertIn("skillseco 0.2.2", out.getvalue())
 
     def test_scan_utf8_and_summary(self):
         code, out, err = self.run_cli("scan")

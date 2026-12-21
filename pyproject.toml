@@ -4,11 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skillseco"
-version = "0.2.1"
+version = "0.2.2"
 description = "AI skills ecosystem management — every skill has its own niche"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Greatbeing" }]
 requires-python = ">=3.10"
+keywords = [
+    "ai-agents",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "skill-management",
+    "context-engineering",
+    "llm-evaluation",
+    "observability",
+    "cli",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -18,6 +30,13 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Greatbeing/SkillsEco"
+Repository = "https://github.com/Greatbeing/SkillsEco"
+Issues = "https://github.com/Greatbeing/SkillsEco/issues"
+Changelog = "https://github.com/Greatbeing/SkillsEco/releases"
+PyPI = "https://pypi.org/project/skillseco/"
 
 [project.scripts]
 skillseco = "skillseco.cli:main"

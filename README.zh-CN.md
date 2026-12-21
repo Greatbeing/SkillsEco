@@ -27,7 +27,7 @@
 
 ## 快速开始（30 秒）
 
-零依赖，Python ≥ 3.10。一条命令安装，一条命令跑出第一次体检：
+零依赖，Python ≥ 3.10。从 PyPI 安装并跑出第一次体检：
 
 ```bash
 pip install skillseco
@@ -35,12 +35,18 @@ skillseco scan        # 盘点技能种群 + 生态位重叠
 skillseco policy      # 晋升 / 降级 / 退役提案（审批门控，不自动执行）
 ```
 
-不想装进系统？直接从 GitHub 跑：
+也给 agent 装上配套技能（skills.sh / Claude Code / Codex / OpenCode 等兼容宿主）：
 
 ```bash
+npx skills add Greatbeing/SkillsEco --skill skillseco
+```
+
+不想常驻安装？直接从 PyPI 或 GitHub 跑 CLI：
+
+```bash
+uvx --from skillseco skillseco scan
+# 或从仓库：
 uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
-# 或用 pipx：
-pipx run --spec git+https://github.com/Greatbeing/SkillsEco skillseco scan
 ```
 
 (开发用：git clone + pip install -e .)
@@ -172,7 +178,7 @@ SkillsEco 管理**激活选择**——位于技能（程序层）、MCP（工具
 
 ## 状态
 
-v0.2.0——最小闭环端到端跑通：登记、选择、账本、策略、
+v0.2.2——最小闭环端到端跑通：登记、选择、账本、策略、
 网络、繁殖、隔离区、CLI，114 个测试，CI 覆盖
 ubuntu + windows × Python 3.10–3.13。
 

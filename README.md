@@ -29,7 +29,7 @@ which skills you have, which ones actually help, and which should retire.
 
 ## Quick start (30 seconds)
 
-Zero dependencies, Python 3.10+. One command to install, one to your first health check:
+Zero dependencies, Python 3.10+. Install from PyPI and run your first health check:
 
 ```bash
 pip install skillseco
@@ -37,12 +37,18 @@ skillseco scan        # inventory your skills + niche overlaps
 skillseco policy      # promote / demote / retire proposals (approval-gated)
 ```
 
-No permanent install? Run it straight from GitHub:
+Give your agent the wrapper skill too (skills.sh / Claude Code / Codex / OpenCode and other compatible hosts):
 
 ```bash
+npx skills add Greatbeing/SkillsEco --skill skillseco
+```
+
+No permanent install? Run the CLI straight from PyPI or GitHub:
+
+```bash
+uvx --from skillseco skillseco scan
+# or from the repository:
 uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
-# or, with pipx:
-pipx run --spec git+https://github.com/Greatbeing/SkillsEco skillseco scan
 ```
 
 (For development: git clone + pip install -e .)
@@ -204,7 +210,7 @@ the founding rationale, not benchmarks.
 
 ## Status
 
-v0.2.0 — the minimal loop runs end to end:
+v0.2.2 — the minimal loop runs end to end:
 registry, selector, ledger, policy, network, breed, quarantine, CLI,
 114 tests, CI on ubuntu + windows × Python 3.10–3.13.
 

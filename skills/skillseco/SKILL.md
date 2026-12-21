@@ -45,20 +45,18 @@ the `skillseco` CLI; it does not replace the skills it manages.
 
 ## Install
 
-Requires Python ≥ 3.10, zero runtime dependencies. Not yet on PyPI — install
-from a clone:
+Requires Python ≥ 3.10, zero runtime dependencies. Install the CLI from PyPI:
 
 ```bash
-# one-shot, nothing installed permanently:
-uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
-# or keep it:
-pipx install git+https://github.com/Greatbeing/SkillsEco
-skillseco --help
+pip install skillseco
+# or run it one-shot without a permanent install:
+uvx --from skillseco skillseco --help
 ```
 
-If `skillseco` is not on PATH, run it as `python -m skillseco.cli` from the
-clone with `PYTHONPATH=src`, or ask the user where their clone lives. Do not
-invent an install path or a PyPI package name.
+If `skillseco` is not on PATH, run it as `python -m skillseco ...` from the
+Python environment where it is installed, or `uvx --from skillseco skillseco ...`.
+Ask the user if the install location is still unclear. Do not invent an install
+path or claim an unverified version.
 
 ## Commands (verified against the CLI)
 
