@@ -335,3 +335,69 @@ Its value will be demonstrated if it helps people and AI form better working rel
 **The north-star metric is improved human–AI task outcomes—not the size or complexity of the ecosystem.**
 
 The development process itself should remain the validation process: every architectural idea must eventually face a real task, a measurable baseline, and an honest result.
+
+## 11. External evidence update (2026-12-21)
+
+Two external results, reviewed after Exp 001–004, bear directly on this
+roadmap. They are cited as evidence; their diagnostic structure is
+borrowed, their content is not reproduced.
+
+### 11.1 Skill libraries help conditionally, not categorically
+
+*When Skill Libraries Help Coding Agents* (arXiv:2612.26833) reports, on
+500 SWE-bench Verified tasks, one library improving success 76.4% →
+79.0% (not significant) and another reaching 89.2% (+12.8pp,
+significant), with only 9 of 54 settings improving significantly. Their
+three diagnostics — skill routing, process adherence, verification
+scope — found agents following process more without correctness
+following automatically.
+
+Consistency with our results: Exp 001's null (selection value not
+demonstrated; +0.5 overall median with flat criteria attainment, noise
+≥ effect) is the local instance of their non-significant case, not an
+anomaly. Our routing repairs (Exp 002–004: hit@5 0.025 → 0.575
+body-aware; cross-lingual 0.148 → 0.852 upper bound) address the first
+diagnostic only. Adherence and verification scope were uninstrumented
+in Exp 001; the post-hoc diagnostic review in
+`experiments/EXPERIMENT_001_RESULTS.md` now records what the raw data
+can and cannot say about them.
+
+Difference / open question: the significant library in that study is a
+strong-process library (prescribed workflows and gates), while our
+population is weighted toward writing and cognition skills with weak
+process enforcement. Whether enforcement strength is the operative
+variable — our H2 in `docs/EXPERIMENT_005.md` — is a hypothesis their
+contrast suggests and our data has not yet tested.
+
+### 11.2 Evaluation is the expensive part of skill improvement
+
+*acumen: optimizing package-specific agentic skills*
+(arXiv:2612.27552) reports one-shot skill generation giving no
+significant gain (54% no-skill → 59%/57% first drafts), failure-driven
+iteration reaching 93% held-out for one model (62% for another) at
+unchanged per-run cost, but ~$322 per optimization loop, 86–98% of it
+repeated agent evaluation rather than authoring.
+
+Consistency with our position: this is the cost-side version of
+SkillsEco's premise. Generation is cheap; knowing whether a skill
+works is not. A fulfillment ledger plus quarantine lane only earns its
+keep if it converts evaluation from a dedicated $322 loop into a
+by-product of ordinary use — which is precisely what P2 capture is for,
+and why P2's six owner decisions (event source, default on/off, task
+text handling, retention, outcome grading, version identity) gate real
+value rather than polish.
+
+Difference / caution: acumen optimizes single package-specific skills
+against a fixed task suite; SkillsEco manages a population across
+open-ended tasks. Their 93% is not a target we can import, and their
+cost share may not transfer to our scale — Exp 005 H4 measures our own
+evaluation cost share instead of assuming theirs.
+
+### 11.3 Roadmap consequence
+
+No change to the §9 sequence's logic; one change to its instrumentation.
+The next outcome experiment (Exp 005, preregistered in
+`docs/EXPERIMENT_005.md`) carries routing / adherence / verification as
+process metrics beside outcome metrics, stratifies by process
+enforcement, and accounts evaluation cost explicitly. P2 remains the
+amortization mechanism; Exp 005 prices the problem P2 must solve.
