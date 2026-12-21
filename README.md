@@ -219,7 +219,10 @@ in-host sensors (outcomes are recorded by the user or host integration,
 never auto-captured; no causal proof), conflict detection, automatic
 policy application. Known limits: overlap/network computation is O(n²)
 pure Python (hundreds of skills can take tens of seconds); selection
-quality depends on description quality.
+quality depends on description quality. Field blind spots from five months
+of real use (host-loader visibility, cross-root content drift, the host's
+60-char description clip, usage-record import, `.archive` exclusion) are
+listed in [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
 
 ## Documentation
 
@@ -231,6 +234,7 @@ quality depends on description quality.
 - [Positioning and strategy](docs/POSITIONING.md)
 - [Development as validation](docs/DEVELOPMENT_AS_VALIDATION.md)
 - [Reports: health check, relationship network, speciation, quarantine](docs/reports/)
+- [Field case: five months of skill-ecosystem-management (external field record, 2026-12-21)](docs/reports/田野案例-技能生态管理五个月-20261221.md)
 
 ## Sister projects
 

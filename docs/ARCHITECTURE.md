@@ -112,6 +112,17 @@ no body text). Selection budgets use `activation_cost`.
 - **Historical experiment numbers** in `docs/reports/` and the READMEs are
   author-reported; raw data/scripts are not in the repo and were not
   re-run for v0.2.
+- **Field blind spots (2026-12-21)** — a five-month external field record
+  (`docs/reports/田野案例-技能生态管理五个月-20261221.md`) lists what `scan`
+  and `select` cannot see yet: host-loader visibility (a strict-YAML
+  failure hides a skill that still scans as contract-complete), same-name
+  content drift across roots (duplicates compare names only, no content
+  hash), the host's description clip (Hermes clips descriptions to 60
+  chars; overlap and selection score the full description), `platforms` /
+  `environments` filtering, `.archive`-style directories (no exclude
+  globs), selector self-consistency (no repeat report), and a cold-start
+  import path for existing usage records (`.usage.json`, 227 entries).
+  None are implemented.
 
 ## Pre-registered falsification lines (days 0–14)
 
