@@ -6,6 +6,7 @@ Updated 2026-12-21. Goal: put SkillsEco in front of agent-skill users where they
 
 - [PyPI: skillseco](https://pypi.org/project/skillseco/) — `pip install skillseco`, `uvx --from skillseco skillseco scan`
 - [GitHub: Greatbeing/SkillsEco](https://github.com/Greatbeing/SkillsEco) — releases, issues, topics, discussions
+- [Live site: greatbeing.github.io/SkillsEco](https://greatbeing.github.io/SkillsEco/) — bilingual field guide with the real 90-node / 345-edge map from the 2026-12-19 audit; deployed by `.github/workflows/pages.yml` (verified 2026-12-21)
 - Agent wrapper skill — `npx skills add Greatbeing/SkillsEco --skill skillseco`
   - Indexed automatically at https://www.skills.sh/greatbeing/skillseco/skillseco (verified 2026-12-21)
   - Local install smoke-tested in a temp project: `.claude/skills/skillseco/SKILL.md` received the PyPI install instructions
@@ -52,6 +53,7 @@ It scans skill directories across Claude, Codex, and agents hosts, flags overlap
 
 Install: pip install skillseco (zero deps, Python 3.10+), then skillseco scan.
 Agent wrapper: npx skills add Greatbeing/SkillsEco --skill skillseco
+Live 90-node map and field guide: https://greatbeing.github.io/SkillsEco/
 
 What is implemented: registry scan, budgeted selection (OpenAI-compatible embeddings with labelled TF-IDF fallback), run_id-linked ledger, gain/regression report, approval-gated policy, relationship network, and speciation scaffolding.
 
@@ -78,6 +80,7 @@ I built SkillsEco to close that loop:
 - `skillseco report` / `policy` show gain/regression and approval-gated proposals
 
 `pip install skillseco` (zero deps, Python 3.10+). Repo: https://github.com/Greatbeing/SkillsEco
+Live map and field guide: https://greatbeing.github.io/SkillsEco/
 
 Caveats: outcomes are entered manually or through a host integration; nothing retires automatically; it is early (v0.2.2), and the README includes negative experiments and limits, not just wins. If you already have a large skills folder, `skillseco scan` is the 30-second starting point. I am mainly looking for feedback on whether the ledger fields match what you would actually record.
 ```
@@ -102,6 +105,7 @@ The key constraint: no silent auto-governance.
 Every policy action is a proposal. Skills with <3 runs are never demoted or retired. Outcomes must link to a selection via run_id; unknown or duplicate run_ids are rejected.
 
 https://github.com/Greatbeing/SkillsEco
+Live map: https://greatbeing.github.io/SkillsEco/
 ```
 
 ### V2EX 分享创造
@@ -128,6 +132,7 @@ https://github.com/Greatbeing/SkillsEco
   npx skills add Greatbeing/SkillsEco --skill skillseco
 
 仓库（MIT）：https://github.com/Greatbeing/SkillsEco
+在线图谱与介绍页：https://greatbeing.github.io/SkillsEco/
 
 说明：项目还很早期（v0.2.2），结果靠用户或宿主集成记录，不会自动嗅探执行；policy 不会自动执行。README 里保留了被证伪的自有设计和已知局限。欢迎试用后拍砖，尤其想知道：你实际愿意记录哪些履约字段？
 ```
@@ -152,6 +157,7 @@ https://github.com/Greatbeing/SkillsEco
 
 安装：`pip install skillseco`（Python ≥3.10，零依赖）
 仓库：https://github.com/Greatbeing/SkillsEco
+在线图谱与介绍页：https://greatbeing.github.io/SkillsEco/
 
 项目还很早期，欢迎试用后反馈：你希望账本记录哪些真实履约信号？
 ```
@@ -183,6 +189,7 @@ Hi — SkillsEco is a zero-dependency Python 3.10+ CLI that audits AI agent skil
 
 PyPI: https://pypi.org/project/skillseco/
 GitHub: https://github.com/Greatbeing/SkillsEco
+Site: https://greatbeing.github.io/SkillsEco/
 
 It is early (v0.2.2), MIT licensed, tests on Python 3.10–3.13 (Ubuntu + Windows), and documents its negative experiments and limitations alongside the features.
 ```

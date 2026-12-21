@@ -16,7 +16,7 @@ which skills you have, which ones actually help, and which should retire.
 
 **English** | [中文](README.zh-CN.md)
 
-[PyPI package](https://pypi.org/project/skillseco/) · [Agent skill on skills.sh](https://www.skills.sh/greatbeing/skillseco/skillseco) · `pip install skillseco` · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
+[PyPI package](https://pypi.org/project/skillseco/) · [Agent skill on skills.sh](https://www.skills.sh/greatbeing/skillseco/skillseco) · [Live site](https://greatbeing.github.io/SkillsEco/) · `pip install skillseco` · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
 
 </div>
 
