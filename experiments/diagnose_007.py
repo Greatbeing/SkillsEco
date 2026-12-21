@@ -200,7 +200,11 @@ def build_available_rows(index, tasks, by_name, tier, fam):
         res = select(t["task"], index.pop,
                      embedder=TfidfEmbedder(cross_lingual=True),
                      use_fulfillment_memory=False,
-                     body_aware=True, cross_lingual=True, seed=SEED)
+                     body_aware=True, cross_lingual=True, seed=SEED,
+                     # 固定为 007 之前的基线配置，保证诊断可复现
+                     body_weight=BODY_WEIGHT, coverage_weight=0.0,
+                     body_floor_scale=BODY_WEIGHT,
+                     allow_oversize_single=False)
         comp = [c["skill"] for c in res["composition"]]
         selected = gold in comp
         top1_hit = bool(comp) and comp[0] == gold

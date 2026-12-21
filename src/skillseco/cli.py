@@ -141,6 +141,19 @@ def _build_parser() -> argparse.ArgumentParser:
                     help="ablation (Experiment 001 arm B): ignore fulfillment "
                          "memory (ledger credit + under-sampling); quarantine "
                          "and all other controls stay on")
+    ps.add_argument("--body-weight", type=float, default=None,
+                    help="body weight in combined TF-IDF scoring (default 0.7)")
+    ps.add_argument("--coverage-weight", type=float, default=None,
+                    help="query-coverage rerank weight (default 0.1; "
+                         "0 disables the rerank)")
+    ps.add_argument("--body-floor-scale", type=float, default=None,
+                    help="body-aware relevance-floor scale (default 0.6; "
+                         "0.7 restores the pre-007 threshold)")
+    ps.add_argument("--min-score", type=float, default=None,
+                    help="explicit final relevance floor in score space")
+    ps.add_argument("--allow-oversize", action="store_true",
+                    help="if nothing fits the budget, return the best relevant "
+                         "single skill marked over_budget instead of empty")
 
     pr = sub.add_parser("record", help="record an executed fulfillment outcome")
     pr.add_argument("task", nargs="?", default=None,
@@ -333,6 +346,15 @@ def _run(argv=None) -> int:
         }, ensure_ascii=False, indent=2))
     elif args.cmd == "select":
         stats = ledger.contextual_credit(args.task_type, args.host_model)
+        sel_kw = {}
+        if args.body_weight is not None:
+            sel_kw["body_weight"] = args.body_weight
+        if args.coverage_weight is not None:
+            sel_kw["coverage_weight"] = args.coverage_weight
+        if args.body_floor_scale is not None:
+            sel_kw["body_floor_scale"] = args.body_floor_scale
+        if args.min_score is not None:
+            sel_kw["min_score"] = args.min_score
         result = select(args.task, reg["skills"], ledger_stats=stats,
                         evidence_stats=ledger.report()["per_skill"],
                         budget_chars=args.budget_chars,
@@ -340,7 +362,9 @@ def _run(argv=None) -> int:
                         task_type=args.task_type, host_model=args.host_model,
                         use_fulfillment_memory=not args.no_memory,
                         body_aware=not args.no_body_aware,
-                        cross_lingual=not args.no_cross_lingual)
+                        cross_lingual=not args.no_cross_lingual,
+                        allow_oversize_single=args.allow_oversize,
+                        **sel_kw)
         if args.no_record:
             result["run_id"] = None
             result["selection_persisted"] = False
