@@ -6,7 +6,9 @@ Updated 2026-12-21. Goal: put SkillsEco in front of agent-skill users where they
 
 - [PyPI: skillseco](https://pypi.org/project/skillseco/) — `pip install skillseco`, `uvx --from skillseco skillseco scan`
 - [GitHub: Greatbeing/SkillsEco](https://github.com/Greatbeing/SkillsEco) — releases, issues, topics, discussions
-- Agent wrapper skill — `npx skills add Greatbeing/SkillsEco --skill skillseco` (verified discoverable by the skills.sh CLI: one skill named `skillseco`)
+- Agent wrapper skill — `npx skills add Greatbeing/SkillsEco --skill skillseco`
+  - Indexed automatically at https://www.skills.sh/greatbeing/skillseco/skillseco (verified 2026-12-21)
+  - Local install smoke-tested in a temp project: `.claude/skills/skillseco/SKILL.md` received the PyPI install instructions
 - PyPI metadata (0.2.2+) — homepage, repository, issues, changelog, keywords, author
 
 ## Directory eligibility (verified 2026-12-21)

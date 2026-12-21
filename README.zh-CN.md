@@ -16,7 +16,7 @@
 
 [English](README.md) | **中文**
 
-[PyPI 包](https://pypi.org/project/skillseco/) · `pip install skillseco` · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
+[PyPI 包](https://pypi.org/project/skillseco/) · [skills.sh 上的 Agent Skill](https://www.skills.sh/greatbeing/skillseco/skillseco) · `pip install skillseco` · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
 
 </div>
 
