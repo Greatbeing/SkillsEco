@@ -61,10 +61,10 @@
   --cream-soft: #d8dfd3;
   --cream-muted: #a2b8aa;
 
-  --fam-core: #3b6b55;
+  --fam-research: #3b6b55;
   --fam-writing: #8a5a2e;
-  --fam-ljg: #c99a2e;
-  --fam-remotion: #4e7589;
+  --fam-design: #c99a2e;
+  --fam-build: #4e7589;
 
   --font-sans: "Bricolage Grotesque", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
   --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, "Microsoft YaHei UI", "Microsoft YaHei", monospace;
@@ -1853,19 +1853,19 @@ html[lang="zh-CN"] .network-copy h2 {
   transition: stroke 0.2s, stroke-width 0.2s;
 }
 
-.a-node[data-family="core"] .node-dot {
+.a-node[data-family="research"] .node-dot {
   fill: #6fb596;
 }
 
-.a-node[data-family="writing-engines"] .node-dot {
+.a-node[data-family="writing"] .node-dot {
   fill: #d39b62;
 }
 
-.a-node[data-family="ljg"] .node-dot {
+.a-node[data-family="design"] .node-dot {
   fill: #e5bf58;
 }
 
-.a-node[data-family="remotion"] .node-dot {
+.a-node[data-family="build"] .node-dot {
   fill: #83b2ca;
 }
 
