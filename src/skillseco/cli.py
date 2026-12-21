@@ -129,6 +129,10 @@ def _build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--host-model", default=None)
     ps.add_argument("--no-record", action="store_true",
                     help="do not persist a selection event / run_id")
+    ps.add_argument("--no-memory", action="store_true",
+                    help="ablation (Experiment 001 arm B): ignore fulfillment "
+                         "memory (ledger credit + under-sampling); quarantine "
+                         "and all other controls stay on")
 
     pr = sub.add_parser("record", help="record an executed fulfillment outcome")
     pr.add_argument("task", nargs="?", default=None,
@@ -276,7 +280,8 @@ def _run(argv=None) -> int:
                         evidence_stats=ledger.report()["per_skill"],
                         budget_chars=args.budget_chars,
                         exploration_rate=args.exploration_rate, seed=args.seed,
-                        task_type=args.task_type, host_model=args.host_model)
+                        task_type=args.task_type, host_model=args.host_model,
+                        use_fulfillment_memory=not args.no_memory)
         if args.no_record:
             result["run_id"] = None
             result["selection_persisted"] = False

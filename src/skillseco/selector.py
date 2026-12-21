@@ -331,7 +331,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            budget_chars: int = DEFAULT_BUDGET_CHARS, exploration_rate: float = 0.1,
            seed: int | None = None, threshold: float = 0.08,
            task_type: str | None = None, host_model: str | None = None,
-           evidence_stats: dict | None = None) -> dict:
+           evidence_stats: dict | None = None,
+           use_fulfillment_memory: bool = True) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
@@ -354,6 +355,12 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     injected unrelated skills into real tasks; diversity protection must not
     become negative transfer.
 
+    Ablation (Experiment 001 arm B): use_fulfillment_memory=False ignores
+    ledger_stats entirely — no credit adjustment and no ledger-derived
+    under-sampling in exploration — while every other control stays on:
+    relevance gates, budget, lineage subsumption, and quarantine via
+    evidence_stats (a safety control, not fulfillment memory).
+
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
     set or the primary slot. They may join only via the exploration quota,
@@ -368,6 +375,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         raise ValueError("exploration_rate must be between 0 and 1")
     if task_type is not None and task_type not in TASK_TYPES:
         raise ValueError(f"task_type must be one of {TASK_TYPES}, got {task_type!r}")
+    if not use_fulfillment_memory:
+        ledger_stats = None
     embedder = embedder or default_embedder()
     active = [s for s in skills if s.status == "active"]
     rng = random.Random(seed)
@@ -376,7 +385,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "score_calibration": ("centered-cosine" if getattr(
                 embedder, "center_embeddings", False) else "raw-cosine"),
             "budget_chars": budget_chars,
-            "credit_mode": "contextual" if ledger_stats else "none"}
+            "credit_mode": "contextual" if ledger_stats else "none",
+            "fulfillment_memory": bool(use_fulfillment_memory)}
     if not active:
         return {**base, "complexity": "unknown", "composition": [],
                 "activation_chars": 0, "metadata_chars": 0,
