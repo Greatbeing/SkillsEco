@@ -9,11 +9,14 @@
 
 [![CI](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml/badge.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue.svg)](pyproject.toml)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](#状态)
+[![Python](https://img.shields.io/pypi/pyversions/skillseco)](https://pypi.org/project/skillseco/)
+[![PyPI](https://img.shields.io/pypi/v/skillseco)](https://pypi.org/project/skillseco/)
+[![Downloads](https://img.shields.io/pypi/dm/skillseco)](https://pypi.org/project/skillseco/)
 [![Stars](https://img.shields.io/github/stars/Greatbeing/SkillsEco?style=flat)](https://github.com/Greatbeing/SkillsEco/stargazers)
 
 [English](README.md) | **中文**
+
+[PyPI 包](https://pypi.org/project/skillseco/) · `pip install skillseco` · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
 
 </div>
 
