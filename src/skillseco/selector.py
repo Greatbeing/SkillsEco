@@ -332,7 +332,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            seed: int | None = None, threshold: float = 0.08,
            task_type: str | None = None, host_model: str | None = None,
            evidence_stats: dict | None = None,
-           use_fulfillment_memory: bool = True) -> dict:
+           use_fulfillment_memory: bool = True,
+           body_aware: bool = True, body_weight: float = 0.7) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
@@ -361,6 +362,16 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     relevance gates, budget, lineage subsumption, and quarantine via
     evidence_stats (a safety control, not fulfillment memory).
 
+    Body-aware retrieval (Experiment 003): with the TF-IDF fallback,
+    raw score = (1-body_weight)*metadata_cosine + body_weight*body_cosine
+    over the full SKILL.md body. Held-out body-only hit@5 rose
+    0.025 -> 0.575 with no metadata-task degradation (507-skill public
+    dataset). Reranking metadata candidates was falsified as the
+    architecture (gold rarely enters the candidate set). Dense
+    embedders keep metadata-only scoring (embedding every body via API
+    is a different cost class, unmeasured); the result labels which
+    mode ran. body_aware=False restores metadata-only exactly.
+
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
     set or the primary slot. They may join only via the exploration quota,
@@ -386,7 +397,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                 embedder, "center_embeddings", False) else "raw-cosine"),
             "budget_chars": budget_chars,
             "credit_mode": "contextual" if ledger_stats else "none",
-            "fulfillment_memory": bool(use_fulfillment_memory)}
+            "fulfillment_memory": bool(use_fulfillment_memory),
+            "body_aware": False}
     if not active:
         return {**base, "complexity": "unknown", "composition": [],
                 "activation_chars": 0, "metadata_chars": 0,
@@ -427,10 +439,36 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     else:
         vec_by_name = raw_by_name
 
+    # Body-aware combined scoring (Experiment 003), TF-IDF path only.
+    body_scores = {}
+    if (body_aware and isinstance(embedder, TfidfEmbedder)
+            and eligible_skills
+            and sum(bool(getattr(s, "body", "")) for s in eligible_skills)
+            >= max(1, len(eligible_skills) // 2)):
+        body_emb = TfidfEmbedder()
+        bvecs = body_emb.embed([getattr(s, "body", "") or ""
+                                for s in eligible_skills])
+        bq = body_emb.embed_query(task)
+        body_scores = {s.name: body_emb.cosine(bq, v)
+                       for s, v in zip(eligible_skills, bvecs)}
+        for s in active:
+            if s.name in held_names:
+                body_scores[s.name] = body_emb.cosine(
+                    bq, body_emb.embed_query(getattr(s, "body", "") or ""))
+        base["body_aware"] = True
+        base["body_weight"] = body_weight
+
     eff_threshold = max(threshold, getattr(embedder, "relevance_floor", 0.0))
+    if body_scores:
+        # Combined scores run lower than metadata-only cosines; scale the
+        # floor by the body weight so the gate keeps its meaning.
+        eff_threshold = eff_threshold * body_weight
     scored = []  # (adjusted, raw, skill); gates use raw, ordering adjusted
     for s in active:
         raw = embedder.cosine(q, vec_by_name[s.name])
+        if body_scores:
+            raw = ((1 - body_weight) * raw
+                   + body_weight * body_scores.get(s.name, 0.0))
         score = raw
         if ledger_stats and s.name in ledger_stats:
             st = ledger_stats[s.name] or {}

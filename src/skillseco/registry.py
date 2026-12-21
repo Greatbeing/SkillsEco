@@ -90,6 +90,8 @@ class Skill:
     chars: int = 0  # total SKILL.md characters (what activation loads)
     parents: list = field(default_factory=list)  # speciation lineage, if bred
     origin: str = "unknown"  # curated | external | bred | self-generated | unknown (RSI quarantine lane)
+    body: str = ""  # SKILL.md body after frontmatter; body-aware retrieval
+    # index (Experiment 003). Never serialized: to_dict drops it.
 
     @property
     def contract_complete(self) -> bool:
@@ -110,6 +112,7 @@ class Skill:
 
     def to_dict(self) -> dict:
         d = asdict(self)
+        d.pop("body", None)
         d["contract_complete"] = self.contract_complete
         d["metadata_cost"] = self.metadata_cost
         d["activation_cost"] = self.activation_cost
@@ -326,6 +329,8 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
             role=role, family=family, status=status,
             description_source=source, chars=len(text),
             parents=parents, origin=origin,
+            body=text[text.find("\n---", 3) + 4:] if text.startswith("---")
+            and text.find("\n---", 3) != -1 else text,
         ))
 
     summary = {

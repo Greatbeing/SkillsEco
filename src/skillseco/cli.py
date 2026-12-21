@@ -129,6 +129,10 @@ def _build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--host-model", default=None)
     ps.add_argument("--no-record", action="store_true",
                     help="do not persist a selection event / run_id")
+    ps.add_argument("--no-body-aware", action="store_true",
+                    help="metadata-only scoring (pre-Experiment-003 baseline); "
+                         "default is body-aware combined scoring on the "
+                         "TF-IDF path")
     ps.add_argument("--no-memory", action="store_true",
                     help="ablation (Experiment 001 arm B): ignore fulfillment "
                          "memory (ledger credit + under-sampling); quarantine "
@@ -281,7 +285,8 @@ def _run(argv=None) -> int:
                         budget_chars=args.budget_chars,
                         exploration_rate=args.exploration_rate, seed=args.seed,
                         task_type=args.task_type, host_model=args.host_model,
-                        use_fulfillment_memory=not args.no_memory)
+                        use_fulfillment_memory=not args.no_memory,
+                        body_aware=not args.no_body_aware)
         if args.no_record:
             result["run_id"] = None
             result["selection_persisted"] = False
