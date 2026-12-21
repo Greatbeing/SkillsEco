@@ -24,7 +24,15 @@
 
 ## 快速开始（30 秒）
 
-零依赖，Python ≥ 3.10。一条命令跑出第一次体检（不用 clone、不装进系统）：
+零依赖，Python ≥ 3.10。一条命令安装，一条命令跑出第一次体检：
+
+```bash
+pip install skillseco
+skillseco scan        # 盘点技能种群 + 生态位重叠
+skillseco policy      # 晋升 / 降级 / 退役提案（审批门控，不自动执行）
+```
+
+不想装进系统？直接从 GitHub 跑：
 
 ```bash
 uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
@@ -32,16 +40,7 @@ uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
 pipx run --spec git+https://github.com/Greatbeing/SkillsEco skillseco scan
 ```
 
-输出即你的技能盘点与生态位重叠。想长期用：
-
-```bash
-pipx install git+https://github.com/Greatbeing/SkillsEco
-skillseco scan        # 盘点技能种群 + 生态位重叠
-skillseco policy      # 晋升 / 降级 / 退役提案（审批门控，不自动执行）
-```
-
-（尚未上 PyPI——发布后 `pip install skillseco` 即可。开发用：
-`git clone` + `pip install -e .`。）
+(开发用：git clone + pip install -e .)
 
 默认扫描 `~/.claude/skills`、`~/.agents/skills`、`~/.codex/skills`
 （及 `~/workspace/custom-skills`）；`--roots` 可指向任意目录。

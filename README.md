@@ -26,8 +26,15 @@ which skills you have, which ones actually help, and which should retire.
 
 ## Quick start (30 seconds)
 
-Zero dependencies, Python ≥ 3.10. One command to your first health check
-(no clone, nothing installed permanently):
+Zero dependencies, Python 3.10+. One command to install, one to your first health check:
+
+```bash
+pip install skillseco
+skillseco scan        # inventory your skills + niche overlaps
+skillseco policy      # promote / demote / retire proposals (approval-gated)
+```
+
+No permanent install? Run it straight from GitHub:
 
 ```bash
 uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
@@ -35,16 +42,7 @@ uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
 pipx run --spec git+https://github.com/Greatbeing/SkillsEco skillseco scan
 ```
 
-That inventories your skills and flags niche overlaps. To keep it around:
-
-```bash
-pipx install git+https://github.com/Greatbeing/SkillsEco
-skillseco scan        # inventory your skills + niche overlaps
-skillseco policy      # promote / demote / retire proposals (approval-gated)
-```
-
-(Not on PyPI yet — `pip install skillseco` will work once it is published.
-For development: `git clone` + `pip install -e .`.)
+(For development: git clone + pip install -e .)
 
 Defaults scan `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills`
 (and `~/workspace/custom-skills`); point `--roots` anywhere else.
