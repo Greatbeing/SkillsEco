@@ -108,3 +108,88 @@ selections that currently add cost without demonstrated value. Memory
 credit needs either a much larger ledger or a stronger mechanism before Q2
 is worth re-running. Fix the overlay/config drift that broke `select`
 out of the box regardless.
+
+## Post-hoc diagnostic review (added 2026-12-21, after PR #7)
+
+This section is a retrospective re-analysis of the raw records above
+(`experiments/results/results.jsonl`, 60 runs), structured by the three
+process diagnostics used in *When Skill Libraries Help Coding Agents*
+(arXiv:2612.26833): **skill routing**, **process adherence**, and
+**verification scope**. It changes no preregistered verdict; it explains
+where in the chain the null result was produced. Numbers below were
+recomputed from the raw records for this review.
+
+### Diagnostic 1 — Routing (did the right skills reach the agent?)
+
+Exp 001 itself carried no gold labels, so routing quality here is
+observable only indirectly:
+
+- B/C compositions: median 3 skills per run, 27 distinct skills selected
+  across 20 runs per arm, 1 empty selection per arm (cal-02).
+- The most-selected skills were generic process skills
+  (`external_project_borrowing` 6/20, `agent_tool_preflight` 5/20) and
+  known-irrelevant ones (`reelcue`, `remotion-multimedia` 3/20 each) —
+  consistent with the qualitative observation that lexical TF-IDF over
+  largely Chinese descriptions mis-routed English tasks.
+- Gold-labeled routing was measured afterwards, on public populations:
+  metadata-only hit@5 **0.025** and rerank **0.125** (Exp 002), combined
+  first-stage body-aware scoring **0.575** (Exp 003), cross-lingual
+  hit@5 **0.148 → 0.852** after hygiene + frozen concept expansion
+  (Exp 004, single-author upper bound). Routing was the binding
+  constraint in Exp 001, and it has since been repaired to a measured,
+  still-imperfect level.
+- Memory routing effect: B and C compositions identical on 10/10
+  held-out and 8/10 calibration tasks — the credit mechanism did not
+  change routing, so no downstream diagnostic could differ by memory.
+
+### Diagnostic 2 — Process adherence (did the agent act on the skills?)
+
+Measurable from the records only as *exposure*, not as step-level
+compliance:
+
+- B/C agents read the selected skills: mean fraction of the composition
+  actually read **0.95** on held-out (0.963 calibration), exact-set reads
+  in 9/10 held-out runs per arm, 1 run per arm reading an extra skill.
+  Exposure adherence was near-total because the harness instructed it.
+- Arm A read a skill natively in only 4/20 runs (`code-review`, `tdd`,
+  `external_project_borrowing`, `fix_verification`, once each) — host
+  discovery covered the obvious cases without SkillsEco.
+- Tool calls (held-out, observed runs only): median A 3 (n=10) vs B/C 6
+  (n=3 each; telemetry missing in most B/C runs). B/C agents did more
+  work, consistent with following loaded process guidance.
+- What cannot be measured from these records: whether specific
+  prescribed steps inside a skill were followed, skipped, or silently
+  overridden. The arXiv:2612.26833 finding — skills raise process
+  adherence without guaranteeing correctness — is consistent with what
+  we see (more tool calls, same criteria attainment), but our records
+  cannot confirm the mechanism. Exp 005 instruments step-level adherence
+  explicitly instead of inferring it from exposure.
+
+### Diagnostic 3 — Verification scope (was the output actually checked?)
+
+- Criteria attainment (held-out): median 1.00 in all arms; mean
+  A 0.900, B 0.867, C 0.867; partial failures 3/10 in every arm.
+  Overall (LLM judge): mean A 4.0, B 4.1, C 4.0.
+- Verification-role skills were routed often (role `verify` in 7/20 B
+  and 8/20 C compositions; `gate` 5/20 each), and outputs containing
+  verification language (verify/check/test/evidence/source terms) were
+  A 5/10, B 5/10, C 6/10 held-out — a crude proxy, not a measure of
+  verification depth.
+- No run performed an independent re-execution or external check of its
+  own deliverable beyond what the task material embedded; verification
+  scope was bounded by the acceptance criteria themselves. Human
+  scoring is still outstanding, so even criteria attainment rests on a
+  single LLM judge.
+
+### Diagnostic conclusion
+
+The Exp 001 null decomposes as: **routing was broken** (since repaired
+and re-measured in Exp 002–004), **exposure adherence was saturated by
+harness instruction** (so adherence could not differentiate arms), and
+**verification scope was never instrumented** (so quality differences,
+if any, had no independent check to surface through). A re-run that only
+fixes routing and re-measures outcomes would repeat the same blind
+spots; Exp 005 therefore preregisters all three diagnostics as process
+metrics alongside outcome metrics, and adds the process-enforcement
+stratification suggested by the external evidence (strong-process vs
+weak-process skills).
