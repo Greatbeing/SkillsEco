@@ -27,421 +27,415 @@
   const QUICK_PICKS = ['verified-repair', 'luxun-writing', 'ljg-teach', 'remotion-create'];
 
   const I18N = {
-    en: {
-      'meta.title': 'SkillsEco - Every skill has a niche',
-      'meta.desc': 'SkillsEco is a zero-dependency Python CLI that inventories your agent skills, selects what fits a task, and records what actually helped in an auditable ledger.',
-      'meta.ogDesc': 'A fulfillment ledger and selection system for agent skills. Inventory the population, choose under budget, record what actually helped.',
-
-      'nav.skip': 'Skip to content',
-      'nav.primary': 'Primary',
-      'nav.loop': 'The loop',
-      'nav.map': 'Live map',
-      'nav.evidence': 'Evidence',
-      'nav.docs': 'Docs',
-      'nav.githubAria': 'SkillsEco on GitHub',
-      'nav.langToggleLabel': '中文',
-      'nav.langToggleAria': 'Switch to Chinese',
-      'nav.menuAria': 'Open navigation',
-      'nav.menuClose': 'Close navigation',
-
-      'copy.copyCmd': 'Copy command',
-      'copy.copied': 'Copied',
-      'copy.done': 'Copied to clipboard: ',
-      'copy.failed': 'Copy failed. Select the command and copy it manually.',
-
-      'hero.eyebrow': 'AI skill ecosystem management',
-      'hero.h1a': 'Every skill',
-      'hero.h1b1': 'has a ',
-      'hero.h1b2': 'niche.',
-      'hero.sub': 'SkillsEco inventories your agent skills, selects a composition that fits the task, and records what actually worked.',
-      'hero.ctaPrimary': 'Install skillseco',
-      'hero.ctaSecondary': 'Explore the real map',
-      'hero.figTopLeft': 'A real skill population',
-      'hero.figTopRight': 'Audit 2026-12-19',
-      'hero.loading': 'Waking the map...',
-      'hero.figNumbers': '90 skills / 345 relations / 7 layers',
-      'hero.hint': 'Hover or tap a node to inspect it.',
-      'hero.mapAria': 'Network map of 90 skills. The lineage path from tdd and fix_verification to verified-repair is highlighted in orange.',
-      'hero.readoutLineage': 'bred from tdd + fix_verification',
-      'hero.readoutStrong': 'lineage, strong evidence',
-
-      'strip.aria': 'Audit numbers',
-      'strip.1.label': 'skills in the first health audit',
-      'strip.1.note': '60 active, 9 stopped, 1 meta',
-      'strip.2.label': 'relations mapped across 90 skills',
-      'strip.2.note': 'Network audit, 7 evidence layers',
-      'strip.3.label': 'characters of active skill text',
-      'strip.3.note': 'The bill if every skill goes into context at once',
-      'strip.4.label': 'runtime dependencies',
-      'strip.4.note': 'Python 3.10+, MIT licensed',
-      'strip.foot': "From the project's own audits. A sample, not a benchmark.",
-
-      'why.h2': 'A folder is not a system.',
-      'why.p1': 'Installing skills is cheap. Knowing which ones still earn their context is not.',
-      'why.p2': 'Every skill claims a niche. Some niches get crowded. Some skills quietly stop earning their keep.',
-      'why.p3': 'SkillsEco treats your skill folders as a population: inventory it, select under a real budget, and put every outcome on the record.',
-      'why.noteLabel': 'Why selection matters',
-      'why.note': 'In a 2025 tool-selection study (RAG-MCP), retrieving a relevant subset scored 43.13% accuracy versus 13.62% when all tool descriptions were stuffed into context.',
-      'why.noteSource': 'Source: arXiv:2505.03275',
-      'why.imageAlt': 'Pressed ferns and fine roots on pale paper, crossed by a single vermilion thread.',
-      'why.caption': 'A niche is a claim. Evidence is what occupies it.',
-
-      'loop.h2a': 'From ‘I think this helps’',
-      'loop.h2b': 'to ‘the ledger says it did.’',
-      'loop.intro': 'Seven CLI commands. One evidence chain. Every policy change waits for a human.',
-      'loop.s1.title': 'Inventory the population',
-      'loop.s1.body': 'Walk every skill root, read each SKILL.md, measure real activation cost, and flag missing contracts, duplicates and crowded niches.',
-      'loop.s1.f1': '70 skills, 0 duplicates in the first audit',
-      'loop.s1.f2': 'Cost is full SKILL.md length, not just metadata',
-      'loop.s2.title': 'Choose under pressure',
-      'loop.s2.body': 'Rank candidates by task relevance within a context budget, reserve an exploration quota, and persist the selection as a run_id.',
-      'loop.s2.f1': 'Budget is enforced in characters of real skill text',
-      'loop.s2.f2': 'Embeddings optional; TF-IDF fallback is labelled degraded',
-      'loop.s3.title': 'Put the outcome on the record',
-      'loop.s3.body': 'Link what actually ran to the recommendation. Unknown, mismatched or duplicate run_ids are rejected. Outcomes are recorded by you or a host, never auto-captured.',
-      'loop.s3.f1': 'Append-only JSONL ledger with a run_id evidence chain',
-      'loop.s3.f2': 'No baseline means a linked success stays neutral',
-      'loop.s4.title': 'Let evidence argue',
-      'loop.s4.body': 'Read gains and regressions side by side. Promote, demote and retire stay proposals behind an approval gate, with cold-start protection under three runs.',
-      'loop.s4.f1': 'Nothing is applied automatically',
-      'loop.s4.f2': 'Q/T/C/L/R stay a vector, never blended into one score',
-      'loop.alsoLabel': 'Also in the kit',
-      'loop.network.body': 'Map seven relation layers, including sequence and lineage.',
-      'loop.breed.body': 'Scaffold offspring from pairs with ledger-earned gain evidence.',
-      'loop.quarantine.body': 'A lane inside policy: self-generated skills stay in exploration until they graduate.',
-      'loop.proofSummary': 'Real policy output (3-skill demo, trimmed)',
-      'loop.proofCaption': 'From the README. The approval gate is part of the output.',
-
-      'net.h2a': 'See the ecosystem,',
-      'net.h2b': 'including its gaps.',
-      'net.intro': 'A real 90-skill audit, rendered from the JSON the CLI emits. Switch relation layers, pick a skill, and read what each edge is based on.',
-      'net.point1Title': '26 skills are unlinked.',
-      'net.point1Body': 'No recorded relation yet. That is a finding worth seeing, not a rendering bug.',
-      'net.point2Title': '200 edges are competition.',
-      'net.point2Body': 'Substitute edges dominate the count, so they are off by default. Turn them on to see role overlap.',
-      'net.point3Title': 'Niche edges are a lexical proxy.',
-      'net.point3Body': 'This run used TF-IDF fallback. Every weak signal is labelled, not dressed up as fact.',
-      'net.jsonLink': 'Raw audit JSON',
-      'net.reportLink': 'Generated network report',
-      'net.panelTitle': 'Skill population explorer',
-      'net.panelMeta': '90 nodes / 345 edges / audit 2026-12-19',
-      'net.reset': 'Reset layers',
-      'net.loading': 'Loading the real audit map...',
-      'net.empty': 'No relation layers are on. Turn on a layer above to see edges.',
-      'net.selectLabel': 'Jump to a skill',
-      'net.selectPlaceholder': 'Choose a skill...',
-      'net.layersLabel': 'Relation layers',
-      'net.legendLabel': 'Skill families',
-      'net.isolated': 'Unlinked',
-      'net.status': '{edges} of {total} edges shown / {on} of {layers} layers on',
-      'net.svgTitle': 'Skill population map: 90 nodes and 345 edges across seven relation layers.',
-      'map.error': 'The audit data could not be loaded. Read the source report instead.',
-
-      'family.core': 'Core',
-      'family.writing-engines': 'Writing engines',
-      'family.ljg': 'LJG',
-      'family.remotion': 'Remotion',
-      'status.active': 'Active',
-      'status.stopped': 'Stopped',
-      'status.meta': 'Meta',
-      'role.write': 'write',
-      'role.build': 'build',
-      'role.frame': 'frame',
-      'role.research': 'research',
-      'role.verify': 'verify',
-      'role.gate': 'gate',
-      'role.analyze': 'analyze',
-      'role.diagnose': 'diagnose',
-      'role.visual': 'visual',
-      'role.other': 'other',
-      'evidence.strong': 'strong evidence',
-      'evidence.medium': 'medium evidence',
-      'evidence.weak': 'weak evidence',
-      'chain.思考': 'thinking',
-      'chain.阅读': 'reading',
-      'chain.教学': 'teaching',
-      'chain.表达': 'expression',
-      'chain.商业': 'business',
-
-      'detail.kicker': 'Read the map',
-      'detail.kickerSelected': 'Selected skill',
-      'detail.aside': 'Skill details',
-      'detail.emptyTitle': 'Pick a skill to inspect.',
-      'detail.emptyBody': 'Choose a node on the map or jump from the menu. Every relation shows its basis, so you can see what is measured and what is only declared.',
-      'detail.quickPick': 'Start with',
-      'detail.note': 'Weak and inferred signals are labelled. The map is a reading aid, not a verdict.',
-      'detail.degree': 'Degree',
-      'detail.betweenness': 'Betweenness',
-      'detail.cost': 'Activation cost',
-      'detail.chars': 'chars',
-      'detail.community': 'Community',
-      'detail.runs': 'Ledger runs',
-      'detail.gains': 'Gains',
-      'detail.regressions': 'Regressions',
-      'detail.contract': 'Contract',
-      'detail.complete': 'Complete',
-      'detail.incomplete': 'Incomplete',
-      'detail.parentsLabel': 'Parents',
-      'detail.relations': 'Direct relations',
-      'detail.noRelations': 'No relation in the enabled layers connects to this skill.',
-
-      'ev.h2a': 'We kept the',
-      'ev.h2b': 'results that',
-      'ev.h2c': 'said no.',
-      'ev.posterAlt': 'Pale mycelium threads branching over dark forest-green bark, with a single vermilion filament.',
-      'ev.posterCaption': 'Illustration for the ecological metaphor. Evidence still has to come from the ledger.',
-      'ev.intro': "A project about evidence should show its own failures. These results from the author's early experiments changed the roadmap.",
-      'ev.row1.tag': 'Falsified',
-      'ev.row1.title': 'Contract processing did not pay.',
-      'ev.row1.body': 'Processing skills into contract assets scored below plain progressive disclosure, with a heavier review burden. That line was stopped.',
-      'ev.row2.tag': 'Falsified, then repaired',
-      'ev.row2.title': 'Unconditional ledger credit hurt.',
-      'ev.row2.body': 'Seed credit reinforced itself. After discounting, expiry and real records, a 10-task retest turned positive (+0.500). Contextual credit still lost to simple global credit (-0.075), so the simple version stays.',
-      'ev.row3.tag': 'Synthetic test',
-      'ev.row3.title': 'Quarantine stopped the flood.',
-      'ev.row3.body': '60 wide-trigger self-generated skills hijacked 3 of 10 tasks without quarantine and 0 of 10 with it. Synthetic evidence only; no general effect size is claimed.',
-      'ev.foot': 'Historical experiments, reported by the author; not third-party benchmarks. Some raw data and scripts are not in this repository. Not claimed: memory population, in-host sensors, automatic policy application, or proven self-evolution.',
-      'ev.link': 'Read the evidence in the README',
-
-      'start.h2a': 'Give your skills',
-      'start.h2b': 'a performance review.',
-      'start.p': 'One install. One scan. Then the ledger starts telling you what actually helped.',
-      'start.linkPyPI': 'PyPI package',
-      'start.linkGitHub': 'GitHub source',
-      'start.linkSkills': 'skills.sh listing',
-      'start.linkDocs': 'Documentation',
-      'start.cardTitle': 'Copy and run',
-      'start.c1': 'Install from PyPI',
-      'start.c2': 'First health check',
-      'start.c3': 'One-shot, no install',
-      'start.c4': 'Give your agent the wrapper skill',
-      'start.cardFoot': 'Python 3.10+ / zero runtime dependencies / MIT',
-
-      'foot.tagline': 'Skills should self-organize, continuously evolve, and emerge. Like an ecosystem.',
-      'foot.blurb': 'A fulfillment ledger and selection system for agent skills. Zero runtime dependencies, built in the open.',
-      'foot.product': 'Product',
-      'foot.releases': 'Releases',
-      'foot.issues': 'Issues',
-      'foot.docs': 'Docs',
-      'foot.architecture': 'Architecture',
-      'foot.evolution': 'Evolution',
-      'foot.reports': 'Experiment reports',
-      'foot.elsewhere': 'Elsewhere',
-      'foot.author': 'Author on GitHub',
-      'foot.bottom': 'MIT licensed. Built in the open.',
-      'foot.productNav': 'Product links',
-      'foot.docsNav': 'Documentation links',
-      'foot.elsewhereNav': 'Elsewhere links',
-    },
-
-    zh: {
-      'meta.title': 'SkillsEco - 每种技能都有生态位',
-      'meta.desc': 'SkillsEco 是一个零运行时依赖的 Python 命令行工具：盘点 Agent 技能，在上下文预算内完成选择，并把真正有效的技能记入可审计账本。',
-      'meta.ogDesc': '面向 Agent 技能的履约账本与选择系统。盘点种群、在预算内选择、记录真正起作用的技能。',
-
-      'nav.skip': '跳到正文',
-      'nav.primary': '主导航',
-      'nav.loop': '工作闭环',
-      'nav.map': '真实图谱',
-      'nav.evidence': '证据与负结果',
-      'nav.docs': '文档',
-      'nav.githubAria': '在 GitHub 查看 SkillsEco',
-      'nav.langToggleLabel': 'EN',
-      'nav.langToggleAria': '切换到英文',
-      'nav.menuAria': '打开导航',
-      'nav.menuClose': '关闭导航',
-
-      'copy.copyCmd': '复制命令',
-      'copy.copied': '已复制',
-      'copy.done': '已复制到剪贴板：',
-      'copy.failed': '复制失败，请手动选中命令复制。',
-
-      'hero.eyebrow': 'Agent 技能生态管理',
-      'hero.h1a': '每种技能',
-      'hero.h1b1': '都有',
-      'hero.h1b2': '生态位。',
-      'hero.sub': 'SkillsEco 盘点你的 Agent 技能，在预算内选出一组适合当前任务的组合，并把真正起作用的技能记入账本。',
-      'hero.ctaPrimary': '安装 skillseco',
-      'hero.ctaSecondary': '查看真实关系图谱',
-      'hero.figTopLeft': '一个真实的技能种群',
-      'hero.figTopRight': '审计 2026-12-19',
-      'hero.loading': '正在载入图谱...',
-      'hero.figNumbers': '90 个技能 / 345 条关系 / 7 个关系层',
-      'hero.hint': '悬停或点按节点查看详情。',
-      'hero.mapAria': '90 个技能的关系网络图。tdd 与 fix_verification 指向 verified-repair 的血统路径以橙色高亮。',
-      'hero.readoutLineage': '由 tdd + fix_verification 繁殖而来',
-      'hero.readoutStrong': '血统关系，强证据',
-
-      'strip.aria': '审计数据',
-      'strip.1.label': '首次生态体检覆盖的技能',
-      'strip.1.note': '60 启用 · 9 停用 · 1 元技能',
-      'strip.2.label': '覆盖 90 个技能的关系记录',
-      'strip.2.note': '关系网络审计 · 7 个证据层',
-      'strip.3.label': '启用技能正文的总字符数',
-      'strip.3.note': '所有启用技能一次塞入上下文的成本',
-      'strip.4.label': '运行时依赖',
-      'strip.4.note': 'Python 3.10+ · MIT 许可',
-      'strip.foot': '数据来自项目自身的审计，是一个样本，不是基准测试。',
-
-      'why.h2': '一个文件夹，不是一套系统。',
-      'why.p1': '安装技能很便宜。知道哪些技能还配得上占用的上下文，才贵。',
-      'why.p2': '每个技能都在认领一个生态位。有的生态位越来越挤，有的技能则悄悄不再产生收益。',
-      'why.p3': 'SkillsEco 把你的技能文件夹当作一个种群：先盘点，再在真实的预算约束下选择，最后把每次结果记入账本。',
-      'why.noteLabel': '为什么选择值得做',
-      'why.note': '在 2025 年的一项工具选择研究（RAG-MCP）中，只检索相关工具子集时准确率为 43.13%，而把所有工具描述塞进上下文时只有 13.62%。',
-      'why.noteSource': '来源：arXiv:2505.03275',
-      'why.imageAlt': '浅色纸面上压着蕨叶与细根，一根朱红色线穿过其间。',
-      'why.caption': '生态位是一种声称，证据才决定谁真正占得住它。',
-
-      'loop.h2a': '从“我觉得这有用”',
-      'loop.h2b': '到“账本说它确实有用”。',
-      'loop.intro': '七个命令行入口，一条证据链；每一次策略变更，都要等人类点头。',
-      'loop.s1.title': '盘点技能种群',
-      'loop.s1.body': '遍历每个技能根目录，读取每份 SKILL.md，计量真实激活成本，标记缺失的契约、重复项与拥挤的生态位。',
-      'loop.s1.f1': '首次体检：70 个技能，0 个重复',
-      'loop.s1.f2': '成本按 SKILL.md 全文字符计，而不只是元数据',
-      'loop.s2.title': '在预算压力下做选择',
-      'loop.s2.body': '在上下文预算内按任务相关性给候选排序，预留探索配额，并把这次选择固化为 run_id。',
-      'loop.s2.f1': '预算按真实技能正文字符数强制执行',
-      'loop.s2.f2': '嵌入模型可选；TF-IDF 回退会被明确标为降级',
-      'loop.s3.title': '把结果写进账本',
-      'loop.s3.body': '把实际运行的技能关联回推荐结果。未知、不匹配或重复的 run_id 会被拒绝。结果由你或宿主记录，系统不会自动捕获。',
-      'loop.s3.f1': '只追加的 JSONL 账本，带 run_id 证据链',
-      'loop.s3.f2': '没有基线时，已关联的成功也只记为中性',
-      'loop.s4.title': '让证据自己辩论',
-      'loop.s4.body': '把增益与回退放在一起读。晋升、降级、退役都只是提案，必须经过审批门；运行不足三次的技能受冷启动保护。',
-      'loop.s4.f1': '没有任何变更会自动生效',
-      'loop.s4.f2': 'Q/T/C/L/R 保持向量，绝不混合成单一分数',
-      'loop.alsoLabel': '工具箱里还有',
-      'loop.network.body': '映射七类关系层，包括链序与血统。',
-      'loop.breed.body': '从账本中确有增益证据的技能对里，搭建子代脚手架。',
-      'loop.quarantine.body': 'policy 输出里的隔离通道：自生成技能先待在探索区，直到达标毕业。',
-      'loop.proofSummary': '真实策略输出（3 技能演示，已截断）',
-      'loop.proofCaption': '摘自 README。审批门本身就是输出的一部分。',
-
-      'net.h2a': '看见整个生态，',
-      'net.h2b': '也看见它的缺口。',
-      'net.intro': '这是一次真实的 90 技能审计，直接用 CLI 输出的 JSON 渲染。切换关系层、点选技能，查看每条边究竟基于什么。',
-      'net.point1Title': '26 个技能没有连上任何关系。',
-      'net.point1Body': '目前没有记录到关系。这是值得被看见的审计发现，不是渲染错误。',
-      'net.point2Title': '200 条边是角色竞争。',
-      'net.point2Body': '替代关系在数量上占主导，所以默认关闭。打开它，就能看到同角色重叠。',
-      'net.point3Title': '生态位边来自词面代理。',
-      'net.point3Body': '本次运行使用了 TF-IDF 回退。每个弱信号都被如实标注，不会包装成事实。',
-      'net.jsonLink': '原始审计 JSON',
-      'net.reportLink': '生成的关系网络报告',
-      'net.panelTitle': '技能种群探索器',
-      'net.panelMeta': '90 个节点 / 345 条边 / 审计 2026-12-19',
-      'net.reset': '重置关系层',
-      'net.loading': '正在载入真实审计图谱...',
-      'net.empty': '当前没有开启任何关系层。在上方打开一层即可查看连线。',
-      'net.selectLabel': '跳转到技能',
-      'net.selectPlaceholder': '选择一个技能...',
-      'net.layersLabel': '关系层',
-      'net.legendLabel': '技能家族',
-      'net.isolated': '未连线',
-      'net.status': '显示 {edges} / {total} 条边 / 已开启 {on} / {layers} 个关系层',
-      'net.svgTitle': '技能种群图谱：90 个节点、345 条边，覆盖七个关系层。',
-      'map.error': '审计数据加载失败。请直接阅读源报告。',
-
-      'family.core': '核心',
-      'family.writing-engines': '写作引擎',
-      'family.ljg': 'LJG',
-      'family.remotion': 'Remotion',
-      'status.active': '启用',
-      'status.stopped': '停用',
-      'status.meta': '元技能',
-      'role.write': '写作',
-      'role.build': '构建',
-      'role.frame': '框架',
-      'role.research': '研究',
-      'role.verify': '验证',
-      'role.gate': '门禁',
-      'role.analyze': '分析',
-      'role.diagnose': '诊断',
-      'role.visual': '视觉',
-      'role.other': '其他',
-      'evidence.strong': '强证据',
-      'evidence.medium': '中等证据',
-      'evidence.weak': '弱证据',
-      'chain.思考': '思考',
-      'chain.阅读': '阅读',
-      'chain.教学': '教学',
-      'chain.表达': '表达',
-      'chain.商业': '商业',
-
-      'detail.kicker': '读图',
-      'detail.kickerSelected': '已选技能',
-      'detail.aside': '技能详情',
-      'detail.emptyTitle': '选一个技能查看。',
-      'detail.emptyBody': '在图上点一个节点，或从菜单跳转。每条关系都会说明依据，让你分清哪些经过测量、哪些只是作者声明。',
-      'detail.quickPick': '从这里开始',
-      'detail.note': '弱信号与推断关系均已标注。图谱是阅读辅助，不是判决。',
-      'detail.degree': '直接关系',
-      'detail.betweenness': '介数中心性',
-      'detail.cost': '激活成本',
-      'detail.chars': '字符',
-      'detail.community': '社区',
-      'detail.runs': '账本运行',
-      'detail.gains': '增益',
-      'detail.regressions': '回退',
-      'detail.contract': '契约',
-      'detail.complete': '完整',
-      'detail.incomplete': '缺失',
-      'detail.parentsLabel': '亲本',
-      'detail.relations': '直接关系',
-      'detail.noRelations': '当前开启的关系层里，没有与该技能相连的边。',
-
-      'ev.h2a': '我们保留了',
-      'ev.h2b': '那些说',
-      'ev.h2c': '“不”的结果。',
-      'ev.posterAlt': '浅色菌丝在深绿树皮上分叉蔓延，其中一根是朱红色。',
-      'ev.posterCaption': '生态隐喻的配图。证据仍然只能来自账本。',
-      'ev.intro': '一个讲证据的项目，应该敢展示自己的失败。作者早期实验里的这些结果，直接改变了路线图。',
-      'ev.row1.tag': '已被证伪',
-      'ev.row1.title': '契约化加工没有带来回报。',
-      'ev.row1.body': '把技能加工成契约资产后，得分反而低于朴素渐进披露，审核负担也更重。这条路线已停止。',
-      'ev.row2.tag': '先被证伪，再被修正',
-      'ev.row2.title': '无条件账本信用反而有害。',
-      'ev.row2.body': '初始种子信用会自我强化。加入折扣、过期和真实记录后，10 任务复测转为正增益（+0.500）。语境信用仍然输给简单的全局信用（-0.075），所以保留简单版本。',
-      'ev.row3.tag': '合成实验',
-      'ev.row3.title': '隔离区拦住了洪水。',
-      'ev.row3.body': '60 个宽触发条件的自生成技能，在没有隔离区时劫持了 10 个任务中的 3 个；开启隔离区后为 0 个。仅为合成证据，不主张普遍效应量。',
-      'ev.foot': '以上为作者报告的历史实验，不是第三方基准。部分原始数据与脚本不在本仓库中。以下能力不在宣称范围内：记忆种群、宿主内传感器、策略自动生效、已被证实的自进化。',
-      'ev.link': '在 README 阅读完整证据',
-
-      'start.h2a': '给你的技能',
-      'start.h2b': '做一次绩效复盘。',
-      'start.p': '一次安装，一次扫描，然后让账本告诉你，究竟哪些技能真的帮上了忙。',
-      'start.linkPyPI': 'PyPI 包',
-      'start.linkGitHub': 'GitHub 源码',
-      'start.linkSkills': 'skills.sh 收录页',
-      'start.linkDocs': '项目文档',
-      'start.cardTitle': '复制即用',
-      'start.c1': '从 PyPI 安装',
-      'start.c2': '首次生态体检',
-      'start.c3': '免安装，一次运行',
-      'start.c4': '给 Agent 安装包装技能',
-      'start.cardFoot': 'Python 3.10+ / 零运行时依赖 / MIT',
-
-      'foot.tagline': '技能应当自组织、持续演化并涌现。就像生态系统一样。',
-      'foot.blurb': '面向 Agent 技能的履约账本与选择系统。零运行时依赖，公开构建。',
-      'foot.product': '产品',
-      'foot.releases': '版本发布',
-      'foot.issues': '问题反馈',
-      'foot.docs': '文档',
-      'foot.architecture': '架构说明',
-      'foot.evolution': '演化设计',
-      'foot.reports': '实验报告',
-      'foot.elsewhere': '其他入口',
-      'foot.author': '作者 GitHub',
-      'foot.bottom': 'MIT 许可，公开构建。',
-      'foot.productNav': '产品链接',
-      'foot.docsNav': '文档链接',
-      'foot.elsewhereNav': '其他链接',
-    },
-  };
-
+  "en": {
+    "meta.title": "SkillsEco - Every skill has a niche",
+    "meta.desc": "SkillsEco is a zero-dependency Python CLI that treats agent skills as a population: choose under a real context budget, record what actually helped in an auditable ledger, and lay the evidence out as an evolution network.",
+    "meta.ogDesc": "A population view of agent skills: select under budget, keep an auditable ledger of what helped, and lay the evidence out as an evolution network.",
+    "nav.skip": "Skip to content",
+    "nav.primary": "Primary",
+    "nav.loop": "The loop",
+    "nav.map": "Evolution network",
+    "nav.evidence": "Evidence",
+    "nav.docs": "Docs",
+    "nav.githubAria": "SkillsEco on GitHub",
+    "nav.langToggleLabel": "中文",
+    "nav.langToggleAria": "Switch to Chinese",
+    "nav.menuAria": "Open navigation",
+    "nav.menuClose": "Close navigation",
+    "copy.copyCmd": "Copy command",
+    "copy.copied": "Copied",
+    "copy.done": "Copied to clipboard: ",
+    "copy.failed": "Copy failed. Select the command and copy it manually.",
+    "hero.eyebrow": "Agent skill ecology · auditable ledger",
+    "hero.h1a": "Every skill",
+    "hero.h1b1": "has a ",
+    "hero.h1b2": "niche.",
+    "hero.sub": "Agent skills compete for one finite context window. SkillsEco treats them as a population: choose under a real budget, record what actually helped, and lay the evidence out as an evolution network.",
+    "hero.ctaPrimary": "Install skillseco",
+    "hero.ctaSecondary": "Explore the evolution network",
+    "hero.figTopLeft": "Skill evolution network · 3D",
+    "hero.figTopRight": "Audit snapshot · 2026-12-19",
+    "hero.loading": "Charting the evolution network...",
+    "hero.figNumbers": "90 skills / 345 relations / 7 layers",
+    "hero.hint": "Drag to orbit · hover or tap a node to inspect",
+    "hero.mapAria": "Interactive 3D evolution network from the 2026-12-19 audit: 90 skills and 345 relations. The lineage path from tdd and fix_verification to verified-repair is highlighted in vermilion. Arrow keys orbit the view; the explorer below selects individual skills.",
+    "hero.readoutLineage": "bred from tdd + fix_verification",
+    "hero.readoutStrong": "lineage, strong evidence",
+    "hero.plateTag": "Fig. 01 / Evolution network",
+    "hero.controls": "3D view controls",
+    "hero.pause": "Pause rotation",
+    "hero.play": "Resume rotation",
+    "hero.resetView": "Reset view",
+    "strip.aria": "Audit numbers",
+    "strip.1.label": "skills in the audit sample",
+    "strip.1.note": "80 active, 9 stopped, 1 meta",
+    "strip.2.label": "relations, each with a stated basis",
+    "strip.2.note": "Seven layers, each graded by evidence",
+    "strip.3.label": "characters if all 80 active skills load at once",
+    "strip.3.note": "The context bill in this audit sample",
+    "strip.4.label": "runtime dependencies",
+    "strip.4.note": "Python 3.10+ · MIT licensed",
+    "strip.foot": "From the project's own audits. One sample, not a benchmark.",
+    "why.h2": "A folder is not a system.",
+    "why.p1": "Installing a skill takes seconds. Knowing whether it still earns its place in the context window is the hard part.",
+    "why.p2": "Every skill claims a niche. Some niches get crowded. Some skills quietly stop earning their place while others carry work you never see.",
+    "why.p3": "SkillsEco treats your skill library as a population: inventory it, choose under a real budget, and put every outcome on the record, gains and regressions alike.",
+    "why.noteLabel": "Why selection matters",
+    "why.note": "In a 2025 tool-selection study (RAG-MCP), retrieving a relevant subset raised accuracy to 43.13%, versus 13.62% when every tool description was loaded into context.",
+    "why.noteSource": "Source: arXiv:2505.03275",
+    "why.imageAlt": "Pressed ferns and fine roots on pale paper, crossed by a single vermilion thread.",
+    "why.caption": "A niche is a claim. Evidence decides who holds it.",
+    "loop.h2a": "From “I think this helps”",
+    "loop.h2b": "to “the ledger says it did.”",
+    "loop.intro": "Seven commands. One evidence chain. Every change to your skill library stays a proposal until a human approves it.",
+    "loop.s1.title": "Inventory the population",
+    "loop.s1.body": "Walk every skill root, read each SKILL.md, measure its real activation cost, and flag missing contracts, duplicates and crowded niches.",
+    "loop.s1.f1": "70 skills, 0 duplicates in the first audit",
+    "loop.s1.f2": "Cost is the full SKILL.md length, not metadata",
+    "loop.s2.title": "Choose under pressure",
+    "loop.s2.body": "Rank candidates by task relevance inside a hard character budget, reserve an exploration quota, and persist the choice as a run_id.",
+    "loop.s2.f1": "Budget is enforced in characters of real skill text",
+    "loop.s2.f2": "Embeddings optional; TF-IDF fallback is labelled degraded",
+    "loop.s3.title": "Put the outcome on record",
+    "loop.s3.body": "Link what actually ran back to the recommendation. Unknown, mismatched or duplicate run_ids are rejected. Outcomes come from you or the host, never captured automatically.",
+    "loop.s3.f1": "Append-only JSONL ledger with a run_id evidence chain",
+    "loop.s3.f2": "No baseline means a linked success stays neutral",
+    "loop.s4.title": "Let the evidence argue",
+    "loop.s4.body": "Read gains and regressions side by side. Promote, demote and retire stay proposals behind an approval gate, with cold-start protection for skills under three runs.",
+    "loop.s4.f1": "Nothing is applied automatically",
+    "loop.s4.f2": "Q/T/C/L/R stay a vector, never blended into one score",
+    "loop.alsoLabel": "Also in the kit",
+    "loop.network.body": "Map seven relation layers, from ledger-earned complement to lineage.",
+    "loop.breed.body": "Scaffold offspring from pairs whose ledger evidence has earned it.",
+    "loop.quarantine.body": "A lane inside policy: self-generated skills stay in exploration until 3 runs, 80% success and 0 regressions.",
+    "loop.proofSummary": "Real policy output (3-skill demo, trimmed)",
+    "loop.proofCaption": "From the README. The approval gate is part of the output.",
+    "net.h2a": "See the evolution network,",
+    "net.h2b": "gaps and all.",
+    "net.intro": "Rendered straight from the JSON the CLI emits. This sample comes from a 90-skill audit on 2026-12-19: switch the seven relation layers, pick any skill, and read the basis and strength behind every edge.",
+    "net.point1Title": "Every edge says why.",
+    "net.point1Body": "Ledger co-occurrence, contract order, authored cross-references, role competition, lexical similarity, derived shortcuts and lineage sit in separate layers, each with an evidence grade.",
+    "net.point2Title": "Weak signals stay weak.",
+    "net.point2Body": "Niche edges in this run come from a TF-IDF lexical proxy; the run is labelled degraded, not passed off as measured fact.",
+    "net.point3Title": "Gaps are part of the map.",
+    "net.point3Body": "26 of 90 skills have no recorded relation yet, and 200 substitute edges are off by default. Turn them on to see role competition.",
+    "net.jsonLink": "Raw audit JSON",
+    "net.reportLink": "Full audit report",
+    "net.panelTitle": "Evolution network explorer",
+    "net.panelMeta": "90 nodes / 345 edges / audit 2026-12-19",
+    "net.reset": "Reset layers",
+    "net.loading": "Loading the audit sample...",
+    "net.empty": "No relation layers are on. Turn on a layer above to see edges.",
+    "net.selectLabel": "Jump to a skill",
+    "net.selectPlaceholder": "Choose a skill...",
+    "net.layersLabel": "Relation layers",
+    "net.legendLabel": "Skill families",
+    "net.isolated": "Unlinked",
+    "net.status": "{edges} of {total} edges shown / {on} of {layers} layers on",
+    "net.svgTitle": "Skill evolution network explorer: 90 nodes and 345 edges across seven relation layers.",
+    "map.error": "The audit data could not be loaded. Read the source report instead.",
+    "family.core": "Core",
+    "family.writing-engines": "Writing engines",
+    "family.ljg": "LJG",
+    "family.remotion": "Remotion",
+    "status.active": "Active",
+    "status.stopped": "Stopped",
+    "status.meta": "Meta",
+    "role.write": "write",
+    "role.build": "build",
+    "role.frame": "frame",
+    "role.research": "research",
+    "role.verify": "verify",
+    "role.gate": "gate",
+    "role.analyze": "analyze",
+    "role.diagnose": "diagnose",
+    "role.visual": "visual",
+    "role.other": "other",
+    "evidence.strong": "strong evidence",
+    "evidence.medium": "medium evidence",
+    "evidence.weak": "weak evidence",
+    "chain.思考": "thinking",
+    "chain.阅读": "reading",
+    "chain.教学": "teaching",
+    "chain.表达": "expression",
+    "chain.商业": "business",
+    "detail.kicker": "Node dossier",
+    "detail.kickerSelected": "Selected skill",
+    "detail.aside": "Skill details",
+    "detail.emptyTitle": "Pick a skill to inspect.",
+    "detail.emptyBody": "Choose a node on the map or jump from the menu. Every relation shows its basis and evidence strength, so you can tell what is measured from what is only declared.",
+    "detail.quickPick": "Start with",
+    "detail.note": "Weak and inferred signals are labelled. The explorer is a reading aid, not a verdict.",
+    "detail.degree": "Degree",
+    "detail.betweenness": "Betweenness",
+    "detail.cost": "Activation cost",
+    "detail.chars": "chars",
+    "detail.community": "Community",
+    "detail.runs": "Ledger runs",
+    "detail.gains": "Gains",
+    "detail.regressions": "Regressions",
+    "detail.contract": "Contract",
+    "detail.complete": "Complete",
+    "detail.incomplete": "Incomplete",
+    "detail.parentsLabel": "Parents",
+    "detail.relations": "Direct relations",
+    "detail.noRelations": "No relation in the enabled layers connects to this skill.",
+    "ev.h2a": "We kept the",
+    "ev.h2b": "results that",
+    "ev.h2c": "said no.",
+    "ev.posterAlt": "Pale mycelium threads branching over dark forest-green bark, with a single vermilion filament.",
+    "ev.posterCaption": "Illustration for the ecological metaphor. Evidence still has to come from the ledger.",
+    "ev.intro": "A project that asks you to trust a ledger should show its own failed experiments first. These results from the author's early tests changed the roadmap.",
+    "ev.row1.tag": "Falsified",
+    "ev.row1.title": "Contract processing did not pay.",
+    "ev.row1.body": "Packing skills into contract assets scored below plain progressive disclosure, with a heavier review burden. That line was stopped.",
+    "ev.row2.tag": "Falsified, then repaired",
+    "ev.row2.title": "Unconditional ledger credit hurt.",
+    "ev.row2.body": "Seed credit reinforced itself. After discounting, expiry and real records, a 10-task retest turned positive (+0.500). Contextual credit still lost to simple global credit (-0.075), so the simple version stays.",
+    "ev.row3.tag": "Synthetic test",
+    "ev.row3.title": "Quarantine stopped the flood.",
+    "ev.row3.body": "60 wide-trigger self-generated skills hijacked 3 of 10 tasks without quarantine and 0 of 10 with it. Synthetic evidence only; no general effect size is claimed.",
+    "ev.foot": "Historical experiments, reported by the author; not third-party benchmarks. Some raw data and scripts are not in this repository. Not claimed: memory population, in-host sensors, automatic policy application, or proven self-evolution.",
+    "ev.link": "Read the evidence in the README",
+    "start.h2a": "Give your skills",
+    "start.h2b": "a performance review.",
+    "start.p": "One install, one scan. After that, every recorded outcome feeds the next choice.",
+    "start.linkPyPI": "PyPI package",
+    "start.linkGitHub": "GitHub source",
+    "start.linkSkills": "skills.sh listing",
+    "start.linkDocs": "Documentation",
+    "start.cardTitle": "Copy and run",
+    "start.c1": "Install from PyPI",
+    "start.c2": "First health check",
+    "start.c3": "One-shot, no install",
+    "start.c4": "Give your agent the wrapper skill",
+    "start.cardFoot": "Python 3.10+ / zero runtime dependencies / MIT",
+    "foot.tagline": "Skills compete for context. Evidence decides who stays.",
+    "foot.blurb": "SkillsEco is a zero-dependency Python CLI for agent skills: a fulfillment ledger, budgeted selection and an evolution network in one tool. MIT licensed, built in the open.",
+    "foot.product": "Product",
+    "foot.releases": "Releases",
+    "foot.issues": "Issues",
+    "foot.docs": "Docs",
+    "foot.architecture": "Architecture",
+    "foot.evolution": "Evolution",
+    "foot.reports": "Experiment reports",
+    "foot.elsewhere": "Elsewhere",
+    "foot.author": "Author on GitHub",
+    "foot.bottom": "MIT licensed. Built in the open.",
+    "foot.productNav": "Product links",
+    "foot.docsNav": "Documentation links",
+    "foot.elsewhereNav": "Elsewhere links",
+    "why.kicker": "01 / The problem",
+    "loop.kicker": "02 / The loop",
+    "net.kicker": "03 / Evolution network",
+    "ev.kicker": "04 / Evidence",
+    "start.kicker": "05 / Get started"
+  },
+  "zh": {
+    "meta.title": "SkillsEco - 每种技能都有生态位",
+    "meta.desc": "SkillsEco 是一个零运行时依赖的 Python 命令行工具，把 Agent 技能当作一个种群来经营：在真实上下文预算内选择，把真正有效的结果记入可审计账本，并用进化网络呈现证据。",
+    "meta.ogDesc": "用种群视角看 Agent 技能：在预算内选择，用可审计账本记下真正起作用的技能，并用进化网络读出证据。",
+    "nav.skip": "跳到正文",
+    "nav.primary": "主导航",
+    "nav.loop": "工作闭环",
+    "nav.map": "技能进化网络",
+    "nav.evidence": "证据与负结果",
+    "nav.docs": "文档",
+    "nav.githubAria": "在 GitHub 查看 SkillsEco",
+    "nav.langToggleLabel": "EN",
+    "nav.langToggleAria": "切换到英文",
+    "nav.menuAria": "打开导航",
+    "nav.menuClose": "关闭导航",
+    "copy.copyCmd": "复制命令",
+    "copy.copied": "已复制",
+    "copy.done": "已复制到剪贴板：",
+    "copy.failed": "复制失败，请手动选中命令复制。",
+    "hero.eyebrow": "Agent 技能生态 · 可审计的账本",
+    "hero.h1a": "每种技能",
+    "hero.h1b1": "都有",
+    "hero.h1b2": "生态位。",
+    "hero.sub": "Agent 的技能都在争抢同一扇有限的上下文窗口。SkillsEco 把它们当作一个种群来经营：在真实预算内选择，把真正有效的结果记入账本，再用进化网络呈现证据。",
+    "hero.ctaPrimary": "安装 skillseco",
+    "hero.ctaSecondary": "探索技能进化网络",
+    "hero.figTopLeft": "技能进化网络 · 三维",
+    "hero.figTopRight": "审计样本 · 2026-12-19",
+    "hero.loading": "正在绘制进化网络...",
+    "hero.figNumbers": "90 个技能 / 345 条关系 / 7 类关系层",
+    "hero.hint": "拖动旋转 · 悬停或点按节点查看",
+    "hero.mapAria": "来自 2026-12-19 审计的三维进化网络：90 个技能、345 条关系。tdd 与 fix_verification 指向 verified-repair 的血统路径以朱红色高亮。方向键可旋转视角，下方探索器可选择单个技能。",
+    "hero.readoutLineage": "血统源自 tdd + fix_verification",
+    "hero.readoutStrong": "血统关系，强证据",
+    "hero.plateTag": "图 01 / 技能进化网络",
+    "hero.controls": "三维视图控制",
+    "hero.pause": "暂停旋转",
+    "hero.play": "继续旋转",
+    "hero.resetView": "重置视角",
+    "strip.aria": "审计数据",
+    "strip.1.label": "审计样本里的技能数",
+    "strip.1.note": "80 启用 · 9 停用 · 1 元技能",
+    "strip.2.label": "映射出的关系数，每条都有依据",
+    "strip.2.note": "七类关系层，各自标明证据强度",
+    "strip.3.label": "全部启用技能一次载入的字符数",
+    "strip.3.note": "这份审计样本里的上下文账单",
+    "strip.4.label": "运行时依赖",
+    "strip.4.note": "Python 3.10+ · MIT 许可",
+    "strip.foot": "数据来自项目自身的审计，是一个样本，不是基准测试。",
+    "why.h2": "一个文件夹，不是一套系统。",
+    "why.p1": "安装一个技能只要几秒。难的是知道它今天是否还配得上占用的上下文。",
+    "why.p2": "每个技能都在认领一个生态位。有的生态位越来越挤；有的技能悄悄失去了留下的理由，有的却默默扛着你从没看见的工作。",
+    "why.p3": "SkillsEco 把你的技能库当作一个种群：先盘点，再在真实预算内选择，把每一次结果都记入账本，增益和回退都不漏。",
+    "why.noteLabel": "为什么选择值得做",
+    "why.note": "在 2025 年的一项工具选择研究（RAG-MCP）中，只检索相关工具子集就把准确率提高到 43.13%，而把所有工具描述都塞进上下文时只有 13.62%。",
+    "why.noteSource": "来源：arXiv:2505.03275",
+    "why.imageAlt": "浅色纸面上压着蕨叶与细根，一根朱红色线穿过其间。",
+    "why.caption": "生态位是一种声称，证据决定谁占得住它。",
+    "loop.h2a": "从“我觉得这有用”",
+    "loop.h2b": "到“账本说它确实有用”。",
+    "loop.intro": "七个命令，一条证据链。对技能库的每一次改动都先作为提案，等待人类批准。",
+    "loop.s1.title": "盘点技能种群",
+    "loop.s1.body": "遍历每个技能根目录，读取每份 SKILL.md，计量真实激活成本，标出缺失的契约、重复项和拥挤的生态位。",
+    "loop.s1.f1": "首次体检：70 个技能，0 个重复",
+    "loop.s1.f2": "成本按 SKILL.md 全文计，不只是元数据",
+    "loop.s2.title": "在预算压力下选择",
+    "loop.s2.body": "在硬性字符预算内按任务相关性给候选排序，预留探索配额，并把这次选择固化为 run_id。",
+    "loop.s2.f1": "预算按真实技能正文字符数强制执行",
+    "loop.s2.f2": "嵌入模型可选；TF-IDF 回退会被明确标为降级",
+    "loop.s3.title": "把结果写进账本",
+    "loop.s3.body": "把实际运行的技能关联回推荐结果。未知、不匹配或重复的 run_id 会被拒绝。结果由你或宿主提供，系统不会自动捕获。",
+    "loop.s3.f1": "只追加的 JSONL 账本，带 run_id 证据链",
+    "loop.s3.f2": "没有基线时，已关联的成功也只记为中性",
+    "loop.s4.title": "让证据自己辩论",
+    "loop.s4.body": "把增益与回退放在一起读。晋升、降级、退役都只是提案，必须经过审批门；运行不足三次的技能受冷启动保护。",
+    "loop.s4.f1": "没有任何变更会自动生效",
+    "loop.s4.f2": "Q/T/C/L/R 保持向量，不混成单一分数",
+    "loop.alsoLabel": "工具箱里还有",
+    "loop.network.body": "映射七类关系层，从账本里挣来的互补到血统。",
+    "loop.breed.body": "从账本证据达标的技能对里，搭建子代脚手架。",
+    "loop.quarantine.body": "policy 里的隔离通道：自生成技能先留在探索区，达到 3 次运行、80% 成功率、0 回退才毕业。",
+    "loop.proofSummary": "真实 policy 输出（3 技能演示，已截断）",
+    "loop.proofCaption": "摘自 README。审批门本身就是输出的一部分。",
+    "net.h2a": "看见进化网络，",
+    "net.h2b": "也看见它的缺口。",
+    "net.intro": "直接由 CLI 输出的 JSON 渲染。这里是 2026-12-19 对 90 个技能的审计样本：切换七类关系层，点选任意技能，逐条查看每条边的依据与证据强度。",
+    "net.point1Title": "每条边都交代依据。",
+    "net.point1Body": "账本共现、契约链序、作者声明、角色竞争、词面相似度、派生捷径与血统各占一层，各自标明证据强度。",
+    "net.point2Title": "弱信号不装强。",
+    "net.point2Body": "本次审计的生态位边来自 TF-IDF 词面代理，运行被标为降级，不会包装成实测事实。",
+    "net.point3Title": "缺口也是图的一部分。",
+    "net.point3Body": "90 个技能里有 26 个尚无关系记录；200 条替代边默认关闭，打开即可看到角色竞争。",
+    "net.jsonLink": "原始审计 JSON",
+    "net.reportLink": "完整审计报告",
+    "net.panelTitle": "技能进化网络探索器",
+    "net.panelMeta": "90 个节点 / 345 条边 / 审计 2026-12-19",
+    "net.reset": "重置关系层",
+    "net.loading": "正在载入审计样本...",
+    "net.empty": "当前没有开启任何关系层。在上方打开一层即可查看连线。",
+    "net.selectLabel": "跳转到技能",
+    "net.selectPlaceholder": "选择一个技能...",
+    "net.layersLabel": "关系层",
+    "net.legendLabel": "技能家族",
+    "net.isolated": "未连线",
+    "net.status": "显示 {edges} / {total} 条边 / 已开启 {on} / {layers} 个关系层",
+    "net.svgTitle": "技能进化网络探索器：90 个节点、345 条边，覆盖七类关系层。",
+    "map.error": "审计数据加载失败。请直接阅读源报告。",
+    "family.core": "核心",
+    "family.writing-engines": "写作引擎",
+    "family.ljg": "LJG",
+    "family.remotion": "Remotion",
+    "status.active": "启用",
+    "status.stopped": "停用",
+    "status.meta": "元技能",
+    "role.write": "写作",
+    "role.build": "构建",
+    "role.frame": "框架",
+    "role.research": "研究",
+    "role.verify": "验证",
+    "role.gate": "门禁",
+    "role.analyze": "分析",
+    "role.diagnose": "诊断",
+    "role.visual": "视觉",
+    "role.other": "其他",
+    "evidence.strong": "强证据",
+    "evidence.medium": "中等证据",
+    "evidence.weak": "弱证据",
+    "chain.思考": "思考",
+    "chain.阅读": "阅读",
+    "chain.教学": "教学",
+    "chain.表达": "表达",
+    "chain.商业": "商业",
+    "detail.kicker": "节点档案",
+    "detail.kickerSelected": "已选技能",
+    "detail.aside": "技能详情",
+    "detail.emptyTitle": "选一个技能查看。",
+    "detail.emptyBody": "在图上点一个节点，或从菜单跳转。每条关系都会显示依据与证据强度，让你分清哪些经过测量、哪些只是作者声明。",
+    "detail.quickPick": "从这里开始",
+    "detail.note": "弱信号与推断关系都会明示。探索器是阅读辅助，不是判决。",
+    "detail.degree": "直接关系",
+    "detail.betweenness": "介数中心性",
+    "detail.cost": "激活成本",
+    "detail.chars": "字符",
+    "detail.community": "社区",
+    "detail.runs": "账本运行",
+    "detail.gains": "增益",
+    "detail.regressions": "回退",
+    "detail.contract": "契约",
+    "detail.complete": "完整",
+    "detail.incomplete": "缺失",
+    "detail.parentsLabel": "亲本",
+    "detail.relations": "直接关系",
+    "detail.noRelations": "当前开启的关系层里，没有与该技能相连的边。",
+    "ev.h2a": "我们保留了",
+    "ev.h2b": "那些说",
+    "ev.h2c": "“不”的结果。",
+    "ev.posterAlt": "浅色菌丝在深绿树皮上分叉蔓延，其中一根是朱红色。",
+    "ev.posterCaption": "生态隐喻的配图。证据仍然只能来自账本。",
+    "ev.intro": "一个要你相信账本的项目，应该先敢公开自己失败的实验。作者早期实验里的这些结果，直接改变了路线图。",
+    "ev.row1.tag": "已被证伪",
+    "ev.row1.title": "契约化加工没有带来回报。",
+    "ev.row1.body": "把技能加工成契约资产后，得分反而低于朴素的渐进披露，审核负担也更重。这条路线已停止。",
+    "ev.row2.tag": "先被证伪，再被修正",
+    "ev.row2.title": "无条件账本信用反而有害。",
+    "ev.row2.body": "初始种子信用会自我强化。加入折扣、过期和真实记录后，10 任务复测转为正增益（+0.500）。语境信用仍然输给简单的全局信用（-0.075），所以保留简单版本。",
+    "ev.row3.tag": "合成实验",
+    "ev.row3.title": "隔离区拦住了洪水。",
+    "ev.row3.body": "60 个宽触发条件的自生成技能，在没有隔离区时劫持了 10 个任务中的 3 个；开启隔离区后为 0 个。仅为合成证据，不主张普遍效应量。",
+    "ev.foot": "以上为作者报告的历史实验，不是第三方基准。部分原始数据与脚本不在本仓库中。以下能力不在宣称范围内：记忆种群、宿主内传感器、策略自动生效、已被证实的自进化。",
+    "ev.link": "在 README 阅读完整证据",
+    "start.h2a": "给你的技能",
+    "start.h2b": "做一次绩效复盘。",
+    "start.p": "一次安装，一次扫描。此后每一个被记录的真实结果，都会参与下一次选择。",
+    "start.linkPyPI": "PyPI 包",
+    "start.linkGitHub": "GitHub 源码",
+    "start.linkSkills": "skills.sh 收录页",
+    "start.linkDocs": "项目文档",
+    "start.cardTitle": "复制即用",
+    "start.c1": "从 PyPI 安装",
+    "start.c2": "首次生态体检",
+    "start.c3": "免安装，一次运行",
+    "start.c4": "给 Agent 安装包装技能",
+    "start.cardFoot": "Python 3.10+ / 零运行时依赖 / MIT",
+    "foot.tagline": "技能争夺上下文，证据决定去留。",
+    "foot.blurb": "SkillsEco 是面向 Agent 技能的零依赖 Python 命令行工具：把履约账本、预算内选择与进化网络装进一个工具。MIT 许可，公开构建。",
+    "foot.product": "产品",
+    "foot.releases": "版本发布",
+    "foot.issues": "问题反馈",
+    "foot.docs": "文档",
+    "foot.architecture": "架构说明",
+    "foot.evolution": "演化设计",
+    "foot.reports": "实验报告",
+    "foot.elsewhere": "其他入口",
+    "foot.author": "作者 GitHub",
+    "foot.bottom": "MIT 许可，公开构建。",
+    "foot.productNav": "产品链接",
+    "foot.docsNav": "文档链接",
+    "foot.elsewhereNav": "其他链接",
+    "why.kicker": "01 / 问题",
+    "loop.kicker": "02 / 闭环",
+    "net.kicker": "03 / 技能进化网络",
+    "ev.kicker": "04 / 证据与负结果",
+    "start.kicker": "05 / 开始使用"
+  }
+};
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const docEl = document.documentElement;
@@ -466,9 +460,12 @@
 
   const hero = {
     nodesById: new Map(),
-    nodeEls: new Map(),
+    nodes: [],
     edges: [],
-    svg: null,
+    canvas: null,
+    ctx: null,
+    raf: 0,
+    reduced: false,
   };
 
   let menuOpen = false;
@@ -763,17 +760,62 @@
   }
 
   /* ------------------------------------------------------------------------
-     Hero map
+     Hero: 3D evolution network
      ------------------------------------------------------------------------ */
 
-  const HERO_PINNED_LABELS = {
-    'verified-repair': { dx: -13.3, dy: -34, anchor: 'end' },
-    'tdd': { dx: 19.5, dy: 28, anchor: 'start' },
-    'fix_verification': { dx: -23, dy: 36, anchor: 'end' },
+  const HERO_START_YAW = 1.05;
+  const HERO_START_PITCH = 0.27;
+  const HERO_CAM = 2.9;
+  const HERO_FIT_RADIUS = 0.74;
+  const HERO_FIT_FRACTION = 0.58;
+  const HERO_GRATICULE_R = 0.8;
+  const HERO_DIAL_R = 0.88;
+  const HERO_TAU = Math.PI * 2;
+  const HERO_EDGE_STYLE = {
+    complement: { color: '#ff8a66', alpha: 0.66, width: 1.3 },
+    niche: { color: '#bcc9b0', alpha: 0.42, width: 1 },
+    sequence: { color: '#74c6a6', alpha: 0.56, width: 1.25 },
+    cross_ref: { color: '#9bb5c7', alpha: 0.52, width: 1.1 },
+    bridge: { color: '#e3b59d', alpha: 0.66, width: 1.35 },
+    lineage: { color: '#ff6a43', alpha: 1, width: 2.3 },
   };
 
-  function nodeRadius(degree) {
-    return degree > 0 ? 8 + Math.sqrt(degree) * 3.15 : 7.5;
+  function clampNumber(value, lo, hi) {
+    return Math.max(lo, Math.min(hi, value));
+  }
+
+  function heroNoise(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i += 1) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return ((hash >>> 0) % 1000) / 1000;
+  }
+
+  function buildHeroPositions() {
+    const map = new Map();
+    const external = window.SKILLSECO_HERO_3D || {};
+    DATA.nodes.forEach((node) => {
+      const p = external[node.id];
+      if (Array.isArray(p) && p.length === 3 && p.every((v) => typeof v === 'number' && isFinite(v))) {
+        map.set(node.id, [p[0], p[1], p[2]]);
+        return;
+      }
+      // Deterministic fallback ring derived from the audit layout if the 3D table is missing.
+      const angle = heroNoise(node.id) * Math.PI * 2;
+      const radius = 0.22 + Math.abs(node.y - 0.5) * 0.74;
+      map.set(node.id, [
+        (node.x - 0.5) * 1.1 + Math.cos(angle) * radius * 0.5,
+        (0.5 - node.y) * 1.2,
+        Math.sin(angle) * radius,
+      ]);
+    });
+    return map;
+  }
+
+  function heroEdgeStyle(type) {
+    return HERO_EDGE_STYLE[type] || HERO_EDGE_STYLE.niche;
   }
 
   function buildHeroMap() {
@@ -785,156 +827,1012 @@
       return;
     }
 
-    const W = 1000;
-    const H = 1000;
-    const byId = atlas.nodesById;
-
-    const svg = svgEl('svg', {
-      viewBox: '0 0 ' + W + ' ' + H,
-      class: 'hero-map-svg',
-      role: 'img',
-      'aria-labelledby': 'hero-map-title',
+    const positions = buildHeroPositions();
+    hero.nodesById = atlas.nodesById;
+    hero.nodes = DATA.nodes.map((node) => {
+      const p = positions.get(node.id) || [0, 0, 0];
+      return {
+        id: node.id,
+        node: node,
+        x: p[0],
+        y: p[1],
+        z: p[2],
+        family: node.family,
+        degree: node.degree || 0,
+        isolate: !node.degree,
+      };
     });
-    const title = svgEl('title', { id: 'hero-map-title' });
-    title.textContent = t('hero.mapAria');
-    svg.appendChild(title);
-
-    const edgesLayer = svgEl('g', { class: 'h-edges' });
-    const nodesLayer = svgEl('g', { class: 'h-nodes' });
-    svg.appendChild(edgesLayer);
-    svg.appendChild(nodesLayer);
-
-    const edgeObjects = DATA.edges.filter((edge) => edge.type !== 'substitute');
-    const orderIndex = (type) => {
-      const i = EDGE_ORDER.indexOf(type);
-      return i === -1 ? 99 : i;
-    };
-    const sortedEdges = edgeObjects.slice().sort((a, b) => {
-      const pa = a.type === 'lineage' ? 1 : 0;
-      const pb = b.type === 'lineage' ? 1 : 0;
-      if (pa !== pb) return pa - pb;
-      return orderIndex(a.type) - orderIndex(b.type);
+    hero.indexById = new Map();
+    hero.nodes.forEach((n, i) => hero.indexById.set(n.id, i));
+    hero.edges = [];
+    DATA.edges.forEach((edge) => {
+      if (edge.type === 'substitute') return; // off by default in the explorer too
+      const s = hero.indexById.get(edge.s);
+      const tIdx = hero.indexById.get(edge.t);
+      if (s === undefined || tIdx === undefined) return;
+      hero.edges.push({ s: s, t: tIdx, type: edge.type, directed: !!edge.directed });
     });
+    hero.pathIndices = HERO_PATH
+      .map((id) => hero.indexById.get(id))
+      .filter((i) => i !== undefined);
+    hero.pathSet = new Set(hero.pathIndices);
 
-    sortedEdges.forEach((edge) => {
-      const s = byId.get(edge.s);
-      const tNode = byId.get(edge.t);
-      if (!s || !tNode) return;
-      const line = svgEl('line', {
-        x1: (s.x * W).toFixed(2),
-        y1: ((1 - s.y) * H).toFixed(2),
-        x2: (tNode.x * W).toFixed(2),
-        y2: ((1 - tNode.y) * H).toFixed(2),
-        class: 'h-edge' + (edge.type === 'lineage' ? ' is-path' : ''),
-        'data-type': edge.type,
-      });
-      edgesLayer.appendChild(line);
-      hero.edges.push({ el: line, s: edge.s, t: edge.t, type: edge.type, directed: edge.directed });
-    });
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hero-canvas';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', t('hero.mapAria'));
+    canvas.tabIndex = 0;
+    host.appendChild(canvas);
 
-    const sortedNodes = DATA.nodes.slice().sort((a, b) => {
-      const pa = HERO_PATH.indexOf(a.id) !== -1 ? 1 : 0;
-      const pb = HERO_PATH.indexOf(b.id) !== -1 ? 1 : 0;
-      if (pa !== pb) return pa - pb;
-      return (a.degree || 0) - (b.degree || 0);
-    });
+    const top = el('div', 'hero-plate-top');
+    const tag = el('span', 'hero-plate-tag');
+    const tagDot = el('i', 'hero-live-dot');
+    tagDot.setAttribute('aria-hidden', 'true');
+    const tagText = el('span', '', t('hero.plateTag'));
+    tag.appendChild(tagDot);
+    tag.appendChild(tagText);
 
-    sortedNodes.forEach((node) => {
-      const x = node.x * W;
-      const y = (1 - node.y) * H;
-      const deg = node.degree || 0;
-      const r = nodeRadius(deg);
-      const isPath = HERO_PATH.indexOf(node.id) !== -1;
-      const g = svgEl('g', {
-        class: 'h-node' + (isPath ? ' is-path-node' : ''),
-        'data-id': node.id,
-        'data-family': node.family,
-        'data-isolate': deg === 0 ? 'true' : 'false',
-        transform: 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')',
-      });
+    const controls = el('div', 'hero-controls');
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', t('hero.controls'));
 
-      const halo = svgEl('circle', { class: 'h-halo', r: (r + 8).toFixed(2), cx: 0, cy: 0 });
-      const dot = svgEl('circle', { class: 'h-dot', r: r.toFixed(2), cx: 0, cy: 0 });
-      const text = svgEl('text', { class: 'h-label' });
+    const pauseBtn = el('button', 'hero-ctl');
+    pauseBtn.type = 'button';
+    pauseBtn.id = 'hero-pause';
+    const pauseIcon = svgEl('svg', { class: 'icon', width: 15, height: 15, 'aria-hidden': 'true' });
+    const pauseUse = svgEl('use', { href: '#i-pause' });
+    pauseIcon.appendChild(pauseUse);
+    pauseBtn.appendChild(pauseIcon);
 
-      const pinned = HERO_PINNED_LABELS[node.id];
-      let dx;
-      let dy;
-      let anchor;
-      if (pinned) {
-        dx = pinned.dx;
-        dy = pinned.dy;
-        anchor = pinned.anchor;
-        g.classList.add('is-pinned');
-      } else {
-        anchor = x > 805 ? 'end' : 'start';
-        dx = anchor === 'end' ? -(r + 7) : r + 7;
-        dy = 7;
-      }
-      text.setAttribute('x', dx.toFixed(2));
-      text.setAttribute('y', dy.toFixed(2));
-      text.setAttribute('text-anchor', anchor);
-      text.textContent = node.id;
+    const resetBtn = el('button', 'hero-ctl');
+    resetBtn.type = 'button';
+    resetBtn.id = 'hero-reset';
+    const resetIcon = svgEl('svg', { class: 'icon', width: 15, height: 15, 'aria-hidden': 'true' });
+    resetIcon.appendChild(svgEl('use', { href: '#i-reset' }));
+    resetBtn.appendChild(resetIcon);
 
-      g.appendChild(halo);
-      g.appendChild(dot);
-      g.appendChild(text);
-      nodesLayer.appendChild(g);
-      hero.nodeEls.set(node.id, g);
+    controls.appendChild(pauseBtn);
+    controls.appendChild(resetBtn);
+    top.appendChild(tag);
+    top.appendChild(controls);
+    host.appendChild(top);
 
-      g.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'touch') return;
-        setHeroFocus(node.id, false);
-      });
-      g.addEventListener('pointerleave', (event) => {
-        if (event.pointerType === 'touch') return;
-        setHeroFocus('verified-repair', true);
-      });
-      g.addEventListener('click', () => {
-        setHeroFocus(node.id, false);
-      });
-    });
+    const foot = el('div', 'hero-plate-foot');
+    const readout = el('p', 'hero-readout');
+    readout.id = 'hero-readout';
+    readout.setAttribute('aria-live', 'polite');
+    const legend = el('div', 'hero-legend');
+    legend.setAttribute('aria-hidden', 'true');
+    foot.appendChild(readout);
+    foot.appendChild(legend);
+    host.appendChild(foot);
 
-    hero.nodesById = byId;
-    hero.svg = svg;
-    svg.classList.toggle('is-default', !!state.heroDefault);
+    hero.host = host;
+    hero.canvas = canvas;
+    hero.ctx = canvas.getContext('2d');
+    hero.top = top;
+    hero.foot = foot;
+    hero.tagText = tagText;
+    hero.tagDot = tagDot;
+    hero.controls = controls;
+    hero.pauseBtn = pauseBtn;
+    hero.pauseUse = pauseUse;
+    hero.pauseIcon = pauseIcon;
+    hero.resetBtn = resetBtn;
+    hero.readout = readout;
+    hero.legend = legend;
+
+    hero.yaw = HERO_START_YAW;
+    hero.pitch = HERO_START_PITCH;
+    hero.velYaw = 0;
+    hero.velPitch = 0;
+    hero.time = 0;
+    hero.lastTs = 0;
+    hero.resumeAt = 0;
+    hero.raf = 0;
+    hero.dragging = false;
+    hero.dragMoved = false;
+    hero.pointerId = null;
+    hero.pointerStartX = 0;
+    hero.pointerStartY = 0;
+    hero.pointerLastX = 0;
+    hero.pointerLastY = 0;
+    hero.pointerLastT = 0;
+    hero.hoverId = null;
+    hero.pinnedId = null;
+    hero.userPaused = false;
+    hero.inView = true;
+    hero.projected = [];
+    hero.width = 0;
+    hero.height = 0;
+    hero.safeTop = 0;
+    hero.safeBottom = 0;
+    hero.dpr = 1;
+    hero.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    hero.intro = hero.reduced ? 1 : 0;
+
+    state.heroFocus = 'verified-repair';
+    state.heroDefault = true;
+
     if (loading) loading.remove();
-    host.appendChild(svg);
+
+    wireHeroControls();
+    wireHeroPointer();
+    wireHeroKeyboard();
+    syncHeroChrome();
+    renderHeroReadout();
+    sizeHeroCanvas();
+    drawHero();
+
+    if ('ResizeObserver' in window) {
+      hero.resizeObserver = new ResizeObserver(() => {
+        sizeHeroCanvas();
+        drawHero();
+      });
+      hero.resizeObserver.observe(host);
+    } else {
+      window.addEventListener('resize', () => {
+        sizeHeroCanvas();
+        drawHero();
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      hero.viewObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          hero.inView = entry.isIntersecting;
+        });
+        syncHeroLoop();
+      }, { threshold: 0.01 });
+      hero.viewObserver.observe(host);
+    }
+
+    if (window.matchMedia) {
+      const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (query.addEventListener) {
+        query.addEventListener('change', (event) => {
+          hero.reduced = event.matches;
+          hero.intro = 1;
+          hero.velYaw = 0;
+          hero.velPitch = 0;
+          syncHeroChrome();
+          syncHeroLoop();
+          if (hero.reduced) drawHero();
+        });
+      }
+    }
+    document.addEventListener('visibilitychange', syncHeroLoop);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (hero.canvas) drawHero();
+      });
+    }
+
+    syncHeroLoop();
   }
 
-  function setHeroFocus(id, isDefault) {
-    if (!DATA || !hero.svg || !hero.nodesById.has(id)) return;
-    state.heroFocus = id;
-    state.heroDefault = !!isDefault;
-    hero.svg.classList.toggle('is-default', !!isDefault);
-    hero.svg.classList.toggle('has-focus', !isDefault);
+  function renderHeroLegend() {
+    const legend = hero.legend;
+    if (!legend || !DATA) return;
+    legend.textContent = '';
+    FAMILY_ORDER.forEach((family) => {
+      const count = DATA.nodes.filter((node) => node.family === family).length;
+      if (!count) return;
+      const item = el('span', 'hl-item');
+      const dot = el('i', 'hl-dot');
+      dot.style.background = FAMILY_COLORS[family] || '#a2b8aa';
+      item.appendChild(dot);
+      item.appendChild(document.createTextNode(familyLabel(family) + ' ' + count));
+      legend.appendChild(item);
+    });
+    const isolated = DATA.summary && typeof DATA.summary.isolated === 'number'
+      ? DATA.summary.isolated
+      : DATA.nodes.filter((node) => !node.degree).length;
+    const item = el('span', 'hl-item');
+    const hollow = el('i', 'hl-dot is-hollow');
+    item.appendChild(hollow);
+    item.appendChild(document.createTextNode(t('net.isolated') + ' ' + isolated));
+    legend.appendChild(item);
+  }
 
-    const neighbors = new Set([id]);
-    const edgeState = hero.edges.map((edge) => {
-      const connected = edge.s === id || edge.t === id;
-      if (connected) {
-        if (edge.s !== id) neighbors.add(edge.s);
-        if (edge.t !== id) neighbors.add(edge.t);
+  function measureHeroChrome() {
+    if (!hero.host) return;
+    const topH = hero.top ? hero.top.offsetTop + hero.top.offsetHeight : 0;
+    const bottomH = hero.foot ? hero.host.clientHeight - hero.foot.offsetTop : 0;
+    hero.safeTop = Math.max(0, topH + 6);
+    hero.safeBottom = Math.max(0, bottomH + 6);
+  }
+
+  function syncHeroChrome() {
+    if (!hero.canvas) return;
+    const paused = hero.reduced || hero.userPaused;
+    hero.canvas.setAttribute('aria-label', t('hero.mapAria'));
+    if (hero.tagText) hero.tagText.textContent = t('hero.plateTag');
+    if (hero.controls) hero.controls.setAttribute('aria-label', t('hero.controls'));
+    if (hero.tagDot) hero.tagDot.classList.toggle('is-paused', paused);
+    if (hero.pauseBtn) {
+      const label = t(paused ? 'hero.play' : 'hero.pause');
+      hero.pauseBtn.hidden = hero.reduced;
+      hero.pauseBtn.setAttribute('aria-label', label);
+      hero.pauseBtn.setAttribute('title', label);
+      hero.pauseBtn.setAttribute('aria-pressed', hero.userPaused ? 'true' : 'false');
+      if (hero.pauseUse) hero.pauseUse.setAttribute('href', paused ? '#i-play' : '#i-pause');
+    }
+    if (hero.resetBtn) {
+      const label = t('hero.resetView');
+      hero.resetBtn.setAttribute('aria-label', label);
+      hero.resetBtn.setAttribute('title', label);
+    }
+    renderHeroLegend();
+    measureHeroChrome();
+  }
+
+  function heroMotionAllowed() {
+    return !!(hero.canvas && !hero.reduced && !hero.userPaused && hero.inView && !document.hidden);
+  }
+
+  function syncHeroLoop() {
+    if (!hero.canvas) return;
+    const shouldRun = heroMotionAllowed();
+    if (shouldRun && !hero.raf) {
+      hero.lastTs = 0;
+      hero.raf = window.requestAnimationFrame(heroFrame);
+    } else if (!shouldRun && hero.raf) {
+      window.cancelAnimationFrame(hero.raf);
+      hero.raf = 0;
+    }
+  }
+
+  function heroFrame(ts) {
+    if (!heroMotionAllowed()) {
+      hero.raf = 0;
+      return;
+    }
+    if (!hero.lastTs) hero.lastTs = ts;
+    const dt = Math.min(0.05, Math.max(0, (ts - hero.lastTs) / 1000));
+    hero.lastTs = ts;
+    hero.time += dt;
+    if (hero.intro < 1) hero.intro = Math.min(1, hero.intro + dt / 1.65);
+    if (!hero.dragging) {
+      if (Math.abs(hero.velYaw) > 0.002 || Math.abs(hero.velPitch) > 0.002) {
+        hero.yaw += hero.velYaw * dt;
+        hero.pitch = clampNumber(hero.pitch + hero.velPitch * dt, -1.05, 1.05);
+        const damping = Math.exp(-dt * 4.4);
+        hero.velYaw *= damping;
+        hero.velPitch *= damping;
+      } else {
+        hero.velYaw = 0;
+        hero.velPitch = 0;
       }
-      return { edge, connected };
-    });
+      if (!hero.hoverId && !hero.pinnedId && hero.time >= hero.resumeAt) {
+        hero.yaw += 0.075 * dt;
+      }
+    }
+    drawHero();
+    hero.raf = window.requestAnimationFrame(heroFrame);
+  }
 
-    edgeState.forEach(({ edge, connected }) => {
-      edge.el.classList.toggle('is-lit', connected);
-      edge.el.classList.toggle('is-muted', !connected);
-    });
+  function sizeHeroCanvas() {
+    if (!hero.host || !hero.canvas || !hero.ctx) return;
+    const rect = hero.host.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    hero.width = rect.width;
+    hero.height = rect.height;
+    hero.dpr = dpr;
+    const bw = Math.max(1, Math.round(rect.width * dpr));
+    const bh = Math.max(1, Math.round(rect.height * dpr));
+    if (hero.canvas.width !== bw || hero.canvas.height !== bh) {
+      hero.canvas.width = bw;
+      hero.canvas.height = bh;
+    }
+    hero.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    measureHeroChrome();
+  }
 
-    hero.nodeEls.forEach((g, nodeId) => {
-      const lit = neighbors.has(nodeId);
-      g.classList.toggle('is-lit', lit);
-      g.classList.toggle('is-muted', !lit);
-    });
+  function heroPointerPos(event) {
+    const rect = hero.canvas.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  }
 
+  function heroHit(pos) {
+    let best = null;
+    let bestScore = Infinity;
+    hero.projected.forEach((p) => {
+      const tol = Math.max(p.r + 9, 15);
+      const d = Math.hypot(pos.x - p.x, pos.y - p.y);
+      if (d > tol) return;
+      const score = d / tol + (1 - (p.depth || 0)) * 0.22;
+      if (score < bestScore) {
+        bestScore = score;
+        best = p;
+      }
+    });
+    return best;
+  }
+
+  function applyHeroFocus() {
+    const focusId = hero.hoverId || hero.pinnedId || 'verified-repair';
+    const isDefault = !hero.hoverId && !hero.pinnedId;
+    if (!hero.nodesById.has(focusId)) return;
+    if (state.heroFocus === focusId && state.heroDefault === isDefault) return;
+    state.heroFocus = focusId;
+    state.heroDefault = isDefault;
     renderHeroReadout();
+    measureHeroChrome();
+    if (!hero.raf) drawHero();
+  }
+
+  function setHeroHover(id) {
+    if (hero.hoverId === id) return;
+    if (id === null && hero.hoverId !== null) {
+      hero.resumeAt = Math.max(hero.resumeAt, hero.time + 0.9);
+    }
+    hero.hoverId = id;
+    if (hero.canvas && !hero.dragging) hero.canvas.style.cursor = id ? 'pointer' : 'grab';
+    applyHeroFocus();
+  }
+
+  function resetHeroView() {
+    hero.yaw = HERO_START_YAW;
+    hero.pitch = HERO_START_PITCH;
+    hero.intro = 1;
+    hero.velYaw = 0;
+    hero.velPitch = 0;
+    hero.pinnedId = null;
+    hero.hoverId = null;
+    hero.resumeAt = hero.time + 0.7;
+    if (hero.canvas) hero.canvas.style.cursor = 'grab';
+    applyHeroFocus();
+    drawHero();
+    syncHeroLoop();
+  }
+
+  function wireHeroControls() {
+    if (!hero.pauseBtn || !hero.resetBtn) return;
+    hero.pauseBtn.addEventListener('click', () => {
+      if (hero.reduced) return;
+      hero.userPaused = !hero.userPaused;
+      if (hero.userPaused) hero.intro = 1;
+      hero.lastTs = 0;
+      hero.resumeAt = hero.time + 0.2;
+      syncHeroChrome();
+      syncHeroLoop();
+      if (hero.userPaused) drawHero();
+    });
+    hero.resetBtn.addEventListener('click', resetHeroView);
+  }
+
+  function wireHeroKeyboard() {
+    const canvas = hero.canvas;
+    if (!canvas) return;
+    canvas.addEventListener('keydown', (event) => {
+      let handled = true;
+      if (event.key === 'ArrowLeft') hero.yaw -= 0.14;
+      else if (event.key === 'ArrowRight') hero.yaw += 0.14;
+      else if (event.key === 'ArrowUp') hero.pitch = clampNumber(hero.pitch + 0.06, -1.05, 1.05);
+      else if (event.key === 'ArrowDown') hero.pitch = clampNumber(hero.pitch - 0.06, -1.05, 1.05);
+      else handled = false;
+      if (!handled) return;
+      event.preventDefault();
+      hero.velYaw = 0;
+      hero.velPitch = 0;
+      hero.resumeAt = hero.time + 2.4;
+      if (!hero.raf) drawHero();
+    });
+  }
+
+  function wireHeroPointer() {
+    const canvas = hero.canvas;
+    if (!canvas) return;
+
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      const pos = heroPointerPos(event);
+      hero.pointerId = event.pointerId;
+      hero.dragging = true;
+      hero.dragMoved = false;
+      hero.pointerStartX = pos.x;
+      hero.pointerStartY = pos.y;
+      hero.pointerLastX = pos.x;
+      hero.pointerLastY = pos.y;
+      hero.pointerLastT = performance.now();
+      hero.velYaw = 0;
+      hero.velPitch = 0;
+      canvas.classList.add('is-dragging');
+      canvas.style.cursor = 'grabbing';
+      try {
+        canvas.setPointerCapture(event.pointerId);
+      } catch (err) {
+        /* pointer capture unavailable */
+      }
+    });
+
+    canvas.addEventListener('pointermove', (event) => {
+      const pos = heroPointerPos(event);
+      if (hero.dragging) {
+        const dx = pos.x - hero.pointerLastX;
+        const dy = pos.y - hero.pointerLastY;
+        if (Math.hypot(pos.x - hero.pointerStartX, pos.y - hero.pointerStartY) > 5) {
+          hero.dragMoved = true;
+        }
+        if (hero.dragMoved) {
+          const yawDelta = dx * 0.0072;
+          const pitchDelta = dy * 0.0052;
+          hero.yaw += yawDelta;
+          hero.pitch = clampNumber(hero.pitch + pitchDelta, -1.05, 1.05);
+          const now = performance.now();
+          const dt = Math.max(8, now - hero.pointerLastT) / 1000;
+          hero.velYaw = clampNumber(yawDelta / dt, -6, 6);
+          hero.velPitch = clampNumber(pitchDelta / dt, -4, 4);
+          hero.pointerLastX = pos.x;
+          hero.pointerLastY = pos.y;
+          hero.pointerLastT = now;
+          if (!hero.raf) drawHero();
+        }
+        return;
+      }
+      if (event.pointerType === 'touch') return;
+      const hit = heroHit(pos);
+      setHeroHover(hit ? hit.id : null);
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      if (hero.dragging || hero.pointerId !== null) return;
+      setHeroHover(null);
+    });
+
+    const finishDrag = (event) => {
+      if (!hero.dragging) return;
+      if (hero.pointerId !== null && event.pointerId !== hero.pointerId) return;
+      const pos = heroPointerPos(event);
+      hero.dragging = false;
+      hero.pointerId = null;
+      canvas.classList.remove('is-dragging');
+      try {
+        canvas.releasePointerCapture(event.pointerId);
+      } catch (err) {
+        /* pointer capture already released */
+      }
+      hero.resumeAt = hero.time + 1.8;
+
+      if (hero.dragMoved) {
+        if (performance.now() - hero.pointerLastT > 90) {
+          hero.velYaw = 0;
+          hero.velPitch = 0;
+        }
+        if (event.pointerType === 'touch') {
+          hero.velYaw = 0;
+          hero.velPitch = 0;
+          hero.resumeAt = hero.time + 2.6;
+        }
+        canvas.style.cursor = 'grab';
+        if (event.pointerType !== 'touch' && !hero.reduced) {
+          const hit = heroHit(pos);
+          setHeroHover(hit ? hit.id : null);
+        }
+        if (!hero.raf) drawHero();
+      } else {
+        hero.velYaw = 0;
+        hero.velPitch = 0;
+        const hit = heroHit(pos);
+        if (hit) {
+          hero.pinnedId = hero.pinnedId === hit.id ? null : hit.id;
+        } else {
+          hero.pinnedId = null;
+        }
+        if (event.pointerType === 'touch') {
+          hero.hoverId = null;
+          canvas.style.cursor = 'grab';
+        } else {
+          hero.hoverId = hit ? hit.id : null;
+          canvas.style.cursor = hit ? 'pointer' : 'grab';
+        }
+        hero.resumeAt = hero.time + (hero.pinnedId ? 0.4 : 1.4);
+        applyHeroFocus();
+        if (!hero.raf) drawHero();
+      }
+      syncHeroLoop();
+    };
+
+    canvas.addEventListener('pointerup', finishDrag);
+    canvas.addEventListener('pointercancel', () => {
+      if (!hero.dragging) return;
+      hero.dragging = false;
+      hero.pointerId = null;
+      hero.velYaw = 0;
+      hero.velPitch = 0;
+      canvas.classList.remove('is-dragging');
+      canvas.style.cursor = 'grab';
+      syncHeroLoop();
+    });
+  }
+
+  function drawHero() {
+    if (!hero.ctx || !hero.width || !hero.height || !hero.nodes.length) return;
+    const ctx = hero.ctx;
+    const W = hero.width;
+    const H = hero.height;
+    const reduced = hero.reduced;
+    const time = reduced ? 0 : hero.time;
+    const intro = reduced ? 1 : (typeof hero.intro === 'number' ? hero.intro : 1);
+    const introEase = (delay) => {
+      if (intro >= 1) return 1;
+      const local = clampNumber((intro * 1.45 - delay) / 0.55, 0, 1);
+      return 1 - Math.pow(1 - local, 3);
+    };
+    const chromeAppear = introEase(0.02);
+    const labelAppear = clampNumber((intro - 0.58) / 0.34, 0, 1);
+    const sweepAppear = clampNumber((intro - 0.3) / 0.5, 0, 1);
+    const safeTop = Math.min(hero.safeTop || 0, H * 0.3);
+    const safeBottom = Math.min(hero.safeBottom || 0, H * 0.36);
+    const areaH = Math.max(80, H - safeTop - safeBottom);
+    const minDim = Math.min(W, areaH);
+    const focal = HERO_FIT_FRACTION * minDim * (HERO_CAM - HERO_FIT_RADIUS) / HERO_FIT_RADIUS;
+    const originX = W * 0.5;
+    const originY = safeTop + areaH * 0.5;
+    const S = clampNumber(minDim / 470, 0.62, 1.22);
+    const yaw = hero.yaw;
+    const pitch = clampNumber(hero.pitch + (reduced ? 0 : Math.sin(time * 0.22) * 0.022), -1.05, 1.05);
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+    const cosP = Math.cos(pitch);
+    const sinP = Math.sin(pitch);
+
+    const project = (x, y, z) => {
+      const x1 = x * cosY + z * sinY;
+      const z1 = -x * sinY + z * cosY;
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+      const den = HERO_CAM + z2;
+      return {
+        x: originX + (x1 / den) * focal,
+        y: originY - (y2 / den) * focal,
+        z: z2,
+        depth: clampNumber((z2 + HERO_FIT_RADIUS) / (2 * HERO_FIT_RADIUS), 0, 1),
+      };
+    };
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = chromeAppear;
+
+    /* Graticule sphere: a quiet armillary around the population */
+    const drawLoop = (fn, steps) => {
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i += 1) {
+        const p = fn((i / steps) * HERO_TAU);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    };
+    const GR = HERO_GRATICULE_R;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(238, 240, 230, 0.06)';
+    [-0.42, 0, 0.42].forEach((latY) => {
+      const r = Math.sqrt(Math.max(0, GR * GR - latY * latY));
+      drawLoop((a) => project(Math.cos(a) * r, latY, Math.sin(a) * r), 84);
+    });
+    ctx.strokeStyle = 'rgba(238, 240, 230, 0.05)';
+    for (let m = 0; m < 4; m += 1) {
+      const ang = (m / 4) * Math.PI;
+      const c = Math.cos(ang);
+      const s = Math.sin(ang);
+      drawLoop((a) => project(c * GR * Math.cos(a), GR * Math.sin(a), s * GR * Math.cos(a)), 84);
+    }
+
+    /* Graduated orbit dial */
+    const DR = HERO_DIAL_R;
+    ctx.strokeStyle = 'rgba(238, 240, 230, 0.17)';
+    ctx.lineWidth = 1;
+    drawLoop((a) => project(Math.cos(a) * DR, 0, Math.sin(a) * DR), 108);
+    ctx.strokeStyle = 'rgba(238, 240, 230, 0.22)';
+    drawLoop((a) => project(Math.cos(a) * (DR + 0.036), 0, Math.sin(a) * (DR + 0.036)), 108);
+    for (let i = 0; i < 72; i += 1) {
+      const a = (i / 72) * HERO_TAU;
+      const major = i % 6 === 0;
+      const inR = DR - (major ? 0.056 : 0.026);
+      const outR = DR + 0.012;
+      const p0 = project(Math.cos(a) * inR, 0, Math.sin(a) * inR);
+      const p1 = project(Math.cos(a) * outR, 0, Math.sin(a) * outR);
+      ctx.strokeStyle = major ? 'rgba(238, 240, 230, 0.36)' : 'rgba(238, 240, 230, 0.16)';
+      ctx.lineWidth = major ? 1.2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.stroke();
+    }
+
+    /* Slow scan highlight travelling around the dial */
+    const sweepStart = (reduced ? 0.35 : time * 0.3) % HERO_TAU;
+    const sweepArc = 0.62;
+    const sweepPath = () => {
+      ctx.beginPath();
+      for (let i = 0; i <= 14; i += 1) {
+        const a = sweepStart + sweepArc * (i / 14);
+        const sp = project(Math.cos(a) * DR, 0, Math.sin(a) * DR);
+        if (i === 0) ctx.moveTo(sp.x, sp.y);
+        else ctx.lineTo(sp.x, sp.y);
+      }
+    };
+    ctx.save();
+    ctx.strokeStyle = '#ff8a66';
+    ctx.globalAlpha = 0.16 * sweepAppear;
+    ctx.lineWidth = 5.5;
+    sweepPath();
+    ctx.stroke();
+    ctx.globalAlpha = 0.72 * sweepAppear;
+    ctx.lineWidth = 1.6;
+    sweepPath();
+    ctx.stroke();
+    const sweepTipA = sweepStart + sweepArc;
+    const sweepTip = project(Math.cos(sweepTipA) * DR, 0, Math.sin(sweepTipA) * DR);
+    ctx.globalAlpha = 0.85 * sweepAppear;
+    ctx.fillStyle = '#ffd8c8';
+    ctx.beginPath();
+    ctx.arc(sweepTip.x, sweepTip.y, 1.9, 0, HERO_TAU);
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    /* Project nodes */
+    const projected = new Array(hero.nodes.length);
+    hero.nodes.forEach((n, i) => {
+      const p = project(n.x, n.y, n.z);
+      const delay = ((i * 0.61803398875) % 1) * 0.4;
+      const ap = introEase(delay);
+      const base = n.isolate ? 2.5 : 3.7 + Math.sqrt(n.degree) * 1.02;
+      p.r = Math.max(1.7, base * S * (0.6 + 0.6 * p.depth) * (0.35 + 0.65 * ap));
+      p.appear = ap;
+      p.id = n.id;
+      projected[i] = p;
+    });
+    hero.projected = projected.map((p) => ({
+      id: p.id,
+      x: p.x,
+      y: p.y,
+      r: p.r,
+      depth: p.depth,
+    }));
+
+    /* Focus, neighbourhood and edge list */
+    const focusId = hero.hoverId || hero.pinnedId || 'verified-repair';
+    const focusIndex = hero.indexById.has(focusId) ? hero.indexById.get(focusId) : -1;
+    const explicit = !!(hero.hoverId || hero.pinnedId);
+    const neighbor = new Uint8Array(hero.nodes.length);
+    if (focusIndex >= 0) neighbor[focusIndex] = 1;
+    const edgeItems = hero.edges.map((edge) => {
+      const a = projected[edge.s];
+      const b = projected[edge.t];
+      const connected = focusIndex >= 0 && (edge.s === focusIndex || edge.t === focusIndex);
+      if (connected) {
+        neighbor[edge.s] = 1;
+        neighbor[edge.t] = 1;
+      }
+      return {
+        edge: edge,
+        a: a,
+        b: b,
+        dep: (a.depth + b.depth) * 0.5,
+        connected: connected,
+        appear: Math.min(a.appear, b.appear),
+      };
+    });
+    edgeItems.sort((u, v) => u.dep - v.dep);
+
+    const strokeEdge = (item) => {
+      const style = heroEdgeStyle(item.edge.type);
+      let alpha = style.alpha * (0.28 + 0.72 * item.dep);
+      let width = style.width * (0.68 + 0.55 * item.dep) * clampNumber(S, 0.85, 1.15);
+      let color = style.color;
+      if (explicit && !item.connected) {
+        alpha *= 0.2;
+      } else if (explicit && item.connected) {
+        alpha = Math.min(1, alpha * 1.35 + 0.2);
+        width += 0.55;
+      }
+      if (item.edge.type === 'lineage') {
+        if (explicit && !item.connected) {
+          alpha = 0.14;
+        } else if (explicit && item.connected) {
+          alpha = 1;
+          color = '#ff7c58';
+          width = 2.7 * clampNumber(S, 0.85, 1.12);
+        } else {
+          alpha = 0.62 + 0.38 * item.dep;
+          color = '#ff6a43';
+          width = 2.3 * clampNumber(S, 0.85, 1.12);
+        }
+      }
+      ctx.globalAlpha = clampNumber(alpha * item.appear, 0, 1);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(item.a.x, item.a.y);
+      ctx.lineTo(item.b.x, item.b.y);
+      ctx.stroke();
+    };
+
+    /* Far-to-near edges; dim paths first, illuminated ones on top */
+    edgeItems.forEach((item) => {
+      if (!item.connected) strokeEdge(item);
+    });
+    edgeItems.forEach((item) => {
+      if (!item.connected || item.edge.type !== 'lineage') strokeEdge(item);
+    });
+
+    /* Vermilion glow under the lineage path */
+    edgeItems.forEach((item) => {
+      if (item.edge.type !== 'lineage' || (explicit && !item.connected)) return;
+      const strong = !explicit || item.connected;
+      ctx.save();
+      ctx.strokeStyle = '#ff5f36';
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = (strong ? 0.11 : 0.045) * item.appear;
+      ctx.lineWidth = 15 * S;
+      ctx.beginPath();
+      ctx.moveTo(item.a.x, item.a.y);
+      ctx.lineTo(item.b.x, item.b.y);
+      ctx.stroke();
+      ctx.globalAlpha = (strong ? 0.17 : 0.06) * item.appear;
+      ctx.lineWidth = 7 * S;
+      ctx.beginPath();
+      ctx.moveTo(item.a.x, item.a.y);
+      ctx.lineTo(item.b.x, item.b.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    edgeItems.forEach((item) => {
+      if (item.connected && item.edge.type === 'lineage') strokeEdge(item);
+    });
+    ctx.globalAlpha = 1;
+
+    /* Flow particles along connected lineage edges */
+    const flowAppear = clampNumber((intro - 0.5) / 0.4, 0, 1);
+    if (!reduced && flowAppear > 0.01) {
+      edgeItems.forEach((item, order) => {
+        if (!item.connected || item.edge.type !== 'lineage') return;
+        const dx = item.b.x - item.a.x;
+        const dy = item.b.y - item.a.y;
+        if (Math.hypot(dx, dy) < 8) return;
+        for (let k = 0; k < 3; k += 1) {
+          const u = (time * 0.26 + k / 3 + order * 0.17) % 1;
+          const fade = Math.sin(Math.PI * u);
+          const px = item.a.x + dx * u;
+          const py = item.a.y + dy * u;
+          const baseA = (0.72 + 0.28 * Math.min(intro, 1)) * flowAppear * item.appear;
+          ctx.save();
+          ctx.globalAlpha = (0.22 + 0.18 * fade) * baseA;
+          ctx.strokeStyle = '#ffc2ae';
+          ctx.lineWidth = Math.max(1, 1.6 * S);
+          ctx.beginPath();
+          ctx.moveTo(px - dx * 0.06 * (0.5 + fade), py - dy * 0.06 * (0.5 + fade));
+          ctx.lineTo(px, py);
+          ctx.stroke();
+          ctx.globalAlpha = (0.25 + 0.75 * fade) * baseA;
+          ctx.fillStyle = '#ffe9e0';
+          ctx.beginPath();
+          ctx.arc(px, py, (1.15 + 1.2 * fade) * Math.max(0.8, S), 0, HERO_TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+    }
+
+    /* Nodes, far to near */
+    const nodeOrder = projected.map((_, i) => i).sort((a, b) => projected[a].z - projected[b].z);
+    nodeOrder.forEach((i) => {
+      const p = projected[i];
+      const n = hero.nodes[i];
+      const isFocus = i === focusIndex;
+      const isPath = hero.pathSet.has(i);
+      const linked = neighbor[i] === 1;
+      let alpha = 0.36 + 0.64 * p.depth;
+      if (explicit) {
+        if (!linked) alpha *= 0.2;
+        else if (!isFocus) alpha = Math.min(1, alpha * 1.15 + 0.14);
+        else alpha = 1;
+      } else if (isPath) {
+        alpha = 1;
+      }
+      alpha *= p.appear;
+      const r = p.r;
+
+      if (isFocus || (isPath && !explicit)) {
+        const haloR = r + (isFocus ? 19 : 13) * S;
+        const grad = ctx.createRadialGradient(p.x, p.y, r * 0.5, p.x, p.y, haloR);
+        grad.addColorStop(0, isFocus ? 'rgba(255, 104, 64, 0.36)' : 'rgba(255, 104, 64, 0.2)');
+        grad.addColorStop(1, 'rgba(255, 104, 64, 0)');
+        ctx.save();
+        ctx.globalAlpha = (explicit && !linked ? 0.25 : 1) * p.appear;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, haloR, 0, HERO_TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.save();
+      if (n.isolate) {
+        ctx.globalAlpha = clampNumber(alpha * 0.9, 0, 1);
+        ctx.fillStyle = 'rgba(10, 23, 17, 0.72)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(1.9, r * 0.92), 0, HERO_TAU);
+        ctx.fill();
+        ctx.strokeStyle = '#b9cabc';
+        ctx.lineWidth = Math.max(1, 1.05 * S);
+        ctx.stroke();
+      } else {
+        ctx.globalAlpha = clampNumber(alpha, 0, 1);
+        ctx.fillStyle = FAMILY_COLORS[n.family] || '#a2b8aa';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, HERO_TAU);
+        ctx.fill();
+        ctx.globalAlpha = clampNumber(alpha * 0.9, 0, 1);
+        ctx.strokeStyle = 'rgba(7, 19, 14, 0.92)';
+        ctx.lineWidth = Math.max(1, 1.05 * S);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      if (isPath || isFocus) {
+        const ringR = r + (isFocus ? 5.6 : 4.4) * S;
+        const mutedRing = explicit && !isFocus && !linked;
+        ctx.save();
+        ctx.globalAlpha = (isFocus ? 1 : (mutedRing ? 0.16 : 0.86)) * p.appear;
+        ctx.strokeStyle = '#ff7a55';
+        ctx.lineWidth = (isFocus ? 1.9 : 1.5) * Math.max(0.85, S);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, ringR, 0, HERO_TAU);
+        ctx.stroke();
+        if (isFocus) {
+          ctx.globalAlpha = 0.5 * p.appear;
+          ctx.lineWidth = Math.max(1, 1.0 * S);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, ringR + 4.6 * S, 0, HERO_TAU);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (!reduced && isFocus) {
+        const phase = (time * 0.42) % 1;
+        ctx.save();
+        ctx.globalAlpha = (1 - phase) * 0.5 * p.appear;
+        ctx.strokeStyle = '#ff8a66';
+        ctx.lineWidth = 1.2 * Math.max(0.85, S);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + (7 + phase * 24) * S, 0, HERO_TAU);
+        ctx.stroke();
+        ctx.restore();
+      }
+    });
+
+    /* Labels: only the lineage path and the inspected node */
+    const mono = '"IBM Plex Mono", "Cascadia Mono", Consolas, monospace';
+    const labelSize = clampNumber(10.4 * S, 9.4, 12.6);
+    const labelFont = '500 ' + labelSize.toFixed(1) + 'px ' + mono;
+    const labelBoxes = [];
+    const placeLabel = (index, dirX, dirY, accent) => {
+      const p = projected[index];
+      const text = hero.nodes[index].id;
+      ctx.font = labelFont;
+      const tw = ctx.measureText(text).width;
+      const halfW = tw / 2 + 3;
+      const halfH = labelSize * 0.62;
+      const marginX = 9;
+      const minY = safeTop + halfH + 2;
+      const maxY = H - safeBottom - halfH - 2;
+      const baseAng = Math.atan2(dirY, dirX);
+      const tries = [0, 0.42, -0.42, 0.85, -0.85, 1.3, -1.3, Math.PI];
+      let chosen = null;
+      for (let ti = 0; ti < tries.length; ti += 1) {
+        const ang = baseAng + tries[ti];
+        const ux = Math.cos(ang);
+        const uy = Math.sin(ang);
+        const dist = p.r + (13 + ti * 2.4) * S;
+        let cx = p.x + ux * (dist + halfW * Math.abs(ux));
+        let cy = p.y + uy * (dist + halfH * 1.25 * Math.abs(uy));
+        cx = clampNumber(cx, marginX + halfW, W - marginX - halfW);
+        cy = clampNumber(cy, minY, maxY);
+        const box = { l: cx - halfW, r: cx + halfW, t: cy - halfH, b: cy + halfH };
+        const clash = labelBoxes.some((b) => !(box.r < b.l || box.l > b.r || box.b < b.t || box.t > b.b));
+        if (!clash) {
+          chosen = { cx: cx, cy: cy, box: box };
+          break;
+        }
+        if (ti === tries.length - 1) chosen = { cx: cx, cy: cy, box: box };
+      }
+      labelBoxes.push(chosen.box);
+      const box = chosen.box;
+
+      const ex = clampNumber(p.x, box.l, box.r);
+      const ey = clampNumber(p.y, box.t, box.b);
+      const ldx = ex - p.x;
+      const ldy = ey - p.y;
+      const dl = Math.hypot(ldx, ldy) || 1;
+      if (dl > p.r + 7 * S) {
+        ctx.save();
+        ctx.globalAlpha = (accent ? 0.72 : 0.42) * labelAppear;
+        ctx.strokeStyle = accent ? '#ff7a55' : '#d9e0d4';
+        ctx.lineWidth = Math.max(1, 0.95 * Math.max(0.85, S));
+        ctx.beginPath();
+        ctx.moveTo(p.x + (ldx / dl) * (p.r + 3.2 * S), p.y + (ldy / dl) * (p.r + 3.2 * S));
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.font = labelFont;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.globalAlpha = labelAppear;
+      ctx.lineWidth = Math.max(3, 3.4 * Math.max(0.85, S));
+      ctx.strokeStyle = 'rgba(6, 16, 12, 0.92)';
+      ctx.strokeText(text, chosen.cx, chosen.cy);
+      ctx.fillStyle = accent ? '#ffc0ac' : '#f0f2e9';
+      ctx.fillText(text, chosen.cx, chosen.cy);
+      ctx.restore();
+    };
+
+    if (labelAppear > 0.01 && hero.pathIndices.length) {
+      const pathIdx = hero.pathIndices.slice();
+      let pcx = 0;
+      let pcy = 0;
+      pathIdx.forEach((i) => {
+        pcx += projected[i].x;
+        pcy += projected[i].y;
+      });
+      pcx /= pathIdx.length;
+      pcy /= pathIdx.length;
+      const ordered = pathIdx.slice().sort((a, b) => (
+        (b === focusIndex ? 1 : 0) - (a === focusIndex ? 1 : 0)
+      ));
+      ordered.forEach((i) => {
+        if (explicit && neighbor[i] !== 1) return;
+        const p = projected[i];
+        let ux = p.x - pcx;
+        let uy = p.y - pcy;
+        const len = Math.hypot(ux, uy);
+        if (len < 3) {
+          ux = 0.7;
+          uy = -0.71;
+        } else {
+          ux /= len;
+          uy /= len;
+        }
+        if (p.x < W * 0.27) ux = -Math.abs(ux) - 0.5;
+        else if (p.x > W * 0.73) ux = Math.abs(ux) + 0.5;
+        if (p.y < originY - areaH * 0.22) uy = -Math.abs(uy) - 0.35;
+        else if (p.y > originY + areaH * 0.24) uy = Math.abs(uy) + 0.35;
+        placeLabel(i, ux, uy, i === focusIndex || !explicit);
+      });
+    }
+
+    if (labelAppear > 0.01 && focusIndex >= 0 && !hero.pathSet.has(focusIndex)) {
+      const p = projected[focusIndex];
+      let ux = p.x - originX;
+      let uy = p.y - originY;
+      if (Math.hypot(ux, uy) < 12) {
+        ux = 0.7;
+        uy = -0.71;
+      }
+      placeLabel(focusIndex, ux, uy, true);
+    }
+
+    ctx.restore();
   }
 
   function renderHeroReadout() {
-    const host = $('#hero-readout');
+    const host = hero.readout || $('#hero-readout');
     if (!host || !DATA) return;
     host.textContent = '';
     const id = state.heroFocus || 'verified-repair';
@@ -1056,6 +1954,10 @@
   /* ------------------------------------------------------------------------
      Atlas
      ------------------------------------------------------------------------ */
+
+  function nodeRadius(degree) {
+    return degree > 0 ? 8 + Math.sqrt(degree) * 3.15 : 7.5;
+  }
 
   function buildAtlas() {
     const host = $('#atlas-graph');
@@ -1591,8 +2493,7 @@
      ------------------------------------------------------------------------ */
 
   function updateMapTitles() {
-    const heroTitle = $('#hero-map svg title');
-    if (heroTitle) heroTitle.textContent = t('hero.mapAria');
+    if (hero.canvas) syncHeroChrome();
     const atlasTitle = $('#atlas-svg-title');
     if (atlasTitle) atlasTitle.textContent = t('net.svgTitle');
   }
@@ -1619,6 +2520,10 @@
     renderLegend();
     applyGraphState();
     renderAtlasDetail();
+    if (hero.canvas) {
+      measureHeroChrome();
+      drawHero();
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1654,10 +2559,6 @@
     }
 
     renderDynamic();
-
-    if (DATA && hero.svg) {
-      setHeroFocus('verified-repair', true);
-    }
   }
 
   if (document.readyState === 'loading') {

@@ -4,25 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SkillsEco - Every skill has a niche</title>
-  <meta name="description" content="SkillsEco is a zero-dependency Python CLI that inventories your agent skills, selects what fits a task, and records what actually helped in an auditable ledger.">
+  <meta name="description" content="SkillsEco is a zero-dependency Python CLI that treats agent skills as a population: choose under a real context budget, record what actually helped in an auditable ledger, and map the evidence as an evolution network.">
   <meta name="theme-color" content="#eef0e6">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SkillsEco">
   <meta property="og:title" content="SkillsEco - Every skill has a niche">
-  <meta property="og:description" content="A fulfillment ledger and selection system for agent skills. Inventory the population, choose under budget, record what actually helped.">
+  <meta property="og:description" content="A population view of agent skills: select under budget, keep an auditable ledger of what helped, and map the evidence as an evolution network.">
   <meta property="og:url" content="https://greatbeing.github.io/SkillsEco/">
   <meta property="og:image" content="https://greatbeing.github.io/SkillsEco/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SkillsEco - Every skill has a niche. A 90-node skill network drawn on pale paper.">
+  <meta property="og:image:alt" content="SkillsEco - Every skill has a niche. A three-dimensional evolution network of 90 skills on a dark forest plate.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SkillsEco - Every skill has a niche">
-  <meta name="twitter:description" content="A fulfillment ledger and selection system for agent skills. Inventory the population, choose under budget, record what actually helped.">
+  <meta name="twitter:description" content="A population view of agent skills: select under budget, keep an auditable ledger of what helped, and map the evidence as an evolution network.">
   <meta name="twitter:image" content="https://greatbeing.github.io/SkillsEco/assets/og-cover.png">
   <link rel="canonical" href="https://greatbeing.github.io/SkillsEco/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/bricolage-grotesque-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -37,6 +38,8 @@
     <symbol id="i-reset" viewBox="0 0 256 256"><path fill="currentColor" d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol>
     <symbol id="i-list" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
     <symbol id="i-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 256 256"><path fill="currentColor" d="M120,40V216a8,8,0,0,1-16,0V40a8,8,0,0,1,16,0Zm32,0a8,8,0,0,1,8,8V208a8,8,0,0,1-16,0V48A8,8,0,0,1,152,40Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 256 256"><path fill="currentColor" d="M232.4,114.75,88.26,38.68A16,16,0,0,0,64,52.69V203.31a16,16,0,0,0,24.26,14l144.14-76.07a16,16,0,0,0,0-28.48Z"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -47,7 +50,7 @@
       </a>
       <nav class="nav-links" id="primary-nav" aria-label="Primary" data-i18n-aria="nav.primary">
         <a href="#loop" data-i18n="nav.loop">The loop</a>
-        <a href="#network" data-i18n="nav.map">Live map</a>
+        <a href="#network" data-i18n="nav.map">Evolution network</a>
         <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
         <a href="https://github.com/Greatbeing/SkillsEco/tree/main/docs" target="_blank" rel="noopener" data-i18n="nav.docs">Docs</a>
       </nav>
@@ -71,20 +74,20 @@
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow">
             <span class="eyebrow-rule" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">AI skill ecosystem management</span>
+            <span data-i18n="hero.eyebrow">Agent skill ecology · auditable ledger</span>
           </p>
           <h1 class="hero-title" id="hero-title">
             <span class="title-line"><span data-i18n="hero.h1a">Every skill</span></span>
             <span class="title-line"><span data-i18n="hero.h1b1">has a </span><span class="accent-word" data-i18n="hero.h1b2">niche.</span></span>
           </h1>
-          <p class="hero-sub" data-i18n="hero.sub">SkillsEco inventories your agent skills, selects a composition that fits the task, and records what actually worked.</p>
+          <p class="hero-sub" data-i18n="hero.sub">Agent skills compete for one finite context window. SkillsEco treats them as a population: choose under a real budget, record what actually helped, and lay the evidence out as an evolution network.</p>
           <div class="hero-actions">
             <button class="btn btn-primary copy-btn" type="button" data-copy="pip install skillseco" data-copy-idle="hero.ctaPrimary" data-copy-done="copy.copied">
               <span class="copy-label" data-i18n="hero.ctaPrimary">Install skillseco</span>
               <svg class="icon btn-icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>
             </button>
             <a class="text-link hero-link" href="#network">
-              <span data-i18n="hero.ctaSecondary">Explore the real map</span>
+              <span data-i18n="hero.ctaSecondary">Explore the evolution network</span>
               <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </a>
           </div>
@@ -92,17 +95,16 @@
 
         <figure class="hero-figure" aria-labelledby="hero-figure-caption">
           <div class="figure-head">
-            <span data-i18n="hero.figTopLeft">A real skill population</span>
-            <span class="figure-date" data-i18n="hero.figTopRight">Audit 2026-12-19</span>
+            <span data-i18n="hero.figTopLeft">Skill evolution network · 3D</span>
+            <span class="figure-date" data-i18n="hero.figTopRight">Audit snapshot · 2026-12-19</span>
           </div>
-          <div class="map-stage hero-stage" data-map="hero" role="img" aria-label="Network map of 90 skills; the lineage path from tdd and fix_verification to verified-repair is highlighted." data-i18n-aria="hero.mapAria" id="hero-map">
-            <div class="map-loading" data-map-loading data-i18n="hero.loading">Waking the map...</div>
+          <div class="map-stage hero-stage" data-map="hero" id="hero-map">
+            <div class="map-loading" data-map-loading data-i18n="hero.loading">Charting the evolution network...</div>
           </div>
           <figcaption id="hero-figure-caption" class="figure-foot">
             <span class="figure-numbers" data-i18n="hero.figNumbers">90 skills / 345 relations / 7 layers</span>
-            <span class="figure-hint" data-i18n="hero.hint">Hover or tap a node to inspect it.</span>
+            <span class="figure-hint" data-i18n="hero.hint">Drag to orbit · hover or tap a node to inspect</span>
           </figcaption>
-          <p class="hero-readout" id="hero-readout" aria-live="polite"></p>
         </figure>
       </div>
     </section>
@@ -111,27 +113,27 @@
       <div class="wrap">
         <div class="proof-grid">
           <div class="proof-cell" data-reveal>
-            <p class="proof-num">70</p>
-            <p class="proof-label" data-i18n="strip.1.label">skills in the first health audit</p>
-            <p class="proof-note" data-i18n="strip.1.note">60 active, 9 stopped, 1 meta</p>
+            <p class="proof-num">90</p>
+            <p class="proof-label" data-i18n="strip.1.label">skills in the audit sample</p>
+            <p class="proof-note" data-i18n="strip.1.note">80 active, 9 stopped, 1 meta</p>
           </div>
           <div class="proof-cell" data-reveal style="--delay: 70ms">
             <p class="proof-num">345</p>
-            <p class="proof-label" data-i18n="strip.2.label">relations mapped across 90 skills</p>
-            <p class="proof-note" data-i18n="strip.2.note">Network audit, 7 evidence layers</p>
+            <p class="proof-label" data-i18n="strip.2.label">relations, each with a stated basis</p>
+            <p class="proof-note" data-i18n="strip.2.note">Seven layers, each graded by evidence</p>
           </div>
           <div class="proof-cell" data-reveal style="--delay: 140ms">
-            <p class="proof-num">13,590</p>
-            <p class="proof-label" data-i18n="strip.3.label">characters of active skill text</p>
-            <p class="proof-note" data-i18n="strip.3.note">The bill if every skill goes into context at once</p>
+            <p class="proof-num">18,536</p>
+            <p class="proof-label" data-i18n="strip.3.label">characters if all 80 active skills load at once</p>
+            <p class="proof-note" data-i18n="strip.3.note">The context bill in this audit sample</p>
           </div>
           <div class="proof-cell" data-reveal style="--delay: 210ms">
             <p class="proof-num">0</p>
             <p class="proof-label" data-i18n="strip.4.label">runtime dependencies</p>
-            <p class="proof-note" data-i18n="strip.4.note">Python 3.10+, MIT licensed</p>
+            <p class="proof-note" data-i18n="strip.4.note">Python 3.10+ · MIT licensed</p>
           </div>
         </div>
-        <p class="proof-foot" data-i18n="strip.foot">From the project's own audits. A sample, not a benchmark.</p>
+        <p class="proof-foot" data-i18n="strip.foot">From the project's own audits. One sample, not a benchmark.</p>
       </div>
     </section>
 
@@ -144,16 +146,17 @@
                width="1014" height="1184" loading="lazy" decoding="async"
                alt="Pressed ferns and fine roots on pale paper, crossed by a single vermilion thread."
                data-i18n-alt="why.imageAlt">
-          <figcaption data-i18n="why.caption">A niche is a claim. Evidence is what occupies it.</figcaption>
+          <figcaption data-i18n="why.caption">A niche is a claim. Evidence decides who holds it.</figcaption>
         </figure>
         <div class="why-copy">
+          <p class="kicker" data-reveal data-i18n="why.kicker">01 / The problem</p>
           <h2 class="display-2" id="why-title" data-reveal data-i18n="why.h2">A folder is not a system.</h2>
-          <p class="lead" data-reveal style="--delay: 70ms" data-i18n="why.p1">Installing skills is cheap. Knowing which ones still earn their context is not.</p>
-          <p data-reveal style="--delay: 120ms" data-i18n="why.p2">Every skill claims a niche. Some niches get crowded. Some skills quietly stop earning their keep.</p>
-          <p data-reveal style="--delay: 160ms" data-i18n="why.p3">SkillsEco treats your skill folders as a population: inventory it, select under a real budget, and put every outcome on the record.</p>
+          <p class="lead" data-reveal style="--delay: 70ms" data-i18n="why.p1">Installing a skill takes seconds. Knowing whether it still earns its place in the context window is the hard part.</p>
+          <p data-reveal style="--delay: 120ms" data-i18n="why.p2">Every skill claims a niche. Some niches get crowded. Some skills quietly stop earning their place while others carry work you never see.</p>
+          <p data-reveal style="--delay: 160ms" data-i18n="why.p3">SkillsEco treats your skill library as a population: inventory it, choose under a real budget, and put every outcome on the record, gains and regressions alike.</p>
           <aside class="why-note" data-reveal style="--delay: 210ms">
             <p class="why-note-label" data-i18n="why.noteLabel">Why selection matters</p>
-            <p data-i18n="why.note">In a 2025 tool-selection study (RAG-MCP), retrieving a relevant subset scored 43.13% accuracy versus 13.62% when all tool descriptions were stuffed into context.</p>
+            <p data-i18n="why.note">In a 2025 tool-selection study (RAG-MCP), retrieving a relevant subset raised accuracy to 43.13%, versus 13.62% when every tool description was loaded into context.</p>
             <a class="text-link small-link" href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">
               <span data-i18n="why.noteSource">Source: arXiv:2505.03275</span>
               <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
@@ -166,11 +169,12 @@
     <section class="loop section" id="loop" aria-labelledby="loop-title">
       <div class="wrap">
         <div class="section-intro loop-intro" data-reveal>
+          <p class="kicker loop-kicker" data-i18n="loop.kicker">02 / The loop</p>
           <h2 class="display-2" id="loop-title">
-            <span data-i18n="loop.h2a">From ‘I think this helps’</span><br>
-            <span data-i18n="loop.h2b">to ‘the ledger says it did.’</span>
+            <span data-i18n="loop.h2a">From “I think this helps”</span><br>
+            <span data-i18n="loop.h2b">to “the ledger says it did.”</span>
           </h2>
-          <p class="section-sub" data-i18n="loop.intro">Seven CLI commands. One evidence chain. Every policy change waits for a human.</p>
+          <p class="section-sub" data-i18n="loop.intro">Seven commands. One evidence chain. Every change to your skill library stays a proposal until a human approves it.</p>
         </div>
 
         <ol class="loop-list">
@@ -178,10 +182,10 @@
             <div class="loop-verb" aria-hidden="true">scan</div>
             <div class="loop-main">
               <h3 data-i18n="loop.s1.title">Inventory the population</h3>
-              <p data-i18n="loop.s1.body">Walk every skill root, read each SKILL.md, measure real activation cost, and flag missing contracts, duplicates and crowded niches.</p>
+              <p data-i18n="loop.s1.body">Walk every skill root, read each SKILL.md, measure its real activation cost, and flag missing contracts, duplicates and crowded niches.</p>
               <ul class="loop-facts">
                 <li data-i18n="loop.s1.f1">70 skills, 0 duplicates in the first audit</li>
-                <li data-i18n="loop.s1.f2">Cost is full SKILL.md length, not just metadata</li>
+                <li data-i18n="loop.s1.f2">Cost is the full SKILL.md length, not metadata</li>
               </ul>
             </div>
             <div class="loop-cmd">
@@ -196,7 +200,7 @@
             <div class="loop-verb" aria-hidden="true">select</div>
             <div class="loop-main">
               <h3 data-i18n="loop.s2.title">Choose under pressure</h3>
-              <p data-i18n="loop.s2.body">Rank candidates by task relevance within a context budget, reserve an exploration quota, and persist the selection as a run_id.</p>
+              <p data-i18n="loop.s2.body">Rank candidates by task relevance inside a hard character budget, reserve an exploration quota, and persist the choice as a run_id.</p>
               <ul class="loop-facts">
                 <li data-i18n="loop.s2.f1">Budget is enforced in characters of real skill text</li>
                 <li data-i18n="loop.s2.f2">Embeddings optional; TF-IDF fallback is labelled degraded</li>
@@ -213,8 +217,8 @@
           <li class="loop-row" data-reveal>
             <div class="loop-verb" aria-hidden="true">record</div>
             <div class="loop-main">
-              <h3 data-i18n="loop.s3.title">Put the outcome on the record</h3>
-              <p data-i18n="loop.s3.body">Link what actually ran to the recommendation. Unknown, mismatched or duplicate run_ids are rejected. Outcomes are recorded by you or a host, never auto-captured.</p>
+              <h3 data-i18n="loop.s3.title">Put the outcome on record</h3>
+              <p data-i18n="loop.s3.body">Link what actually ran back to the recommendation. Unknown, mismatched or duplicate run_ids are rejected. Outcomes come from you or the host, never captured automatically.</p>
               <ul class="loop-facts">
                 <li data-i18n="loop.s3.f1">Append-only JSONL ledger with a run_id evidence chain</li>
                 <li data-i18n="loop.s3.f2">No baseline means a linked success stays neutral</li>
@@ -231,8 +235,8 @@
           <li class="loop-row" data-reveal>
             <div class="loop-verb" aria-hidden="true">report</div>
             <div class="loop-main">
-              <h3 data-i18n="loop.s4.title">Let evidence argue</h3>
-              <p data-i18n="loop.s4.body">Read gains and regressions side by side. Promote, demote and retire stay proposals behind an approval gate, with cold-start protection under three runs.</p>
+              <h3 data-i18n="loop.s4.title">Let the evidence argue</h3>
+              <p data-i18n="loop.s4.body">Read gains and regressions side by side. Promote, demote and retire stay proposals behind an approval gate, with cold-start protection for skills under three runs.</p>
               <ul class="loop-facts">
                 <li data-i18n="loop.s4.f1">Nothing is applied automatically</li>
                 <li data-i18n="loop.s4.f2">Q/T/C/L/R stay a vector, never blended into one score</li>
@@ -260,15 +264,15 @@
           <div class="kit-grid">
             <div class="kit-item">
               <h3><code>network</code></h3>
-              <p data-i18n="loop.network.body">Map seven relation layers, including sequence and lineage.</p>
+              <p data-i18n="loop.network.body">Map seven relation layers, from ledger-earned complement to lineage.</p>
             </div>
             <div class="kit-item">
               <h3><code>breed</code></h3>
-              <p data-i18n="loop.breed.body">Scaffold offspring from pairs with ledger-earned gain evidence.</p>
+              <p data-i18n="loop.breed.body">Scaffold offspring from pairs whose ledger evidence has earned it.</p>
             </div>
             <div class="kit-item">
               <h3><code>policy</code> <span class="kit-trail">→ quarantine</span></h3>
-              <p data-i18n="loop.quarantine.body">A lane inside policy: self-generated skills stay in exploration until they graduate.</p>
+              <p data-i18n="loop.quarantine.body">A lane inside policy: self-generated skills stay in exploration until 3 runs, 80% success and 0 regressions.</p>
             </div>
           </div>
         </div>
@@ -296,23 +300,24 @@
     <section class="network section" id="network" aria-labelledby="network-title">
       <div class="wrap network-grid">
         <div class="network-copy" data-reveal>
+          <p class="kicker" data-i18n="net.kicker">03 / Evolution network</p>
           <h2 class="display-2" id="network-title">
-            <span data-i18n="net.h2a">See the ecosystem,</span><br>
-            <span data-i18n="net.h2b">including its gaps.</span>
+            <span data-i18n="net.h2a">See the evolution network,</span><br>
+            <span data-i18n="net.h2b">gaps and all.</span>
           </h2>
-          <p class="section-sub" data-i18n="net.intro">A real 90-skill audit, rendered from the JSON the CLI emits. Switch relation layers, pick a skill, and read what each edge is based on.</p>
+          <p class="section-sub" data-i18n="net.intro">Rendered straight from the JSON the CLI emits. This sample comes from a 90-skill audit on 2026-12-19: switch the seven relation layers, pick any skill, and read the basis and strength behind every edge.</p>
           <div class="net-points">
             <div class="net-point">
-              <h3 data-i18n="net.point1Title">26 skills are unlinked.</h3>
-              <p data-i18n="net.point1Body">No recorded relation yet. That is a finding worth seeing, not a rendering bug.</p>
+              <h3 data-i18n="net.point1Title">Every edge says why.</h3>
+              <p data-i18n="net.point1Body">Ledger co-occurrence, contract order, authored cross-references, role competition, lexical similarity, derived shortcuts and lineage sit in separate layers, each with an evidence grade.</p>
             </div>
             <div class="net-point">
-              <h3 data-i18n="net.point2Title">200 edges are competition.</h3>
-              <p data-i18n="net.point2Body">Substitute edges dominate the count, so they are off by default. Turn them on to see role overlap.</p>
+              <h3 data-i18n="net.point2Title">Weak signals stay weak.</h3>
+              <p data-i18n="net.point2Body">Niche edges in this run come from a TF-IDF lexical proxy; the run is labelled degraded, not passed off as measured fact.</p>
             </div>
             <div class="net-point">
-              <h3 data-i18n="net.point3Title">Niche edges are a lexical proxy.</h3>
-              <p data-i18n="net.point3Body">This run used TF-IDF fallback. Every weak signal is labelled, not dressed up as fact.</p>
+              <h3 data-i18n="net.point3Title">Gaps are part of the map.</h3>
+              <p data-i18n="net.point3Body">26 of 90 skills have no recorded relation yet, and 200 substitute edges are off by default. Turn them on to see role competition.</p>
             </div>
           </div>
           <div class="network-links">
@@ -321,7 +326,7 @@
               <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
             <a class="text-link small-link" href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/reports/skills-network-20261219.md" target="_blank" rel="noopener">
-              <span data-i18n="net.reportLink">Generated network report</span>
+              <span data-i18n="net.reportLink">Full audit report</span>
               <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
           </div>
@@ -330,7 +335,7 @@
         <div class="atlas" id="atlas" data-reveal>
           <div class="atlas-head">
             <div>
-              <h3 class="atlas-title" data-i18n="net.panelTitle">Skill population explorer</h3>
+              <h3 class="atlas-title" data-i18n="net.panelTitle">Evolution network explorer</h3>
               <p class="atlas-meta" data-i18n="net.panelMeta">90 nodes / 345 edges / audit 2026-12-19</p>
             </div>
             <button class="atlas-reset" id="layer-reset" type="button" aria-label="Reset layers" data-i18n-aria="net.reset">
@@ -353,7 +358,7 @@
 
           <div class="atlas-body">
             <div class="atlas-graph" id="atlas-graph" data-atlas-map>
-              <div class="map-loading map-loading-dark" data-map-loading data-i18n="net.loading">Loading the real audit map...</div>
+              <div class="map-loading map-loading-dark" data-map-loading data-i18n="net.loading">Loading the audit sample...</div>
               <div class="atlas-empty" id="atlas-empty" hidden data-i18n="net.empty">No relation layers are on. Turn on a layer above to see edges.</div>
             </div>
             <aside class="atlas-detail" id="atlas-detail" aria-live="polite" aria-label="Skill details" data-i18n-aria="detail.aside"></aside>
@@ -384,7 +389,8 @@
         </div>
 
         <div class="evidence-body">
-          <p class="lead evidence-intro" data-reveal data-i18n="ev.intro">A project about evidence should show its own failures. These results from the author's early experiments changed the roadmap.</p>
+          <p class="kicker" data-reveal data-i18n="ev.kicker">04 / Evidence</p>
+          <p class="lead evidence-intro" data-reveal data-i18n="ev.intro">A project that asks you to trust a ledger should show its own failed experiments first. These results from the author's early tests changed the roadmap.</p>
 
           <div class="result-list">
             <article class="result-row" data-reveal>
@@ -394,7 +400,7 @@
               </div>
               <div class="result-copy">
                 <h3 data-i18n="ev.row1.title">Contract processing did not pay.</h3>
-                <p data-i18n="ev.row1.body">Processing skills into contract assets scored below plain progressive disclosure, with a heavier review burden. That line was stopped.</p>
+                <p data-i18n="ev.row1.body">Packing skills into contract assets scored below plain progressive disclosure, with a heavier review burden. That line was stopped.</p>
               </div>
             </article>
 
@@ -435,11 +441,12 @@
     <section class="start section" id="start" aria-labelledby="start-title">
       <div class="wrap start-grid">
         <div class="start-copy" data-reveal>
+          <p class="kicker kicker-on-dark" data-i18n="start.kicker">05 / Get started</p>
           <h2 class="display-2 start-title" id="start-title">
             <span data-i18n="start.h2a">Give your skills</span><br>
             <span data-i18n="start.h2b">a performance review.</span>
           </h2>
-          <p class="start-sub" data-i18n="start.p">One install. One scan. Then the ledger starts telling you what actually helped.</p>
+          <p class="start-sub" data-i18n="start.p">One install, one scan. After that, every recorded outcome feeds the next choice.</p>
           <div class="start-links">
             <a class="start-link" href="https://pypi.org/project/skillseco/" target="_blank" rel="noopener">
               <span data-i18n="start.linkPyPI">PyPI package</span>
@@ -516,24 +523,24 @@
           <span class="wordmark-mark" aria-hidden="true"></span>
           <span>SkillsEco</span>
         </a>
-        <p class="footer-tagline" data-i18n="foot.tagline">Skills should self-organize, continuously evolve, and emerge. Like an ecosystem.</p>
-        <p class="footer-blurb" data-i18n="foot.blurb">A fulfillment ledger and selection system for agent skills. Zero runtime dependencies, built in the open.</p>
+        <p class="footer-tagline" data-i18n="foot.tagline">Skills compete for context. Evidence decides who stays.</p>
+        <p class="footer-blurb" data-i18n="foot.blurb">SkillsEco is a zero-dependency Python CLI for agent skills: a fulfillment ledger, budgeted selection and an evolution network in one tool. MIT licensed, built in the open.</p>
       </div>
-      <nav class="footer-col" aria-label="Product" data-i18n-aria="foot.productNav">
+      <nav class="footer-col" aria-label="Product links" data-i18n-aria="foot.productNav">
         <h3 data-i18n="foot.product">Product</h3>
         <a href="https://pypi.org/project/skillseco/" target="_blank" rel="noopener">PyPI</a>
         <a href="https://github.com/Greatbeing/SkillsEco" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/Greatbeing/SkillsEco/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
         <a href="https://github.com/Greatbeing/SkillsEco/issues" target="_blank" rel="noopener" data-i18n="foot.issues">Issues</a>
       </nav>
-      <nav class="footer-col" aria-label="Documentation" data-i18n-aria="foot.docsNav">
+      <nav class="footer-col" aria-label="Documentation links" data-i18n-aria="foot.docsNav">
         <h3 data-i18n="foot.docs">Docs</h3>
         <a href="https://github.com/Greatbeing/SkillsEco#readme" target="_blank" rel="noopener">README</a>
         <a href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" data-i18n="foot.architecture">Architecture</a>
         <a href="https://github.com/Greatbeing/SkillsEco/blob/main/docs/EVOLUTION.md" target="_blank" rel="noopener" data-i18n="foot.evolution">Evolution</a>
         <a href="https://github.com/Greatbeing/SkillsEco/tree/main/docs/reports" target="_blank" rel="noopener" data-i18n="foot.reports">Experiment reports</a>
       </nav>
-      <nav class="footer-col" aria-label="Elsewhere" data-i18n-aria="foot.elsewhereNav">
+      <nav class="footer-col" aria-label="Elsewhere links" data-i18n-aria="foot.elsewhereNav">
         <h3 data-i18n="foot.elsewhere">Elsewhere</h3>
         <a href="https://www.skills.sh/greatbeing/skillseco/skillseco" target="_blank" rel="noopener">skills.sh</a>
         <a href="https://github.com/Greatbeing/SkillsEco/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
@@ -547,6 +554,7 @@
   </footer>
 
   <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="./data/hero-layout.js" defer></script>
   <script src="./data/ecosystem.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
