@@ -16,7 +16,8 @@ from pathlib import Path
 
 from . import __version__
 from .breed import MIN_GAINS, eligible_pairs, pair_evidence, render_scaffold
-from .capture import EVENT_TYPES, SOURCES, CaptureLog, skill_version_hash
+from .capture import (EVENT_TYPES, SOURCES, CaptureLog, completeness,
+                      skill_version_hash, sync_to_ledger)
 from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
 from .network import build_network, render_html
@@ -189,6 +190,14 @@ def _build_parser() -> argparse.ArgumentParser:
     pc.add_argument("--harness", default=None)
     pc.add_argument("--note", default="")
 
+    pcs = sub.add_parser("capture-sync", help="sync capture events into "
+                         "ledger evaluations (dry-run unless --apply)")
+    pcs.add_argument("--apply", action="store_true",
+                     help="actually write ledger evaluations "
+                          "(default: dry-run report only)")
+    sub.add_parser("capture-report", help="capture completeness: "
+                   "full-chain rate, stalled loads, divergence")
+
     sub.add_parser("report", help="gain/regression dual report + evidence linkage")
 
     sub.add_parser("policy", help="selection-pressure proposals")
@@ -253,8 +262,14 @@ def _run(argv=None) -> int:
         return 0
 
     if args.cmd == "capture":
+        # Invoking the CLI is the opt-in; SKILLSECO_CAPTURE=off
+        # still wins (CaptureLog env check via enabled=None would
+        # require =on, so resolve explicitly here).
+        import os
+        env = os.environ.get("SKILLSECO_CAPTURE", "").lower()
         log = CaptureLog(Path(settings["ledger"]).expanduser()
-                         .with_name("capture-events.jsonl"))
+                         .with_name("capture-events.jsonl"),
+                         enabled=env not in ("off", "0", "false", "no"))
         skill = None
         if args.skill:
             skill = {"name": args.skill}
@@ -282,6 +297,16 @@ def _run(argv=None) -> int:
         print(json.dumps(entry if entry is not None
                          else {"captured": False, "reason": "opted out"},
                          ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd in ("capture-sync", "capture-report"):
+        log = CaptureLog(Path(settings["ledger"]).expanduser()
+                         .with_name("capture-events.jsonl"),
+                         enabled=False)  # read-only path
+        events = log.events()
+        out = (sync_to_ledger(events, ledger, apply=args.apply)
+               if args.cmd == "capture-sync" else completeness(events))
+        print(json.dumps(out, ensure_ascii=False, indent=2))
         return 0
 
     if args.cmd == "report":
