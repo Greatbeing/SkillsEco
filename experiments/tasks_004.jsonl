@@ -1,0 +1,69 @@
+{"kind": "zh_en", "skill": "brainstorming", "task": "在动手做新功能之前，先帮我头脑风暴几种创意方案，理清需求再决定"}
+{"kind": "zh_en", "skill": "diagnosing-superpowers", "task": "上次会话出了问题，技能没被触发，我想知道到底哪里出了错"}
+{"kind": "zh_en", "skill": "dispatching-parallel-agents", "task": "有三个互不依赖的任务可以同时做，帮我并行派发处理"}
+{"kind": "zh_en", "skill": "executing-plans", "task": "按已经写好的实施计划，在当前会话里逐步执行并完成"}
+{"kind": "zh_en", "skill": "finishing-a-development-branch", "task": "功能做完了、测试都通过，帮我决定这个开发分支怎么合并收尾"}
+{"kind": "zh_en", "skill": "receiving-code-review", "task": "收到了代码审查的反馈意见，帮我判断哪些该改、怎么回应"}
+{"kind": "zh_en", "skill": "requesting-code-review", "task": "合并之前帮我审查一遍代码，确认改动符合需求"}
+{"kind": "zh_en", "skill": "subagent-driven-development", "task": "用子代理按计划分工实施这个多步骤任务，每步都要审查"}
+{"kind": "zh_en", "skill": "systematic-debugging", "task": "程序有个 bug，测试一直失败，帮我系统地定位根因再修复"}
+{"kind": "zh_en", "skill": "test-driven-development", "task": "先写测试再写实现代码，用测试驱动的方式开发这个功能"}
+{"kind": "zh_en", "skill": "using-git-worktrees", "task": "开始新功能前帮我建一个隔离的工作区，避免污染当前分支"}
+{"kind": "zh_en", "skill": "using-superpowers", "task": "开始新对话时先确认应该调用哪些技能，再回答问题"}
+{"kind": "zh_en", "skill": "verification-before-completion", "task": "宣称完成之前先跑验证命令，用证据确认真的修好了"}
+{"kind": "zh_en", "skill": "writing-plans", "task": "我有一份需求规格，帮我写一份多步骤的实施计划再动手"}
+{"kind": "zh_en", "skill": "writing-skills", "task": "帮我创建一个新的技能，写好之后验证它能正常触发"}
+{"kind": "zh_en", "skill": "academy-guide", "task": "我想学怎么用 Claude 产品，有没有合适的课程和教程推荐"}
+{"kind": "zh_en", "skill": "algorithmic-art", "task": "用代码生成一幅带随机种子的生成艺术作品，可以交互调参数"}
+{"kind": "zh_en", "skill": "brand-guidelines", "task": "给这份材料套上官方品牌配色和字体规范"}
+{"kind": "zh_en", "skill": "canvas-design", "task": "帮我设计一张海报，用视觉设计表达这个主题，输出图片和 PDF"}
+{"kind": "zh_en", "skill": "claude-api", "task": "查一下 Claude API 的模型编号、定价和工具调用用法"}
+{"kind": "zh_en", "skill": "discernment-nudge", "task": "你刚给了我一份建议稿，提醒我行动前先核实其中的关键说法"}
+{"kind": "zh_en", "skill": "doc-coauthoring", "task": "陪我一起写一份技术文档，结构化地完成提案和决策记录"}
+{"kind": "zh_en", "skill": "docx", "task": "帮我创建一份 Word 文档，带目录和页眉页脚，之后还要能编辑"}
+{"kind": "zh_en", "skill": "frontend-design", "task": "帮我设计一个好看的网页界面，要有独特的视觉风格"}
+{"kind": "zh_en", "skill": "internal-comms", "task": "帮我写一份公司内部沟通材料，按我们公司的格式来"}
+{"kind": "zh_en", "skill": "mcp-builder", "task": "帮我开发一个 MCP 服务器，把外部 API 包装成工具"}
+{"kind": "zh_en", "skill": "pdf", "task": "从这份 PDF 里提取文字和表格，合并成一份新文件"}
+{"kind": "zh_en", "skill": "pptx", "task": "帮我做一份演示幻灯片，讲清这个季度的成果"}
+{"kind": "zh_en", "skill": "skill-creator", "task": "从零创建一个新技能，并测评它的触发效果"}
+{"kind": "zh_en", "skill": "slack-gif-creator", "task": "做一个适合发到 Slack 的动画表情图"}
+{"kind": "zh_en", "skill": "theme-factory", "task": "给这份幻灯片换一套配色主题，显得专业一点"}
+{"kind": "zh_en", "skill": "web-artifacts-builder", "task": "用现代前端技术做一个可交互的网页应用组件"}
+{"kind": "zh_en", "skill": "webapp-testing", "task": "用浏览器自动化测试这个本地网页应用的功能"}
+{"kind": "zh_en", "skill": "xlsx", "task": "打开这份电子表格，清洗数据并加上公式和图表"}
+{"kind": "zh_en", "skill": "template-skill", "task": "给我一个技能模板，照着填描述和用法说明"}
+{"kind": "en_zh", "skill": "acheng-writing", "task": "Write a spare, plain-spoken short story about an ordinary person getting through a hard day, told through actions rather than psychology."}
+{"kind": "en_zh", "skill": "feature-writing", "task": "Write a magazine-style profile of a person, focused on their situation and how it changed, based on interviews."}
+{"kind": "en_zh", "skill": "gongwen-writing", "task": "Draft a formal official notice about a meeting arrangement, in proper bureaucratic format and tone."}
+{"kind": "en_zh", "skill": "guanfang-writing", "task": "Write an authoritative newspaper-style commentary on a current social issue, in the voice of a state-media editorial."}
+{"kind": "en_zh", "skill": "jinyong-writing", "task": "Write a wuxia martial-arts fiction scene with swordsmen, rival sects, and old grudges in the jianghu."}
+{"kind": "en_zh", "skill": "lijuan-writing", "task": "Write a gentle lyrical essay about plants, food, and daily life in a remote northern village."}
+{"kind": "en_zh", "skill": "luxun-writing", "task": "Write a sharp, satirical short essay criticizing a social phenomenon, with a biting critical voice."}
+{"kind": "en_zh", "skill": "mao-writing", "task": "Write a strategic essay analyzing a contradiction in a situation and how to resolve it step by step, in a plain forceful style."}
+{"kind": "en_zh", "skill": "sanlian-writing", "task": "Write a warm city-observation essay about ordinary people in contemporary urban life, with a human touch."}
+{"kind": "en_zh", "skill": "standup-writing", "task": "Write a stand-up comedy script with callbacks and jokes about everyday life."}
+{"kind": "en_zh", "skill": "sushi-writing", "task": "Write a serene, detached short prose piece about food and scenery, with a philosophical lightness."}
+{"kind": "en_zh", "skill": "versailles-writing", "task": "Write a humblebrag-style post that shows off an achievement while pretending to complain about it."}
+{"kind": "en_zh", "skill": "wangxiaobo-writing", "task": "Write a witty, logical essay questioning a fashionable opinion, with humor and clear reasoning."}
+{"kind": "en_zh", "skill": "wangzengqi-writing", "task": "Write a leisurely, knowledgeable essay about local food and plants, in a calm spoken voice."}
+{"kind": "en_zh", "skill": "yuhua-writing", "task": "Write a stark narrative about a family enduring repeated hardship and suffering over decades."}
+{"kind": "en_zh", "skill": "zhangailing-writing", "task": "Write an ornate, lush story about love and fate in old Shanghai, full of sensory detail."}
+{"kind": "en_zh", "skill": "zhexuan-writing", "task": "Write a viral-style institutional publicity article for a government department that people will actually share."}
+{"kind": "zh_control", "skill": "acheng-writing", "task": "写一个普通人在紧日子里吃一顿饭的短篇叙事，动作代替心理"}
+{"kind": "zh_control", "skill": "feature-writing", "task": "写一篇人物特稿，讲他的处境和变化，有采访素材"}
+{"kind": "zh_control", "skill": "gongwen-writing", "task": "写一份会议通知公文，格式规范语气得体"}
+{"kind": "zh_control", "skill": "guanfang-writing", "task": "写一篇人民日报评论体文章，评论当前社会热点"}
+{"kind": "zh_control", "skill": "jinyong-writing", "task": "写一段武侠小说，江湖门派恩怨，人物出场要有气势"}
+{"kind": "zh_control", "skill": "lijuan-writing", "task": "写一篇关于草木和吃食的散文，抒情温柔"}
+{"kind": "zh_control", "skill": "luxun-writing", "task": "写一篇杂文批评一种社会现象，笔锋犀利"}
+{"kind": "zh_control", "skill": "mao-writing", "task": "用矛盾分析的方法写一篇战略分析文章"}
+{"kind": "zh_control", "skill": "sanlian-writing", "task": "写一篇城市观察文，写普通人的日常生活，有活人感"}
+{"kind": "zh_control", "skill": "standup-writing", "task": "写一段脱口秀稿子，要有段子和 callback"}
+{"kind": "zh_control", "skill": "sushi-writing", "task": "写一篇豁达的散文小品，写吃食和风景"}
+{"kind": "zh_control", "skill": "versailles-writing", "task": "写一段凡尔赛体文字，抱怨中炫耀"}
+{"kind": "zh_control", "skill": "wangxiaobo-writing", "task": "写一篇幽默有逻辑的杂文，质疑一种流行观点"}
+{"kind": "zh_control", "skill": "wangzengqi-writing", "task": "写一篇闲适的吃食散文，懂行地讲地方风物"}
+{"kind": "zh_control", "skill": "yuhua-writing", "task": "写一个家庭几十年承受苦难的故事，冷峻克制"}
+{"kind": "zh_control", "skill": "zhangailing-writing", "task": "写一段华丽绮丽的爱情故事，旧上海背景"}
+{"kind": "zh_control", "skill": "zhexuan-writing", "task": "写一篇体制内宣传文章，要爆款能传播"}

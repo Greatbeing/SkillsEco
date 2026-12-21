@@ -1,0 +1,3385 @@
+{
+ "seed": 20261221,
+ "population": 524,
+ "core_skills": 35,
+ "engines": 17,
+ "chosen_weight": 1.0,
+ "calibration_cross_hit5_by_weight": {
+  "0.5": 0.8,
+  "1.0": 1
+ },
+ "summary": {
+  "calibration/zh_en": {
+   "A0": {
+    "n": 17,
+    "hit@1": 0.059,
+    "hit@5": 0.118,
+    "mrr@10": 0.105,
+    "false_top1": 0.941,
+    "abstain": 0.882,
+    "wrong_lang_top1": 0.765
+   },
+   "A1": {
+    "n": 17,
+    "hit@1": 0.059,
+    "hit@5": 0.176,
+    "mrr@10": 0.126,
+    "false_top1": 0.941,
+    "abstain": 0.882,
+    "wrong_lang_top1": 0.765
+   },
+   "A2": {
+    "n": 17,
+    "hit@1": 0.647,
+    "hit@5": 1,
+    "mrr@10": 0.784,
+    "false_top1": 0.353,
+    "abstain": 0.059,
+    "wrong_lang_top1": 0
+   }
+  },
+  "calibration/en_zh": {
+   "A0": {
+    "n": 8,
+    "hit@1": 0,
+    "hit@5": 0,
+    "mrr@10": 0,
+    "false_top1": 1,
+    "abstain": 0.125,
+    "wrong_lang_top1": 0.875,
+    "family_hit@5": 0
+   },
+   "A1": {
+    "n": 8,
+    "hit@1": 0,
+    "hit@5": 0.125,
+    "mrr@10": 0.031,
+    "false_top1": 1,
+    "abstain": 0.375,
+    "wrong_lang_top1": 1,
+    "family_hit@5": 0.125
+   },
+   "A2": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@5": 1,
+    "mrr@10": 0.744,
+    "false_top1": 0.375,
+    "abstain": 0.125,
+    "wrong_lang_top1": 0.125,
+    "family_hit@5": 1
+   }
+  },
+  "calibration/cross_pooled": {
+   "A0": {
+    "n": 25,
+    "hit@1": 0.04,
+    "hit@5": 0.08,
+    "mrr@10": 0.071,
+    "false_top1": 0.96,
+    "abstain": 0.64,
+    "wrong_lang_top1": 0.8
+   },
+   "A1": {
+    "n": 25,
+    "hit@1": 0.04,
+    "hit@5": 0.16,
+    "mrr@10": 0.096,
+    "false_top1": 0.96,
+    "abstain": 0.72,
+    "wrong_lang_top1": 0.84
+   },
+   "A2": {
+    "n": 25,
+    "hit@1": 0.64,
+    "hit@5": 1,
+    "mrr@10": 0.771,
+    "false_top1": 0.36,
+    "abstain": 0.08,
+    "wrong_lang_top1": 0.04
+   }
+  },
+  "calibration/en_control": {
+   "A0": {
+    "n": 17,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   },
+   "A1": {
+    "n": 17,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   },
+   "A2": {
+    "n": 17,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   }
+  },
+  "calibration/zh_control": {
+   "A0": {
+    "n": 8,
+    "hit@1": 0.875,
+    "hit@5": 1,
+    "mrr@10": 0.906,
+    "false_top1": 0.125,
+    "abstain": 0.125,
+    "wrong_lang_top1": 0
+   },
+   "A1": {
+    "n": 8,
+    "hit@1": 0.875,
+    "hit@5": 1,
+    "mrr@10": 0.906,
+    "false_top1": 0.125,
+    "abstain": 0.125,
+    "wrong_lang_top1": 0
+   },
+   "A2": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@5": 0.75,
+    "mrr@10": 0.662,
+    "false_top1": 0.375,
+    "abstain": 0.125,
+    "wrong_lang_top1": 0.25
+   }
+  },
+  "calibration/control_pooled": {
+   "A0": {
+    "n": 25,
+    "hit@1": 0.96,
+    "hit@5": 1,
+    "mrr@10": 0.97,
+    "false_top1": 0.04,
+    "abstain": 0.04,
+    "wrong_lang_top1": 0
+   },
+   "A1": {
+    "n": 25,
+    "hit@1": 0.96,
+    "hit@5": 1,
+    "mrr@10": 0.97,
+    "false_top1": 0.04,
+    "abstain": 0.04,
+    "wrong_lang_top1": 0
+   },
+   "A2": {
+    "n": 25,
+    "hit@1": 0.88,
+    "hit@5": 0.92,
+    "mrr@10": 0.892,
+    "false_top1": 0.12,
+    "abstain": 0.04,
+    "wrong_lang_top1": 0.08
+   }
+  },
+  "heldout/zh_en": {
+   "A0": {
+    "n": 18,
+    "hit@1": 0.111,
+    "hit@5": 0.222,
+    "mrr@10": 0.167,
+    "false_top1": 0.889,
+    "abstain": 0.889,
+    "wrong_lang_top1": 0.778
+   },
+   "A1": {
+    "n": 18,
+    "hit@1": 0.167,
+    "hit@5": 0.222,
+    "mrr@10": 0.181,
+    "false_top1": 0.833,
+    "abstain": 0.778,
+    "wrong_lang_top1": 0.778
+   },
+   "A2": {
+    "n": 18,
+    "hit@1": 0.667,
+    "hit@5": 0.889,
+    "mrr@10": 0.768,
+    "false_top1": 0.333,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   }
+  },
+  "heldout/en_zh": {
+   "A0": {
+    "n": 9,
+    "hit@1": 0,
+    "hit@5": 0,
+    "mrr@10": 0,
+    "false_top1": 1,
+    "abstain": 0.222,
+    "wrong_lang_top1": 1,
+    "family_hit@5": 0
+   },
+   "A1": {
+    "n": 9,
+    "hit@1": 0,
+    "hit@5": 0,
+    "mrr@10": 0,
+    "false_top1": 1,
+    "abstain": 0,
+    "wrong_lang_top1": 1,
+    "family_hit@5": 0
+   },
+   "A2": {
+    "n": 9,
+    "hit@1": 0.556,
+    "hit@5": 0.778,
+    "mrr@10": 0.683,
+    "false_top1": 0.444,
+    "abstain": 0,
+    "wrong_lang_top1": 0.222,
+    "family_hit@5": 1
+   }
+  },
+  "heldout/cross_pooled": {
+   "A0": {
+    "n": 27,
+    "hit@1": 0.074,
+    "hit@5": 0.148,
+    "mrr@10": 0.111,
+    "false_top1": 0.926,
+    "abstain": 0.667,
+    "wrong_lang_top1": 0.852
+   },
+   "A1": {
+    "n": 27,
+    "hit@1": 0.111,
+    "hit@5": 0.148,
+    "mrr@10": 0.12,
+    "false_top1": 0.889,
+    "abstain": 0.519,
+    "wrong_lang_top1": 0.852
+   },
+   "A2": {
+    "n": 27,
+    "hit@1": 0.63,
+    "hit@5": 0.852,
+    "mrr@10": 0.74,
+    "false_top1": 0.37,
+    "abstain": 0,
+    "wrong_lang_top1": 0.074
+   }
+  },
+  "heldout/en_control": {
+   "A0": {
+    "n": 18,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   },
+   "A1": {
+    "n": 18,
+    "hit@1": 0.944,
+    "hit@5": 1,
+    "mrr@10": 0.972,
+    "false_top1": 0.056,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   },
+   "A2": {
+    "n": 18,
+    "hit@1": 1,
+    "hit@5": 1,
+    "mrr@10": 1.0,
+    "false_top1": 0,
+    "abstain": 0,
+    "wrong_lang_top1": 0
+   }
+  },
+  "heldout/zh_control": {
+   "A0": {
+    "n": 9,
+    "hit@1": 0.667,
+    "hit@5": 0.889,
+    "mrr@10": 0.778,
+    "false_top1": 0.333,
+    "abstain": 0.111,
+    "wrong_lang_top1": 0
+   },
+   "A1": {
+    "n": 9,
+    "hit@1": 0.667,
+    "hit@5": 0.889,
+    "mrr@10": 0.778,
+    "false_top1": 0.333,
+    "abstain": 0.111,
+    "wrong_lang_top1": 0
+   },
+   "A2": {
+    "n": 9,
+    "hit@1": 0.556,
+    "hit@5": 0.889,
+    "mrr@10": 0.694,
+    "false_top1": 0.444,
+    "abstain": 0,
+    "wrong_lang_top1": 0.222
+   }
+  },
+  "heldout/control_pooled": {
+   "A0": {
+    "n": 27,
+    "hit@1": 0.889,
+    "hit@5": 0.963,
+    "mrr@10": 0.926,
+    "false_top1": 0.111,
+    "abstain": 0.037,
+    "wrong_lang_top1": 0
+   },
+   "A1": {
+    "n": 27,
+    "hit@1": 0.852,
+    "hit@5": 0.963,
+    "mrr@10": 0.907,
+    "false_top1": 0.148,
+    "abstain": 0.037,
+    "wrong_lang_top1": 0
+   },
+   "A2": {
+    "n": 27,
+    "hit@1": 0.852,
+    "hit@5": 0.963,
+    "mrr@10": 0.898,
+    "false_top1": 0.148,
+    "abstain": 0,
+    "wrong_lang_top1": 0.074
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "zh_en",
+   "skill": "brainstorming",
+   "task": "在动手做新功能之前，先帮我头脑风暴几种创意方案，理清需求再决定",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 61,
+     "top1": "gongwen-writing",
+     "top_score": 0.0555,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 61,
+     "top1": "gongwen-writing",
+     "top_score": 0.0556,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "brainstorming",
+     "top_score": 0.1463,
+     "wrong_lang": false,
+     "family_rank": 59
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "diagnosing-superpowers",
+   "task": "上次会话出了问题，技能没被触发，我想知道到底哪里出了错",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 201,
+     "top1": "versailles-writing",
+     "top_score": 0.0248,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 201,
+     "top1": "versailles-writing",
+     "top_score": 0.0248,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 8,
+     "top1": "using-superpowers",
+     "top_score": 0.0741,
+     "wrong_lang": false,
+     "family_rank": 48
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "dispatching-parallel-agents",
+   "task": "有三个互不依赖的任务可以同时做，帮我并行派发处理",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 204,
+     "top1": "gongwen-writing",
+     "top_score": 0.0432,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 204,
+     "top1": "gongwen-writing",
+     "top_score": 0.0433,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "dispatching-parallel-agents",
+     "top_score": 0.2762,
+     "wrong_lang": false,
+     "family_rank": 69
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "executing-plans",
+   "task": "按已经写好的实施计划，在当前会话里逐步执行并完成",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 213,
+     "top1": "zhexuan-writing",
+     "top_score": 0.0233,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 213,
+     "top1": "zhexuan-writing",
+     "top_score": 0.0234,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "subagent-driven-development",
+     "top_score": 0.1593,
+     "wrong_lang": false,
+     "family_rank": 159
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "finishing-a-development-branch",
+   "task": "功能做完了、测试都通过，帮我决定这个开发分支怎么合并收尾",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 233,
+     "top1": "gongwen-writing",
+     "top_score": 0.0688,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 233,
+     "top1": "gongwen-writing",
+     "top_score": 0.0689,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "finishing-a-development-branch",
+     "top_score": 0.1936,
+     "wrong_lang": false,
+     "family_rank": 38
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "receiving-code-review",
+   "task": "收到了代码审查的反馈意见，帮我判断哪些该改、怎么回应",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 388,
+     "top1": "gongwen-writing",
+     "top_score": 0.0597,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 388,
+     "top1": "gongwen-writing",
+     "top_score": 0.0598,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "receiving-code-review",
+     "top_score": 0.1009,
+     "wrong_lang": false,
+     "family_rank": 17
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "requesting-code-review",
+   "task": "合并之前帮我审查一遍代码，确认改动符合需求",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 391,
+     "top1": "gongwen-writing",
+     "top_score": 0.0667,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 391,
+     "top1": "gongwen-writing",
+     "top_score": 0.0669,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "requesting-code-review",
+     "top_score": 0.1488,
+     "wrong_lang": false,
+     "family_rank": 66
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "subagent-driven-development",
+   "task": "用子代理按计划分工实施这个多步骤任务，每步都要审查",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 469,
+     "top1": "gongwen-writing",
+     "top_score": 0.0482,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 469,
+     "top1": "gongwen-writing",
+     "top_score": 0.0483,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "subagent-driven-development",
+     "top_score": 0.2266,
+     "wrong_lang": false,
+     "family_rank": 168
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "systematic-debugging",
+   "task": "程序有个 bug，测试一直失败，帮我系统地定位根因再修复",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 2,
+     "top1": "red-green-proof",
+     "top_score": 0.0572,
+     "wrong_lang": false,
+     "family_rank": 4
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "systematic-debugging",
+     "top_score": 0.0554,
+     "wrong_lang": false,
+     "family_rank": 6
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "systematic-debugging",
+     "top_score": 0.1606,
+     "wrong_lang": false,
+     "family_rank": 71
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "test-driven-development",
+   "task": "先写测试再写实现代码，用测试驱动的方式开发这个功能",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 488,
+     "top1": "sushi-writing",
+     "top_score": 0.0378,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 488,
+     "top1": "sushi-writing",
+     "top_score": 0.0377,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "test-driven-development",
+     "top_score": 0.1192,
+     "wrong_lang": false,
+     "family_rank": 70
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "using-git-worktrees",
+   "task": "开始新功能前帮我建一个隔离的工作区，避免污染当前分支",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 495,
+     "top1": "acheng-writing",
+     "top_score": 0.0344,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 495,
+     "top1": "acheng-writing",
+     "top_score": 0.0344,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "using-git-worktrees",
+     "top_score": 0.2306,
+     "wrong_lang": false,
+     "family_rank": 31
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "using-superpowers",
+   "task": "开始新对话时先确认应该调用哪些技能，再回答问题",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 496,
+     "top1": "yuhua-writing",
+     "top_score": 0.0406,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 496,
+     "top1": "yuhua-writing",
+     "top_score": 0.0405,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "using-superpowers",
+     "top_score": 0.0751,
+     "wrong_lang": false,
+     "family_rank": 35
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "verification-before-completion",
+   "task": "宣称完成之前先跑验证命令，用证据确认真的修好了",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 499,
+     "top1": "sanlian-writing",
+     "top_score": 0.0265,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 499,
+     "top1": "sanlian-writing",
+     "top_score": 0.0265,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "verification-before-completion",
+     "top_score": 0.1604,
+     "wrong_lang": false,
+     "family_rank": 52
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "writing-plans",
+   "task": "我有一份需求规格，帮我写一份多步骤的实施计划再动手",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 519,
+     "top1": "gongwen-writing",
+     "top_score": 0.0678,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 519,
+     "top1": "gongwen-writing",
+     "top_score": 0.0679,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "writing-plans",
+     "top_score": 0.1218,
+     "wrong_lang": false,
+     "family_rank": 20
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "writing-skills",
+   "task": "帮我创建一个新的技能，写好之后验证它能正常触发",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 520,
+     "top1": "gongwen-writing",
+     "top_score": 0.0366,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 520,
+     "top1": "gongwen-writing",
+     "top_score": 0.0365,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "write-a-skill",
+     "top_score": 0.1407,
+     "wrong_lang": false,
+     "family_rank": 90
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "academy-guide",
+   "task": "我想学怎么用 Claude 产品，有没有合适的课程和教程推荐",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 7,
+     "top1": "promote",
+     "top_score": 0.0381,
+     "wrong_lang": false,
+     "family_rank": 6
+    },
+    "A1": {
+     "rank": 7,
+     "top1": "template-skill",
+     "top_score": 0.0405,
+     "wrong_lang": false,
+     "family_rank": 9
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "academy-guide",
+     "top_score": 0.2175,
+     "wrong_lang": false,
+     "family_rank": 25
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "algorithmic-art",
+   "task": "用代码生成一幅带随机种子的生成艺术作品，可以交互调参数",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 45,
+     "top1": "zhexuan-writing",
+     "top_score": 0.0492,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 45,
+     "top1": "zhexuan-writing",
+     "top_score": 0.0492,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "algorithmic-art",
+     "top_score": 0.184,
+     "wrong_lang": false,
+     "family_rank": 8
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "brand-guidelines",
+   "task": "给这份材料套上官方品牌配色和字体规范",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 70,
+     "top1": "gongwen-writing",
+     "top_score": 0.0689,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 70,
+     "top1": "gongwen-writing",
+     "top_score": 0.0691,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "design-system",
+     "top_score": 0.233,
+     "wrong_lang": false,
+     "family_rank": 15
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "canvas-design",
+   "task": "帮我设计一张海报，用视觉设计表达这个主题，输出图片和 PDF",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 2,
+     "top1": "pdf",
+     "top_score": 0.0634,
+     "wrong_lang": false,
+     "family_rank": 3
+    },
+    "A1": {
+     "rank": 4,
+     "top1": "pdf",
+     "top_score": 0.0817,
+     "wrong_lang": false,
+     "family_rank": 3
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "canvas-design",
+     "top_score": 0.1829,
+     "wrong_lang": false,
+     "family_rank": 21
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "claude-api",
+   "task": "查一下 Claude API 的模型编号、定价和工具调用用法",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 7,
+     "top1": "promote",
+     "top_score": 0.0517,
+     "wrong_lang": false,
+     "family_rank": 19
+    },
+    "A1": {
+     "rank": 2,
+     "top1": "promote",
+     "top_score": 0.0542,
+     "wrong_lang": false,
+     "family_rank": 27
+    },
+    "A2": {
+     "rank": 4,
+     "top1": "mcp-server-builder",
+     "top_score": 0.0675,
+     "wrong_lang": false,
+     "family_rank": 15
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "discernment-nudge",
+   "task": "你刚给了我一份建议稿，提醒我行动前先核实其中的关键说法",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 201,
+     "top1": "gongwen-writing",
+     "top_score": 0.0267,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 201,
+     "top1": "gongwen-writing",
+     "top_score": 0.0269,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 56,
+     "top1": "verification-before-completion",
+     "top_score": 0.1114,
+     "wrong_lang": false,
+     "family_rank": 22
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "doc-coauthoring",
+   "task": "陪我一起写一份技术文档，结构化地完成提案和决策记录",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 206,
+     "top1": "gongwen-writing",
+     "top_score": 0.0424,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 206,
+     "top1": "gongwen-writing",
+     "top_score": 0.0425,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "doc-coauthoring",
+     "top_score": 0.1167,
+     "wrong_lang": false,
+     "family_rank": 34
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "docx",
+   "task": "帮我创建一份 Word 文档，带目录和页眉页脚，之后还要能编辑",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "docx",
+     "top_score": 0.0694,
+     "wrong_lang": false,
+     "family_rank": 4
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "docx",
+     "top_score": 0.0584,
+     "wrong_lang": false,
+     "family_rank": 8
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "docx",
+     "top_score": 0.161,
+     "wrong_lang": false,
+     "family_rank": 310
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "frontend-design",
+   "task": "帮我设计一个好看的网页界面，要有独特的视觉风格",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 242,
+     "top1": "jinyong-writing",
+     "top_score": 0.0433,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 242,
+     "top1": "jinyong-writing",
+     "top_score": 0.0433,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 3,
+     "top1": "canvas-design",
+     "top_score": 0.133,
+     "wrong_lang": false,
+     "family_rank": 43
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "internal-comms",
+   "task": "帮我写一份公司内部沟通材料，按我们公司的格式来",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 271,
+     "top1": "gongwen-writing",
+     "top_score": 0.0833,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 271,
+     "top1": "gongwen-writing",
+     "top_score": 0.0834,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "internal-comms",
+     "top_score": 0.2033,
+     "wrong_lang": false,
+     "family_rank": 6
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "mcp-builder",
+   "task": "帮我开发一个 MCP 服务器，把外部 API 包装成工具",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 2,
+     "top1": "mcp-server-builder",
+     "top_score": 0.0821,
+     "wrong_lang": false,
+     "family_rank": 5
+    },
+    "A1": {
+     "rank": 2,
+     "top1": "mcp-server-builder",
+     "top_score": 0.1101,
+     "wrong_lang": false,
+     "family_rank": 9
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "mcp-server-builder",
+     "top_score": 0.2072,
+     "wrong_lang": false,
+     "family_rank": 25
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "pdf",
+   "task": "从这份 PDF 里提取文字和表格，合并成一份新文件",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "pdf",
+     "top_score": 0.0671,
+     "wrong_lang": false,
+     "family_rank": 5
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "pdf",
+     "top_score": 0.0864,
+     "wrong_lang": false,
+     "family_rank": 7
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "pdf",
+     "top_score": 0.1986,
+     "wrong_lang": false,
+     "family_rank": 99
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "pptx",
+   "task": "帮我做一份演示幻灯片，讲清这个季度的成果",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 354,
+     "top1": "gongwen-writing",
+     "top_score": 0.045,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 354,
+     "top1": "gongwen-writing",
+     "top_score": 0.045,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "md-slides",
+     "top_score": 0.2038,
+     "wrong_lang": false,
+     "family_rank": 12
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "skill-creator",
+   "task": "从零创建一个新技能，并测评它的触发效果",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 444,
+     "top1": "acheng-writing",
+     "top_score": 0.0291,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 444,
+     "top1": "acheng-writing",
+     "top_score": 0.0291,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "writing-skills",
+     "top_score": 0.1054,
+     "wrong_lang": false,
+     "family_rank": 124
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "slack-gif-creator",
+   "task": "做一个适合发到 Slack 的动画表情图",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "slack-gif-creator",
+     "top_score": 0.0945,
+     "wrong_lang": false,
+     "family_rank": 3
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "slack-gif-creator",
+     "top_score": 0.1173,
+     "wrong_lang": false,
+     "family_rank": 3
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "slack-gif-creator",
+     "top_score": 0.3042,
+     "wrong_lang": false,
+     "family_rank": 8
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "theme-factory",
+   "task": "给这份幻灯片换一套配色主题，显得专业一点",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 487,
+     "top1": "feature-writing",
+     "top_score": 0.0186,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 487,
+     "top1": "feature-writing",
+     "top_score": 0.0186,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 4,
+     "top1": "design-system",
+     "top_score": 0.2028,
+     "wrong_lang": false,
+     "family_rank": 48
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "web-artifacts-builder",
+   "task": "用现代前端技术做一个可交互的网页应用组件",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 507,
+     "top1": "sushi-writing",
+     "top_score": 0.0442,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 507,
+     "top1": "sushi-writing",
+     "top_score": 0.0442,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 5,
+     "top1": "webapp-testing",
+     "top_score": 0.1514,
+     "wrong_lang": false,
+     "family_rank": 29
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "webapp-testing",
+   "task": "用浏览器自动化测试这个本地网页应用的功能",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 508,
+     "top1": "zhangailing-writing",
+     "top_score": 0.0293,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 508,
+     "top1": "zhangailing-writing",
+     "top_score": 0.0293,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "webapp-testing",
+     "top_score": 0.2015,
+     "wrong_lang": false,
+     "family_rank": 155
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "xlsx",
+   "task": "打开这份电子表格，清洗数据并加上公式和图表",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 520,
+     "top1": "guanfang-writing",
+     "top_score": 0.0828,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 520,
+     "top1": "guanfang-writing",
+     "top_score": 0.0827,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "xlsx",
+     "top_score": 0.2032,
+     "wrong_lang": false,
+     "family_rank": 7
+    }
+   }
+  },
+  {
+   "kind": "zh_en",
+   "skill": "template-skill",
+   "task": "给我一个技能模板，照着填描述和用法说明",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 486,
+     "top1": "gongwen-writing",
+     "top_score": 0.0396,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 486,
+     "top1": "gongwen-writing",
+     "top_score": 0.0397,
+     "wrong_lang": true,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "template-skill",
+     "top_score": 0.0992,
+     "wrong_lang": false,
+     "family_rank": 18
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "acheng-writing",
+   "task": "Write a spare, plain-spoken short story about an ordinary person getting through a hard day, told through actions rather than psychology.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 439,
+     "top1": "internal-narrative",
+     "top_score": 0.1013,
+     "wrong_lang": true,
+     "family_rank": 439
+    },
+    "A1": {
+     "rank": 365,
+     "top1": "user-story",
+     "top_score": 0.1023,
+     "wrong_lang": true,
+     "family_rank": 365
+    },
+    "A2": {
+     "rank": 5,
+     "top1": "user-story",
+     "top_score": 0.0699,
+     "wrong_lang": true,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "feature-writing",
+   "task": "Write a magazine-style profile of a person, focused on their situation and how it changed, based on interviews.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 508,
+     "top1": "ux-researcher-designer",
+     "top_score": 0.0814,
+     "wrong_lang": true,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 448,
+     "top1": "inbox-setup",
+     "top_score": 0.1183,
+     "wrong_lang": true,
+     "family_rank": 305
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "feature-writing",
+     "top_score": 0.0926,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "gongwen-writing",
+   "task": "Draft a formal official notice about a meeting arrangement, in proper bureaucratic format and tone.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 510,
+     "top1": "content-production",
+     "top_score": 0.0763,
+     "wrong_lang": true,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 369,
+     "top1": "team-communications",
+     "top_score": 0.1026,
+     "wrong_lang": true,
+     "family_rank": 369
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "gongwen-writing",
+     "top_score": 0.1641,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "guanfang-writing",
+   "task": "Write an authoritative newspaper-style commentary on a current social issue, in the voice of a state-media editorial.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 500,
+     "top1": "social-content",
+     "top_score": 0.0849,
+     "wrong_lang": true,
+     "family_rank": 490
+    },
+    "A1": {
+     "rank": 344,
+     "top1": "social-media-manager",
+     "top_score": 0.1499,
+     "wrong_lang": true,
+     "family_rank": 271
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "social-media-manager",
+     "top_score": 0.0878,
+     "wrong_lang": true,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "jinyong-writing",
+   "task": "Write a wuxia martial-arts fiction scene with swordsmen, rival sects, and old grudges in the jianghu.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 512,
+     "top1": "demo-video",
+     "top_score": 0.1161,
+     "wrong_lang": true,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 155,
+     "top1": "demo-video",
+     "top_score": 0.118,
+     "wrong_lang": true,
+     "family_rank": 121
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "jinyong-writing",
+     "top_score": 0.1027,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "lijuan-writing",
+   "task": "Write a gentle lyrical essay about plants, food, and daily life in a remote northern village.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 513,
+     "top1": "monorepo-navigator",
+     "top_score": 0.0752,
+     "wrong_lang": true,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 141,
+     "top1": "monorepo-navigator",
+     "top_score": 0.0773,
+     "wrong_lang": true,
+     "family_rank": 125
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.0861,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "luxun-writing",
+   "task": "Write a sharp, satirical short essay criticizing a social phenomenon, with a biting critical voice.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 504,
+     "top1": "social-media-manager",
+     "top_score": 0.0798,
+     "wrong_lang": true,
+     "family_rank": 488
+    },
+    "A1": {
+     "rank": 230,
+     "top1": "social-media-manager",
+     "top_score": 0.1027,
+     "wrong_lang": true,
+     "family_rank": 216
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "luxun-writing",
+     "top_score": 0.0818,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "mao-writing",
+   "task": "Write a strategic essay analyzing a contradiction in a situation and how to resolve it step by step, in a plain forceful style.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 515,
+     "top1": "reflect",
+     "top_score": 0.0677,
+     "wrong_lang": true,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 439,
+     "top1": "cs-wiki-linter",
+     "top_score": 0.098,
+     "wrong_lang": true,
+     "family_rank": 330
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "luxun-writing",
+     "top_score": 0.0861,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "sanlian-writing",
+   "task": "Write a warm city-observation essay about ordinary people in contemporary urban life, with a human touch.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 515,
+     "top1": "behuman",
+     "top_score": 0.0738,
+     "wrong_lang": true,
+     "family_rank": 489
+    },
+    "A1": {
+     "rank": 228,
+     "top1": "behuman",
+     "top_score": 0.0834,
+     "wrong_lang": true,
+     "family_rank": 205
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "sanlian-writing",
+     "top_score": 0.087,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "standup-writing",
+   "task": "Write a stand-up comedy script with callbacks and jokes about everyday life.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 517,
+     "top1": "linkedin-content",
+     "top_score": 0.0843,
+     "wrong_lang": true,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 4,
+     "top1": "boost-asio-pro",
+     "top_score": 0.0609,
+     "wrong_lang": true,
+     "family_rank": 4
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "standup-writing",
+     "top_score": 0.1034,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "sushi-writing",
+   "task": "Write a serene, detached short prose piece about food and scenery, with a philosophical lightness.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 518,
+     "top1": "content-production",
+     "top_score": 0.0935,
+     "wrong_lang": true,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 148,
+     "top1": "content-production",
+     "top_score": 0.0914,
+     "wrong_lang": true,
+     "family_rank": 130
+    },
+    "A2": {
+     "rank": 7,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.0902,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "versailles-writing",
+   "task": "Write a humblebrag-style post that shows off an achievement while pretending to complain about it.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 515,
+     "top1": "social-content",
+     "top_score": 0.0737,
+     "wrong_lang": true,
+     "family_rank": 428
+    },
+    "A1": {
+     "rank": 339,
+     "top1": "linkedin-content",
+     "top_score": 0.0679,
+     "wrong_lang": true,
+     "family_rank": 233
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "versailles-writing",
+     "top_score": 0.1492,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "wangxiaobo-writing",
+   "task": "Write a witty, logical essay questioning a fashionable opinion, with humor and clear reasoning.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 520,
+     "top1": "discernment-nudge",
+     "top_score": 0.0656,
+     "wrong_lang": true,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 264,
+     "top1": "discernment-nudge",
+     "top_score": 0.0615,
+     "wrong_lang": true,
+     "family_rank": 233
+    },
+    "A2": {
+     "rank": 4,
+     "top1": "luxun-writing",
+     "top_score": 0.0775,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "wangzengqi-writing",
+   "task": "Write a leisurely, knowledgeable essay about local food and plants, in a calm spoken voice.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 521,
+     "top1": "marketing-context",
+     "top_score": 0.0651,
+     "wrong_lang": true,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 142,
+     "top1": "local-seo-manager",
+     "top_score": 0.0852,
+     "wrong_lang": true,
+     "family_rank": 119
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.0903,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "yuhua-writing",
+   "task": "Write a stark narrative about a family enduring repeated hardship and suffering over decades.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 522,
+     "top1": "board-deck-builder",
+     "top_score": 0.0721,
+     "wrong_lang": true,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 146,
+     "top1": "roadmap-communicator",
+     "top_score": 0.0876,
+     "wrong_lang": true,
+     "family_rank": 137
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "yuhua-writing",
+     "top_score": 0.0784,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "zhangailing-writing",
+   "task": "Write an ornate, lush story about love and fate in old Shanghai, full of sensory detail.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 523,
+     "top1": "cs-agile-product-owner",
+     "top_score": 0.0771,
+     "wrong_lang": true,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 251,
+     "top1": "user-story",
+     "top_score": 0.1525,
+     "wrong_lang": true,
+     "family_rank": 221
+    },
+    "A2": {
+     "rank": 12,
+     "top1": "user-story",
+     "top_score": 0.0922,
+     "wrong_lang": true,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_zh",
+   "skill": "zhexuan-writing",
+   "task": "Write a viral-style institutional publicity article for a government department that people will actually share.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 524,
+     "top1": "source-audit",
+     "top_score": 0.0815,
+     "wrong_lang": false,
+     "family_rank": 500
+    },
+    "A1": {
+     "rank": 318,
+     "top1": "strategic-alignment",
+     "top_score": 0.0817,
+     "wrong_lang": true,
+     "family_rank": 230
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "zhexuan-writing",
+     "top_score": 0.093,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "acheng-writing",
+   "task": "写一个普通人在紧日子里吃一顿饭的短篇叙事，动作代替心理",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "acheng-writing",
+     "top_score": 0.171,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "acheng-writing",
+     "top_score": 0.1707,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "acheng-writing",
+     "top_score": 0.1519,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "feature-writing",
+   "task": "写一篇人物特稿，讲他的处境和变化，有采访素材",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "feature-writing",
+     "top_score": 0.1638,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "feature-writing",
+     "top_score": 0.1639,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "feature-writing",
+     "top_score": 0.1431,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "gongwen-writing",
+   "task": "写一份会议通知公文，格式规范语气得体",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "gongwen-writing",
+     "top_score": 0.1706,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "gongwen-writing",
+     "top_score": 0.171,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "gongwen-writing",
+     "top_score": 0.1259,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "guanfang-writing",
+   "task": "写一篇人民日报评论体文章，评论当前社会热点",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "guanfang-writing",
+     "top_score": 0.1694,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "guanfang-writing",
+     "top_score": 0.1692,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "guanfang-writing",
+     "top_score": 0.1423,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "jinyong-writing",
+   "task": "写一段武侠小说，江湖门派恩怨，人物出场要有气势",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "jinyong-writing",
+     "top_score": 0.1519,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "jinyong-writing",
+     "top_score": 0.1518,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "jinyong-writing",
+     "top_score": 0.1191,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "lijuan-writing",
+   "task": "写一篇关于草木和吃食的散文，抒情温柔",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 4,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.1364,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 4,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.1362,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 12,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.1041,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "luxun-writing",
+   "task": "写一篇杂文批评一种社会现象，笔锋犀利",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "luxun-writing",
+     "top_score": 0.1349,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "luxun-writing",
+     "top_score": 0.1346,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "luxun-writing",
+     "top_score": 0.1096,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "mao-writing",
+   "task": "用矛盾分析的方法写一篇战略分析文章",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "mao-writing",
+     "top_score": 0.1178,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "mao-writing",
+     "top_score": 0.1175,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "content-production",
+     "top_score": 0.0904,
+     "wrong_lang": true,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "sanlian-writing",
+   "task": "写一篇城市观察文，写普通人的日常生活，有活人感",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "sanlian-writing",
+     "top_score": 0.1397,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "sanlian-writing",
+     "top_score": 0.1396,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "sanlian-writing",
+     "top_score": 0.1174,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "standup-writing",
+   "task": "写一段脱口秀稿子，要有段子和 callback",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "standup-writing",
+     "top_score": 0.1579,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "standup-writing",
+     "top_score": 0.1574,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "standup-writing",
+     "top_score": 0.1455,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "sushi-writing",
+   "task": "写一篇豁达的散文小品，写吃食和风景",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 2,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.098,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 2,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.0979,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 4,
+     "top1": "wangzengqi-writing",
+     "top_score": 0.0762,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "versailles-writing",
+   "task": "写一段凡尔赛体文字，抱怨中炫耀",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "versailles-writing",
+     "top_score": 0.2173,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "versailles-writing",
+     "top_score": 0.217,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "versailles-writing",
+     "top_score": 0.1823,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "wangxiaobo-writing",
+   "task": "写一篇幽默有逻辑的杂文，质疑一种流行观点",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "wangxiaobo-writing",
+     "top_score": 0.0803,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "wangxiaobo-writing",
+     "top_score": 0.0802,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 5,
+     "top1": "docker-development",
+     "top_score": 0.0691,
+     "wrong_lang": true,
+     "family_rank": 5
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "wangzengqi-writing",
+   "task": "写一篇闲适的吃食散文，懂行地讲地方风物",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 2,
+     "top1": "lijuan-writing",
+     "top_score": 0.0907,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 2,
+     "top1": "lijuan-writing",
+     "top_score": 0.0906,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 2,
+     "top1": "lijuan-writing",
+     "top_score": 0.073,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "yuhua-writing",
+   "task": "写一个家庭几十年承受苦难的故事，冷峻克制",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "yuhua-writing",
+     "top_score": 0.056,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "yuhua-writing",
+     "top_score": 0.056,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 10,
+     "top1": "write-a-skill",
+     "top_score": 0.0738,
+     "wrong_lang": true,
+     "family_rank": 10
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "zhangailing-writing",
+   "task": "写一段华丽绮丽的爱情故事，旧上海背景",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 12,
+     "top1": "acheng-writing",
+     "top_score": 0.0668,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 12,
+     "top1": "acheng-writing",
+     "top_score": 0.0667,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 126,
+     "top1": "user-story",
+     "top_score": 0.0966,
+     "wrong_lang": true,
+     "family_rank": 15
+    }
+   }
+  },
+  {
+   "kind": "zh_control",
+   "skill": "zhexuan-writing",
+   "task": "写一篇体制内宣传文章，要爆款能传播",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "zhexuan-writing",
+     "top_score": 0.1195,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "zhexuan-writing",
+     "top_score": 0.1196,
+     "wrong_lang": false,
+     "family_rank": 1
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "zhexuan-writing",
+     "top_score": 0.0934,
+     "wrong_lang": false,
+     "family_rank": 1
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "brainstorming",
+   "task": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "brainstorming",
+     "top_score": 0.342,
+     "wrong_lang": false,
+     "family_rank": 499
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "brainstorming",
+     "top_score": 0.339,
+     "wrong_lang": false,
+     "family_rank": 444
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "brainstorming",
+     "top_score": 0.2674,
+     "wrong_lang": false,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "diagnosing-superpowers",
+   "task": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "diagnosing-superpowers",
+     "top_score": 0.4695,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "diagnosing-superpowers",
+     "top_score": 0.51,
+     "wrong_lang": false,
+     "family_rank": 507
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "diagnosing-superpowers",
+     "top_score": 0.4281,
+     "wrong_lang": false,
+     "family_rank": 85
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "dispatching-parallel-agents",
+   "task": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "dispatching-parallel-agents",
+     "top_score": 0.3801,
+     "wrong_lang": false,
+     "family_rank": 491
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "dispatching-parallel-agents",
+     "top_score": 0.3876,
+     "wrong_lang": false,
+     "family_rank": 453
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "dispatching-parallel-agents",
+     "top_score": 0.2833,
+     "wrong_lang": false,
+     "family_rank": 4
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "executing-plans",
+   "task": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "executing-plans",
+     "top_score": 0.4363,
+     "wrong_lang": false,
+     "family_rank": 498
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "executing-plans",
+     "top_score": 0.4655,
+     "wrong_lang": false,
+     "family_rank": 483
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "executing-plans",
+     "top_score": 0.3528,
+     "wrong_lang": false,
+     "family_rank": 20
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "finishing-a-development-branch",
+   "task": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "finishing-a-development-branch",
+     "top_score": 0.3483,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "finishing-a-development-branch",
+     "top_score": 0.3147,
+     "wrong_lang": false,
+     "family_rank": 457
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "finishing-a-development-branch",
+     "top_score": 0.2301,
+     "wrong_lang": false,
+     "family_rank": 14
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "receiving-code-review",
+   "task": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "receiving-code-review",
+     "top_score": 0.4943,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "receiving-code-review",
+     "top_score": 0.5226,
+     "wrong_lang": false,
+     "family_rank": 462
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "receiving-code-review",
+     "top_score": 0.4427,
+     "wrong_lang": false,
+     "family_rank": 45
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "requesting-code-review",
+   "task": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "requesting-code-review",
+     "top_score": 0.3291,
+     "wrong_lang": false,
+     "family_rank": 489
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "requesting-code-review",
+     "top_score": 0.3763,
+     "wrong_lang": false,
+     "family_rank": 422
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "requesting-code-review",
+     "top_score": 0.2101,
+     "wrong_lang": false,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "subagent-driven-development",
+   "task": "Use when executing implementation plans with independent tasks in the current session",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "subagent-driven-development",
+     "top_score": 0.3644,
+     "wrong_lang": false,
+     "family_rank": 503
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "subagent-driven-development",
+     "top_score": 0.3438,
+     "wrong_lang": false,
+     "family_rank": 437
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "subagent-driven-development",
+     "top_score": 0.2437,
+     "wrong_lang": false,
+     "family_rank": 33
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "systematic-debugging",
+   "task": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "systematic-debugging",
+     "top_score": 0.3928,
+     "wrong_lang": false,
+     "family_rank": 492
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "systematic-debugging",
+     "top_score": 0.354,
+     "wrong_lang": false,
+     "family_rank": 408
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "systematic-debugging",
+     "top_score": 0.3098,
+     "wrong_lang": false,
+     "family_rank": 142
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "test-driven-development",
+   "task": "Use when implementing any feature or bugfix, before writing implementation code",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "test-driven-development",
+     "top_score": 0.3215,
+     "wrong_lang": false,
+     "family_rank": 495
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "test-driven-development",
+     "top_score": 0.2965,
+     "wrong_lang": false,
+     "family_rank": 216
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "test-driven-development",
+     "top_score": 0.174,
+     "wrong_lang": false,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "using-git-worktrees",
+   "task": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "using-git-worktrees",
+     "top_score": 0.4618,
+     "wrong_lang": false,
+     "family_rank": 502
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "using-git-worktrees",
+     "top_score": 0.5325,
+     "wrong_lang": false,
+     "family_rank": 483
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "using-git-worktrees",
+     "top_score": 0.3993,
+     "wrong_lang": false,
+     "family_rank": 9
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "using-superpowers",
+   "task": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "using-superpowers",
+     "top_score": 0.3893,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "using-superpowers",
+     "top_score": 0.3754,
+     "wrong_lang": false,
+     "family_rank": 504
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "using-superpowers",
+     "top_score": 0.2936,
+     "wrong_lang": false,
+     "family_rank": 47
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "verification-before-completion",
+   "task": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "verification-before-completion",
+     "top_score": 0.4424,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "verification-before-completion",
+     "top_score": 0.4794,
+     "wrong_lang": false,
+     "family_rank": 502
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "verification-before-completion",
+     "top_score": 0.3675,
+     "wrong_lang": false,
+     "family_rank": 29
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "writing-plans",
+   "task": "Use when you have a spec or requirements for a multi-step task, before touching code",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "writing-plans",
+     "top_score": 0.3596,
+     "wrong_lang": false,
+     "family_rank": 501
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "writing-plans",
+     "top_score": 0.3987,
+     "wrong_lang": false,
+     "family_rank": 455
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "writing-plans",
+     "top_score": 0.2743,
+     "wrong_lang": false,
+     "family_rank": 7
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "writing-skills",
+   "task": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "writing-skills",
+     "top_score": 0.3044,
+     "wrong_lang": false,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "writing-skills",
+     "top_score": 0.3589,
+     "wrong_lang": false,
+     "family_rank": 499
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "writing-skills",
+     "top_score": 0.2262,
+     "wrong_lang": false,
+     "family_rank": 96
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "academy-guide",
+   "task": "Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "academy-guide",
+     "top_score": 0.4959,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "academy-guide",
+     "top_score": 0.5601,
+     "wrong_lang": false,
+     "family_rank": 501
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "academy-guide",
+     "top_score": 0.411,
+     "wrong_lang": false,
+     "family_rank": 23
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "algorithmic-art",
+   "task": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "algorithmic-art",
+     "top_score": 0.3648,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "algorithmic-art",
+     "top_score": 0.4019,
+     "wrong_lang": false,
+     "family_rank": 284
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "algorithmic-art",
+     "top_score": 0.3537,
+     "wrong_lang": false,
+     "family_rank": 90
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "brand-guidelines",
+   "task": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "brand-guidelines",
+     "top_score": 0.4035,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "brand-guidelines",
+     "top_score": 0.4245,
+     "wrong_lang": false,
+     "family_rank": 395
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "brand-guidelines",
+     "top_score": 0.3429,
+     "wrong_lang": false,
+     "family_rank": 3
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "canvas-design",
+   "task": "Create beautiful visual art in .png and .pdf documents using design philosophy.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "canvas-design",
+     "top_score": 0.3434,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "canvas-design",
+     "top_score": 0.3641,
+     "wrong_lang": false,
+     "family_rank": 384
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "canvas-design",
+     "top_score": 0.2985,
+     "wrong_lang": false,
+     "family_rank": 78
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "claude-api",
+   "task": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "claude-api",
+     "top_score": 0.2705,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "claude-api",
+     "top_score": 0.3124,
+     "wrong_lang": false,
+     "family_rank": 502
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "claude-api",
+     "top_score": 0.2664,
+     "wrong_lang": false,
+     "family_rank": 164
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "discernment-nudge",
+   "task": "After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates or projections, analysis or interpretation of data, factual claims they may rely on, or a multi-step argument — invoke this skill BEFORE finalizing your reply and then, if it applies, append 2-3 short follow-up questions, each tied to something specific in what you just produced, that help the user check key facts, probe the reasoning or assumptions, and notice missing context.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "discernment-nudge",
+     "top_score": 0.3895,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "discernment-nudge",
+     "top_score": 0.4072,
+     "wrong_lang": false,
+     "family_rank": 507
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "discernment-nudge",
+     "top_score": 0.3077,
+     "wrong_lang": false,
+     "family_rank": 2
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "doc-coauthoring",
+   "task": "Guide users through a structured workflow for co-authoring documentation.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "doc-coauthoring",
+     "top_score": 0.244,
+     "wrong_lang": false,
+     "family_rank": 456
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "doc-coauthoring",
+     "top_score": 0.2211,
+     "wrong_lang": false,
+     "family_rank": 446
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "doc-coauthoring",
+     "top_score": 0.1277,
+     "wrong_lang": false,
+     "family_rank": 6
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "docx",
+   "task": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (. files) or Word templates (.dotx files).",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "docx",
+     "top_score": 0.2644,
+     "wrong_lang": false,
+     "family_rank": 507
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "docx",
+     "top_score": 0.2777,
+     "wrong_lang": false,
+     "family_rank": 502
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "docx",
+     "top_score": 0.2039,
+     "wrong_lang": false,
+     "family_rank": 21
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "frontend-design",
+   "task": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "frontend-design",
+     "top_score": 0.3001,
+     "wrong_lang": false,
+     "family_rank": 501
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "frontend-design",
+     "top_score": 0.2911,
+     "wrong_lang": false,
+     "family_rank": 435
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "frontend-design",
+     "top_score": 0.2842,
+     "wrong_lang": false,
+     "family_rank": 435
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "internal-comms",
+   "task": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "internal-comms",
+     "top_score": 0.328,
+     "wrong_lang": false,
+     "family_rank": 497
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "internal-comms",
+     "top_score": 0.3556,
+     "wrong_lang": false,
+     "family_rank": 382
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "internal-comms",
+     "top_score": 0.2672,
+     "wrong_lang": false,
+     "family_rank": 13
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "mcp-builder",
+   "task": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "mcp-builder",
+     "top_score": 0.4184,
+     "wrong_lang": false,
+     "family_rank": 505
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "mcp-builder",
+     "top_score": 0.4416,
+     "wrong_lang": false,
+     "family_rank": 483
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "mcp-builder",
+     "top_score": 0.353,
+     "wrong_lang": false,
+     "family_rank": 45
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "pdf",
+   "task": "Use this skill whenever the user wants to do anything with  files.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "pdf",
+     "top_score": 0.125,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 2,
+     "top1": "write-a-skill",
+     "top_score": 0.1313,
+     "wrong_lang": false,
+     "family_rank": 501
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "pdf",
+     "top_score": 0.078,
+     "wrong_lang": false,
+     "family_rank": 6
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "pptx",
+   "task": "Use this skill any time a . or .potx file is involved in any way — as input, output, or both.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "pptx",
+     "top_score": 0.2142,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "pptx",
+     "top_score": 0.2214,
+     "wrong_lang": false,
+     "family_rank": 506
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "pptx",
+     "top_score": 0.1988,
+     "wrong_lang": false,
+     "family_rank": 86
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "skill-creator",
+   "task": "Create new skills, modify and improve existing skills, and measure skill performance.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "skill-creator",
+     "top_score": 0.2414,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "skill-creator",
+     "top_score": 0.253,
+     "wrong_lang": false,
+     "family_rank": 491
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "skill-creator",
+     "top_score": 0.1936,
+     "wrong_lang": false,
+     "family_rank": 262
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "slack-gif-creator",
+   "task": "Knowledge and utilities for creating animated GIFs optimized for Slack.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "slack-gif-creator",
+     "top_score": 0.3199,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "slack-gif-creator",
+     "top_score": 0.3943,
+     "wrong_lang": false,
+     "family_rank": 291
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "slack-gif-creator",
+     "top_score": 0.3206,
+     "wrong_lang": false,
+     "family_rank": 60
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "theme-factory",
+   "task": "Toolkit for styling artifacts with a theme.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "theme-factory",
+     "top_score": 0.2786,
+     "wrong_lang": false,
+     "family_rank": 503
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "theme-factory",
+     "top_score": 0.302,
+     "wrong_lang": false,
+     "family_rank": 170
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "theme-factory",
+     "top_score": 0.2135,
+     "wrong_lang": false,
+     "family_rank": 6
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "web-artifacts-builder",
+   "task": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "web-artifacts-builder",
+     "top_score": 0.4229,
+     "wrong_lang": false,
+     "family_rank": 446
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "web-artifacts-builder",
+     "top_score": 0.4946,
+     "wrong_lang": false,
+     "family_rank": 446
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "web-artifacts-builder",
+     "top_score": 0.452,
+     "wrong_lang": false,
+     "family_rank": 157
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "webapp-testing",
+   "task": "Toolkit for interacting with and testing local web applications using Playwright.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "webapp-testing",
+     "top_score": 0.2816,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "webapp-testing",
+     "top_score": 0.2961,
+     "wrong_lang": false,
+     "family_rank": 350
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "webapp-testing",
+     "top_score": 0.252,
+     "wrong_lang": false,
+     "family_rank": 163
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "xlsx",
+   "task": "Use this skill any time a spreadsheet file is the primary input or output.",
+   "split": "heldout",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "xlsx",
+     "top_score": 0.1584,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "xlsx",
+     "top_score": 0.1557,
+     "wrong_lang": false,
+     "family_rank": 507
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "xlsx",
+     "top_score": 0.1313,
+     "wrong_lang": false,
+     "family_rank": 74
+    }
+   }
+  },
+  {
+   "kind": "en_control",
+   "skill": "template-skill",
+   "task": "Replace with description of the skill and when Claude should use it.",
+   "split": "calibration",
+   "arms": {
+    "A0": {
+     "rank": 1,
+     "top1": "template-skill",
+     "top_score": 0.2613,
+     "wrong_lang": false,
+     "family_rank": 508
+    },
+    "A1": {
+     "rank": 1,
+     "top1": "template-skill",
+     "top_score": 0.2713,
+     "wrong_lang": false,
+     "family_rank": 471
+    },
+    "A2": {
+     "rank": 1,
+     "top1": "template-skill",
+     "top_score": 0.2289,
+     "wrong_lang": false,
+     "family_rank": 222
+    }
+   }
+  }
+ ]
+}

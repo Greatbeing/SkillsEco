@@ -89,7 +89,9 @@ be inherited.
 - **Selector** (`select`) — activation selection by task and context budget,
   with an exploration quota so unproven skills get trials without hijacking
   real tasks. Semantic ranking via any OpenAI-compatible embedding
-  endpoint; the TF-IDF fallback is labelled degraded in every result.
+  endpoint; the TF-IDF fallback is labelled degraded in every result and
+  carries body-aware scoring (Exp 003) plus a cross-lingual zh<->en
+  lexical repair (Exp 004), each switchable back to its baseline.
 - **Fulfillment ledger** (`record`, `report`) — which composition ran, on
   what task, outcome `success` / `partial` / `failure` /
   `negative_transfer`, review burden, elapsed time. Gain/regression dual
@@ -204,6 +206,17 @@ the founding rationale, not benchmarks.
 - **Quarantine flood test (synthetic):** 60 self-generated skills hijacked
   3/10 tasks without quarantine, 0/10 with it. Synthetic evidence only; no
   general effect size claimed.
+- **Body-aware retrieval (Exp 002/003, preregistered):** on a 507-skill
+  public dataset, metadata-only hit@5 on body-only tasks was 0.025;
+  combined metadata+body first-stage scoring reached 0.575 held-out.
+  Reranking metadata candidates was falsified as the architecture.
+- **Cross-lingual repair (Exp 004, preregistered):** in a mixed
+  Chinese/English population, English tasks scored Chinese skills
+  exactly 0 while English function words carried maximum IDF and
+  selected any English skill. Stopword/stemming hygiene plus a frozen
+  zh<->en concept dictionary raised held-out cross-lingual hit@5
+  0.148 -> 0.852 (524 skills; author-constructed tasks, an upper
+  bound), same-language controls undegraded.
 - **Unverified:** whether external users will report fulfillment signals.
   That is the project's life-or-death line (45 days from 2026-12-18), with
   abandonment signals pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).
@@ -212,7 +225,7 @@ the founding rationale, not benchmarks.
 
 v0.2.2 — the minimal loop runs end to end:
 registry, selector, ledger, policy, network, breed, quarantine, CLI,
-114 tests, CI on ubuntu + windows × Python 3.10–3.13.
+139 tests, CI on ubuntu + windows × Python 3.10–3.13.
 
 **Not yet implemented** — and not claimed anywhere: memory population,
 in-host sensors (outcomes are recorded by the user or host integration,
