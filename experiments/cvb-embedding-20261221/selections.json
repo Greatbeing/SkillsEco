@@ -1,0 +1,512 @@
+[
+  {
+    "id": 0,
+    "task": "审查一个分支的代码变更是否符合规格，并核查其对外宣称与实现是否一致",
+    "task_type": "review",
+    "arms": {
+      "A": [
+        "external_project_borrowing",
+        "product_name_collision_check",
+        "code-review",
+        "data-quality-checker"
+      ],
+      "B": [
+        "external_project_borrowing",
+        "diagnosing-bugs",
+        "code-review",
+        "data-quality-checker"
+      ],
+      "C": [
+        "external_project_borrowing",
+        "product_name_collision_check",
+        "code-review",
+        "data-quality-checker"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.502,
+        0.421,
+        0.644,
+        0.567
+      ],
+      "B": [
+        0.532,
+        0.449,
+        0.694,
+        0.567
+      ],
+      "C": [
+        0.517,
+        0.421,
+        0.694,
+        0.567
+      ]
+    }
+  },
+  {
+    "id": 1,
+    "task": "对照代码逐条审计一份原则文档的主张，找出写成现状的愿望",
+    "task_type": "review",
+    "arms": {
+      "A": [
+        "cangjie",
+        "ljg-invest",
+        "ljg-present",
+        "feature-writing"
+      ],
+      "B": [
+        "cangjie",
+        "ljg-invest",
+        "feature-writing",
+        "code-review"
+      ],
+      "C": [
+        "cangjie",
+        "ljg-invest",
+        "feature-writing",
+        "code-review"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.441,
+        0.482,
+        0.44,
+        0.484
+      ],
+      "B": [
+        0.471,
+        0.486,
+        0.484,
+        0.461
+      ],
+      "C": [
+        0.453,
+        0.482,
+        0.484,
+        0.461
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "task": "评审一个外部技能包的源码安全性与生态位重叠，给装或不装的裁决",
+    "task_type": "review",
+    "arms": {
+      "A": [
+        "to-spec",
+        "external_project_borrowing",
+        "ljg-rank",
+        "feature-writing"
+      ],
+      "B": [
+        "external_project_borrowing",
+        "ljg-rank",
+        "feature-writing",
+        "code-review"
+      ],
+      "C": [
+        "external_project_borrowing",
+        "ljg-rank",
+        "feature-writing",
+        "code-review"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.404,
+        0.543,
+        0.439,
+        0.462
+      ],
+      "B": [
+        0.573,
+        0.487,
+        0.462,
+        0.434
+      ],
+      "C": [
+        0.558,
+        0.451,
+        0.462,
+        0.434
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "task": "把一篇长文提炼核心论点，改写成结构清晰、有判断的中文报告",
+    "task_type": "write",
+    "arms": {
+      "A": [
+        "chinese-social-media-research",
+        "cangjie",
+        "ljg-invest",
+        "wangxiaobo-writing"
+      ],
+      "B": [
+        "chinese-social-media-research",
+        "cangjie",
+        "ljg-invest",
+        "wangzengqi-writing"
+      ],
+      "C": [
+        "chinese-social-media-research",
+        "cangjie",
+        "ljg-invest",
+        "wangxiaobo-writing"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.496,
+        0.414,
+        0.401,
+        0.595
+      ],
+      "B": [
+        0.498,
+        0.444,
+        0.405,
+        0.616
+      ],
+      "C": [
+        0.497,
+        0.419,
+        0.401,
+        0.595
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "task": "用汪曾祺的文风写一篇吃食散文，先拆解其风格再动笔",
+    "task_type": "write",
+    "arms": {
+      "A": [
+        "cangjie",
+        "ljg-classic",
+        "sushi-writing",
+        "ljg-card"
+      ],
+      "B": [
+        "cangjie",
+        "ljg-classic",
+        "wangzengqi-writing",
+        "ljg-card"
+      ],
+      "C": [
+        "cangjie",
+        "ljg-classic",
+        "sushi-writing",
+        "ljg-card"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.593,
+        0.433,
+        0.665,
+        0.361
+      ],
+      "B": [
+        0.623,
+        0.433,
+        0.68,
+        0.386
+      ],
+      "C": [
+        0.598,
+        0.433,
+        0.665,
+        0.374
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "task": "把一个复杂概念讲到能用：写一篇有类比、有例子、能落地的教学文章",
+    "task_type": "write",
+    "arms": {
+      "A": [
+        "teach",
+        "ljg-learn",
+        "cangjie",
+        "zhexuan-writing"
+      ],
+      "B": [
+        "teach",
+        "ljg-learn",
+        "cangjie",
+        "zhexuan-writing"
+      ],
+      "C": [
+        "teach",
+        "ljg-learn",
+        "cangjie",
+        "zhexuan-writing"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.568,
+        0.508,
+        0.521,
+        0.569
+      ],
+      "B": [
+        0.568,
+        0.508,
+        0.551,
+        0.569
+      ],
+      "C": [
+        0.568,
+        0.508,
+        0.526,
+        0.569
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "task": "做一个交互式等距 SVG 说明图，解释技能选择系统，带动画和实时读数",
+    "task_type": "visual",
+    "arms": {
+      "A": [
+        "teach",
+        "anatomy",
+        "motion-design",
+        "remotion-maps"
+      ],
+      "B": [
+        "teach",
+        "anatomy",
+        "ljg-map",
+        "motion-design"
+      ],
+      "C": [
+        "teach",
+        "anatomy",
+        "ljg-map",
+        "motion-design"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.493,
+        0.632,
+        0.47,
+        0.454
+      ],
+      "B": [
+        0.493,
+        0.632,
+        0.475,
+        0.47
+      ],
+      "C": [
+        0.493,
+        0.632,
+        0.475,
+        0.47
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "task": "把技能关系网络做成力导向可视化页面，节点按生态位分组",
+    "task_type": "visual",
+    "arms": {
+      "A": [
+        "teach",
+        "active-learning",
+        "monid",
+        "anatomy"
+      ],
+      "B": [
+        "teach",
+        "active-learning",
+        "monid",
+        "anatomy"
+      ],
+      "C": [
+        "teach",
+        "active-learning",
+        "monid",
+        "anatomy"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.427,
+        0.413,
+        0.425,
+        0.419
+      ],
+      "B": [
+        0.427,
+        0.413,
+        0.425,
+        0.419
+      ],
+      "C": [
+        0.427,
+        0.413,
+        0.425,
+        0.419
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "task": "把一份生态体检数据做成可分享的深色报告页面，带芯片图与时间线",
+    "task_type": "visual",
+    "arms": {
+      "A": [
+        "to-spec",
+        "monid",
+        "anatomy",
+        "remotion-docs"
+      ],
+      "B": [
+        "to-spec",
+        "monid",
+        "deep-research",
+        "anatomy"
+      ],
+      "C": [
+        "to-spec",
+        "monid",
+        "deep-research",
+        "anatomy"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.358,
+        0.401,
+        0.389,
+        0.342
+      ],
+      "B": [
+        0.358,
+        0.401,
+        0.369,
+        0.389
+      ],
+      "C": [
+        0.358,
+        0.401,
+        0.346,
+        0.389
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "task": "系统调研 AI 技能与记忆管理的最新研究，提炼可借鉴与避坑清单",
+    "task_type": "research",
+    "arms": {
+      "A": [
+        "active-learning",
+        "find-skills",
+        "monid",
+        "diagnosing-bugs"
+      ],
+      "B": [
+        "active-learning",
+        "monid",
+        "deep-research",
+        "diagnosing-bugs"
+      ],
+      "C": [
+        "active-learning",
+        "monid",
+        "deep-research",
+        "diagnosing-bugs"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.485,
+        0.419,
+        0.445,
+        0.432
+      ],
+      "B": [
+        0.485,
+        0.445,
+        0.438,
+        0.482
+      ],
+      "C": [
+        0.485,
+        0.445,
+        0.438,
+        0.432
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "task": "给现有 Python CLI 增加持久配置：先写测试、实现、端到端验证",
+    "task_type": "build",
+    "arms": {
+      "A": [],
+      "B": [],
+      "C": []
+    },
+    "scores": {
+      "A": [],
+      "B": [],
+      "C": []
+    }
+  },
+  {
+    "id": 11,
+    "task": "诊断 CI 文档审计连续失败的根因，修复索引并验证后推送",
+    "task_type": "ops",
+    "arms": {
+      "A": [
+        "diagnosing-bugs",
+        "remotion-docs",
+        "feature-writing",
+        "verified-repair"
+      ],
+      "B": [
+        "diagnosing-bugs",
+        "remotion-docs",
+        "ljg-invest",
+        "verified-repair"
+      ],
+      "C": [
+        "diagnosing-bugs",
+        "remotion-docs",
+        "ljg-invest",
+        "verified-repair"
+      ]
+    },
+    "scores": {
+      "A": [
+        0.447,
+        0.436,
+        0.339,
+        0.607
+      ],
+      "B": [
+        0.497,
+        0.436,
+        0.339,
+        0.639
+      ],
+      "C": [
+        0.485,
+        0.436,
+        0.339,
+        0.63
+      ]
+    }
+  }
+]
