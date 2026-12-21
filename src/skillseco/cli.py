@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import __version__
 from .breed import MIN_GAINS, eligible_pairs, pair_evidence, render_scaffold
+from .capture import EVENT_TYPES, SOURCES, CaptureLog, skill_version_hash
 from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
 from .network import build_network, render_html
@@ -171,6 +172,23 @@ def _build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--allow-unknown", action="store_true",
                     help="skip validation of composition skill names against the registry")
 
+    pc = sub.add_parser("capture", help="append a fulfillment-capture event "
+                        "(P2 adapter; load != fulfillment)")
+    pc.add_argument("--event", required=True, choices=list(EVENT_TYPES))
+    pc.add_argument("--run-id", required=True)
+    pc.add_argument("--source", required=True, choices=list(SOURCES),
+                    help="observed (host saw it) / reported / inferred")
+    pc.add_argument("--skill", default=None)
+    pc.add_argument("--skill-path", default=None,
+                    help="SKILL.md path; records its content version hash")
+    pc.add_argument("--outcome", default=None, choices=list(OUTCOMES))
+    pc.add_argument("--composition", default=None,
+                    help="comma-separated actual/recommended skill names")
+    pc.add_argument("--task-type", default=None)
+    pc.add_argument("--host-model", default=None)
+    pc.add_argument("--harness", default=None)
+    pc.add_argument("--note", default="")
+
     sub.add_parser("report", help="gain/regression dual report + evidence linkage")
 
     sub.add_parser("policy", help="selection-pressure proposals")
@@ -232,6 +250,38 @@ def _run(argv=None) -> int:
         except ValueError as exc:
             raise _CliError(str(exc)) from exc
         print(json.dumps(entry, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "capture":
+        log = CaptureLog(Path(settings["ledger"]).expanduser()
+                         .with_name("capture-events.jsonl"))
+        skill = None
+        if args.skill:
+            skill = {"name": args.skill}
+            if args.skill_path:
+                try:
+                    skill["version_hash"] = skill_version_hash(
+                        Path(args.skill_path).expanduser())
+                except OSError as exc:
+                    raise _CliError(str(exc)) from exc
+        payload = {}
+        if args.outcome:
+            payload["outcome"] = args.outcome
+        if args.composition:
+            payload["composition"] = _split_csv(args.composition)
+        if args.note:
+            payload["note"] = args.note
+        host = {k: v for k, v in (("model", args.host_model),
+                                  ("harness", args.harness)) if v}
+        try:
+            entry = log.record(args.event, args.run_id, args.source,
+                               skill=skill, task_type=args.task_type,
+                               host=host or None, payload=payload)
+        except ValueError as exc:
+            raise _CliError(str(exc)) from exc
+        print(json.dumps(entry if entry is not None
+                         else {"captured": False, "reason": "opted out"},
+                         ensure_ascii=False, indent=2))
         return 0
 
     if args.cmd == "report":
