@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from . import crosslingual
 from .dense import center_vectors, shift_vector
 from .io_utils import read_text, write_text
 from .ledger import TASK_TYPES
@@ -44,6 +45,15 @@ class TfidfEmbedder:
     """Offline fallback: TF-IDF over word + CJK-bigram features.
 
     Degraded by design and labelled as such in every selection result.
+
+    Cross-lingual repair (Experiment 004) is on by default: stopword
+    removal, hyphen/underscore splitting, light stemming, and zh<->en
+    concept expansion of the query (see crosslingual.py). In a mixed
+    Chinese/English population the unrepaired features score a
+    Chinese skill exactly 0 for an English task while English
+    function words (`with`, `for`) carry maximum IDF and select any
+    English skill. cross_lingual=False restores the old features
+    exactly.
     """
     name = "tfidf-fallback (lexical, degraded)"
     # Lexical scores run lower and noisier than semantic ones; as the
@@ -52,7 +62,8 @@ class TfidfEmbedder:
     # relevance floor.
     relevance_floor = 0.10
 
-    def __init__(self):
+    def __init__(self, cross_lingual: bool = True):
+        self.cross_lingual = cross_lingual
         self._idf = {}
 
     @staticmethod
@@ -64,7 +75,8 @@ class TfidfEmbedder:
         return words + bigrams
 
     def embed(self, texts: list) -> list:
-        docs = [Counter(self._features(t)) for t in texts]
+        fn = crosslingual.features if self.cross_lingual else self._features
+        docs = [Counter(fn(t)) for t in texts]
         df = Counter()
         for d in docs:
             df.update(d.keys())
@@ -73,6 +85,8 @@ class TfidfEmbedder:
         return [self._vec(d) for d in docs]
 
     def embed_query(self, text: str) -> dict:
+        if self.cross_lingual:
+            return self._vec(crosslingual.expand_query(text))
         return self._vec(Counter(self._features(text)))
 
     def _vec(self, counts: Counter) -> dict:
@@ -333,7 +347,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            task_type: str | None = None, host_model: str | None = None,
            evidence_stats: dict | None = None,
            use_fulfillment_memory: bool = True,
-           body_aware: bool = True, body_weight: float = 0.7) -> dict:
+           body_aware: bool = True, body_weight: float = 0.7,
+           cross_lingual: bool = True) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
@@ -372,6 +387,16 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     is a different cost class, unmeasured); the result labels which
     mode ran. body_aware=False restores metadata-only exactly.
 
+    Cross-lingual repair (Experiment 004): on the TF-IDF path the
+    query is expanded through a frozen zh<->en concept dictionary
+    and features get stopword removal / name splitting / light
+    stemming. Held-out cross-lingual hit@5 rose 0.148 -> 0.852 with
+    same-language controls undegraded (524-skill mixed dataset;
+    author-constructed tasks, so an upper bound). cross_lingual=False
+    restores the pre-004 features exactly. Dense embedders are
+    untouched: a multilingual embedding model is the real fix, this
+    is the offline fallback's repair.
+
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
     set or the primary slot. They may join only via the exploration quota,
@@ -389,6 +414,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     if not use_fulfillment_memory:
         ledger_stats = None
     embedder = embedder or default_embedder()
+    if isinstance(embedder, TfidfEmbedder):
+        embedder = TfidfEmbedder(cross_lingual=cross_lingual)
     active = [s for s in skills if s.status == "active"]
     rng = random.Random(seed)
     base = {"task": task, "task_type": task_type, "host_model": host_model,
@@ -398,7 +425,9 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "budget_chars": budget_chars,
             "credit_mode": "contextual" if ledger_stats else "none",
             "fulfillment_memory": bool(use_fulfillment_memory),
-            "body_aware": False}
+            "body_aware": False,
+            "cross_lingual": bool(cross_lingual
+                                  and isinstance(embedder, TfidfEmbedder))}
     if not active:
         return {**base, "complexity": "unknown", "composition": [],
                 "activation_chars": 0, "metadata_chars": 0,
@@ -445,7 +474,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             and eligible_skills
             and sum(bool(getattr(s, "body", "")) for s in eligible_skills)
             >= max(1, len(eligible_skills) // 2)):
-        body_emb = TfidfEmbedder()
+        body_emb = TfidfEmbedder(cross_lingual=cross_lingual)
         bvecs = body_emb.embed([getattr(s, "body", "") or ""
                                 for s in eligible_skills])
         bq = body_emb.embed_query(task)

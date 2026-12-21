@@ -133,6 +133,9 @@ def _build_parser() -> argparse.ArgumentParser:
                     help="metadata-only scoring (pre-Experiment-003 baseline); "
                          "default is body-aware combined scoring on the "
                          "TF-IDF path")
+    ps.add_argument("--no-cross-lingual", action="store_true",
+                    help="pre-Experiment-004 TF-IDF features (no stopword "
+                         "removal / stemming / zh-en query expansion)")
     ps.add_argument("--no-memory", action="store_true",
                     help="ablation (Experiment 001 arm B): ignore fulfillment "
                          "memory (ledger credit + under-sampling); quarantine "
@@ -286,7 +289,8 @@ def _run(argv=None) -> int:
                         exploration_rate=args.exploration_rate, seed=args.seed,
                         task_type=args.task_type, host_model=args.host_model,
                         use_fulfillment_memory=not args.no_memory,
-                        body_aware=not args.no_body_aware)
+                        body_aware=not args.no_body_aware,
+                        cross_lingual=not args.no_cross_lingual)
         if args.no_record:
             result["run_id"] = None
             result["selection_persisted"] = False
