@@ -229,6 +229,8 @@ def _build_parser() -> argparse.ArgumentParser:
                         "(1024B budget, tiered, credit-pinned direct skills)")
     ph.add_argument("--out", default=None, help="write SKILL.md here (default stdout)")
     ph.add_argument("--direct-top-k", type=int, default=8)
+    ph.add_argument("--nonuniform", action="store_true",
+                    help="non-uniform budget: fold families, gloss opaque names (Exp016)")
     pn = sub.add_parser("network", help="skills relationship network "
                                         "(complement/niche/substitute/"
                                         "cross_ref/bridge/lineage/sequence layers)")
@@ -434,7 +436,7 @@ def _run(argv=None) -> int:
             for name in ev.get("skills", []):
                 credit[name] = credit.get(name, 0.0) + (1.0 if ev.get("outcome") == "success" else -0.5)
         active = [sk for sk in reg["skills"] if sk.status == "active"]
-        text = render_hub(active, direct=direct_by_credit(active, credit, args.direct_top_k))
+        text = render_hub(active, direct=direct_by_credit(active, credit, args.direct_top_k), nonuniform=args.nonuniform)
         if args.out:
             write_text(Path(args.out).expanduser(), text)
             print(json.dumps({"written": args.out, "bytes": len(text.encode())}))

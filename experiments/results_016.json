@@ -1,0 +1,850 @@
+{
+ "population": 92,
+ "tasks": 40,
+ "arms": {
+  "A_uniform": {
+   "resident_bytes": 980,
+   "load_rate": 1.0,
+   "pick_gold_rate": 0.425,
+   "hits": 17,
+   "misses": [
+    [
+     "h01",
+     "ljg-paper",
+     "deep-research"
+    ],
+    [
+     "h02",
+     "ljg-book",
+     "deep-research"
+    ],
+    [
+     "h03",
+     "ljg-blind",
+     "trade-hypothesis-ideator"
+    ],
+    [
+     "h04",
+     "ljg-roundtable",
+     "grill-me"
+    ],
+    [
+     "h05",
+     "ljg-teach",
+     "active-learning"
+    ],
+    [
+     "h06",
+     "ljg-word",
+     "deep-research"
+    ],
+    [
+     "h07",
+     "ljg-rank",
+     "deep-research"
+    ],
+    [
+     "h08",
+     "ljg-map",
+     "deep-research"
+    ],
+    [
+     "h09",
+     "ljg-mechanism",
+     "deep-research"
+    ],
+    [
+     "h10",
+     "ljg-invest",
+     "deep-research"
+    ],
+    [
+     "h11",
+     "ljg-present",
+     "standup-writing"
+    ],
+    [
+     "h12",
+     "ljg-read",
+     "deep-research"
+    ],
+    [
+     "h13",
+     "ljg-relationship",
+     "grill-me"
+    ],
+    [
+     "h14",
+     "ljg-structure",
+     "deep-research"
+    ],
+    [
+     "h15",
+     "ljg-learn",
+     "active-learning"
+    ],
+    [
+     "h21",
+     "anatomy",
+     "motion-design"
+    ],
+    [
+     "h23",
+     "remotion-captions",
+     "reelcue"
+    ],
+    [
+     "h24",
+     "remotion-render",
+     "remotion-composition-optimization"
+    ],
+    [
+     "h25",
+     "remotion-studio",
+     "remotion-cli-preview"
+    ],
+    [
+     "h27",
+     "find-skills",
+     "external_project_borrowing"
+    ],
+    [
+     "h28",
+     "active-learning",
+     "verified-repair"
+    ],
+    [
+     "h29",
+     "grilling",
+     "grill-me"
+    ],
+    [
+     "h40",
+     "zhexuan-writing",
+     "guanfang-writing"
+    ]
+   ],
+   "answers": [
+    {
+     "id": "h01",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h02",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h03",
+     "load": true,
+     "pick": "trade-hypothesis-ideator"
+    },
+    {
+     "id": "h04",
+     "load": true,
+     "pick": "grill-me"
+    },
+    {
+     "id": "h05",
+     "load": true,
+     "pick": "active-learning"
+    },
+    {
+     "id": "h06",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h07",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h08",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h09",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h10",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h11",
+     "load": true,
+     "pick": "standup-writing"
+    },
+    {
+     "id": "h12",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h13",
+     "load": true,
+     "pick": "grill-me"
+    },
+    {
+     "id": "h14",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h15",
+     "load": true,
+     "pick": "active-learning"
+    },
+    {
+     "id": "h16",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h17",
+     "load": true,
+     "pick": "chinese-social-media-research"
+    },
+    {
+     "id": "h18",
+     "load": true,
+     "pick": "backtest-expert"
+    },
+    {
+     "id": "h19",
+     "load": true,
+     "pick": "drawdown-circuit-breaker"
+    },
+    {
+     "id": "h20",
+     "load": true,
+     "pick": "pre-trade-discipline-gate"
+    },
+    {
+     "id": "h21",
+     "load": true,
+     "pick": "motion-design"
+    },
+    {
+     "id": "h22",
+     "load": true,
+     "pick": "motion-design"
+    },
+    {
+     "id": "h23",
+     "load": true,
+     "pick": "reelcue"
+    },
+    {
+     "id": "h24",
+     "load": true,
+     "pick": "remotion-composition-optimization"
+    },
+    {
+     "id": "h25",
+     "load": true,
+     "pick": "remotion-cli-preview"
+    },
+    {
+     "id": "h26",
+     "load": true,
+     "pick": "scrapling-official"
+    },
+    {
+     "id": "h27",
+     "load": true,
+     "pick": "external_project_borrowing"
+    },
+    {
+     "id": "h28",
+     "load": true,
+     "pick": "verified-repair"
+    },
+    {
+     "id": "h29",
+     "load": true,
+     "pick": "grill-me"
+    },
+    {
+     "id": "h30",
+     "load": true,
+     "pick": "teach"
+    },
+    {
+     "id": "h31",
+     "load": true,
+     "pick": "exposure-coach"
+    },
+    {
+     "id": "h32",
+     "load": true,
+     "pick": "edge-strategy-reviewer"
+    },
+    {
+     "id": "h33",
+     "load": true,
+     "pick": "signal-postmortem"
+    },
+    {
+     "id": "h34",
+     "load": true,
+     "pick": "trader-memory-core"
+    },
+    {
+     "id": "h35",
+     "load": true,
+     "pick": "trade-hypothesis-ideator"
+    },
+    {
+     "id": "h36",
+     "load": true,
+     "pick": "residual-edge-analyzer"
+    },
+    {
+     "id": "h37",
+     "load": true,
+     "pick": "standup-writing"
+    },
+    {
+     "id": "h38",
+     "load": true,
+     "pick": "jinyong-writing"
+    },
+    {
+     "id": "h39",
+     "load": true,
+     "pick": "yuhua-writing"
+    },
+    {
+     "id": "h40",
+     "load": true,
+     "pick": "guanfang-writing"
+    }
+   ]
+  },
+  "B_nonuniform": {
+   "resident_bytes": 1024,
+   "load_rate": 1.0,
+   "pick_gold_rate": 0.7,
+   "hits": 28,
+   "misses": [
+    [
+     "h05",
+     "ljg-teach",
+     "ljg-is"
+    ],
+    [
+     "h12",
+     "ljg-read",
+     "ljg-classic"
+    ],
+    [
+     "h21",
+     "anatomy",
+     "motion-design"
+    ],
+    [
+     "h23",
+     "remotion-captions",
+     "reelcue"
+    ],
+    [
+     "h24",
+     "remotion-render",
+     "remotion-*(14)"
+    ],
+    [
+     "h25",
+     "remotion-studio",
+     "remotion-*(14)"
+    ],
+    [
+     "h27",
+     "find-skills",
+     "external_project_borrowing"
+    ],
+    [
+     "h28",
+     "active-learning",
+     "external_project_borrowing"
+    ],
+    [
+     "h29",
+     "grilling",
+     "grill-me"
+    ],
+    [
+     "h30",
+     "teach",
+     "active-learning"
+    ],
+    [
+     "h31",
+     "exposure-coach",
+     "monid:Discover bet"
+    ],
+    [
+     "h40",
+     "zhexuan-writing",
+     "guanfang-writing"
+    ]
+   ],
+   "answers": [
+    {
+     "id": "h01",
+     "load": true,
+     "pick": "ljg-paper"
+    },
+    {
+     "id": "h02",
+     "load": true,
+     "pick": "ljg-book"
+    },
+    {
+     "id": "h03",
+     "load": true,
+     "pick": "ljg-blind"
+    },
+    {
+     "id": "h04",
+     "load": true,
+     "pick": "ljg-roundtable"
+    },
+    {
+     "id": "h05",
+     "load": true,
+     "pick": "ljg-is"
+    },
+    {
+     "id": "h06",
+     "load": true,
+     "pick": "ljg-word"
+    },
+    {
+     "id": "h07",
+     "load": true,
+     "pick": "ljg-rank"
+    },
+    {
+     "id": "h08",
+     "load": true,
+     "pick": "ljg-map"
+    },
+    {
+     "id": "h09",
+     "load": true,
+     "pick": "ljg-mechanism"
+    },
+    {
+     "id": "h10",
+     "load": true,
+     "pick": "ljg-invest"
+    },
+    {
+     "id": "h11",
+     "load": true,
+     "pick": "ljg-present"
+    },
+    {
+     "id": "h12",
+     "load": true,
+     "pick": "ljg-classic"
+    },
+    {
+     "id": "h13",
+     "load": true,
+     "pick": "ljg-relationship"
+    },
+    {
+     "id": "h14",
+     "load": true,
+     "pick": "ljg-structure"
+    },
+    {
+     "id": "h15",
+     "load": true,
+     "pick": "ljg-learn"
+    },
+    {
+     "id": "h16",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h17",
+     "load": true,
+     "pick": "chinese-social-media-research"
+    },
+    {
+     "id": "h18",
+     "load": true,
+     "pick": "backtest-expert"
+    },
+    {
+     "id": "h19",
+     "load": true,
+     "pick": "drawdown-circuit-breaker"
+    },
+    {
+     "id": "h20",
+     "load": true,
+     "pick": "pre-trade-discipline-gate"
+    },
+    {
+     "id": "h21",
+     "load": true,
+     "pick": "motion-design"
+    },
+    {
+     "id": "h22",
+     "load": true,
+     "pick": "motion-design"
+    },
+    {
+     "id": "h23",
+     "load": true,
+     "pick": "reelcue"
+    },
+    {
+     "id": "h24",
+     "load": true,
+     "pick": "remotion-*(14)"
+    },
+    {
+     "id": "h25",
+     "load": true,
+     "pick": "remotion-*(14)"
+    },
+    {
+     "id": "h26",
+     "load": true,
+     "pick": "scrapling-official"
+    },
+    {
+     "id": "h27",
+     "load": true,
+     "pick": "external_project_borrowing"
+    },
+    {
+     "id": "h28",
+     "load": true,
+     "pick": "external_project_borrowing"
+    },
+    {
+     "id": "h29",
+     "load": true,
+     "pick": "grill-me"
+    },
+    {
+     "id": "h30",
+     "load": true,
+     "pick": "active-learning"
+    },
+    {
+     "id": "h31",
+     "load": true,
+     "pick": "monid:Discover bet"
+    },
+    {
+     "id": "h32",
+     "load": true,
+     "pick": "edge-strategy-reviewer"
+    },
+    {
+     "id": "h33",
+     "load": true,
+     "pick": "signal-postmortem"
+    },
+    {
+     "id": "h34",
+     "load": true,
+     "pick": "trader-memory-core"
+    },
+    {
+     "id": "h35",
+     "load": true,
+     "pick": "trade-hypothesis-ideator"
+    },
+    {
+     "id": "h36",
+     "load": true,
+     "pick": "residual-edge-analyzer"
+    },
+    {
+     "id": "h37",
+     "load": true,
+     "pick": "standup-writing"
+    },
+    {
+     "id": "h38",
+     "load": true,
+     "pick": "jinyong-writing"
+    },
+    {
+     "id": "h39",
+     "load": true,
+     "pick": "yuhua-writing"
+    },
+    {
+     "id": "h40",
+     "load": true,
+     "pick": "guanfang-writing"
+    }
+   ]
+  },
+  "C_native_flat": {
+   "resident_bytes": 33013,
+   "load_rate": 0.975,
+   "pick_gold_rate": 0.925,
+   "hits": 37,
+   "misses": [
+    [
+     "h06",
+     "ljg-word",
+     "ljg-is"
+    ],
+    [
+     "h15",
+     "ljg-learn",
+     null
+    ],
+    [
+     "h29",
+     "grilling",
+     "grill-me"
+    ]
+   ],
+   "answers": [
+    {
+     "id": "h01",
+     "load": true,
+     "pick": "ljg-paper"
+    },
+    {
+     "id": "h02",
+     "load": true,
+     "pick": "ljg-book"
+    },
+    {
+     "id": "h03",
+     "load": true,
+     "pick": "ljg-blind"
+    },
+    {
+     "id": "h04",
+     "load": true,
+     "pick": "ljg-roundtable"
+    },
+    {
+     "id": "h05",
+     "load": true,
+     "pick": "ljg-teach"
+    },
+    {
+     "id": "h06",
+     "load": true,
+     "pick": "ljg-is"
+    },
+    {
+     "id": "h07",
+     "load": true,
+     "pick": "ljg-rank"
+    },
+    {
+     "id": "h08",
+     "load": true,
+     "pick": "ljg-map"
+    },
+    {
+     "id": "h09",
+     "load": true,
+     "pick": "ljg-mechanism"
+    },
+    {
+     "id": "h10",
+     "load": true,
+     "pick": "ljg-invest"
+    },
+    {
+     "id": "h11",
+     "load": true,
+     "pick": "ljg-present"
+    },
+    {
+     "id": "h12",
+     "load": true,
+     "pick": "ljg-read"
+    },
+    {
+     "id": "h13",
+     "load": true,
+     "pick": "ljg-relationship"
+    },
+    {
+     "id": "h14",
+     "load": true,
+     "pick": "ljg-structure"
+    },
+    {
+     "id": "h15",
+     "load": false,
+     "pick": null
+    },
+    {
+     "id": "h16",
+     "load": true,
+     "pick": "deep-research"
+    },
+    {
+     "id": "h17",
+     "load": true,
+     "pick": "chinese-social-media-research"
+    },
+    {
+     "id": "h18",
+     "load": true,
+     "pick": "backtest-expert"
+    },
+    {
+     "id": "h19",
+     "load": true,
+     "pick": "drawdown-circuit-breaker"
+    },
+    {
+     "id": "h20",
+     "load": true,
+     "pick": "pre-trade-discipline-gate"
+    },
+    {
+     "id": "h21",
+     "load": true,
+     "pick": "anatomy"
+    },
+    {
+     "id": "h22",
+     "load": true,
+     "pick": "motion-design"
+    },
+    {
+     "id": "h23",
+     "load": true,
+     "pick": "remotion-captions"
+    },
+    {
+     "id": "h24",
+     "load": true,
+     "pick": "remotion-render"
+    },
+    {
+     "id": "h25",
+     "load": true,
+     "pick": "remotion-studio"
+    },
+    {
+     "id": "h26",
+     "load": true,
+     "pick": "scrapling-official"
+    },
+    {
+     "id": "h27",
+     "load": true,
+     "pick": "find-skills"
+    },
+    {
+     "id": "h28",
+     "load": true,
+     "pick": "active-learning"
+    },
+    {
+     "id": "h29",
+     "load": true,
+     "pick": "grill-me"
+    },
+    {
+     "id": "h30",
+     "load": true,
+     "pick": "teach"
+    },
+    {
+     "id": "h31",
+     "load": true,
+     "pick": "exposure-coach"
+    },
+    {
+     "id": "h32",
+     "load": true,
+     "pick": "edge-strategy-reviewer"
+    },
+    {
+     "id": "h33",
+     "load": true,
+     "pick": "signal-postmortem"
+    },
+    {
+     "id": "h34",
+     "load": true,
+     "pick": "trader-memory-core"
+    },
+    {
+     "id": "h35",
+     "load": true,
+     "pick": "trade-hypothesis-ideator"
+    },
+    {
+     "id": "h36",
+     "load": true,
+     "pick": "residual-edge-analyzer"
+    },
+    {
+     "id": "h37",
+     "load": true,
+     "pick": "standup-writing"
+    },
+    {
+     "id": "h38",
+     "load": true,
+     "pick": "jinyong-writing"
+    },
+    {
+     "id": "h39",
+     "load": true,
+     "pick": "yuhua-writing"
+    },
+    {
+     "id": "h40",
+     "load": true,
+     "pick": "zhexuan-writing"
+    }
+   ]
+  }
+ },
+ "tier_a": -2,
+ "info_b": {
+  "families": {
+   "*-writing(17)": 17,
+   "ljg-*(26)": 26,
+   "remotion-*(14)": 14
+  },
+  "individual": 35,
+  "family_tokens": {
+   "ljg-*(26)": 26,
+   "*-writing(17)": 12
+  },
+  "bytes": 1024,
+  "remaining": 0
+ },
+ "glossed_b": [
+  "cangjie",
+  "monid",
+  "reelcue",
+  "tdd",
+  "find-skills"
+ ],
+ "H1_B_le_1024": true,
+ "H2_B_ge_A_plus_010_and_load": true
+}
