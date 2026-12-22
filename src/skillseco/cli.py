@@ -19,6 +19,7 @@ from .breed import MIN_GAINS, eligible_pairs, pair_evidence, render_scaffold
 from .capture import EVENT_TYPES, SOURCES, CaptureLog, skill_version_hash
 from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
+from .negative import audit as negative_audit
 from .network import build_network, render_html
 from .policy import evaluate
 from .registry import (load_overlay, load_sequences, niche_overlaps,
@@ -211,6 +212,8 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("report", help="gain/regression dual report + evidence linkage")
 
     sub.add_parser("policy", help="selection-pressure proposals")
+    sub.add_parser("audit", help="negative selection: duplicates, stale, "
+                                 "incomplete contracts (proposals only)")
 
     pn = sub.add_parser("network", help="skills relationship network "
                                         "(complement/niche/substitute/"
@@ -391,6 +394,10 @@ def _run(argv=None) -> int:
         overlaps = niche_overlaps(reg["skills"], embedder)
         print(json.dumps(evaluate(reg["skills"], ledger.report(), overlaps),
                          ensure_ascii=False, indent=2))
+    elif args.cmd == "audit":
+        print(json.dumps(negative_audit(
+            reg["skills"], ledger.report(), reg["duplicates"],
+            embedder=default_embedder()), ensure_ascii=False, indent=2))
     elif args.cmd == "network":
         sequences = load_sequences(settings["overlay"])
         net = build_network(reg["skills"], ledger.evaluations(),

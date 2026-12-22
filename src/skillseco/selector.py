@@ -38,7 +38,7 @@ from .ledger import TASK_TYPES
 from .quarantine import quarantined
 from .registry import ROLE_ORDER
 
-DEFAULT_BUDGET_CHARS = 40000
+DEFAULT_BUDGET_CHARS = 32000
 _HEADING_RE = re.compile(r"^\s{0,3}#{1,4}\s+(.+?)\s*#*\s*$", re.M)
 
 
@@ -354,11 +354,11 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            body_aware: bool = True, body_weight: float = 0.7,
            cross_lingual: bool = True, extended_concepts: bool = True,
            coverage_weight: float = 0.1, rerank_top_k: int = 20,
-           heading_weight: float = 0.30, heading_top_k: int = 250,
-           heading_min_score: float = 0.3, heading_raw_query: bool = True,
+           heading_weight: float = 0.0, heading_top_k: int = 250,
+           heading_min_score: float = 0.3, heading_raw_query: bool = False,
            heading_raw_max_features: int = 6,
-           strip_wrapper: bool = True, wrapper_strip_max_features: int = 2,
-           heading_normalize: bool = True,
+           strip_wrapper: bool = False, wrapper_strip_max_features: int = 2,
+           heading_normalize: bool = False,
            body_floor_scale: float = 0.6,
            allow_oversize_single: bool = False,
            min_score: float | None = None) -> dict:

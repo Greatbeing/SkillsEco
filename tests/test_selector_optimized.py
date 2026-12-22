@@ -116,22 +116,22 @@ class ExtendedConceptsTest(unittest.TestCase):
 
 
 class BudgetAndRerankDefaultsTest(unittest.TestCase):
-    def test_default_budget_is_40000(self):
-        skills = [mk("big", "research task", role="research", chars=32987)]
+    def test_default_budget_is_32000(self):
+        skills = [mk("big", "research task", role="research", chars=31000)]
         emb = StubEmbedder({"big": 0.9})
         r = select("research", skills, embedder=emb, exploration_rate=0)
-        self.assertEqual(r["budget_chars"], 40000)
+        self.assertEqual(r["budget_chars"], 32000)  # Exp012: 40000 tuned default failed holdout
         self.assertEqual([c["skill"] for c in r["composition"]], ["big"])
-        self.assertEqual(r["activation_chars"], 32987)
+        self.assertEqual(r["activation_chars"], 31000)
 
     def test_heading_raw_query_defaults_and_wrapper_flags(self):
         r = select("alpha", [mk("alpha", "alpha")],
                    embedder=TfidfEmbedder(), exploration_rate=0)
-        self.assertTrue(r["heading_raw_query"])
+        self.assertFalse(r["heading_raw_query"])  # Exp012 opt-in
         self.assertEqual(r["heading_raw_max_features"], 6)
-        self.assertTrue(r["strip_wrapper"])
+        self.assertFalse(r["strip_wrapper"])
         self.assertEqual(r["wrapper_strip_max_features"], 2)
-        self.assertTrue(r["heading_normalize"])
+        self.assertFalse(r["heading_normalize"])
 
     def test_stopword_only_heading_query_matches_literal_heading(self):
         from skillseco.crosslingual import (
