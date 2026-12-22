@@ -1,0 +1,111 @@
+"""Self-organization loop: toxicity posterior, cold layer, recall, cycle."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from skillseco.ledger import Ledger
+from skillseco.organize import (load_state, organize_cycle, recall,
+                                regularized_beta, toxicity_posteriors)
+from skillseco.registry import Skill
+
+
+def _skill(name, desc="Use when testing organize loop behavior."):
+    return Skill(name=name, path=f"/nonexistent/{name}.md", description=desc,
+                 trigger_description=desc, triggers=[], status="active",
+                 description_source="derived", chars=500,
+                 body="body " + name)
+
+
+def _ev(comp, outcome, baseline=None):
+    e = {"composition": comp, "outcome": outcome}
+    if baseline:
+        e["baseline_outcome"] = baseline
+    return e
+
+
+
+class TestOrganize(unittest.TestCase):
+    def test_beta_cdf_sanity(self):
+        assert regularized_beta(0.0, 2, 5) == 0.0
+        assert regularized_beta(1.0, 2, 5) == 1.0
+        assert abs(regularized_beta(0.5, 1, 1) - 0.5) < 1e-9
+        assert regularized_beta(0.9, 2, 5) > regularized_beta(0.1, 2, 5)
+
+
+    def test_toxicity_flags_repeat_regressor_not_mediocre(self):
+        evs = []
+        # poison: 8 solo runs, 6 regressions vs baseline
+        for i in range(8):
+            evs.append(_ev(["poison"], "failure", baseline="success")
+                       if i < 6 else _ev(["poison"], "success"))
+        # mediocre: many plain failures, no baseline -> credit only, no flag
+        for i in range(10):
+            evs.append(_ev(["mediocre"], "failure"))
+        # good: successes across a wider population (base rate stays low)
+        for i in range(60):
+            evs.append(_ev([f"good{i % 12}"], "success"))
+        tox = toxicity_posteriors(evs)
+        assert tox["per_skill"]["poison"]["flagged"]
+        assert not tox["per_skill"]["mediocre"]["flagged"]
+        assert not tox["per_skill"]["good0"]["flagged"]
+
+
+    def test_thin_evidence_shrinks(self):
+        # one shared regression among 4 members: nobody flags on thin evidence
+        evs = [_ev(["a", "b", "c", "d"], "negative_transfer")]
+        evs += [_ev(["x"], "success") for _ in range(20)]
+        tox = toxicity_posteriors(evs)
+        assert not any(p["flagged"] for p in tox["per_skill"].values())
+        assert tox["per_skill"]["a"]["runs"] == 1  # full-run rate denominator
+
+
+    def test_cycle_end_to_end_cold_and_recall(self):
+        tmp_path = Path(tempfile.mkdtemp())
+        ledger = Ledger(tmp_path / "ledger.jsonl")
+        for i in range(8):
+            ledger.record(task=f"t{i}", composition=["poison"],
+                          outcome="negative_transfer" if i < 6 else "success")
+        for i in range(60):
+            ledger.record(task=f"g{i}", composition=[f"good{i % 12}"],
+                          outcome="success")
+        skills = [_skill("poison"), _skill("quiet")] + [_skill(f"good{i}") for i in range(12)]
+        state = tmp_path / "state.json"
+        result = organize_cycle(skills, ledger, state_path=state,
+                                capture_events=[], embedder=None)
+        assert result["newly_cold"] == ["poison"]
+        assert result["tiers"]["cold"] == ["poison"]
+        assert "poison" in result["hub_text"]  # cold section, still searchable
+        assert load_state(state)["cold"]["poison"]["reason"] == "toxicity_posterior"
+        # second cycle: state read back, no duplicate cold entry
+        again = organize_cycle(skills, ledger, state_path=state,
+                               capture_events=[], embedder=None)
+        assert again["newly_cold"] == [] and again["cycle"] == 2
+        # recall is the reversibility contract
+        out = recall(state, "poison")
+        assert out["recalled"] == "poison" and out["cold_remaining"] == []
+        # shadow mode writes nothing
+        shadow_state = tmp_path / "shadow.json"
+        organize_cycle(skills, ledger, state_path=shadow_state,
+                       capture_events=[], embedder=None, apply=False)
+        assert not shadow_state.exists()
+        # cycle log appended beside state
+        log = (tmp_path / "organize-cycles.jsonl").read_text().splitlines()
+        assert len(log) == 2
+        assert json.loads(log[0])["newly_cold"] == ["poison"]
+
+
+    def test_realistic_sparse_ledger_does_not_flag(self):
+        # failure=0, partial-heavy self-report: toxicity layer stays silent,
+        # which is correct behavior, not a fault (Exp018 preregistration).
+        evs = [_ev([f"s{i % 5}"], "success" if i % 3 else "partial")
+               for i in range(47)]
+        tox = toxicity_posteriors(evs)
+        assert not any(p["flagged"] for p in tox["per_skill"].values())
+
+
+if __name__ == '__main__':
+    unittest.main()

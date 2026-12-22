@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "synthetic": true,
+  "reps": 24,
+  "epochs": 4,
+  "per_epoch": 50,
+  "base_population": 92,
+  "holdout": 40,
+  "history_pool": 87,
+  "p_success_gold": 0.85,
+  "p_success_other": 0.35,
+  "regression_share_of_failures": 0.25
+ },
+ "regimes": {
+  "clean": {
+   "arms": {
+    "A": {
+     "exposure": 0.75,
+     "top1": 0.7,
+     "comp_size": 1.125,
+     "activation_chars": 6066.95,
+     "hist_success_rate": 0.4667,
+     "pop_size": 92,
+     "gold_removed": 0,
+     "hub_bytes": 1024,
+     "direct_pinned": 0,
+     "removed_mean": {},
+     "gold_removed_any_rate": 0
+    },
+    "B": {
+     "exposure": 0.7615,
+     "top1": 0.6948,
+     "comp_size": 1.1062,
+     "activation_chars": 5715.2125,
+     "hist_success_rate": 0.4606,
+     "pop_size": 92,
+     "gold_removed": 0,
+     "hub_bytes": 1018.75,
+     "direct_pinned": 8,
+     "removed_mean": {},
+     "gold_removed_any_rate": 0
+    },
+    "C": {
+     "exposure": 0.6333,
+     "top1": 0.5875,
+     "comp_size": 1.0667,
+     "activation_chars": 5038.499,
+     "hist_success_rate": 0.449,
+     "pop_size": 69.1667,
+     "gold_removed": 7.5417,
+     "hub_bytes": 1018.7083,
+     "direct_pinned": 0,
+     "removed_mean": {
+      "retire_candidate": 7.0,
+      "demote_or_fix_contract": 15.58,
+      "niche_duplicate_merge": 0.25
+     },
+     "gold_removed_any_rate": 1
+    },
+    "D": {
+     "exposure": 0.6354,
+     "top1": 0.5875,
+     "comp_size": 1.0333,
+     "activation_chars": 4827.1469,
+     "hist_success_rate": 0.446,
+     "pop_size": 69.4583,
+     "gold_removed": 7.5417,
+     "hub_bytes": 1018.75,
+     "direct_pinned": 8,
+     "removed_mean": {
+      "retire_candidate": 6.62,
+      "demote_or_fix_contract": 15.67,
+      "niche_duplicate_merge": 0.25
+     },
+     "gold_removed_any_rate": 1
+    }
+   },
+   "paired": {
+    "D-B": {
+     "mean_delta": -0.126,
+     "ci95": [
+      -0.14,
+      -0.1121
+     ]
+    },
+    "C-A": {
+     "mean_delta": -0.1167,
+     "ci95": [
+      -0.1319,
+      -0.1014
+     ]
+    },
+    "B-A": {
+     "mean_delta": 0.0115,
+     "ci95": [
+      0.0056,
+      0.0173
+     ]
+    },
+    "D-A": {
+     "mean_delta": -0.1146,
+     "ci95": [
+      -0.1296,
+      -0.0996
+     ]
+    }
+   }
+  },
+  "polluted": {
+   "arms": {
+    "A": {
+     "exposure": 0.725,
+     "top1": 0.7,
+     "comp_size": 1.35,
+     "activation_chars": 7187.525,
+     "hist_success_rate": 0.4667,
+     "pop_size": 117,
+     "gold_removed": 0,
+     "hub_bytes": 1020,
+     "direct_pinned": 0,
+     "removed_mean": {},
+     "gold_removed_any_rate": 0
+    },
+    "B": {
+     "exposure": 0.7292,
+     "top1": 0.6781,
+     "comp_size": 1.325,
+     "activation_chars": 6632.7896,
+     "hist_success_rate": 0.4598,
+     "pop_size": 117,
+     "gold_removed": 0,
+     "hub_bytes": 1019.375,
+     "direct_pinned": 8,
+     "removed_mean": {},
+     "gold_removed_any_rate": 0
+    },
+    "C": {
+     "exposure": 0.6438,
+     "top1": 0.5958,
+     "comp_size": 1.0896,
+     "activation_chars": 5148.0656,
+     "hist_success_rate": 0.45,
+     "pop_size": 70.25,
+     "gold_removed": 7.0833,
+     "hub_bytes": 1017.875,
+     "direct_pinned": 0,
+     "removed_mean": {
+      "retire_candidate": 7.92,
+      "demote_or_fix_contract": 17.5,
+      "niche_duplicate_merge": 20.88,
+      "stale_no_evidence": 0.46
+     },
+     "gold_removed_any_rate": 1
+    },
+    "D": {
+     "exposure": 0.6469,
+     "top1": 0.5927,
+     "comp_size": 1.0708,
+     "activation_chars": 5055.4479,
+     "hist_success_rate": 0.4467,
+     "pop_size": 70.75,
+     "gold_removed": 7.0833,
+     "hub_bytes": 1018.0417,
+     "direct_pinned": 8,
+     "removed_mean": {
+      "retire_candidate": 7.5,
+      "demote_or_fix_contract": 17.42,
+      "niche_duplicate_merge": 20.88,
+      "stale_no_evidence": 0.46
+     },
+     "gold_removed_any_rate": 1
+    }
+   },
+   "paired": {
+    "D-B": {
+     "mean_delta": -0.0823,
+     "ci95": [
+      -0.0953,
+      -0.0693
+     ]
+    },
+    "C-A": {
+     "mean_delta": -0.0812,
+     "ci95": [
+      -0.0942,
+      -0.0683
+     ]
+    },
+    "B-A": {
+     "mean_delta": 0.0042,
+     "ci95": [
+      -0.0006,
+      0.009
+     ]
+    },
+    "D-A": {
+     "mean_delta": -0.0781,
+     "ci95": [
+      -0.0904,
+      -0.0659
+     ]
+    }
+   }
+  }
+ }
+}
