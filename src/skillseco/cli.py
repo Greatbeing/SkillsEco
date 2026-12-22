@@ -205,6 +205,12 @@ def _build_parser() -> argparse.ArgumentParser:
     pc.add_argument("--skill-path", default=None,
                     help="SKILL.md path; records its content version hash")
     pc.add_argument("--outcome", default=None, choices=list(OUTCOMES))
+    pc.add_argument("--baseline-outcome", default=None, choices=list(OUTCOMES),
+                    help="default field for outcome events: what happened "
+                         "without the skill(s); missing baseline is "
+                         "counted, toxicity evidence needs it (Exp019)")
+    pc.add_argument("--baseline-run-id", default=None,
+                    help="recorded baseline evaluation run_id (linked)")
     pc.add_argument("--composition", default=None,
                     help="comma-separated actual/recommended skill names")
     pc.add_argument("--task-type", default=None)
@@ -327,6 +333,10 @@ def _run(argv=None) -> int:
         payload = {}
         if args.outcome:
             payload["outcome"] = args.outcome
+        if args.baseline_outcome:
+            payload["baseline_outcome"] = args.baseline_outcome
+        if args.baseline_run_id:
+            payload["baseline_run_id"] = args.baseline_run_id
         if args.composition:
             payload["composition"] = _split_csv(args.composition)
         if args.note:
