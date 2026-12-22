@@ -1,0 +1,47 @@
+name: Update README badges
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_badges.py"
+      - ".github/workflows/badges.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: readme-badges
+  cancel-in-progress: true
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh badge SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_badges.py
+      - name: Commit updated badges
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/badges
+          if git diff --cached --quiet; then
+            echo "badges already up to date"
+          else
+            git commit -m "chore: refresh README badges [skip ci]"
+            git push
+          fi

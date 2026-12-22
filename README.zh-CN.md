@@ -1,31 +1,34 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Greatbeing/SkillsEco/main/site/favicon.svg" width="64" height="64" alt="SkillsEco">
+
 # SkillsEco
 
 **Agent 调用了哪个技能？更新后哪里变差了？修复经得住复测吗？**
 
-盘点同名技能，追踪宿主调用，逐项比较新旧版本。数据保存在本地，Python 3.10+，零运行时依赖。
+盘点同名技能，追踪宿主调用，逐项比较新旧版本。<br>
+数据保存在本地，Python 3.10+，零运行时依赖。
 
-[![CI](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml/badge.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://pypi.org/project/skillseco/)
-[![PyPI](https://img.shields.io/pypi/v/skillseco?style=flat)](https://pypi.org/project/skillseco/)
-[![Downloads](https://img.shields.io/pypi/dm/skillseco?style=flat)](https://pypi.org/project/skillseco/)
-[![Stars](https://img.shields.io/github/stars/Greatbeing/SkillsEco?style=flat)](https://github.com/Greatbeing/SkillsEco/stargazers)
+[![tests](https://raw.githubusercontent.com/Greatbeing/SkillsEco/main/.github/badges/tests.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
+[![PyPI](https://raw.githubusercontent.com/Greatbeing/SkillsEco/main/.github/badges/pypi.svg)](https://pypi.org/project/skillseco/)
+[![downloads](https://raw.githubusercontent.com/Greatbeing/SkillsEco/main/.github/badges/downloads.svg)](https://pypistats.org/packages/skillseco)
+[![Python](https://raw.githubusercontent.com/Greatbeing/SkillsEco/main/.github/badges/python.svg)](https://pypi.org/project/skillseco/)
+[![License](https://raw.githubusercontent.com/Greatbeing/SkillsEco/main/.github/badges/license.svg)](LICENSE)
 
 [English](README.md) | **中文**
 
-[PyPI 包](https://pypi.org/project/skillseco/) · [skills.sh 上的 Agent Skill](https://www.skills.sh/greatbeing/skillseco/skillseco) · [在线网页](https://greatbeing.github.io/SkillsEco/) · `pip install skillseco` · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
+[安装](#安装) · [快速开始](#快速开始) · [在线网页](https://greatbeing.github.io/SkillsEco/) · [文档](docs/)<br>
+[PyPI 包](https://pypi.org/project/skillseco/) · [skills.sh 上的 Agent Skill](https://www.skills.sh/greatbeing/skillseco/skillseco) · [容器镜像](https://github.com/Greatbeing/SkillsEco/pkgs/container/skillseco) · [Releases](https://github.com/Greatbeing/SkillsEco/releases)
 
 </div>
 
 ## 两版都通过了 2/3，用例却退化了一个
 
 | 离线样例 | 原版 | 候选版 | 修复后 |
-|---|---|---|---|
+|:---|:---:|:---:|:---:|
 | 去掉首尾空格 | 通过 | **失败** | 通过 |
 | 英文字母小写 | 通过 | 通过 | 通过 |
-| Straße → strasse | 失败 | 通过 | 通过 |
+| `Straße` → `strasse` | 失败 | 通过 | 通过 |
 
 **0.3.0**，从 PyPI 安装：
 
@@ -36,11 +39,30 @@ skillseco doctor
 skillseco trace
 ```
 
-打开 `review.html` 查看逐项结果。演示用合成输入在临时目录实际运行脚本，两个版本的 `SKILL.md` 完全相同，差异出在配套脚本。`doctor` 只读盘点，`trace` 在接入事件前为空。
+打开 `review.html` 查看逐项结果。演示用合成输入在临时目录实际运行脚本：两个版本的 `SKILL.md` 完全相同，差异出在配套脚本。`doctor` 只读盘点，`trace` 在接入事件前为空。
 
-[接入宿主、版本对照与复测](docs/EVIDENCE.md) · [治理规则](docs/ORGANIZE.md)。`organize` 默认只记录提案。`breed` 的增益资格要求有关联对照。本地 bench 脚本没有安全沙箱，只执行可信脚本；宿主 hook 适配器已通过合成事件测试，尚未完成生产宿主认证。
+> **边界说明。** `organize` 默认只记录提案。`bench` 在临时目录执行本地脚本，不是安全沙箱——只执行可信脚本。宿主 `hook` 适配器已通过合成事件测试，尚未完成生产宿主认证。
+>
+> [接入宿主、版本对照与复测](docs/EVIDENCE.md) · [治理规则](docs/ORGANIZE.md)
 
-## 快速开始（30 秒）
+## 安装
+
+| 渠道 | 命令 |
+|:---|:---|
+| **PyPI** | `pip install skillseco` |
+| **免安装运行** | `uvx --from skillseco skillseco scan` |
+| **容器** | `docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 doctor --demo` |
+| **Agent Skill** | `npx skills add Greatbeing/SkillsEco --skill skillseco` |
+
+也可以直接从 GitHub 运行 CLI，无需安装：
+
+```bash
+uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
+```
+
+开发用：`git clone` 仓库后执行 `pip install -e .`。
+
+## 快速开始
 
 零依赖，Python ≥ 3.10。从 PyPI 安装并跑出第一次体检：
 
@@ -50,88 +72,61 @@ skillseco scan        # 盘点技能种群 + 生态位重叠
 skillseco policy      # 晋升 / 降级 / 退役提案（审批门控，不自动执行）
 ```
 
-也给 agent 装上配套技能（skills.sh / Claude Code / Codex / OpenCode 等兼容宿主）：
-
-```bash
-npx skills add Greatbeing/SkillsEco --skill skillseco
-```
-
-不想常驻安装？直接从 PyPI 或 GitHub 跑 CLI：
-
-```bash
-uvx --from skillseco skillseco scan
-# 或从仓库：
-uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
-```
-
-CLI 也提供容器镜像（GitHub Container Registry）：
-
-```bash
-docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 --version
-docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 doctor --demo
-```
-
-(开发用：git clone + pip install -e .)
-
-默认扫描 `~/.claude/skills`、`~/.agents/skills`、`~/.codex/skills`
-（及 `~/workspace/custom-skills`）；`--roots` 可指向任意目录。
-账本在 `~/.skillseco/ledger.jsonl`。
+默认扫描 `~/.claude/skills`、`~/.agents/skills`、`~/.codex/skills`（及 `~/workspace/custom-skills`）；`--roots` 可指向任意目录。账本在 `~/.skillseco/ledger.jsonl`。
 
 ## 为什么
 
 agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理：
 
-- **上下文膨胀。** 把每个技能描述都塞进上下文会摧毁选择准确率（RAG-MCP
-  实测：检索子集 43.13% vs 全量塞入 13.62%）。什么都进，等于什么都没选。
-- **技能失管。** 几十个技能装着——重复、冲突、从不触发、悄悄腐烂——没有
-  盘点，也没有哪个真的有用的证据。
-- **组合靠拍脑袋。** 复杂任务需要多技能组合，但选择、履约记账、演化没有
-  闭环。
-- **主张不可审计。** 「自动组合」「自进化」营销满天飞，没有履约记录可查。
-  声称占了一个生态位，不等于真的占了。
+- **上下文膨胀。** 把每个技能描述都塞进上下文会摧毁选择准确率（RAG-MCP 实测：检索子集 43.13% vs 全量塞入 13.62%）。什么都进，等于什么都没选。
+- **技能失管。** 几十个技能装着——重复、冲突、从不触发、悄悄腐烂——没有盘点，也没有哪个真的有用的证据。
+- **组合靠拍脑袋。** 复杂任务需要多技能组合，但选择、履约记账、演化没有闭环。
+- **主张不可审计。** 「自动组合」「自进化」营销满天飞，没有履约记录可查。声称占了一个生态位，不等于真的占了。
 
-一句话：**没有反馈的选择不是价值，回路才是。** 我们自己的预注册实验
-（见下）证伪了「选择器即产品」：单次任务上原生发现不输甚至胜过
-选择器，评估占实验总成本约 92%（实验 005）。但同一批实验也测到回路的
-第一个正信号：全局账本信用胜无账本选择（B−A = +0.521）。所以
-SkillsEco 卖整条回路——选择 → 履约 → 信用 → 自组织——评估摊薄
-（账本 + 隔离区 + 履约捕获）是让反馈便宜的机制，选择器是可审计的
-入口，负选择（`audit`：重复、过期、契约不完整）是否决权一侧。
-完整评估（含未证部分与回路命题的证伪线）见
-[docs/SELECTION_LOOP.md](docs/SELECTION_LOOP.md)。
+> **没有反馈的选择不是价值，回路才是。**
+
+我们自己的预注册实验（见下）证伪了「选择器即产品」：单次任务上原生发现不输甚至胜过选择器，评估占实验总成本约 92%（实验 005）。但同一批实验也测到回路的第一个正信号：全局账本信用胜无账本选择（B−A = +0.521）。
+
+所以 SkillsEco 构建整条回路——选择 → 履约 → 信用 → 自组织——评估摊薄（账本 + 隔离区 + 履约捕获）是让反馈便宜的机制，选择器是可审计的入口，负选择（`audit`：重复、过期、契约不完整）是否决权一侧。完整评估（含未证部分与回路命题的证伪线）见 [docs/SELECTION_LOOP.md](docs/SELECTION_LOOP.md)。
+
+## 回路
+
+技能是固化的记忆，记忆是未固化的技能，上下文是任务从两者中激活的工作集。SkillsEco 管理**激活选择**——位于技能（程序层）、MCP（工具层）、agent（执行层）之外的那一层：
+
+```text
+种群       ──scan──▶    登记表 · 生态位、重叠、激活成本
+任务       ──select──▶  预算内组合 + 探索配额
+执行       ──record──▶  履约账本 · append-only，run_id 关联
+账本       ──policy──▶  晋升 / 降级 / 退役 / 隔离提案
+够格组合   ──breed───▶  带血统的子代技能
+```
+
+只设计三条简单规则，不设计结果：**契约匹配、履约记账、选择压力。** 组合与工作流物种从真实任务流中涌现，不来自静态规则表——任务分布一漂移，静态规则必死。种群演化三规则：变异免费、选择记账、繁殖有门槛退役有审批。见 [docs/PRINCIPLES.zh-CN.md](docs/PRINCIPLES.zh-CN.md) 与 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 核心特性
 
-- **种群登记**（`scan`）——跨宿主盘点技能目录；重复与生态位重叠检测；
-  契约沉默的技能（描述缺失/含糊）被点名，而不是被悄悄排错名次。
-- **选择器**（`select`）——按任务与上下文预算做激活选择，带探索配额：
-  未证明的技能能获得试用机会，但劫持不了真实任务。语义排序走任意
-  OpenAI 兼容 embedding 端点；TF-IDF 降级在每个结果里明示，绝不冒充语义，
-  并带 body-aware 评分（实验 003）与中英跨语言词面修复（实验 004），
-  各有开关回基线。
-- **履约账本**（`record`、`report`）——哪个组合跑了什么任务、结果
-  `success` / `partial` / `failure` / `negative_transfer`、审查负担、
-  耗时。增益/回归双报；目标向量 Q/T/C/L/R 分开报，权重校准前绝不合成
-  单一分数。
-- **证据链**——选择事件 append-only 且带唯一 `run_id`；
-  记账关联到对应选择，未知/不匹配/重复的 run_id 被拒绝；baseline 必须
-  指向同任务的已记录评估。任务成功与实测增益严格分开。
-- **选择压力策略**（`policy`）——账本驱动的晋升/降级/退役提案，冷启动
-  保护（<3 次运行永不降级退役），以及自生成技能的**隔离区**：无账本
-  证据者只走探索试用，毕业门槛 ≥3 次运行、≥0.8 成功率、0 回归。
-  所有动作都是审批门后的提案——什么都不自动执行。
-- **关系网络**（`network`）——七层边（complement / niche / substitute /
-  cross_ref / bridge / lineage / sequence），JSON 或力导向 HTML 页。
-- **物种形成**（`breed`）——账本证据够格繁殖的组合对，以及带血统的
-  子代技能脚手架。
-- **负选择**（`audit`）——名称冲突、生态位近重复、过期无账本证据、
-  契约不完整，全部是审批门后的提案。选择真正挣钱的是否决权一侧。
-- **履约捕获**（`capture`、`capture-sync`、`capture-report`）——
-  opt-in 捕获事件闭环进账本评估（默认 dry-run、run_id 必须匹配已记录
-  选择、幂等）；完整性报告点名卡在 load 无 outcome 的条目。这是摊薄
-  机制本身：评估成为工作的副产品。
-- **包装技能**（`skills/skillseco/SKILL.md`）——放进 agent 的技能目录，
-  agent 就知道何时体检、任务前选择、任务后记账。
+### 盘点与验证
+
+- **`doctor`**——只读盘点同名技能包，比较 manifest、脚本、引用与资源。区分别名、完全相同的副本、仅 CRLF 差异、manifest 差异、仅资源差异及不可读条目。未传 `--paths` 时本地路径不会进入 JSON。
+- **`trace` · `hook`**——检查宿主观测事件、自报结果与更正，不把文件加载当成调用，也不把任务成功当成实测贡献。可选的 Claude Code `PostToolUse` 适配器记录 `Read` 与 `Skill` 调用，不保存提示词、原始路径、参数或工具输出。
+- **`bench`**——对可信、自包含的 Python 技能脚本做配对检查。单一总通过率会掩盖退化；`--previous` 在接受修复前校验基线版本、用例集与运行环境。
+
+### 选择与记账
+
+- **种群登记**（`scan`）——跨宿主盘点技能目录；重复与生态位重叠检测；契约沉默的技能（描述缺失/含糊）被点名，而不是被悄悄排错名次。
+- **选择器**（`select`）——按任务与上下文预算做激活选择，带探索配额：未证明的技能能获得试用机会，但劫持不了真实任务。语义排序走任意 OpenAI 兼容 embedding 端点；TF-IDF 降级在每个结果里明示，绝不冒充语义，并带 body-aware 评分（实验 003）与中英跨语言词面修复（实验 004），各有开关回基线。
+- **履约账本**（`record`、`report`）——哪个组合跑了什么任务、结果 `success` / `partial` / `failure` / `negative_transfer`、审查负担、耗时。增益/回归双报；目标向量 Q/T/C/L/R 分开报，权重校准前绝不合成单一分数。
+- **证据链**——选择事件 append-only 且带唯一 `run_id`；记账关联到对应选择，未知/不匹配/重复的 run_id 被拒绝；baseline 必须指向同任务的已记录评估。任务成功与实测增益严格分开。
+
+### 治理与演化
+
+- **选择压力策略**（`policy`）——账本驱动的晋升/降级/退役提案，冷启动保护（少于 3 次运行永不降级退役），以及自生成技能的**隔离区**：无账本证据者只走探索试用，毕业门槛 ≥3 次运行、≥0.8 成功率、0 回归。所有动作都是审批门后的提案——什么都不自动执行。
+- **负选择**（`audit`）——名称冲突、生态位近重复、过期无账本证据、契约不完整，全部是审批门后的提案。选择真正挣钱的是否决权一侧。
+- **履约捕获**（`capture`、`capture-sync`、`capture-report`）——opt-in 捕获事件闭环进账本评估（默认 dry-run、run_id 必须匹配已记录选择、幂等）；完整性报告点名卡在 load 无 outcome 的条目。这是摊薄机制本身：评估成为工作的副产品。
+- **自组织**（`organize`、`recall`、`hub`）——信用分层、audit 提案、毒性冷层与 hub 渲染。`organize` 默认 shadow；`--apply` 需要 30 天 L1 复核门（带日期、去重、限定策略范围的裁决）。
+- **关系网络**（`network`）——七层边（complement / niche / substitute / cross_ref / bridge / lineage / sequence），JSON 或力导向 HTML 页。
+- **物种形成**（`breed`）——账本证据够格繁殖的组合对，以及带血统的子代技能脚手架。
+- **包装技能**（`skills/skillseco/SKILL.md`）——放进 agent 的技能目录，agent 就知道何时体检、任务前选择、任务后记账。
 
 ## 使用示例
 
@@ -164,128 +159,62 @@ $ skillseco policy
 }
 ```
 
-作者真实种群（2026-12-18 体检报告，在该机上 `scan` / `report` / `policy`
-可复现）：70 个技能（60 active、9 stopped、1 meta），契约完整 70/70，
-重复 0，账本 28 条（22 gain / 1 regression / 5 neutral）。完整报告见
-[docs/reports/](docs/reports/)。
+作者真实种群（2026-12-18 体检报告，在该机上 `scan` / `report` / `policy` 可复现）：
 
-语义选择可选：把 `SKILLSECO_EMBEDDING_BASE_URL`、
-`SKILLSECO_EMBEDDING_API_KEY`、`SKILLSECO_EMBEDDING_MODEL` 指向任意
-OpenAI 兼容端点。不设则跑 TF-IDF 并明示降级。
+| 快照 | 数值 |
+|:---|:---|
+| 技能 | 70——60 active · 9 stopped · 1 meta |
+| 契约完整 | 70 / 70 |
+| 重复 | 0 |
+| 账本 | 28 条——22 gain · 1 regression · 5 neutral |
 
-## 原理
+完整报告见 [docs/reports/](docs/reports/)。
 
-技能是固化的记忆，记忆是未固化的技能，上下文是任务从两者中激活的工作集。
-SkillsEco 管理**激活选择**——位于技能（程序层）、MCP（工具层）、agent
-（执行层）之外的那一层：
-
-```
-种群 ──scan──▶ 登记表（生态位、重叠、激活成本）
-任务 ──select──▶ 预算内组合（+ 探索配额）
-执行 ──record──▶ 履约账本（append-only，run_id 关联）
-账本 ──policy──▶ 晋升 / 降级 / 退役 / 隔离提案
-够格组合 ──breed──▶ 带血统的子代技能
-```
-
-只设计三条简单规则，不设计结果：**契约匹配、履约记账、选择压力。**
-组合与工作流物种从真实任务流中涌现，不来自静态规则表——任务分布一漂移，
-静态规则必死。种群演化三规则：变异免费、选择记账、繁殖有门槛退役有审批。
-见 [docs/PRINCIPLES.zh-CN.md](docs/PRINCIPLES.zh-CN.md) 与
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+语义选择可选：把 `SKILLSECO_EMBEDDING_BASE_URL`、`SKILLSECO_EMBEDDING_API_KEY`、`SKILLSECO_EMBEDDING_MODEL` 指向任意 OpenAI 兼容端点。不设则跑 TF-IDF 并明示降级。
 
 ## 实验与证据——包括证伪自己设计的部分
 
-负结果留在账上。**以下历史数字出自作者自己的受控实验；部分原始数据与
-脚本不在本仓库，第三方不可复现。** 它们是立项依据，不是 benchmark。
+> 负结果留在账上。**以下历史数字出自作者自己的受控实验；部分原始数据与脚本不在本仓库，第三方不可复现。** 它们是立项依据，不是 benchmark。
 
-- **已证伪：** 把技能加工成「契约资产」没有增量（预注册首测：契约加工
-  0.917 < 渐进披露 1.000，审查负担更重）。增量在选择与治理，不在资产
-  形态。该线已停。
-- **该测试中成立：** 等算力基线下技能增量真实（0.917 vs 0.667）；裸转储
-  有害——唯一的负迁移事件来自全量塞入。
-- **先证伪、后修复：** 无条件账本信用 −0.125/任务（种子信用自我强化）。
-  种子降权过期 + 真实记账后，10 任务复测账本信用转正（B−A = +0.500/任务）
-  ——但语境信用**没有**赢过全局信用（C−B = −0.075/任务）。保留简单的
-  全局信用，不宣称语境增量。测的是选择质量盲评，非执行结果；n=10。
-- **隔离区洪水实验（合成）：** 60 个自生成技能无隔离劫持 3/10 任务，
-  有隔离 0/10。仅合成证据，不宣称通用效应量。
-- **Body-aware 检索（实验 002/003，预注册）：** 507 技能公开数据集上，
-  仅元数据对 body-only 任务 hit@5 仅 0.025；元数据+正文组合一阶段评分
-  留出集达 0.575。元数据候选重排被证伪为错误架构。
-- **跨语言修复（实验 004，预注册）：** 中英混合种群里，英文任务给中文
-  技能打精确 0 分，英文虚词却因稀有拿最高 IDF、任意英文技能都能赢。
-  停用词/词干卫生 + 冻结的中英概念词典使留出集跨语言 hit@5
-  0.148 -> 0.852（524 技能；任务为作者构造，是上界），同语言控制组不降。
-- **选择器调参在留出集被证伪（实验 007–012，预注册）：** 五轮调参
-  in-sample 曝光达 1.000，但 40 道新留出题（gold 与调参集不重叠、
-  92 技能种群）上调参版 0.775 vs 调参前 0.750 vs 仅元数据 0.750，
-  未过预注册 0.85 线。调参默认已退回，旋钮保留为 opt-in。推荐不是
-  价值，否决权一侧才是（`skillseco audit`：重复、过期、契约不完整）。
-  见 experiments/EXPERIMENT_012_RESULTS.md。
-- **选择价值被证伪（实验 001/005/006/012，预注册）：** 选择价值未被
-  证明（实验 001）；原生发现读到 gold 19/20 胜选择器 14/20，评估占
-  总成本约 92%（实验 005）；种群 91/250/524 三档原生暴露始终领先、
-  无交叉点，规模保险命题按预注册撤回（实验 006）；调参默认随后在
-  留出集失败（实验 012，见上）。定位结论，2026-12-22 拍板并同日修正：
-  单次选择被证伪，产品是选择 → 反馈 → 自组织整条回路，评估摊薄是
-  其机制——不是只卖评估摊薄，也不是只卖选择器。见
-  docs/SELECTION_LOOP.md。
-- **信用密度模拟（实验 013，合成，预注册）：** 合成履约历史下，
-  账本 N=200 时信用改变 5.9% 的选择、曝光 +0.013（CI 不含 0），
-  但增益 N≈25 即饱和、到 400 不再增长。回路的选择腿真实、微小、
-  平坦；真实 ≥200 条测试仍是裁决。见 experiments/EXPERIMENT_013_RESULTS.md。
-- **英文拒答修复（实验 014，预注册）：** EN 离题拒答曾 0.50 vs ZH 1.00。
-  拉丁查询 idf 加权覆盖门（`latin_min_coverage=0.35`，新默认）把
-  新鲜集 EN 拒答提到 0.95，代价 1 道留出题。否决权双语对称。
-  见 experiments/EXPERIMENT_014_RESULTS.md。
-- **未验证：** 外部用户是否会回传履约信号。这是项目生死线
-  （2026-12-18 起 45 天），放弃信号已预注册在
-  [docs/EVOLUTION.md](docs/EVOLUTION.md)。
+- **已证伪：** 把技能加工成「契约资产」没有增量（预注册首测：契约加工 0.917 < 渐进披露 1.000，审查负担更重）。增量在选择与治理，不在资产形态。该线已停。
+- **该测试中成立：** 等算力基线下技能增量真实（0.917 vs 0.667）；裸转储有害——唯一的负迁移事件来自全量塞入。
+- **先证伪、后修复：** 无条件账本信用 −0.125/任务（种子信用自我强化）。种子降权过期 + 真实记账后，10 任务复测账本信用转正（B−A = +0.500/任务）——但语境信用**没有**赢过全局信用（C−B = −0.075/任务）。保留简单的全局信用，不宣称语境增量。测的是选择质量盲评，非执行结果；n=10。
+- **隔离区洪水实验（合成）：** 60 个自生成技能无隔离劫持 3/10 任务，有隔离 0/10。仅合成证据，不宣称通用效应量。
+- **Body-aware 检索（实验 002/003，预注册）：** 507 技能公开数据集上，仅元数据对 body-only 任务 hit@5 仅 0.025；元数据+正文组合一阶段评分留出集达 0.575。元数据候选重排被证伪为错误架构。
+- **跨语言修复（实验 004，预注册）：** 中英混合种群里，英文任务给中文技能打精确 0 分，英文虚词却因稀有拿最高 IDF、任意英文技能都能赢。停用词/词干卫生 + 冻结的中英概念词典使留出集跨语言 hit@5 0.148 → 0.852（524 技能；任务为作者构造，是上界），同语言控制组不降。
+- **选择器调参在留出集被证伪（实验 007–012，预注册）：** 五轮调参 in-sample 曝光达 1.000，但 40 道新留出题（gold 与调参集不重叠、92 技能种群）上调参版 0.775 vs 调参前 0.750 vs 仅元数据 0.750，未过预注册 0.85 线。调参默认已退回，旋钮保留为 opt-in。推荐不是价值，否决权一侧才是（`skillseco audit`：重复、过期、契约不完整）。见 [experiments/EXPERIMENT_012_RESULTS.md](experiments/EXPERIMENT_012_RESULTS.md)。
+- **选择价值被证伪（实验 001/005/006/012，预注册）：** 选择价值未被证明（实验 001）；原生发现读到 gold 19/20 胜选择器 14/20，评估占总成本约 92%（实验 005）；种群 91/250/524 三档原生暴露始终领先、无交叉点，规模保险命题按预注册撤回（实验 006）；调参默认随后在留出集失败（实验 012，见上）。定位结论，2026-12-22 拍板并同日修正：单次选择被证伪，产品是选择 → 反馈 → 自组织整条回路，评估摊薄是其机制——不是只卖评估摊薄，也不是只卖选择器。见 [docs/SELECTION_LOOP.md](docs/SELECTION_LOOP.md)。
+- **信用密度模拟（实验 013，合成，预注册）：** 合成履约历史下，账本 N=200 时信用改变 5.9% 的选择、曝光 +0.013（CI 不含 0），但增益 N≈25 即饱和、到 400 不再增长。回路的选择腿真实、微小、平坦；真实 ≥200 条测试仍是裁决。见 [experiments/EXPERIMENT_013_RESULTS.md](experiments/EXPERIMENT_013_RESULTS.md)。
+- **英文拒答修复（实验 014，预注册）：** EN 离题拒答曾 0.50 vs ZH 1.00。拉丁查询 idf 加权覆盖门（`latin_min_coverage=0.35`，新默认）把新鲜集 EN 拒答提到 0.95，代价 1 道留出题。否决权双语对称。见 [experiments/EXPERIMENT_014_RESULTS.md](experiments/EXPERIMENT_014_RESULTS.md)。
+- **未验证：** 外部用户是否会回传履约信号。这是项目生死线（2026-12-18 起 45 天），放弃信号已预注册在 [docs/EVOLUTION.md](docs/EVOLUTION.md)。
 
 ## 状态
 
-v0.2.2——最小闭环端到端跑通：登记、选择、账本、策略、audit、
-capture/capture-sync/capture-report、网络、繁殖、隔离区、CLI，
-159 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
-
-**尚未实现**——且任何地方都不宣称：记忆种群、宿主内传感器（捕获是
-opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
-已知局限：重叠/网络计算是 O(n²) 纯 Python（几百个技能可能要几十秒）；
-选择质量取决于技能描述质量。五个月真实使用暴露的田野盲区（宿主加载器
-可见性、跨根内容漂移、宿主 60 字描述截断、使用记录导入、`.archive`
-排除）见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
+- **v0.3.0 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。184 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
+- **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能可能要几十秒）；选择质量取决于技能描述质量。五个月真实使用暴露的田野盲区（宿主加载器可见性、跨根内容漂移、宿主 60 字描述截断、使用记录导入、`.archive` 排除）见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 
 ## 文档
 
-- [愿景与产品边界](docs/VISION.md)
-- [工程原则](docs/PRINCIPLES.zh-CN.md)（[English](docs/PRINCIPLES.md)）
-- [架构](docs/ARCHITECTURE.md)
-- [演化机制与可证伪实验](docs/EVOLUTION.md)
-- [自动记账协议](docs/AUTO_RECORD.zh-CN.md)（[English](docs/AUTO_RECORD.md)）
-- [定位与战略](docs/POSITIONING.md)
-- [开发即验证](docs/DEVELOPMENT_AS_VALIDATION.md)
-- [报告：体检、关系网络、物种形成、隔离区](docs/reports/)
-- [田野案例：技能生态管理五个月（外部运行记录，2026-12-21）](docs/reports/田野案例-技能生态管理五个月-20261221.md)
+- **基础**——[愿景与产品边界](docs/VISION.md) · [定位与战略](docs/POSITIONING.md) · [工程原则](docs/PRINCIPLES.zh-CN.md)（[English](docs/PRINCIPLES.md)）
+- **设计**——[架构](docs/ARCHITECTURE.md) · [演化机制与可证伪实验](docs/EVOLUTION.md) · [选择回路](docs/SELECTION_LOOP.md)
+- **指南**——[接入宿主、版本对照与复测](docs/EVIDENCE.md) · [治理规则](docs/ORGANIZE.md) · [分发渠道](docs/DISTRIBUTION.md) · [自动记账协议](docs/AUTO_RECORD.zh-CN.md)（[English](docs/AUTO_RECORD.md)）
+- **验证**——[开发即验证](docs/DEVELOPMENT_AS_VALIDATION.md) · [报告：体检、关系网络、物种形成、隔离区](docs/reports/)
+- **田野案例**——[技能生态管理五个月（外部运行记录，2026-12-21）](docs/reports/田野案例-技能生态管理五个月-20261221.md)
 
 ## 姊妹项目
 
-- [compute-recycling](https://github.com/Greatbeing/compute-recycling)——
-  技能与代码资产的溯源、提取、验证与回收率度量。回收管进来什么，
-  SkillsEco 管生态。
+- [compute-recycling](https://github.com/Greatbeing/compute-recycling)——技能与代码资产的溯源、提取、验证与回收率度量。回收管进来什么，SkillsEco 管生态。
 - AI-Knowledge-Bank——智能复用与资产沉淀。
 
 ## 贡献
 
 欢迎 issue 与 PR。两条家规，因为本项目存在的理由就是可审计：
 
-1. **主张要有记录。** 文档里的功能或效应数字必须能追溯到测试、账本记录
-   或 `docs/reports/` 的实验报告；负结果保留，不删除。
-2. **提案永远是提案。** 任何退役、降级、改写用户技能的动作不得绕过
-   审批门。
+1. **主张要有记录。** 文档里的功能或效应数字必须能追溯到测试、账本记录或 `docs/reports/` 的实验报告；负结果保留，不删除。
+2. **提案永远是提案。** 任何退役、降级、改写用户技能的动作不得绕过审批门。
 
-提交前跑测试：`PYTHONPATH=src python -m unittest discover -s tests`。
-如果你在自己的种群上用了 SkillsEco，最有价值的贡献是一个履约信号：
-开 issue 说说体检发现了什么、账本判断与现实是否一致。
+提交前跑测试：`PYTHONPATH=src python -m unittest discover -s tests`。如果你在自己的种群上用了 SkillsEco，最有价值的贡献是一个履约信号：开 issue 说说体检发现了什么、账本判断与现实是否一致。
 
 ## 许可证
 
