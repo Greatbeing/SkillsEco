@@ -181,10 +181,12 @@ def _zh_bigrams(term: str) -> list:
 # concepts, plus the aesthetic term 旷达). Kept separate so the frozen
 # Experiment 004 expansion remains bit-reproducible with extended=False.
 CONCEPTS_EXTRA = [
-    (["问题", "出错", "错", "不对", "故障", "错误"],
+    (["出错", "错", "不对", "故障", "错误"],
      ["wrong", "error", "bug", "issue", "problem", "failure"]),
     (["触发", "激活"],
      ["trigger", "triggers", "triggering", "fire", "activate", "activation"]),
+    (["开始", "启动", "开启"], ["start", "starting", "begin", "initiate"]),
+    (["调用", "使用"], ["invoke", "invocation", "call"]),
     (["建议", "提议"],
      ["advice", "recommendation", "recommendations", "proposal", "suggest"]),
     (["说法", "声称", "断言", "表述"],
@@ -197,6 +199,11 @@ CONCEPTS_EXTRA = [
     (["现代"], ["modern", "contemporary"]),
     (["技术"], ["technology", "technologies", "technical"]),
     (["旷达"], ["serene", "detached", "philosophical", "reflective"]),
+    # Lower-weight tail terms: enough to lift a matching style engine without
+    # diluting other style queries below the relevance floor.
+    (["吃喝", "游记"], ["food", "scenery"], 0.6),
+    (["民国", "旧上海", "旧时", "旗袍"], ["shanghai"]),
+    (["色彩", "色调"], ["ornate", "lush", "sensory", "color"]),
 ]
 
 
@@ -211,13 +218,18 @@ def expand_query(text: str, weight: float = 1.0,
     counts = Counter(features(text))
     stems = set(counts)
     concepts = CONCEPTS + CONCEPTS_EXTRA if extended else CONCEPTS
-    for zh_terms, en_terms in concepts:
+    for entry in concepts:
+        if len(entry) == 3:
+            zh_terms, en_terms, cw = entry
+        else:
+            zh_terms, en_terms = entry
+            cw = 1.0
         en_stems = [stem(w) for w in en_terms if w not in STOPWORDS]
         if any(z in text for z in zh_terms):
             for s in en_stems:
-                counts[s] += weight
+                counts[s] += weight * cw
         if any(s in stems for s in en_stems):
             for z in zh_terms:
                 for bg in _zh_bigrams(z):
-                    counts[bg] += weight
+                    counts[bg] += weight * cw
     return counts

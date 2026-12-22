@@ -91,8 +91,8 @@
    },
    "C": {
     "n": 73,
-    "exposure": 0.863,
-    "top1": 0.685,
+    "exposure": 0.904,
+    "top1": 0.712,
     "empty": 1,
     "over_budget": 0,
     "median_activation_chars": 15368,
@@ -107,16 +107,16 @@
      },
      "exp004_en_zh_heldout": {
       "n": 9,
-      "exposure": 0.778,
-      "top1": 0.444,
+      "exposure": 1.0,
+      "top1": 0.556,
       "empty": 0,
       "over_budget": 0,
-      "median_activation_chars": 5724
+      "median_activation_chars": 5362
      },
      "exp004_zh_en_heldout": {
       "n": 18,
-      "exposure": 0.833,
-      "top1": 0.667,
+      "exposure": 0.889,
+      "top1": 0.722,
       "empty": 0,
       "over_budget": 0,
       "median_activation_chars": 26813
@@ -133,8 +133,8 @@
    },
    "CK": {
     "n": 73,
-    "exposure": 0.863,
-    "top1": 0.699,
+    "exposure": 0.904,
+    "top1": 0.726,
     "empty": 1,
     "over_budget": 0,
     "median_activation_chars": 15432,
@@ -149,16 +149,16 @@
      },
      "exp004_en_zh_heldout": {
       "n": 9,
-      "exposure": 0.778,
-      "top1": 0.444,
+      "exposure": 1.0,
+      "top1": 0.556,
       "empty": 0,
       "over_budget": 0,
-      "median_activation_chars": 5724
+      "median_activation_chars": 5362
      },
      "exp004_zh_en_heldout": {
       "n": 18,
-      "exposure": 0.833,
-      "top1": 0.667,
+      "exposure": 0.889,
+      "top1": 0.722,
       "empty": 0,
       "over_budget": 0,
       "median_activation_chars": 26813
@@ -2213,12 +2213,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "sushi-writing",
       "picks": [
-       "wangzengqi-writing"
+       "wangzengqi-writing",
+       "sushi-writing"
       ],
-      "gold_hit": false,
+      "gold_hit": true,
       "top1_hit": false,
       "empty": false,
-      "activation_chars": 3053
+      "activation_chars": 5362
      },
      {
       "task_id": "e4-en_zh-wangzengqi-writing",
@@ -2238,13 +2239,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "zhangailing-writing",
       "picks": [
-       "yuhua-writing",
-       "jinyong-writing"
+       "zhangailing-writing",
+       "yuhua-writing"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 5750
+      "activation_chars": 5302
      },
      {
       "task_id": "e3-body-00-dispatching-parallel-agents",
@@ -2834,15 +2835,15 @@
       "source": "exp004_zh_en_heldout",
       "gold": "using-superpowers",
       "picks": [
-       "diagnosing-superpowers",
-       "systematic-debugging",
-       "red-green-proof",
-       "agent-run-forensics"
+       "using-superpowers",
+       "discernment-nudge",
+       "session-handoff",
+       "academy-guide"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 31508
+      "activation_chars": 31161
      },
      {
       "task_id": "e4-zh_en-writing-plans",
@@ -3159,12 +3160,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "sushi-writing",
       "picks": [
-       "wangzengqi-writing"
+       "wangzengqi-writing",
+       "sushi-writing"
       ],
-      "gold_hit": false,
+      "gold_hit": true,
       "top1_hit": false,
       "empty": false,
-      "activation_chars": 3053
+      "activation_chars": 5362
      },
      {
       "task_id": "e4-en_zh-wangzengqi-writing",
@@ -3184,13 +3186,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "zhangailing-writing",
       "picks": [
-       "yuhua-writing",
-       "jinyong-writing"
+       "zhangailing-writing",
+       "yuhua-writing"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 5750
+      "activation_chars": 5302
      },
      {
       "task_id": "e3-body-00-dispatching-parallel-agents",
@@ -3781,15 +3783,15 @@
       "source": "exp004_zh_en_heldout",
       "gold": "using-superpowers",
       "picks": [
-       "diagnosing-superpowers",
-       "systematic-debugging",
-       "red-green-proof",
-       "agent-run-forensics"
+       "using-superpowers",
+       "discernment-nudge",
+       "session-handoff",
+       "academy-guide"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 31508
+      "activation_chars": 31161
      },
      {
       "task_id": "e4-zh_en-writing-plans",
@@ -4037,8 +4039,8 @@
    },
    "C": {
     "n": 73,
-    "exposure": 0.849,
-    "top1": 0.63,
+    "exposure": 0.89,
+    "top1": 0.658,
     "empty": 1,
     "over_budget": 0,
     "median_activation_chars": 19735,
@@ -4053,16 +4055,16 @@
      },
      "exp004_en_zh_heldout": {
       "n": 9,
-      "exposure": 0.778,
-      "top1": 0.444,
+      "exposure": 1.0,
+      "top1": 0.556,
       "empty": 0,
       "over_budget": 0,
-      "median_activation_chars": 4934
+      "median_activation_chars": 5362
      },
      "exp004_zh_en_heldout": {
       "n": 18,
-      "exposure": 0.889,
-      "top1": 0.611,
+      "exposure": 0.944,
+      "top1": 0.667,
       "empty": 0,
       "over_budget": 0,
       "median_activation_chars": 27486
@@ -4079,8 +4081,8 @@
    },
    "CK": {
     "n": 73,
-    "exposure": 0.877,
-    "top1": 0.658,
+    "exposure": 0.918,
+    "top1": 0.685,
     "empty": 1,
     "over_budget": 0,
     "median_activation_chars": 20430,
@@ -4095,16 +4097,16 @@
      },
      "exp004_en_zh_heldout": {
       "n": 9,
-      "exposure": 0.778,
-      "top1": 0.444,
+      "exposure": 1.0,
+      "top1": 0.556,
       "empty": 0,
       "over_budget": 0,
-      "median_activation_chars": 4934
+      "median_activation_chars": 5362
      },
      "exp004_zh_en_heldout": {
       "n": 18,
-      "exposure": 0.889,
-      "top1": 0.611,
+      "exposure": 0.944,
+      "top1": 0.667,
       "empty": 0,
       "over_budget": 0,
       "median_activation_chars": 27486
@@ -6204,12 +6206,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "sushi-writing",
       "picks": [
-       "wangzengqi-writing"
+       "wangzengqi-writing",
+       "sushi-writing"
       ],
-      "gold_hit": false,
+      "gold_hit": true,
       "top1_hit": false,
       "empty": false,
-      "activation_chars": 3053
+      "activation_chars": 5362
      },
      {
       "task_id": "e4-en_zh-wangzengqi-writing",
@@ -6229,12 +6232,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "zhangailing-writing",
       "picks": [
+       "zhangailing-writing",
        "yuhua-writing"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 2586
+      "activation_chars": 5302
      },
      {
       "task_id": "e3-body-00-dispatching-parallel-agents",
@@ -6839,15 +6843,14 @@
       "source": "exp004_zh_en_heldout",
       "gold": "using-superpowers",
       "picks": [
-       "diagnosing-superpowers",
-       "systematic-debugging",
-       "red-green-proof",
-       "agent-run-forensics"
+       "using-superpowers",
+       "session-handoff",
+       "writing-skills"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 31508
+      "activation_chars": 29674
      },
      {
       "task_id": "e4-zh_en-writing-plans",
@@ -7171,12 +7174,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "sushi-writing",
       "picks": [
-       "wangzengqi-writing"
+       "wangzengqi-writing",
+       "sushi-writing"
       ],
-      "gold_hit": false,
+      "gold_hit": true,
       "top1_hit": false,
       "empty": false,
-      "activation_chars": 3053
+      "activation_chars": 5362
      },
      {
       "task_id": "e4-en_zh-wangzengqi-writing",
@@ -7196,12 +7200,13 @@
       "source": "exp004_en_zh_heldout",
       "gold": "zhangailing-writing",
       "picks": [
+       "zhangailing-writing",
        "yuhua-writing"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 2586
+      "activation_chars": 5302
      },
      {
       "task_id": "e3-body-00-dispatching-parallel-agents",
@@ -7804,15 +7809,14 @@
       "source": "exp004_zh_en_heldout",
       "gold": "using-superpowers",
       "picks": [
-       "diagnosing-superpowers",
-       "systematic-debugging",
-       "red-green-proof",
-       "agent-run-forensics"
+       "using-superpowers",
+       "session-handoff",
+       "writing-skills"
       ],
-      "gold_hit": false,
-      "top1_hit": false,
+      "gold_hit": true,
+      "top1_hit": true,
       "empty": false,
-      "activation_chars": 31508
+      "activation_chars": 29674
      },
      {
       "task_id": "e4-zh_en-writing-plans",
@@ -7992,13 +7996,13 @@
     "zh_total": 10
    },
    "C": {
-    "en_selected": 17,
+    "en_selected": 16,
     "en_total": 20,
     "zh_selected": 0,
     "zh_total": 10
    },
    "CK": {
-    "en_selected": 17,
+    "en_selected": 16,
     "en_total": 20,
     "zh_selected": 0,
     "zh_total": 10
