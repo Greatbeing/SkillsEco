@@ -28,7 +28,8 @@ ledger + capture events
 Commands:
 
 ```bash
-skillseco organize              # apply L1, write state + cycle log
+skillseco organize              # default: shadow; no cold-state mutation
+skillseco organize --apply      # gate required; reversible L1 only
 skillseco organize --shadow     # proposals only; appended to
                                 # organize-shadow.jsonl for adjudication
 skillseco organize --hub-out path/to/SKILL.md
@@ -84,7 +85,12 @@ Each run appends proposals to `organize-shadow.jsonl` beside the
 ledger and prints the gate status (`shadow_gate`). A human sets
 `adjudication` to `correct`/`wrong` per proposal; the gate math is
 `skillseco.organize.shadow_release_gate`. Only after
-`l1_automation_released: true` may the schedule drop `--shadow`.
+`l1_automation_released: true` may the schedule explicitly use `--apply`.
+Only current-policy L1 toxicity proposals from the past 30 days qualify.
+The latest dated verdict per skill counts. Missing metadata, future entries,
+stale entries and other finding kinds do not count. Pre-preview shadow rows
+without policy identity remain historical only. Keep separate state directories
+for separate populations. This gate measures proposal precision, not task gain.
 
 ## First live cycle (2026-12-22)
 

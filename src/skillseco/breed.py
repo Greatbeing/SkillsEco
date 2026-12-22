@@ -31,7 +31,7 @@ from __future__ import annotations
 from collections import Counter
 from itertools import combinations
 
-from .ledger import classify
+from .ledger import classify, is_seed
 
 MIN_GAINS = 3  # repeated co-occurrence gains before a pair may breed
 
@@ -52,14 +52,28 @@ def pair_evidence(entries: list, min_gains: int = MIN_GAINS) -> list:
     if min_gains < 1:
         raise ValueError("min_gains must be >= 1")
     gains, regressions, runs = Counter(), Counter(), Counter()
+    ids = Counter(e.get('run_id') for e in entries if e.get('event_type') == 'evaluation')
+    controls = {e['run_id']: e for e in entries if e.get('run_id') and
+                ids[e['run_id']] == 1 and e.get('event_type') == 'evaluation' and not is_seed(e)}
+    counted = set()
     for e in entries:
-        if e.get("seed") or e.get("event_type") == "selection":
+        if is_seed(e) or e.get("event_type") == "selection":
             continue
         comp = sorted(set(e.get("composition") or []))
         for pair in combinations(comp, 2):
             runs[pair] += 1
             cls = entry_class(e)
-            if cls == "gain":
+            base = controls.get(e.get('baseline_run_id'))
+            if (cls == 'gain' and base and controls.get(e.get('run_id')) is e
+                    and e.get('baseline_source') == 'linked_evaluation'
+                    and base.get('outcome') == e.get('baseline_outcome')
+                    and classify(e) == 'gain' and e.get('task') == base.get('task')
+                    and e.get('host_model') and e['host_model'] == base.get('host_model')
+                    and (e.get('environment') or {}).get('harness')
+                    and e['environment']['harness'] == (base.get('environment') or {}).get('harness')
+                    and not set(pair).issubset(base.get('composition') or [])
+                    and (pair, e['task']) not in counted):
+                counted.add((pair, e['task']))
                 gains[pair] += 1
             elif cls == "regression":
                 regressions[pair] += 1

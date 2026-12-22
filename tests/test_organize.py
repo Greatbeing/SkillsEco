@@ -3,15 +3,22 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from skillseco.ledger import Ledger
-from skillseco.organize import (load_state, organize_cycle, peel_toxicity,
+from skillseco.organize import (POLICY_VERSION, load_state, organize_cycle, peel_toxicity,
                                 recall, regularized_beta,
                                 shadow_release_gate, toxicity_posteriors)
 from skillseco.registry import Skill
+
+
+def votes():
+    return [dict(ts=datetime.now(timezone.utc).isoformat(), policy_version=POLICY_VERSION,
+                 proposal=dict(layer='L1', kind='toxicity', skill=str(i)),
+                 adjudication='correct' if i < 6 else 'wrong') for i in range(10)]
 
 
 def _skill(name, desc="Use when testing organize loop behavior."):
@@ -75,15 +82,19 @@ class TestOrganize(unittest.TestCase):
                           outcome="success")
         skills = [_skill("poison"), _skill("quiet")] + [_skill(f"good{i}") for i in range(12)]
         state = tmp_path / "state.json"
+        with self.assertRaisesRegex(ValueError, 'gate closed'):
+            organize_cycle(skills, ledger, state_path=state, apply=True)
+        assert not state.exists()
+        (tmp_path / 'organize-shadow.jsonl').write_text('\n'.join(map(json.dumps, votes())), encoding='utf8')
         result = organize_cycle(skills, ledger, state_path=state,
-                                capture_events=[], embedder=None)
+                                capture_events=[], embedder=None, apply=True)
         assert result["newly_cold"] == ["poison"]
         assert result["tiers"]["cold"] == ["poison"]
         assert "poison" in result["hub_text"]  # cold section, still searchable
         assert load_state(state)["cold"]["poison"]["reason"] == "toxicity_posterior"
         # second cycle: state read back, no duplicate cold entry
         again = organize_cycle(skills, ledger, state_path=state,
-                               capture_events=[], embedder=None)
+                               capture_events=[], embedder=None, apply=True)
         assert again["newly_cold"] == [] and again["cycle"] == 2
         # recall is the reversibility contract
         out = recall(state, "poison")
@@ -150,8 +161,13 @@ class TestOrganize(unittest.TestCase):
         assert gate["adjudicated"] == 0
         assert gate["l1_automation_released"] is False  # silence != pass
         # adjudicate 10 proposals, 6 correct -> releases
-        entries = [{"adjudication": "correct" if i < 6 else "wrong"}
-                   for i in range(10)]
+        entries = votes()
+        for invalid in [entries[:1] * 10, [dict(e, policy_version='old') for e in entries],
+                        [dict(e, proposal=dict(e['proposal'], layer='L2')) for e in entries],
+                        *[[dict(e, ts=t) for e in entries] for t in ('', '2001-01-01T00:00:00Z',
+                          (datetime.now(timezone.utc)+timedelta(days=1)).isoformat())]]:
+            shadow.write_text('\n'.join(map(json.dumps, invalid)), encoding='utf8')
+            assert not shadow_release_gate(shadow)['l1_automation_released']
         shadow.write_text("\n".join(json.dumps(e) for e in entries) + "\n")
         gate = shadow_release_gate(shadow)
         assert gate["precision"] == 0.6 and gate["l1_automation_released"]

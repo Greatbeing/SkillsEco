@@ -2,16 +2,10 @@
 
 # SkillsEco
 
-**Skills should self-organize, continuously evolve, and emerge — like an ecosystem.**
+**Which skill ran? What changed? Did the fix hold?**
 
-The selection loop for your agent skills: selection produces data,
-evaluation turns data into credit, and credit drives the population to
-self-organize — promote, quarantine, retire, breed. Evaluation
-amortization (fulfillment ledger + quarantine lane + fulfillment
-capture) is the mechanism that makes the loop cheap enough to keep
-turning; the selector is the loop's entry point, not a standalone
-product. Which skills you have, which ones actually help, and which
-should retire, answered from records instead of repeated evaluation runs.
+Inspect duplicate skill bundles, trace host events, and catch regressions
+that a single pass rate hides. Local files, Python 3.10+, no runtime dependencies.
 
 [![CI](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml/badge.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -26,12 +20,31 @@ should retire, answered from records instead of repeated evaluation runs.
 
 </div>
 
-> **Your 70 skills, graded.** One health check tells you what you actually
-> have: duplicates competing for the same niche, skills that never trigger,
-> compositions that earned their keep — and the ones the ledger says hurt.
-> *(From the author's first ecosystem health report, 2026-12-18: 70 skills,
-> 60 active, 0 duplicates, 13,590 chars if all stuffed into context at once.
-> Your numbers will differ; that is the point of running it.)*
+## Two versions. Both pass 2/3. One breaks an existing case.
+
+| Offline fixture | Original | Candidate | Repair |
+|---|---|---|---|
+| Strip surrounding spaces | pass | **fail** | pass |
+| Lowercase ASCII | pass | pass | pass |
+| Fold Straße → strasse | fail | pass | pass |
+
+**Development preview · 0.3.0.dev1** — from this checkout:
+
+```bash
+python -m pip install .
+skillseco doctor --demo --html review.html
+skillseco doctor
+skillseco trace
+```
+
+The demo runs real Python scripts on synthetic inputs in temporary folders. Open `review.html` offline.
+The two manifests are identical. The changed script is the cause of the difference in this fixed example.
+`doctor` examines local files; `trace` is empty until events arrive.
+[Host adapter, paired CI checks and repair verification](docs/EVIDENCE.md) · [Governance gates](docs/ORGANIZE.md).
+`organize` now defaults to shadow. `breed` requires linked controls for gains.
+
+PyPI **0.2.2** includes `scan`, `select`, `record`, `report`, `policy`, `network`, `breed`.
+Other commands on this page refer to the source preview.
 
 ## Quick start (30 seconds)
 
