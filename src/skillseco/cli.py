@@ -22,6 +22,7 @@ from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
 from .hub import direct_by_credit, render_hub
 from .negative import audit as negative_audit
+from .organize import default_state_path, organize_cycle, recall as organize_recall
 from .network import build_network, render_html
 from .policy import evaluate
 from .registry import (load_overlay, load_sequences, niche_overlaps,
@@ -221,6 +222,21 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("report", help="gain/regression dual report + evidence linkage")
 
+    po = sub.add_parser("organize", help="self-organization cycle: credit tiers "
+                        "+ audit proposals + toxicity cold layer + hub render "
+                        "(L1 reversible; L2 approval gate)")
+    po.add_argument("--state", default=None,
+                    help="organize state JSON (default beside the ledger)")
+    po.add_argument("--shadow", action="store_true",
+                    help="proposals only, write no state (precision lane)")
+    po.add_argument("--hub-out", default=None,
+                    help="also write the rendered hub SKILL.md here")
+    po.add_argument("--direct-top-k", type=int, default=8)
+
+    prec = sub.add_parser("recall", help="recall a skill from the cold layer")
+    prec.add_argument("name")
+    prec.add_argument("--state", default=None)
+
     sub.add_parser("policy", help="selection-pressure proposals")
     sub.add_parser("audit", help="negative selection: duplicates, stale, "
                                  "incomplete contracts (proposals only)")
@@ -338,6 +354,16 @@ def _run(argv=None) -> int:
         print(json.dumps(out, ensure_ascii=False, indent=2))
         return 0
 
+    if args.cmd == "recall":
+        state_path = (Path(args.state).expanduser() if args.state
+                      else default_state_path(ledger.path))
+        try:
+            print(json.dumps(organize_recall(state_path, args.name),
+                             ensure_ascii=False, indent=2))
+        except ValueError as exc:
+            raise _CliError(str(exc)) from exc
+        return 0
+
     if args.cmd == "report":
         print(json.dumps(ledger.report(), ensure_ascii=False, indent=2))
         return 0
@@ -442,6 +468,19 @@ def _run(argv=None) -> int:
             print(json.dumps({"written": args.out, "bytes": len(text.encode())}))
         else:
             print(text)
+    elif args.cmd == "organize":
+        cap_log = CaptureLog(Path(settings["ledger"]).expanduser()
+                             .with_name("capture-events.jsonl"), enabled=False)
+        result = organize_cycle(
+            reg["skills"], ledger,
+            state_path=args.state, capture_events=cap_log.events(),
+            embedder=default_embedder(), duplicates=reg["duplicates"],
+            apply=not args.shadow, direct_top_k=args.direct_top_k)
+        hub_text = result.pop("hub_text")
+        if args.hub_out:
+            write_text(Path(args.hub_out).expanduser(), hub_text)
+            result["hub_written"] = args.hub_out
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.cmd == "network":
         sequences = load_sequences(settings["overlay"])
         net = build_network(reg["skills"], ledger.evaluations(),
