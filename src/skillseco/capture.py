@@ -147,6 +147,7 @@ def derive_runs(events: list) -> dict:
             "loaded": [], "invoked": [],
             "inferred_composition": [], "reported_composition": None,
             "outcome": None, "outcome_source": None,
+            "baseline_outcome": None, "baseline_run_id": None,
             "corrected": False, "events": 0})
         run["events"] += 1
         kind = e["event_type"]
@@ -163,6 +164,10 @@ def derive_runs(events: list) -> dict:
         elif kind == "outcome_reported":
             run["outcome"] = payload.get("outcome")
             run["outcome_source"] = e["source"]
+            # Baseline is a default field (Exp019): absent baseline is
+            # recorded as missing, never silently treated as measured.
+            run["baseline_outcome"] = payload.get("baseline_outcome")
+            run["baseline_run_id"] = payload.get("baseline_run_id")
             if payload.get("composition") is not None:
                 run["reported_composition"] = payload["composition"]
         elif kind == "correction":
@@ -193,7 +198,7 @@ def ledger_kwargs(run: dict) -> dict | None:
         or run.get("inferred_composition") or []
     if not composition:
         return None
-    return {
+    kw = {
         "composition": composition,
         "outcome": run["outcome"],
         "run_id": run["run_id"],
@@ -201,6 +206,14 @@ def ledger_kwargs(run: dict) -> dict | None:
                               if run.get("reported_composition")
                               else "capture-inferred-composition"),
     }
+    # Linked baseline passes through; a bare reported baseline_outcome
+    # without a recorded baseline run stays a claim in the capture log
+    # (ledger rejects it for linked runs) and counts as missing there.
+    if run.get("baseline_run_id"):
+        kw["baseline_run_id"] = run["baseline_run_id"]
+        if run.get("baseline_outcome"):
+            kw["baseline_outcome"] = run["baseline_outcome"]
+    return kw
 
 
 def completeness(events: list) -> dict:
@@ -225,8 +238,15 @@ def completeness(events: list) -> dict:
                 and set(actual) != set(r["recommended"]):
             diverged.append(r)
     n = len(runs)
+    with_baseline = [r for r in known
+                     if r.get("baseline_outcome") or r.get("baseline_run_id")]
     return {
         "runs": n,
+        "baseline_coverage": (round(len(with_baseline) / len(known), 4)
+                              if known else None),
+        "baseline_missing_run_ids": sorted(
+            r["run_id"] for r in known
+            if not (r.get("baseline_outcome") or r.get("baseline_run_id"))),
         "full_chain": len(full),
         "full_chain_rate": round(len(full) / n, 4) if n else None,
         "outcome_known": len(known),

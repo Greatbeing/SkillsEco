@@ -95,6 +95,10 @@ def _composition(entry: dict) -> list:
     return [c for c in comp if isinstance(c, str) and c]
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=8192)
 def _p_excess(t1, n1, t0, n0, excess=TOXIC_EXCESS):
     """P(rate_with - rate_without > excess) under independent Beta
     posteriors (prior strength 4 at mean 0.25 both sides), by quadrature."""
@@ -111,20 +115,7 @@ def _p_excess(t1, n1, t0, n0, excess=TOXIC_EXCESS):
     return total
 
 
-def toxicity_posteriors(evaluations: list) -> dict:
-    """Per-skill toxicity posterior: leave-one-out regression contrast.
-
-    Estimator v2 (Exp018 smoke amendment, 2026-12-22): v1 compared each
-    skill's regression rate to 2x the population base rate, but frequent
-    toxic skills contaminate the base rate itself (observed base 0.33,
-    threshold 0.67, nobody flags — the mirror image of Exp017's
-    base-rate blindness). v2 contrasts runs containing the skill against
-    runs without it: P(rate_with - rate_without > 0.15) > 0.9.
-    Rate estimation counts full runs (each run containing the skill is
-    one Bernoulli trial of "this composition regressed"); blame sharing
-    applies to credit, not to rate denominators. Only regression /
-    negative_transfer is toxicity evidence; plain failure feeds credit.
-    """
+def _toxicity_rows(evaluations: list) -> list:
     rows = []
     for e in evaluations:
         if is_seed(e) or "outcome" not in e:
@@ -132,19 +123,22 @@ def toxicity_posteriors(evaluations: list) -> dict:
         comp = _composition(e)
         if comp:
             rows.append((comp, classify(e) == "regression"))
+    return rows
+
+
+def _posteriors_from_rows(rows: list) -> dict:
     names = sorted({n for comp, _ in rows for n in comp})
     total_tox = sum(1 for _, t in rows if t)
     base_rate = total_tox / len(rows) if rows else 0.0
+    counts = {name: [0, 0] for name in names}  # name -> [runs, toxic]
+    for comp, toxic in rows:
+        for name in set(comp):
+            counts[name][0] += 1
+            counts[name][1] += toxic
     out = {}
     for name in names:
-        t1 = n1 = t0 = n0 = 0
-        for comp, toxic in rows:
-            if name in comp:
-                n1 += 1
-                t1 += toxic
-            else:
-                n0 += 1
-                t0 += toxic
+        n1, t1 = counts[name]
+        n0, t0 = len(rows) - n1, total_tox - t1
         p_toxic = _p_excess(t1, n1, t0, n0) if n0 else 0.0
         out[name] = {
             "runs": n1,
@@ -159,6 +153,94 @@ def toxicity_posteriors(evaluations: list) -> dict:
         }
     return {"base_rate": round(base_rate, 4),
             "threshold": TOXIC_EXCESS, "per_skill": out}
+
+
+def toxicity_posteriors(evaluations: list) -> dict:
+    """Per-skill toxicity posterior: leave-one-out regression contrast.
+
+    Estimator v2 (Exp018): contrasts runs containing the skill against
+    runs without it: P(rate_with - rate_without > 0.15) > 0.9, runs >= 5.
+    Only regression / negative_transfer is toxicity evidence; plain
+    failure feeds credit. Single-round; see peel_toxicity for the
+    within-cycle iterated version (Exp019)."""
+    return _posteriors_from_rows(_toxicity_rows(evaluations))
+
+
+def peel_toxicity(evaluations: list, max_rounds: int = 16) -> dict:
+    """Within-cycle peeling (Exp019 preregistration, 2026-12-22).
+
+    Exp018 recall was 8.6% at precision 1.0: with several toxic skills
+    coexisting, rate_without still contains the other toxics, so the
+    contrast is diluted and only head toxics cross the line. Peeling
+    iterates inside one cycle: flag the single strongest flagged skill,
+    drop runs containing already-peeled skills (their regressions are
+    explained), recompute, repeat until nobody new flags. Constants
+    (excess / probability / min runs) are unchanged — this cleans the
+    contrast, it does not move the line. Greedy one-at-a-time so a
+    false peel cannot cascade inside a round."""
+    rows = _toxicity_rows(evaluations)
+    peeled, rounds = [], []
+    final = _posteriors_from_rows(rows)
+    for round_no in range(1, max_rounds + 1):
+        live = [(comp, t) for comp, t in rows
+                if not (set(comp) & set(peeled))]
+        final = _posteriors_from_rows(live)
+        flagged = [(p["p_toxic"], name)
+                   for name, p in final["per_skill"].items()
+                   if p["flagged"] and name not in peeled]
+        if not flagged:
+            break
+        p_toxic, name = max(flagged)
+        peeled.append(name)
+        rounds.append({"round": round_no, "peeled": name,
+                       "p_toxic": p_toxic,
+                       "posterior": final["per_skill"][name],
+                       "live_runs": len(live)})
+    return {"flagged": peeled, "rounds": rounds,
+            "base_rate": final["base_rate"],
+            "threshold": TOXIC_EXCESS, "per_skill": final["per_skill"]}
+
+
+def _armedness(per_skill: dict) -> dict:
+    runs = sorted(p["runs"] for p in per_skill.values())
+    if not runs:
+        return {"skills_with_runs": 0, "median_runs": None,
+                "at_min_runs": 0}
+    mid = len(runs) // 2
+    median = runs[mid] if len(runs) % 2 else (runs[mid - 1] + runs[mid]) / 2
+    return {"skills_with_runs": len(runs), "median_runs": median,
+            "at_min_runs": sum(1 for r in runs if r >= MIN_EFFECTIVE_RUNS)}
+
+
+def shadow_release_gate(shadow_log_path, window_days: int = 30,
+                        min_adjudicated: int = 10,
+                        precision_floor: float = 0.5) -> dict:
+    """30-day shadow release gate (Exp019): L1 automation releases only
+    with >= min_adjudicated human-adjudicated shadow proposals in the
+    window and precision >= floor. Silence is not a pass."""
+    p = Path(shadow_log_path).expanduser()
+    entries = []
+    if p.exists():
+        for line in read_text(p).splitlines():
+            if line.strip():
+                try:
+                    entries.append(json.loads(line))
+                except ValueError:
+                    continue
+    adjudicated = [e for e in entries
+                   if e.get("adjudication") in ("correct", "wrong")]
+    correct = sum(1 for e in adjudicated if e["adjudication"] == "correct")
+    precision = correct / len(adjudicated) if adjudicated else None
+    released = bool(len(adjudicated) >= min_adjudicated
+                    and precision is not None
+                    and precision >= precision_floor)
+    return {"proposals_logged": len(entries),
+            "adjudicated": len(adjudicated), "correct": correct,
+            "precision": round(precision, 4) if precision is not None else None,
+            "window_days": window_days,
+            "min_adjudicated": min_adjudicated,
+            "precision_floor": precision_floor,
+            "l1_automation_released": released}
 
 
 # ------------------------------------------------------------------- state
@@ -253,10 +335,14 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
                               "approval_gate": True})
 
     # Toxicity posterior -> L1 cold layer (the only outcome-driven move).
-    tox = toxicity_posteriors(evaluations)
+    # Exp019: within-cycle peeling, same constants, cleaner contrast.
+    tox = peel_toxicity(evaluations)
+    peel_round = {r["peeled"]: r["round"] for r in tox["rounds"]}
     newly_cold = {}
-    for name, post in tox["per_skill"].items():
-        if post["flagged"] and name not in state["cold"]:
+    for name in tox["flagged"]:
+        post = next(r["posterior"] for r in tox["rounds"]
+                    if r["peeled"] == name)
+        if name not in state["cold"]:
             newly_cold[name] = {
                 "since": now, "reason": "toxicity_posterior",
                 "p_toxic": post["p_toxic"],
@@ -271,6 +357,7 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
             proposals.append({
                 "layer": "L1", "kind": "toxicity", "skill": name,
                 "action": "cold_layer", "posterior": post,
+                "peel_round": peel_round[name],
                 "approval_gate": False})
 
     cold_after = dict(state["cold"])
@@ -318,21 +405,31 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
         "proposals": proposals,
         "toxicity": {"base_rate": tox["base_rate"],
                      "threshold": tox["threshold"],
-                     "flagged": sorted(n for n, p in tox["per_skill"].items()
-                                       if p["flagged"])},
+                     "flagged": tox["flagged"],
+                     "peel_rounds": [{"round": r["round"],
+                                      "peeled": r["peeled"],
+                                      "p_toxic": r["p_toxic"]}
+                                     for r in tox["rounds"]]},
         "evidence_supply": {
             "evaluations": len(evaluations),
             "non_seed": len(non_seed),
             "outcomes": outcomes,
             "baseline_coverage": (round(len(with_baseline) / len(non_seed), 3)
                                   if non_seed else None),
+            "baseline_missing": len(non_seed) - len(with_baseline),
+            # Armedness: can the toxicity layer even see? Median
+            # per-skill contrast runs + share of skills at min runs.
+            "toxicity_armedness": _armedness(tox["per_skill"]),
             "capture": capture_summary,
         },
         "iteration_criteria": {
             "shadow_precision_floor": 0.5,
-            "note": "30d shadow: proposal precision <0.5 => L1 automation "
-                    "not released; baseline coverage is the binding "
-                    "constraint on toxicity evidence",
+            "shadow_min_adjudicated": 10,
+            "shadow_window_days": 30,
+            "note": "30d shadow: >=10 adjudicated proposals and precision "
+                    ">=0.5 releases L1 automation; precision <0.5 or "
+                    "sample <10 does not (silence is not a pass); "
+                    "baseline coverage is the binding constraint",
         },
         "hub_bytes": len(hub_text.encode("utf-8")),
         "state_path": str(state_path),
@@ -352,5 +449,18 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
                                  "evidence_supply")},
                                ensure_ascii=False) + "\n")
         result["cycle_log"] = str(log_path)
+    else:
+        # Shadow: state untouched, but proposals are logged for the
+        # 30-day precision gate (adjudication filled in by a human).
+        shadow_path = state_path.with_name("organize-shadow.jsonl")
+        shadow_path.parent.mkdir(parents=True, exist_ok=True)
+        with shadow_path.open("a", encoding="utf-8", newline="\n") as f:
+            for prop in proposals:
+                f.write(json.dumps(
+                    {"ts": now, "cycle": result["cycle"],
+                     "proposal": prop, "adjudication": None},
+                    ensure_ascii=False) + "\n")
+        result["shadow_log"] = str(shadow_path)
+        result["shadow_gate"] = shadow_release_gate(shadow_path)
     result["hub_text"] = hub_text
     return result

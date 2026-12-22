@@ -158,6 +158,25 @@ class Capture(unittest.TestCase):
         self.assertEqual(comp["load_without_outcome_run_ids"], [run_id])
         self.assertEqual(comp["full_chain"], 0)
 
+    def test_baseline_default_field_counted_not_faked(self):
+        # Exp019: baseline present counts, absent is listed missing;
+        # linked baseline passes to ledger kwargs, bare claim does not.
+        log = CaptureLog(self.path, enabled=True)
+        log.record("outcome_reported", "run1", "reported",
+                   payload={"outcome": "failure", "composition": ["alpha"],
+                            "baseline_outcome": "success",
+                            "baseline_run_id": "base1"})
+        log.record("outcome_reported", "run2", "reported",
+                   payload={"outcome": "success", "composition": ["beta"]})
+        runs = derive_runs(log.events())
+        kw = ledger_kwargs(runs["run1"])
+        self.assertEqual(kw["baseline_run_id"], "base1")
+        self.assertEqual(kw["baseline_outcome"], "success")
+        self.assertNotIn("baseline_run_id", ledger_kwargs(runs["run2"]))
+        comp = completeness(log.events())
+        self.assertEqual(comp["baseline_coverage"], 0.5)
+        self.assertEqual(comp["baseline_missing_run_ids"], ["run2"])
+
 
 if __name__ == "__main__":
     unittest.main()
