@@ -1,0 +1,212 @@
+{
+ "population": 92,
+ "tasks": 40,
+ "tier": -2,
+ "hub_bytes": 980,
+ "native_flat_chars": 20498,
+ "hub_ratio": 0.0478,
+ "hub_exposure": 0.0,
+ "failures": [
+  [
+   "h01",
+   "ljg-paper",
+   "no trigger overlap"
+  ],
+  [
+   "h02",
+   "ljg-book",
+   "no trigger overlap"
+  ],
+  [
+   "h03",
+   "ljg-blind",
+   "no trigger overlap"
+  ],
+  [
+   "h04",
+   "ljg-roundtable",
+   "no trigger overlap"
+  ],
+  [
+   "h05",
+   "ljg-teach",
+   "no trigger overlap"
+  ],
+  [
+   "h06",
+   "ljg-word",
+   "no trigger overlap"
+  ],
+  [
+   "h07",
+   "ljg-rank",
+   "no trigger overlap"
+  ],
+  [
+   "h08",
+   "ljg-map",
+   "no trigger overlap"
+  ],
+  [
+   "h09",
+   "ljg-mechanism",
+   "no trigger overlap"
+  ],
+  [
+   "h10",
+   "ljg-invest",
+   "no trigger overlap"
+  ],
+  [
+   "h11",
+   "ljg-present",
+   "no trigger overlap"
+  ],
+  [
+   "h12",
+   "ljg-read",
+   "no trigger overlap"
+  ],
+  [
+   "h13",
+   "ljg-relationship",
+   "no trigger overlap"
+  ],
+  [
+   "h14",
+   "ljg-structure",
+   "no trigger overlap"
+  ],
+  [
+   "h15",
+   "ljg-learn",
+   "no trigger overlap"
+  ],
+  [
+   "h16",
+   "deep-research",
+   "no trigger overlap"
+  ],
+  [
+   "h17",
+   "chinese-social-media-research",
+   "no trigger overlap"
+  ],
+  [
+   "h18",
+   "backtest-expert",
+   "no trigger overlap"
+  ],
+  [
+   "h19",
+   "drawdown-circuit-breaker",
+   "no trigger overlap"
+  ],
+  [
+   "h20",
+   "pre-trade-discipline-gate",
+   "no trigger overlap"
+  ],
+  [
+   "h21",
+   "anatomy",
+   "no trigger overlap"
+  ],
+  [
+   "h22",
+   "motion-design",
+   "no trigger overlap"
+  ],
+  [
+   "h23",
+   "remotion-captions",
+   "no trigger overlap"
+  ],
+  [
+   "h24",
+   "remotion-render",
+   "no trigger overlap"
+  ],
+  [
+   "h25",
+   "remotion-studio",
+   "no trigger overlap"
+  ],
+  [
+   "h26",
+   "scrapling-official",
+   "no trigger overlap"
+  ],
+  [
+   "h27",
+   "find-skills",
+   "no trigger overlap"
+  ],
+  [
+   "h28",
+   "active-learning",
+   "no trigger overlap"
+  ],
+  [
+   "h29",
+   "grilling",
+   "no trigger overlap"
+  ],
+  [
+   "h30",
+   "teach",
+   "no trigger overlap"
+  ],
+  [
+   "h31",
+   "exposure-coach",
+   "no trigger overlap"
+  ],
+  [
+   "h32",
+   "edge-strategy-reviewer",
+   "no trigger overlap"
+  ],
+  [
+   "h33",
+   "signal-postmortem",
+   "no trigger overlap"
+  ],
+  [
+   "h34",
+   "trader-memory-core",
+   "no trigger overlap"
+  ],
+  [
+   "h35",
+   "trade-hypothesis-ideator",
+   "no trigger overlap"
+  ],
+  [
+   "h36",
+   "residual-edge-analyzer",
+   "no trigger overlap"
+  ],
+  [
+   "h37",
+   "standup-writing",
+   "no trigger overlap"
+  ],
+  [
+   "h38",
+   "jinyong-writing",
+   "no trigger overlap"
+  ],
+  [
+   "h39",
+   "yuhua-writing",
+   "no trigger overlap"
+  ],
+  [
+   "h40",
+   "zhexuan-writing",
+   "no trigger overlap"
+  ]
+ ],
+ "selector_reference_exp012": 0.775
+}

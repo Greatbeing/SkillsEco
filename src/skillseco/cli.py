@@ -20,6 +20,7 @@ from .capture import (EVENT_TYPES, SOURCES, CaptureLog, completeness,
                       skill_version_hash, sync_to_ledger)
 from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
+from .hub import direct_by_credit, render_hub
 from .negative import audit as negative_audit
 from .network import build_network, render_html
 from .policy import evaluate
@@ -224,6 +225,10 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("audit", help="negative selection: duplicates, stale, "
                                  "incomplete contracts (proposals only)")
 
+    ph = sub.add_parser("hub", help="generate hub skill: directory compression "
+                        "(1024B budget, tiered, credit-pinned direct skills)")
+    ph.add_argument("--out", default=None, help="write SKILL.md here (default stdout)")
+    ph.add_argument("--direct-top-k", type=int, default=8)
     pn = sub.add_parser("network", help="skills relationship network "
                                         "(complement/niche/substitute/"
                                         "cross_ref/bridge/lineage/sequence layers)")
@@ -423,6 +428,18 @@ def _run(argv=None) -> int:
         print(json.dumps(negative_audit(
             reg["skills"], ledger.report(), reg["duplicates"],
             embedder=default_embedder()), ensure_ascii=False, indent=2))
+    elif args.cmd == "hub":
+        credit = {}
+        for ev in ledger.evaluations():
+            for name in ev.get("skills", []):
+                credit[name] = credit.get(name, 0.0) + (1.0 if ev.get("outcome") == "success" else -0.5)
+        active = [sk for sk in reg["skills"] if sk.status == "active"]
+        text = render_hub(active, direct=direct_by_credit(active, credit, args.direct_top_k))
+        if args.out:
+            write_text(Path(args.out).expanduser(), text)
+            print(json.dumps({"written": args.out, "bytes": len(text.encode())}))
+        else:
+            print(text)
     elif args.cmd == "network":
         sequences = load_sequences(settings["overlay"])
         net = build_network(reg["skills"], ledger.evaluations(),
