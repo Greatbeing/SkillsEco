@@ -43,6 +43,16 @@ jobs:
             org.opencontainers.image.version=${{ steps.version.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Verify package is linked to the repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          query='query { repository(owner: "Greatbeing", name: "SkillsEco") { packages(first: 10) { totalCount nodes { name packageType } } } }'
+          count=$(gh api graphql -f query="$query" --jq '.data.repository.packages.totalCount')
+          echo "linked packages: $count"
+          test "$count" -ge 1
+          gh api graphql -f query="$query" --jq '.data.repository.packages.nodes[] | "\(.name) (\(.packageType))"'
       - name: Smoke-test published image
         shell: bash
         run: |
