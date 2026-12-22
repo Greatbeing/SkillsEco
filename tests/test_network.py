@@ -81,6 +81,23 @@ class NetworkTest(unittest.TestCase):
         # Raw cosine is 0.6; centered vectors are opposite -> -1.0.
         self.assertAlmostEqual(pairs[0]["similarity"], -1.0)
 
+    def test_dense_fast_path_uses_precomputed_norms(self):
+        class FastDenseStub:
+            name = "fast-dense-stub"
+            dense_vectors = True
+            center_embeddings = True
+            VECTORS = {"a": [1.0, 0.5], "b": [1.0, -0.5]}
+
+            def embed(self, texts):
+                return [list(self.VECTORS[t]) for t in texts]
+
+            @staticmethod
+            def cosine(x, y):
+                raise AssertionError("dense_vectors path must not call cosine per pair")
+
+        pairs = pair_similarities([skill("a", "a"), skill("b", "b")], FastDenseStub())
+        self.assertAlmostEqual(pairs[0]["similarity"], -1.0)
+
     def test_dense_network_uses_calibrated_thresholds(self):
         class DenseStub:
             name = "dense-network-stub"

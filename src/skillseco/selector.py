@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from . import crosslingual
-from .dense import center_vectors, shift_vector
+from .dense import center_vectors, dot, shift_vector
 from .io_utils import read_text, write_text
 from .ledger import TASK_TYPES
 from .quarantine import quarantined
@@ -117,6 +117,7 @@ class OpenAICompatibleEmbedder:
     Note: the endpoint receives skill trigger descriptions and task text.
     """
     name = "openai-compatible-embeddings"
+    dense_vectors = True
     # Dense-model cosines share a high baseline (on 2026-12-19,
     # gemini-embedding-001 raw query/doc cosines on the 265-skill local
     # population ran 0.41-0.77, including unrelated tasks). `select` centers
@@ -330,10 +331,9 @@ class OpenAICompatibleEmbedder:
     def cosine(a: list, b: list) -> float:
         if len(a) != len(b):
             raise ValueError(f"embedding dimension mismatch: {len(a)} vs {len(b)}")
-        dot = sum(x * y for x, y in zip(a, b))
-        na = math.sqrt(sum(x * x for x in a)) or 1.0
-        nb = math.sqrt(sum(y * y for y in b)) or 1.0
-        return dot / (na * nb)
+        na = math.sqrt(dot(a, a)) or 1.0
+        nb = math.sqrt(dot(b, b)) or 1.0
+        return dot(a, b) / (na * nb)
 
 
 def default_embedder(prefer: str | None = None):

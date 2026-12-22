@@ -7,6 +7,16 @@ cosine removes that shared baseline.
 """
 from __future__ import annotations
 
+import math
+from operator import mul
+
+
+def dot(a: list, b: list) -> float:
+    """Dot product for dense vectors, using C-level sumprod when available."""
+    if hasattr(math, "sumprod"):
+        return math.sumprod(a, b)
+    return sum(map(mul, a, b))
+
 
 def center_vectors(vectors: list) -> tuple[list, list]:
     """Return (centered vectors, mean vector) using the population mean.

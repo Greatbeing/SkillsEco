@@ -190,9 +190,9 @@ Semantic selection is optional: set `SKILLSECO_EMBEDDING_BASE_URL`, `SKILLSECO_E
 
 ## Status
 
-- **Shipped in v0.3.0** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 186 tests, CI on ubuntu + windows × Python 3.10–3.13.
+- **Shipped in v0.3.0** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 187 tests, CI on ubuntu + windows × Python 3.10–3.13.
 - **Not yet implemented — and not claimed anywhere** — memory population, in-host sensors (capture is opt-in and agent-reported, labelled as such; no causal proof), automatic policy application.
-- **Known limits** — overlap/network computation is O(n²) pure Python (hundreds of skills can take tens of seconds); selection quality depends on description quality. Field blind spots from five months of real use (host-loader visibility, cross-root content drift, the host's 60-char description clip, usage-record import, `.archive` exclusion) are listed in [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
+- **Known limits** — overlap/network computation is O(n²) pure Python (a few seconds for hundreds of skills with embeddings cached); selection quality depends on description quality. Field blind spots from five months of real use (host-loader visibility, cross-root content drift, the host's 60-char description clip, usage-record import, `.archive` exclusion) are listed in [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
 
 ## Documentation
 

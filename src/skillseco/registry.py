@@ -19,11 +19,12 @@ the built-in role/family heuristics only use generic naming conventions.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .dense import center_vectors
+from .dense import center_vectors, dot
 from .io_utils import read_text
 
 # Role order for sequencing a composition:
@@ -441,10 +442,20 @@ def pair_similarities(skills, embedder) -> list:
     if getattr(embedder, "center_embeddings", False):
         vecs, _ = center_vectors(vecs)
     out = []
-    for i in range(len(active)):
-        for j in range(i + 1, len(active)):
-            out.append({"a": active[i].name, "b": active[j].name,
-                        "similarity": round(embedder.cosine(vecs[i], vecs[j]), 3)})
+    if getattr(embedder, "dense_vectors", False):
+        # Dense vectors: hoist norms out of the O(n^2) pair loop.
+        norms = [math.sqrt(dot(v, v)) or 1.0 for v in vecs]
+        for i in range(len(active)):
+            vi, ni = vecs[i], norms[i]
+            for j in range(i + 1, len(active)):
+                sim = dot(vi, vecs[j]) / (ni * norms[j])
+                out.append({"a": active[i].name, "b": active[j].name,
+                            "similarity": round(sim, 3)})
+    else:
+        for i in range(len(active)):
+            for j in range(i + 1, len(active)):
+                out.append({"a": active[i].name, "b": active[j].name,
+                            "similarity": round(embedder.cosine(vecs[i], vecs[j]), 3)})
     return sorted(out, key=lambda x: (-x["similarity"], x["a"], x["b"]))
 
 

@@ -190,9 +190,9 @@ $ skillseco policy
 
 ## 状态
 
-- **v0.3.0 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。186 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **v0.3.0 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。187 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 - **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
-- **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能可能要几十秒）；选择质量取决于技能描述质量。五个月真实使用暴露的田野盲区（宿主加载器可见性、跨根内容漂移、宿主 60 字描述截断、使用记录导入、`.archive` 排除）见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
+- **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能在 embedding 已缓存时约几秒）；选择质量取决于技能描述质量。五个月真实使用暴露的田野盲区（宿主加载器可见性、跨根内容漂移、宿主 60 字描述截断、使用记录导入、`.archive` 排除）见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 
 ## 文档
 

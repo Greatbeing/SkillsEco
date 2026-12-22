@@ -78,8 +78,11 @@ no body text). Selection budgets use `activation_cost`.
   `external-api-quirk-db` at 0.209/0.262 — a known ranking residual, not
   a general accuracy claim. These thresholds are model/population
   specific; recalibrate after changing the embedding model or a large
-  population shift. Warm-cache `select` is <1 s; `scan`/`network`/`policy`
-  take 35–50 s here because all-pairs similarity is O(n²) in pure Python.
+  population shift. Warm-cache `select` is <1 s; warm-cache `scan` takes
+  about 7 s on the 273-skill local population now that dense norms are
+  precomputed and dot products use C-level `math.sumprod` where available.
+  All-pairs similarity is still O(n²); a cold embedding call still waits on
+  the endpoint.
 - **Credit** is equal-split across the composition, then shrunk by
   context similarity: same task_type full, adjacent half, unrelated
   zero, unknown context discounted; seed records count at half and
