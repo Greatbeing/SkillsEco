@@ -4,8 +4,11 @@
 
 **Skills should self-organize, continuously evolve, and emerge — like an ecosystem.**
 
-A fulfillment ledger and selection system for your agent skills:
-which skills you have, which ones actually help, and which should retire.
+Evaluation amortization for your agent skills: a fulfillment ledger,
+quarantine lane, and fulfillment capture that turn evaluation into a
+by-product of ordinary work. The selector is a free component, not the
+product — which skills you have, which ones actually help, and which
+should retire, answered from records instead of repeated evaluation runs.
 
 [![CI](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml/badge.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -75,10 +78,14 @@ ecosystem management:
   with no fulfillment record to check against. Claiming a niche is not
   occupying it.
 
-In one line: **in an age of free variation, selection is the most expensive
-service.** Skill supply is overabundant and perishable; what is scarce is
-selection pressure — who plays, who retires, which compositions deserve to
-be inherited.
+In one line: **selection is not the value; evaluation is the cost.**
+Our own preregistered experiments (below) falsified selector-as-product:
+native discovery matched or beat the selector, and evaluation consumed
+~92% of experiment cost (Exp 005). SkillsEco therefore sells evaluation
+amortization — ledger + quarantine + fulfillment capture — with the
+selector kept as a free, auditable component and negative selection
+(`audit`: duplicates, stale skills, incomplete contracts) as the veto
+side.
 
 ## Features
 
@@ -113,6 +120,14 @@ be inherited.
   a force-directed HTML page.
 - **Speciation** (`breed`) — composition pairs whose ledger evidence earns
   breeding, plus an offspring scaffold carrying its lineage.
+- **Negative selection** (`audit`) — name conflicts, niche duplicates,
+  stale skills with no ledger evidence, and incomplete contracts, all as
+  approval-gated proposals. The veto side is where selection earns.
+- **Fulfillment capture** (`capture`, `capture-sync`, `capture-report`) —
+  opt-in capture events close into ledger evaluations (dry-run by
+  default, run_id must match a recorded selection, idempotent);
+  completeness reporting names stalled loads with no outcome. This is
+  the amortization mechanism: evaluation as a by-product of work.
 - **Wrapper skill** (`skills/skillseco/SKILL.md`) — drop it into your agent's
   skills directory and the agent knows when to run a health check, select
   before a task, and record the outcome after.
@@ -225,6 +240,15 @@ the founding rationale, not benchmarks.
   were reverted; the knobs remain opt-in. Recommendation is not the
   value; the veto side is (`skillseco audit`: duplicates, stale,
   incomplete contracts). See experiments/EXPERIMENT_012_RESULTS.md.
+- **Selector value falsified (Exp 001/005/006/012, preregistered):**
+  selection value was not demonstrated (Exp 001); native discovery read
+  the gold skill 19/20 vs the selector's 14/20 and evaluation was ~92%
+  of total cost (Exp 005); across population sizes 91/250/524 native
+  exposure stayed ahead with no crossover, so the scale-insurance claim
+  was withdrawn (Exp 006); tuned defaults then failed holdout
+  (Exp 012, above). Positioning consequence, decided 2026-12-22:
+  evaluation amortization (ledger + quarantine + fulfillment capture),
+  selector as a free component.
 - **Unverified:** whether external users will report fulfillment signals.
   That is the project's life-or-death line (45 days from 2026-12-18), with
   abandonment signals pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).
@@ -232,13 +256,13 @@ the founding rationale, not benchmarks.
 ## Status
 
 v0.2.2 — the minimal loop runs end to end:
-registry, selector, ledger, policy, network, breed, quarantine, CLI,
-139 tests, CI on ubuntu + windows × Python 3.10–3.13.
+registry, selector, ledger, policy, audit, capture/capture-sync/
+capture-report, network, breed, quarantine, CLI,
+155 tests, CI on ubuntu + windows × Python 3.10–3.13.
 
 **Not yet implemented** — and not claimed anywhere: memory population,
-in-host sensors (outcomes are recorded by the user or host integration,
-never auto-captured; no causal proof), conflict detection, automatic
-policy application. Known limits: overlap/network computation is O(n²)
+in-host sensors (capture is opt-in and agent-reported, labelled as
+such; no causal proof), automatic policy application. Known limits: overlap/network computation is O(n²)
 pure Python (hundreds of skills can take tens of seconds); selection
 quality depends on description quality. Field blind spots from five months
 of real use (host-loader visibility, cross-root content drift, the host's

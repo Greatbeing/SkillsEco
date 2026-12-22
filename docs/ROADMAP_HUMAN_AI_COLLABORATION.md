@@ -130,6 +130,17 @@ Other systems may help users find, install, or invoke capabilities. SkillsEco sh
 
 This positioning must be validated with actual users and competing workflows. It is a strategic hypothesis, not yet a proven market moat.
 
+**Decided 2026-12-22 — evaluation amortization.** After Exp 001/005/006/012
+(selector value not demonstrated; native discovery 19/20 vs selector 14/20;
+evaluation ~92% of experiment cost; no scale crossover at 91/250/524; tuned
+defaults falsified on holdout), the positioning is fixed as selling
+evaluation amortization: fulfillment ledger + quarantine lane + fulfillment
+capture, so evaluation becomes a by-product of ordinary work instead of a
+dedicated loop. The selector is a free, auditable component; negative
+selection (`skillseco audit`) is the veto side. What remains unvalidated is
+external demand — the 45-day external-signal line — not the internal
+evidence against selector-as-product.
+
 ## 4. A better objective function
 
 The product should optimize outcomes, not Skill activity.
@@ -401,3 +412,17 @@ The next outcome experiment (Exp 005, preregistered in
 process metrics beside outcome metrics, stratifies by process
 enforcement, and accounts evaluation cost explicitly. P2 remains the
 amortization mechanism; Exp 005 prices the problem P2 must solve.
+
+
+### 11.4 Decision update (2026-12-22)
+
+Exp 005/006/012 have since run. Native discovery beat the selector
+(19/20 vs 14/20 gold exposure), evaluation was ~92% of total cost, no
+population-size crossover appeared (91/250/524), and five tuning rounds
+that reached in-sample exposure 1.000 scored 0.775 on a preregistered
+40-task holdout — below the 0.85 bar, defaults reverted. P2 capture
+(capture-sync/report, opt-in) and negative selection (`skillseco audit`)
+are merged. Positioning decided: evaluation amortization (ledger +
+quarantine + fulfillment capture); selector as a free component. Next
+evidence gate is external: fulfillment signals from users outside the
+author's population within the pre-registered 45-day line.
