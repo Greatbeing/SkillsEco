@@ -34,6 +34,18 @@ STOPWORDS = {
 }
 
 
+_WRAPPER_RE = re.compile(
+    r"^\s*(?:please\s+)?help\s+me\s+with\s+the\s+following\s*[:：]\s*",
+    re.I)
+
+
+def strip_prompt_wrapper(text: str) -> str:
+    """Remove a leading conversational prompt wrapper such as
+    'Help me with the following: ...'. Generic instruction framing is not
+    task content and must not dominate lexical matching."""
+    return _WRAPPER_RE.sub("", text, count=1).strip() or text
+
+
 def stem(word: str) -> str:
     """Light suffix stemming: write/writing/writes -> writ,
     debugging -> debug, creating -> creat. Not Porter; just enough
@@ -57,15 +69,26 @@ def stem(word: str) -> str:
     return w
 
 
-def features(text: str) -> list:
-    """Hygiene features: split hyphen/underscore, drop stopwords,
-    stem English tokens, CJK bigrams as before."""
+def content_features(text: str) -> list:
+    """Stopword-filtered features (no all-stopword fallback)."""
     text = text.lower().replace("-", " ").replace("_", " ")
     words = [stem(w) for w in re.findall(r"[a-z][a-z0-9]{2,}", text)
              if w not in STOPWORDS]
     han = re.findall(r"[\u4e00-\u9fff]", text)
     bigrams = ["".join(han[i:i + 2]) for i in range(len(han) - 1)]
     return words + bigrams
+
+
+def features(text: str) -> list:
+    """Hygiene features: split hyphen/underscore, drop stopwords,
+    stem English tokens, CJK bigrams as before."""
+    out = content_features(text)
+    if out:
+        return out
+    # All-stopword text (e.g. a literal heading like "When not to"): keep
+    # short raw tokens so such headings remain matchable rather than scoring
+    # zero against every query.
+    return re.findall(r"[a-z][a-z0-9]+", text.lower())
 
 
 # Frozen bilingual concept dictionary (Experiment 004): generic
@@ -176,21 +199,60 @@ def _zh_bigrams(term: str) -> list:
     return ["".join(han[i:i + 2]) for i in range(len(han) - 1)]
 
 
-def expand_query(text: str, weight: float = 1.0) -> Counter:
+# Experiment 009 additions: generic task vocabulary missing from the frozen
+# Experiment 004 dictionary (error/trigger/advice/draft/interactive/component
+# concepts, plus the aesthetic term 旷达). Kept separate so the frozen
+# Experiment 004 expansion remains bit-reproducible with extended=False.
+CONCEPTS_EXTRA = [
+    (["出错", "错", "不对", "故障", "错误"],
+     ["wrong", "error", "bug", "issue", "problem", "failure"]),
+    (["触发", "激活"],
+     ["trigger", "triggers", "triggering", "fire", "activate", "activation"]),
+    (["开始", "启动", "开启"], ["start", "starting", "begin", "initiate"]),
+    (["调用", "使用"], ["invoke", "invocation", "call"]),
+    (["建议", "提议"],
+     ["advice", "recommendation", "recommendations", "proposal", "suggest"]),
+    (["说法", "声称", "断言", "表述"],
+     ["claim", "claims", "statement", "assertion"]),
+    (["行动", "采取措施", "行动前"], ["action", "act", "actionable"]),
+    (["稿", "草稿", "初稿", "稿件"], ["draft", "manuscript"]),
+    (["交互", "互动", "可交互"], ["interactive", "interactivity"]),
+    (["组件", "构件", "部件"],
+     ["component", "components", "widget", "module"]),
+    (["现代"], ["modern", "contemporary"]),
+    (["技术"], ["technology", "technologies", "technical"]),
+    (["旷达"], ["serene", "detached", "philosophical", "reflective"]),
+    # Lower-weight tail terms: enough to lift a matching style engine without
+    # diluting other style queries below the relevance floor.
+    (["吃喝", "游记"], ["food", "scenery"], 0.6),
+    (["民国", "旧上海", "旧时", "旗袍"], ["shanghai"]),
+    (["色彩", "色调"], ["ornate", "lush", "sensory", "color"]),
+]
+
+
+def expand_query(text: str, weight: float = 1.0,
+                 extended: bool = False) -> Counter:
     """Hygiene feature counts for a query, plus cross-lingual concept
     expansion: Chinese concept present -> add its English terms;
     English concept present -> add its Chinese bigrams. Expanded
     terms enter with `weight` count (fractional counts are fine for
-    the TF-IDF vectorizer's 1+log(count) scaling)."""
+    the TF-IDF vectorizer's 1+log(count) scaling). `extended` adds
+    CONCEPTS_EXTRA (Experiment 009); False restores the frozen 004 map."""
     counts = Counter(features(text))
     stems = set(counts)
-    for zh_terms, en_terms in CONCEPTS:
+    concepts = CONCEPTS + CONCEPTS_EXTRA if extended else CONCEPTS
+    for entry in concepts:
+        if len(entry) == 3:
+            zh_terms, en_terms, cw = entry
+        else:
+            zh_terms, en_terms = entry
+            cw = 1.0
         en_stems = [stem(w) for w in en_terms if w not in STOPWORDS]
         if any(z in text for z in zh_terms):
             for s in en_stems:
-                counts[s] += weight
+                counts[s] += weight * cw
         if any(s in stems for s in en_stems):
             for z in zh_terms:
                 for bg in _zh_bigrams(z):
-                    counts[bg] += weight
+                    counts[bg] += weight * cw
     return counts
