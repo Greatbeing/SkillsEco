@@ -2,15 +2,91 @@
 
 import hashlib
 import json
+import os
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from .capture import derive_runs, skill_version_hash
 from .registry import scan
 
+_REDIRECT_REF = re.compile(r"`([^`\r\n]+?SKILL\.md)`")
+_ROUTER_ENTRY = re.compile(r"^\s*SKILL\.md:\s*`([^`\r\n]+?SKILL\.md)`\s*$", re.M)
+_REDIRECT_MAX_LINES = 25
+_REDIRECT_MAX_BYTES = 4096
+_ROUTER_MIN_ENTRIES = 3
+
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def _redirect_target(path):
+    """Resolve a short forwarding SKILL.md to the manifest it points at.
+
+    Some hosts (e.g. a skill router) generate tiny stub manifests whose body
+    only tells the agent to read the real SKILL.md elsewhere. Such a stub is
+    a deliberate pointer, not a competing copy to review.
+    """
+    try:
+        if path.stat().st_size > _REDIRECT_MAX_BYTES:
+            return None
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if len(text.splitlines()) > _REDIRECT_MAX_LINES:
+        return None
+    body = re.sub(r"^---.*?^---\s*", "", text, count=1, flags=re.S | re.M).strip()
+    if not body or len(body.splitlines()) > 8 or "\n#" in "\n" + body:
+        return None
+    for raw in _REDIRECT_REF.findall(body):
+        candidate = Path(raw.strip()).expanduser()
+        if not candidate.is_absolute():
+            candidate = path.parent / candidate
+        try:
+            if candidate.is_file():
+                return candidate.resolve()
+        except OSError:
+            continue
+    return None
+
+
+def _is_router(path):
+    """True for a generated index manifest listing sibling `.skills/*/SKILL.md`."""
+    nested = path.parent / ".skills"
+    if not nested.is_dir():
+        return False
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    refs = _ROUTER_ENTRY.findall(text)
+    if len(refs) < _ROUTER_MIN_ENTRIES:
+        return False
+    nested_key = os.path.normcase(os.path.abspath(nested))
+    hits = 0
+    for raw in refs:
+        candidate = Path(raw.strip()).expanduser()
+        if not candidate.is_absolute():
+            candidate = path.parent / candidate
+        try:
+            parent_key = os.path.normcase(os.path.abspath(candidate.parent.parent))
+            if (
+                candidate.name == "SKILL.md"
+                and parent_key == nested_key
+                and candidate.is_file()
+            ):
+                hits += 1
+        except OSError:
+            continue
+    return hits >= _ROUTER_MIN_ENTRIES
+
+
+def _same_manifest(path, resolved):
+    try:
+        return path.resolve() == resolved
+    except OSError:
+        return False
 
 
 def bundle(path):
@@ -40,6 +116,15 @@ def bundle(path):
 def _compare(a, b):
     if a.samefile(b) and a.parent.samefile(b.parent):
         return "alias", [], []
+    target_a, target_b = _redirect_target(a), _redirect_target(b)
+    if (
+        (target_a and _same_manifest(b, target_a))
+        or (target_b and _same_manifest(a, target_b))
+        or (target_a and target_b and target_a == target_b)
+    ):
+        return "redirect", [], []
+    if _is_router(a) and _is_router(b):
+        return "router", [], []
     ha, left = bundle(a)
     hb, right = bundle(b)
     changed = sorted(

@@ -107,7 +107,7 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 
 ### 盘点与验证
 
-- **`doctor`**——只读盘点同名技能包，比较 manifest、脚本、引用与资源。区分别名、完全相同的副本、仅 CRLF 差异、manifest 差异、仅资源差异及不可读条目。未传 `--paths` 时本地路径不会进入 JSON。
+- **`doctor`**——只读盘点同名技能包，比较 manifest、脚本、引用与资源。区分别名、跳转存根、路由索引、完全相同的副本、仅 CRLF 差异、manifest 差异、仅资源差异及不可读条目；跳转存根与路由索引属于布局指针，不计入待复核数。未传 `--paths` 时本地路径不会进入 JSON。
 - **`trace` · `hook`**——检查宿主观测事件、自报结果与更正，不把文件加载当成调用，也不把任务成功当成实测贡献。可选的 Claude Code `PostToolUse` 适配器记录 `Read` 与 `Skill` 调用，不保存提示词、原始路径、参数或工具输出。
 - **`bench`**——对可信、自包含的 Python 技能脚本做配对检查。单一总通过率会掩盖退化；`--previous` 在接受修复前校验基线版本、用例集与运行环境。
 
@@ -190,7 +190,7 @@ $ skillseco policy
 
 ## 状态
 
-- **v0.3.0 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。184 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **v0.3.0 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。186 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 - **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
 - **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能可能要几十秒）；选择质量取决于技能描述质量。五个月真实使用暴露的田野盲区（宿主加载器可见性、跨根内容漂移、宿主 60 字描述截断、使用记录导入、`.archive` 排除）见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 

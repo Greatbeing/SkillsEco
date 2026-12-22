@@ -62,6 +62,50 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(row["runtime_path"], "unknown")
         self.assertEqual(evidence.doctor([self.a, self.a], [])["counts"], {"alias": 1})
 
+    def test_doctor_classifies_redirect_stubs(self):
+        stub = (
+            "---\nname: sample\n---\n\n"
+            f"The real instructions are in `{self.a / 'SKILL.md'}`: read it now.\n"
+        )
+        (self.b / "SKILL.md").write_text(stub, encoding="utf8")
+        result = evidence.doctor([self.a, self.b], [])
+        self.assertEqual(result["details"][0]["kind"], "redirect")
+        self.assertEqual(result["counts"], {"redirect": 1})
+        self.assertEqual(result["review"], 0)
+
+        other = self.root / "other" / "SKILL.md"
+        other.parent.mkdir()
+        other.write_text("---\nname: other\n---\nsomewhere else\n", encoding="utf8")
+        (self.b / "SKILL.md").write_text(
+            f"---\nname: sample\n---\n\nRead `{other}` instead.\n", encoding="utf8"
+        )
+        result = evidence.doctor([self.a, self.b], [])
+        self.assertEqual(result["details"][0]["kind"], "manifest")
+        self.assertEqual(result["review"], 1)
+
+    def test_doctor_classifies_router_indexes(self):
+        roots = [self.root / "r1", self.root / "r2"]
+        for root in roots:
+            router = root / "router"
+            children = router / ".skills"
+            children.mkdir(parents=True)
+            lines = ["---", "name: router", "description: route skills", "---", "", "# Catalog"]
+            for name in ("alpha", "beta", "gamma"):
+                child = children / name
+                child.mkdir()
+                (child / "SKILL.md").write_text(
+                    f"---\nname: {name}\ndescription: {name} demo\n---\nbody {name}\n",
+                    encoding="utf8",
+                )
+                lines += ["", f"## {name}", "", f"SKILL.md: `{child / 'SKILL.md'}`"]
+            (router / "SKILL.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+        result = evidence.doctor(roots, [])
+        rows = [r for r in result["details"] if r["name"] == "router"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["kind"], "router")
+        self.assertEqual(result["counts"].get("router"), 1)
+        self.assertEqual(result["review"], 0)
+
     def test_hook_read_not_execution_and_opt_in(self):
         event = dict(
             hook_event_name="PostToolUse",

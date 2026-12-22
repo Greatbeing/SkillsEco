@@ -107,7 +107,7 @@ Three designed rules, no designed outcomes: **contract matching, fulfillment acc
 
 ### Inspect and verify
 
-- **`doctor`** — read-only inventory compares same-name skill bundles across manifests, scripts, references and assets. Distinguishes aliases, identical copies, CRLF-only changes, manifest changes, resource-only changes and unreadable entries. Local paths stay out of JSON unless `--paths` is passed.
+- **`doctor`** — read-only inventory compares same-name skill bundles across manifests, scripts, references and assets. Distinguishes aliases, redirect stubs, router indexes, identical copies, CRLF-only changes, manifest changes, resource-only changes and unreadable entries; redirect stubs and router indexes are layout pointers and stay out of the review count. Local paths stay out of JSON unless `--paths` is passed.
 - **`trace` · `hook`** — inspect observed host events, reported outcomes and corrections without treating a file load as an invocation or a successful task as measured contribution. The opt-in Claude Code `PostToolUse` adapter records `Read` and `Skill` calls without storing prompts, raw paths, arguments or tool results.
 - **`bench`** — run paired checks against trusted, self-contained Python skill scripts. A single aggregate pass rate can hide a regression; `--previous` verifies the baseline, suite and runner context before accepting a repair.
 
@@ -190,7 +190,7 @@ Semantic selection is optional: set `SKILLSECO_EMBEDDING_BASE_URL`, `SKILLSECO_E
 
 ## Status
 
-- **Shipped in v0.3.0** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 184 tests, CI on ubuntu + windows × Python 3.10–3.13.
+- **Shipped in v0.3.0** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 186 tests, CI on ubuntu + windows × Python 3.10–3.13.
 - **Not yet implemented — and not claimed anywhere** — memory population, in-host sensors (capture is opt-in and agent-reported, labelled as such; no causal proof), automatic policy application.
 - **Known limits** — overlap/network computation is O(n²) pure Python (hundreds of skills can take tens of seconds); selection quality depends on description quality. Field blind spots from five months of real use (host-loader visibility, cross-root content drift, the host's 60-char description clip, usage-record import, `.archive` exclusion) are listed in [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
 
