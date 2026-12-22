@@ -376,7 +376,8 @@ class CliE2ETest(unittest.TestCase):
         with redirect_stdout(out), self.assertRaises(SystemExit) as cm:
             main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertIn("skillseco 0.2.2", out.getvalue())
+        from skillseco import __version__
+        self.assertIn(f"skillseco {__version__}", out.getvalue())
 
     def test_scan_utf8_and_summary(self):
         code, out, err = self.run_cli("scan")
@@ -565,12 +566,14 @@ class CliE2ETest(unittest.TestCase):
         self.assertNotIn("Traceback", err)
 
     def test_breed_cli_enforces_eligibility(self):
+        ledger = Ledger(self.ledger_path)
         for i in range(3):
-            code, out, err = self.run_cli(
-                "record", f"pair task {i}",
-                "--composition", "deep-research,social-research",
-                "--outcome", "success")
-            self.assertEqual(code, 0, err)
+            task = f'pair task {i}'
+            base = ledger.record_selection(task, {}, host_model='test')['run_id']
+            candidate = ledger.record_selection(task, {}, host_model='test')['run_id']
+            ledger.record(task, ['deep-research'], 'failure', run_id=base, harness='test')
+            ledger.record(task, ['deep-research','social-research'], 'success',
+                          run_id=candidate, baseline_run_id=base, harness='test')
         for i in range(3):
             self.run_cli("record", f"seed task {i}",
                          "--composition", "deep-research,tdd",

@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from skillseco.breed import eligible_pairs, pair_evidence, render_scaffold
 from skillseco.registry import Skill
-from skillseco.selector import select
+from skillseco.selector import select, TfidfEmbedder
 
 
 def entry(comp, cls="gain", seed=False):
@@ -15,10 +15,21 @@ def entry(comp, cls="gain", seed=False):
 
 
 
+def paired(comp, count):
+    out = []
+    for i in range(count):
+        task = comp[0] + str(i)
+        common = dict(event_type='evaluation', task=task, host_model='test', environment={'harness':'local'})
+        out.append(dict(common, run_id=task, composition=['control'], outcome='failure'))
+        out.append(dict(common, run_id=task+'b', composition=comp, outcome='success',
+                        baseline_run_id=task, baseline_source='linked_evaluation', baseline_outcome='failure'))
+    return out
+
+
 class BreedTests(unittest.TestCase):
     def test_eligibility_needs_repeated_gains_no_regression(self):
-        entries = ([entry(["a", "b"])] * 3 + [entry(["c", "d"])] * 2
-                   + [entry(["e", "f"])] * 4 + [entry(["e", "f"], "regression")])
+        entries = (paired(['a','b'], 3) + paired(['c','d'], 2)
+                   + paired(['e','f'], 4) + [entry(['e','f'], 'regression')])
         pairs = {tuple(p["pair"]) for p in eligible_pairs(entries)}
         assert pairs == {("a", "b")}
 
@@ -29,7 +40,7 @@ class BreedTests(unittest.TestCase):
         assert pair_evidence(entries) == []
 
     def test_eligible_flag_respects_min_gains(self):
-        entries = [entry(["a", "b"])] * 3
+        entries = paired(['a','b'], 3)
         self.assertTrue(pair_evidence(entries, 3)[0]["eligible"])
         self.assertFalse(pair_evidence(entries, 5)[0]["eligible"])
         self.assertEqual(len(eligible_pairs(entries, 3)), 1)
@@ -45,8 +56,12 @@ class BreedTests(unittest.TestCase):
              "baseline_outcome": "failure"},
         ]
         pairs = pair_evidence(entries, 1)
-        self.assertEqual(pairs, [{"pair": ["a", "b"], "runs": 2, "gains": 2,
-                                  "regressions": 0, "eligible": True}])
+        self.assertEqual(pairs, [{"pair": ["a", "b"], "runs": 2, "gains": 0,
+                                  "regressions": 0, "eligible": False}])
+        self.assertFalse(eligible_pairs([entry(['a','b'])] * 3))
+        rows = paired(['a','b'], 3)
+        rows[-1]['host_model'] = 'other'
+        self.assertFalse(eligible_pairs(rows))
 
 
     def test_scaffold_carries_machine_readable_lineage(self):
@@ -74,7 +89,7 @@ class BreedTests(unittest.TestCase):
                    role="build"),
         ]
         r = select("修复 bug 并验证 repair fix verify", skills,
-                   exploration_rate=0)
+                   exploration_rate=0, embedder=TfidfEmbedder())
         names = [c["skill"] for c in r["composition"]]
         assert "verified-repair" in names
         assert "fix_verification" not in names
@@ -90,7 +105,7 @@ class BreedTests(unittest.TestCase):
                    role="build"),
         ]
         r = select("test first build feature red green refactor", skills,
-                   exploration_rate=0)
+                   exploration_rate=0, embedder=TfidfEmbedder())
         assert [c["skill"] for c in r["composition"]] == ["tdd"]
         assert r["subsumed_parents"] == []
 

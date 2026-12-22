@@ -30,3 +30,8 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+      - name: Build and smoke-test wheel outside checkout
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps . -w dist
+          python tests/wheel_smoke.py dist/*.whl

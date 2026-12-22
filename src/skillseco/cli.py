@@ -233,7 +233,9 @@ def _build_parser() -> argparse.ArgumentParser:
                         "(L1 reversible; L2 approval gate)")
     po.add_argument("--state", default=None,
                     help="organize state JSON (default beside the ledger)")
-    po.add_argument("--shadow", action="store_true",
+    mode = po.add_mutually_exclusive_group()
+    mode.add_argument('--apply', action='store_true', help='apply reversible L1 changes only after the review gate passes')
+    mode.add_argument("--shadow", action="store_true",
                     help="proposals only, write no state (precision lane)")
     po.add_argument("--hub-out", default=None,
                     help="also write the rendered hub SKILL.md here")
@@ -271,6 +273,24 @@ def _build_parser() -> argparse.ArgumentParser:
                                       "the offspring scaffold instead of listing")
     pb.add_argument("--name", help="offspring skill name (with --parents)")
     pb.add_argument("--min-gains", type=int, default=MIN_GAINS)
+    pd = sub.add_parser('doctor', help='inspect duplicate manifests, scripts and assets offline')
+    pd.add_argument('--paths', action='store_true', help='include local paths in the JSON report')
+    pd.add_argument('--demo', action='store_true', help='run isolated synthetic checks')
+    pd.add_argument('--html', help='new offline demo report file')
+    pt = sub.add_parser('trace', help='inspect capture timelines without task bodies')
+    pt.add_argument('--run-id')
+    pt.add_argument('--bench', action='store_true', help='read the separate offline check log')
+    sub.add_parser('hook', help='consume a Claude Code PostToolUse JSON event on stdin (opt in with SKILLSECO_CAPTURE=on)')
+    check = sub.add_parser('bench', help='compare two trusted Python skill scripts on the same fixtures')
+    check.add_argument('before', type=Path)
+    check.add_argument('after', type=Path)
+    check.add_argument('cases', type=Path)
+    check.add_argument('--trust-scripts', action='store_true', required=True, help='execute local code; no sandbox')
+    check.add_argument('--record', action='store_true', help='append trace events locally')
+    check.add_argument('--timeout', type=int, default=10)
+    check.add_argument('--html', help='new offline report file')
+    check.add_argument('--save', type=Path, help='save machine-readable result to a new file')
+    check.add_argument('--previous', type=Path, help='verify a repair against a saved result')
     return p
 
 
@@ -282,6 +302,44 @@ def _run(argv=None) -> int:
     except (ValueError, OSError) as exc:
         raise _CliError(str(exc)) from exc
     ledger = Ledger(Path(settings["ledger"]).expanduser())
+
+    if args.cmd in ('doctor', 'bench', 'trace', 'hook'):
+        from . import bench, evidence, review
+        import os
+        testing = args.cmd == 'bench' or getattr(args, 'bench', False)
+        path = ledger.path.with_name('bench-events.jsonl' if testing else 'capture-events.jsonl')
+        log = CaptureLog(path)
+        code = 0
+        if args.cmd == 'hook':
+            if log.enabled:
+                evidence.post_tool_use(log, json.loads(sys.stdin.buffer.read() if hasattr(sys.stdin, 'buffer') else sys.stdin.read()))
+            return 0
+        if args.cmd == 'trace':
+            data = evidence.trace(log.events(), args.run_id)
+        elif args.cmd == 'doctor':
+            if args.html and not args.demo:
+                raise ValueError('--html requires --demo for doctor')
+            data = bench.demo() if args.demo else evidence.doctor(settings['roots'], log.events(), paths=args.paths)
+        else:
+            cases = json.loads(args.cases.read_text(encoding='utf-8-sig'))
+            log.enabled = args.record and os.environ.get('SKILLSECO_CAPTURE','').lower() not in ('off','0','false','no')
+            previous = None
+            if args.previous:
+                previous = json.loads(args.previous.read_text(encoding='utf-8-sig'))
+                if not isinstance(previous, dict):
+                    raise ValueError('invalid prior benchmark report')
+            if args.save and args.save.exists():
+                raise ValueError('choose a new --save file')
+            data = bench.compare(args.before, args.after, cases, log, args.timeout, previous)
+            if args.save:
+                with args.save.open('x', encoding='utf8') as handle:
+                    json.dump(data, handle, indent=2)
+            code = 0 if data['verdict'] == 'all_pass' else 1
+        if getattr(args, 'html', None):
+            with Path(args.html).expanduser().open('x', encoding='utf8') as handle:
+                handle.write(review.report(data))
+        print(json.dumps(data, indent=2, ensure_ascii=True))
+        return code
 
     if args.cmd == "record":
         composition = _split_csv(args.composition)
@@ -485,7 +543,7 @@ def _run(argv=None) -> int:
             reg["skills"], ledger,
             state_path=args.state, capture_events=cap_log.events(),
             embedder=default_embedder(), duplicates=reg["duplicates"],
-            apply=not args.shadow, direct_top_k=args.direct_top_k)
+            apply=args.apply, direct_top_k=args.direct_top_k)
         hub_text = result.pop("hub_text")
         if args.hub_out:
             write_text(Path(args.hub_out).expanduser(), hub_text)

@@ -2,13 +2,9 @@
 
 # SkillsEco
 
-**skills 应该像生态系统一样自组织、持续演化和涌现。**
+**Agent 调用了哪个技能？更新后哪里变差了？修复经得住复测吗？**
 
-给你的 agent 技能装一条选择回路：选择产生数据，评估把数据变成
-信用，信用驱动种群自组织——晋升、隔离、退役、繁殖。评估摊薄
-（履约账本 + 隔离区 + 履约捕获）是让回路便宜到能持续转的机制；
-选择器是回路的入口，不是孤立商品。你有什么技能、哪些真的有用、
-哪些该退役，用记录回答，不再靠反复跑评估。
+盘点同名技能，追踪宿主调用，逐项比较新旧版本。数据保存在本地，Python 3.10+，零运行时依赖。
 
 [![CI](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml/badge.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -23,10 +19,28 @@
 
 </div>
 
-> **你的 70 个技能，成绩单出来了。** 一次体检告诉你真实家底：哪些技能在抢
-> 同一个生态位、哪些从不触发、哪些组合挣回了成本——以及账本判定有害的那些。
-> *（出自作者首份生态体检报告，2026-12-18：70 个技能、60 active、重复 0、
-> 全量塞入上下文 13,590 字符。你的数字会不同，这正是跑一遍的意义。）*
+## 两版都通过了 2/3，用例却退化了一个
+
+| 离线样例 | 原版 | 候选版 | 修复后 |
+|---|---|---|---|
+| 去掉首尾空格 | 通过 | **失败** | 通过 |
+| 英文字母小写 | 通过 | 通过 | 通过 |
+| Straße → strasse | 失败 | 通过 | 通过 |
+
+**开发预览 0.3.0.dev1**，在这份源码根目录运行：
+
+```bash
+python -m pip install .
+skillseco doctor --demo --html review.html
+skillseco doctor
+skillseco trace
+```
+
+打开 `review.html` 查看逐项结果。演示用合成输入在临时目录实际运行脚本，两个版本的 `SKILL.md` 完全相同，差异出在配套脚本。`doctor` 只读盘点，`trace` 在接入事件前为空。
+
+[接入宿主、版本对照与复测](docs/EVIDENCE.md) · [治理规则](docs/ORGANIZE.md)。`organize` 默认只记录提案。`breed` 的增益资格要求有关联对照。
+
+PyPI **0.2.2** 提供 `scan`、`select`、`record`、`report`、`policy`、`network`、`breed`。其余命令以本开发版为准。
 
 ## 快速开始（30 秒）
 

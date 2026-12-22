@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import json
 import math
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .hub import direct_by_credit, render_hub
@@ -38,6 +38,7 @@ TOXIC_EXCESS = 0.15         # toxicity = regression-rate excess vs runs without 
 TOXIC_PROBABILITY = 0.9     # posterior probability required to cold-layer
 MIN_EFFECTIVE_RUNS = 5      # runs containing the skill (rate denominator)
 STATE_VERSION = 1
+POLICY_VERSION = 'toxicity-peel-v1'
 
 
 # --------------------------------------------------------------- beta math
@@ -227,8 +228,27 @@ def shadow_release_gate(shadow_log_path, window_days: int = 30,
                     entries.append(json.loads(line))
                 except ValueError:
                     continue
-    adjudicated = [e for e in entries
-                   if e.get("adjudication") in ("correct", "wrong")]
+    now = datetime.now(timezone.utc)
+    votes = {}
+    for e in entries:
+        if not isinstance(e, dict) or e.get('policy_version') != POLICY_VERSION:
+            continue
+        prop = e.get('proposal')
+        if not isinstance(prop, dict) or prop.get('layer') != 'L1' or prop.get('kind') != 'toxicity':
+            continue
+        skill = prop.get('skill')
+        if not isinstance(skill, str) or not skill.strip() or e.get('adjudication') not in ('correct', 'wrong'):
+            continue
+        try:
+            ts = datetime.fromisoformat(str(e.get('ts')).replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        if ts.tzinfo is None or not now - timedelta(days=window_days) <= ts <= now:
+            continue
+        # Repeated cycles for one skill are not independent evidence.
+        if skill not in votes or ts >= votes[skill][0]:
+            votes[skill] = (ts, e)
+    adjudicated = [e for _, e in votes.values()]
     correct = sum(1 for e in adjudicated if e["adjudication"] == "correct")
     precision = correct / len(adjudicated) if adjudicated else None
     released = bool(len(adjudicated) >= min_adjudicated
@@ -280,7 +300,7 @@ def recall(state_path, name: str) -> dict:
 # ------------------------------------------------------------------- cycle
 def organize_cycle(skills: list, ledger, *, state_path=None,
                    capture_events: list | None = None, embedder=None,
-                   duplicates: list | None = None, apply: bool = True,
+                   duplicates: list | None = None, apply: bool = False,
                    direct_top_k: int = 8, nonuniform: bool = True) -> dict:
     """One full self-organization cycle on real data.
 
@@ -295,6 +315,10 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
     state_path = (Path(state_path).expanduser() if state_path
                   else default_state_path(ledger.path))
     state = load_state(state_path)
+    shadow_path = state_path.with_name('organize-shadow.jsonl')
+    gate = shadow_release_gate(shadow_path)
+    if apply and not gate['l1_automation_released']:
+        raise ValueError('L1 gate closed: review distinct toxicity proposals in the last 30 days')
     now = datetime.now(timezone.utc).isoformat()
 
     # L0: credit tiers from the ledger report (global credit for pinning;
@@ -436,6 +460,7 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
     }
 
     if apply:
+        result['shadow_gate'] = gate
         state["cold"] = cold_after
         state["cycles"] += 1
         state["last_cycle"] = now
@@ -452,12 +477,11 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
     else:
         # Shadow: state untouched, but proposals are logged for the
         # 30-day precision gate (adjudication filled in by a human).
-        shadow_path = state_path.with_name("organize-shadow.jsonl")
         shadow_path.parent.mkdir(parents=True, exist_ok=True)
         with shadow_path.open("a", encoding="utf-8", newline="\n") as f:
             for prop in proposals:
                 f.write(json.dumps(
-                    {"ts": now, "cycle": result["cycle"],
+                    {"ts": now, "cycle": result["cycle"], "policy_version": POLICY_VERSION,
                      "proposal": prop, "adjudication": None},
                     ensure_ascii=False) + "\n")
         result["shadow_log"] = str(shadow_path)
