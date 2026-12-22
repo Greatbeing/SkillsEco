@@ -115,6 +115,22 @@ class ExtendedConceptsTest(unittest.TestCase):
         self.assertEqual(r["heading_top_k"], 120)
 
 
+class BudgetAndRerankDefaultsTest(unittest.TestCase):
+    def test_default_budget_is_40000(self):
+        skills = [mk("big", "research task", role="research", chars=32987)]
+        emb = StubEmbedder({"big": 0.9})
+        r = select("research", skills, embedder=emb, exploration_rate=0)
+        self.assertEqual(r["budget_chars"], 40000)
+        self.assertEqual([c["skill"] for c in r["composition"]], ["big"])
+        self.assertEqual(r["activation_chars"], 32987)
+
+    def test_heading_raw_query_default_is_off(self):
+        r = select("alpha", [mk("alpha", "alpha")],
+                   embedder=TfidfEmbedder(), exploration_rate=0)
+        self.assertFalse(r["heading_raw_query"])
+        self.assertEqual(r["heading_raw_max_features"], 6)
+
+
 class HeadingRerankTest(unittest.TestCase):
     FILLER = " ".join(["process", "workflow", "details", "notes",
                        "guidelines", "example", "steps"] * 20)

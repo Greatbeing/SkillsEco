@@ -201,7 +201,7 @@ def build_available_rows(index, tasks, by_name, tier, fam):
                      embedder=TfidfEmbedder(cross_lingual=True),
                      use_fulfillment_memory=False,
                      body_aware=True, cross_lingual=True, seed=SEED,
-                     extended_concepts=False,
+                     extended_concepts=False, budget_chars=32000,
                      # 固定为 007 之前的基线配置，保证诊断可复现
                      body_weight=BODY_WEIGHT, coverage_weight=0.0,
                      body_floor_scale=BODY_WEIGHT,

@@ -93,7 +93,8 @@ def main():
                            embedder=TfidfEmbedder(cross_lingual=True),
                            use_fulfillment_memory=False, body_aware=True,
                            cross_lingual=True, seed=SEED,
-                           allow_oversize_single=False, **kw)
+                           allow_oversize_single=False, budget_chars=32000,
+                           heading_raw_query=False, **kw)
                 comp = [c["skill"] for c in r["composition"]]
                 rows.append({
                     "task_id": t["id"], "source": t["source"],
@@ -117,13 +118,15 @@ def main():
                 q, pop, embedder=TfidfEmbedder(cross_lingual=True),
                 use_fulfillment_memory=False, body_aware=True,
                 cross_lingual=True, seed=SEED,
-                allow_oversize_single=False, **kw)["composition"])
+                allow_oversize_single=False, budget_chars=32000,
+                heading_raw_query=False, **kw)["composition"])
                 for q in NEG_EN)
             zh_sel = sum(bool(select(
                 q, pop, embedder=TfidfEmbedder(cross_lingual=True),
                 use_fulfillment_memory=False, body_aware=True,
                 cross_lingual=True, seed=SEED,
-                allow_oversize_single=False, **kw)["composition"])
+                allow_oversize_single=False, budget_chars=32000,
+                heading_raw_query=False, **kw)["composition"])
                 for q in NEG_ZH)
             result["negatives"][tier][arm] = {
                 "en_selected": en_sel, "en_total": len(NEG_EN),

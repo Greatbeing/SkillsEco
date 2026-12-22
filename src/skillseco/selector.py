@@ -38,7 +38,7 @@ from .ledger import TASK_TYPES
 from .quarantine import quarantined
 from .registry import ROLE_ORDER
 
-DEFAULT_BUDGET_CHARS = 32000
+DEFAULT_BUDGET_CHARS = 40000
 _HEADING_RE = re.compile(r"^\s{0,3}#{1,4}\s+(.+?)\s*#*\s*$", re.M)
 
 
@@ -355,7 +355,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            cross_lingual: bool = True, extended_concepts: bool = True,
            coverage_weight: float = 0.1, rerank_top_k: int = 20,
            heading_weight: float = 0.30, heading_top_k: int = 120,
-           heading_min_score: float = 0.3,
+           heading_min_score: float = 0.3, heading_raw_query: bool = False,
+           heading_raw_max_features: int = 6,
            body_floor_scale: float = 0.6,
            allow_oversize_single: bool = False,
            min_score: float | None = None) -> dict:
@@ -445,6 +446,12 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     low-base-score skills with an exact section heading still enter; the
     candidate pool size is reported as `heading_top_k`.
 
+    Default budget (Experiment 010): raised from 32,000 to 40,000 chars so a
+    relevant 32,987-char skill is not silently replaced by lower-scoring
+    affordable ones. The budget remains a hard cap. A raw-query heading
+    variant (`heading_raw_query`) was ablated and rejected for default use
+    (it lowered tier-524 top1); short-query gating is kept as an option.
+
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
     set or the primary slot. They may join only via the exploration quota,
@@ -479,6 +486,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "heading_weight": float(heading_weight),
             "heading_top_k": int(heading_top_k),
             "heading_min_score": float(heading_min_score),
+            "heading_raw_query": bool(heading_raw_query),
+            "heading_raw_max_features": int(heading_raw_max_features),
             "extended_concepts": bool(extended_concepts),
             "allow_oversize_single": bool(allow_oversize_single),
             "min_score": min_score,
@@ -574,6 +583,15 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         # the same scale as the body cosine).
         h_feat_fn = (crosslingual.features if body_emb.cross_lingual
                      else TfidfEmbedder._features)
+        # Also score against the unexpanded query: cross-lingual expansion
+        # adds many concept bigrams that dilute an exact heading match. Only
+        # short keyword-style queries benefit; long natural-language tasks
+        # keep the expanded query (Experiment 010 ablation).
+        raw_feats = h_feat_fn(task)
+        bq_raw = (body_emb._vec(Counter(raw_feats))
+                  if (heading_raw_query
+                      and 0 < len(raw_feats) <= heading_raw_max_features)
+                  else bq)
         top_for_heading = sorted(
             scored, key=lambda x: (-x[1], x[2].name))[:max(1, heading_top_k)]
         for adj, raw, s in top_for_heading:
@@ -583,8 +601,9 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             headings = [h for h in headings if h]
             h_score = 0.0
             for h in headings:
-                h_score = max(h_score, body_emb.cosine(
-                    bq, body_emb._vec(Counter(h_feat_fn(h)))))
+                h_vec = body_emb._vec(Counter(h_feat_fn(h)))
+                h_score = max(h_score, body_emb.cosine(bq, h_vec),
+                              body_emb.cosine(bq_raw, h_vec))
             if h_score >= heading_min_score and h_score > 0:
                 bonus = heading_weight * h_score
                 idx = next(i for i, row in enumerate(scored)

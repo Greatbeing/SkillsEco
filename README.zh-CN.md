@@ -101,7 +101,7 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 ## 使用示例
 
 ```bash
-# 为任务选组合（默认预算：32,000 字符完整 SKILL.md 激活成本）
+# 为任务选组合（默认预算：40,000 字符完整 SKILL.md 激活成本）
 skillseco select "deep research on social-media pain points" --task-type research
 
 # 记录真实发生的结果

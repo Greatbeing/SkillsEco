@@ -29,13 +29,16 @@ SEED = 20261221
 ARMS = {
     "B0": {"body_weight": 0.7, "coverage_weight": 0.0,
            "body_floor_scale": 0.7, "heading_weight": 0.0,
-           "extended_concepts": False, "allow_oversize_single": False},
+           "extended_concepts": False, "budget_chars": 32000,
+           "allow_oversize_single": False},
     "B1": {"body_weight": 0.7, "coverage_weight": 0.1,
            "body_floor_scale": 0.6, "heading_weight": 0.0,
-           "extended_concepts": False, "allow_oversize_single": False},
+           "extended_concepts": False, "budget_chars": 32000,
+           "allow_oversize_single": False},
     "B2": {"body_weight": 0.7, "coverage_weight": 0.1,
            "body_floor_scale": 0.6, "heading_weight": 0.0,
-           "extended_concepts": False, "allow_oversize_single": True},
+           "extended_concepts": False, "budget_chars": 32000,
+           "allow_oversize_single": True},
 }
 NEG_EN = [
     "How do I bake sourdough bread at home?",

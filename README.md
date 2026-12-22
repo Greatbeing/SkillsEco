@@ -120,7 +120,7 @@ be inherited.
 ## Usage
 
 ```bash
-# Select a composition for a task (default budget: 32,000 chars of full SKILL.md activation)
+# Select a composition for a task (default budget: 40,000 chars of full SKILL.md activation)
 skillseco select "deep research on social-media pain points" --task-type research
 
 # Record what actually happened
