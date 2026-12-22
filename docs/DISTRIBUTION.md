@@ -1,6 +1,6 @@
 # Distribution and launch playbook
 
-Updated 2026-12-21. Goal: put SkillsEco in front of agent-skill users where they already look — without spamming communities or violating their self-promotion rules.
+Updated 2026-12-22. Goal: put SkillsEco in front of agent-skill users where they already look — without spamming communities or violating their self-promotion rules.
 
 ## Live channels
 
@@ -37,7 +37,7 @@ Other directories (skills.sh submission, SkillsMP, agent-skill indexes) should b
 
 ## Ready-to-post copy
 
-Keep claims tied to the current release: v0.2.2, 114 tests, CI on Ubuntu + Windows with Python 3.10–3.13, zero runtime dependencies.
+Keep claims tied to the current release: v0.3.1, 193 tests, CI on Ubuntu + Windows with Python 3.10–3.13, zero runtime dependencies.
 
 ### Hacker News — Show HN
 
@@ -48,7 +48,7 @@ Keep claims tied to the current release: v0.2.2, 114 tests, CI on Ubuntu + Windo
 **Body:**
 
 ```text
-I built SkillsEco after my skills directory grew to 70 skills and I could no longer tell which ones actually helped.
+I built SkillsEco after my skills directory grew to 92 skills and I could no longer tell which ones actually helped.
 
 It scans skill directories across Claude, Codex, and agents hosts, flags overlapping descriptions, selects a composition for a task within a context budget, and records outcomes in an append-only ledger keyed by run_id. Policy proposals (promote/demote/retire/quarantine) sit behind an approval gate; nothing is applied automatically.
 
@@ -67,12 +67,12 @@ I would especially value feedback on whether recording fulfillment outcomes chan
 
 Use a version of this in communities that explicitly allow project sharing. Check each subreddit's rules and disclose that you are the author.
 
-**Title:** `I built a fulfillment ledger for my 70 agent skills because I couldn't tell which ones actually helped (open source CLI)`
+**Title:** `I built a fulfillment ledger for my 92 agent skills because I couldn't tell which ones actually helped (open source CLI)`
 
 **Body:**
 
 ```text
-My skills directory hit 70 entries across Claude Code, Codex, and other agent tools. The health check found 0 duplicates and 70/70 contract-complete descriptions, but the bigger issue was tracking outcomes: which composition actually ran, did it help, and did it hurt?
+My skills directory hit 92 entries across Claude Code, Codex, and other agent tools. The health check found 0 duplicates and 92/92 contract-complete descriptions, but the bigger issue was tracking outcomes: which composition actually ran, did it help, and did it hurt?
 
 I built SkillsEco to close that loop:
 - `skillseco scan` inventories installed skills and niche overlap
@@ -83,7 +83,7 @@ I built SkillsEco to close that loop:
 `pip install skillseco` (zero deps, Python 3.10+). Repo: https://github.com/Greatbeing/SkillsEco
 Live map and field guide: https://greatbeing.github.io/SkillsEco/
 
-Caveats: outcomes are entered manually or through a host integration; nothing retires automatically; it is early (v0.2.2), and the README includes negative experiments and limits, not just wins. If you already have a large skills folder, `skillseco scan` is the 30-second starting point. I am mainly looking for feedback on whether the ledger fields match what you would actually record.
+Caveats: outcomes are entered manually or through a host integration; nothing retires automatically; it is early (v0.3.1), and the README includes negative experiments and limits, not just wins. If you already have a large skills folder, `skillseco scan` is the 30-second starting point. I am mainly looking for feedback on whether the ledger fields match what you would actually record.
 ```
 
 ### X / Twitter thread
@@ -114,7 +114,7 @@ Live map: https://greatbeing.github.io/SkillsEco/
 **标题：** `SkillsEco：给 AI agent 技能做体检、选择和履约记账的开源 CLI`
 
 ```text
-最近整理自己的 agent 技能目录，发现有 70 个 skills（Claude Code / Codex / Agents 都算上）。装了很多，却说不清哪些真的有用、哪些在抢同一个生态位、哪些该退役。
+最近整理自己的 agent 技能目录，发现有 92 个 skills（Claude Code / Codex / Agents 都算上）。装了很多，却说不清哪些真的有用、哪些在抢同一个生态位、哪些该退役。
 
 于是写了个开源 CLI：SkillsEco（Python ≥3.10，零依赖）。
 
@@ -135,7 +135,7 @@ Live map: https://greatbeing.github.io/SkillsEco/
 仓库（MIT）：https://github.com/Greatbeing/SkillsEco
 在线图谱与介绍页：https://greatbeing.github.io/SkillsEco/
 
-说明：项目还很早期（v0.2.2），结果靠用户或宿主集成记录，不会自动嗅探执行；policy 不会自动执行。README 里保留了被证伪的自有设计和已知局限。欢迎试用后拍砖，尤其想知道：你实际愿意记录哪些履约字段？
+说明：项目还很早期（v0.3.1），结果靠用户或宿主集成记录，不会自动嗅探执行；policy 不会自动执行。README 里保留了被证伪的自有设计和已知局限。欢迎试用后拍砖，尤其想知道：你实际愿意记录哪些履约字段？
 ```
 
 ### 知乎 / 掘金文章草稿
@@ -145,7 +145,7 @@ Live map: https://greatbeing.github.io/SkillsEco/
 **开头与结构：**
 
 ```text
-技能越多，agent 越强吗？我把自己的 70 个 agent skills 做了一次体检，发现真正难的不是安装，而是知道：哪些技能在解决同一类任务、哪些从没被触发、哪些组合真的带来了增益。
+技能越多，agent 越强吗？我把自己的 92 个 agent skills 做了一次体检，发现真正难的不是安装，而是知道：哪些技能在解决同一类任务、哪些从没被触发、哪些组合真的带来了增益。
 
 我写了一个开源 CLI SkillsEco，把「技能种群」当成一个可记账的生态系统：
 
@@ -168,7 +168,7 @@ Live map: https://greatbeing.github.io/SkillsEco/
 ```text
 AI 技能装了一堆，怎么知道哪些真的有用？
 
-我给自己 70 个 Agent Skills 做了次体检，又写了一个零依赖的开源 CLI：SkillsEco。
+我给自己 92 个 Agent Skills 做了次体检，又写了一个零依赖的开源 CLI：SkillsEco。
 
 · scan：盘点技能 + 发现重叠
 · select：按任务和上下文预算选技能
@@ -192,7 +192,7 @@ PyPI: https://pypi.org/project/skillseco/
 GitHub: https://github.com/Greatbeing/SkillsEco
 Site: https://greatbeing.github.io/SkillsEco/
 
-It is early (v0.2.2), MIT licensed, tests on Python 3.10–3.13 (Ubuntu + Windows), and documents its negative experiments and limitations alongside the features.
+It is early (v0.3.1), MIT licensed, tests on Python 3.10–3.13 (Ubuntu + Windows), and documents its negative experiments and limitations alongside the features.
 ```
 
 ### Awesome-list blurb (for later, once eligible)

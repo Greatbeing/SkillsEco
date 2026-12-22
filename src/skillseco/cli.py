@@ -21,6 +21,7 @@ from .capture import (EVENT_TYPES, SOURCES, CaptureLog, completeness,
 from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
 from .hub import direct_by_credit, render_hub
+from .checkup import checkup as population_checkup, render_markdown
 from .negative import audit as negative_audit
 from .organize import default_state_path, organize_cycle, recall as organize_recall
 from .network import build_network, render_html
@@ -248,6 +249,12 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("policy", help="selection-pressure proposals")
     sub.add_parser("audit", help="negative selection: duplicates, stale, "
                                  "incomplete contracts (proposals only)")
+
+    pk = sub.add_parser("checkup", help="population health checkup: "
+                        "7-dimension score + issue list + top-3 fixes "
+                        "(read-only)")
+    pk.add_argument("--format", choices=["json", "md"], default="json")
+    pk.add_argument("--out", help="write report here instead of stdout")
 
     ph = sub.add_parser("hub", help="generate hub skill: directory compression "
                         "(1024B budget, tiered, credit-pinned direct skills)")
@@ -524,11 +531,27 @@ def _run(argv=None) -> int:
         print(json.dumps(negative_audit(
             reg["skills"], ledger.report(), reg["duplicates"],
             embedder=default_embedder()), ensure_ascii=False, indent=2))
+    elif args.cmd == "checkup":
+        result = population_checkup(
+            reg["skills"], ledger, reg["duplicates"],
+            embedder=default_embedder())
+        text = (render_markdown(result) if args.format == "md"
+                else json.dumps(result, ensure_ascii=False, indent=2))
+        if args.out:
+            out = write_text(Path(args.out).expanduser(), text)
+            print(json.dumps({"written": str(out),
+                              "overall_score": result["overall_score"],
+                              "grade": result["grade"],
+                              "issues": len(result["issues"])},
+                             ensure_ascii=False, indent=2))
+        else:
+            print(text)
     elif args.cmd == "hub":
-        credit = {}
-        for ev in ledger.evaluations():
-            for name in ev.get("skills", []):
-                credit[name] = credit.get(name, 0.0) + (1.0 if ev.get("outcome") == "success" else -0.5)
+        # Same global credit organize spends (ledger report, equal-split
+        # over each evaluation's composition). Hand-rolling it here read
+        # a nonexistent "skills" field and pinned nobody (2026-12-22).
+        credit = {n: s.get("credit", 0.0) for n, s in
+                  ledger.report().get("per_skill", {}).items()}
         active = [sk for sk in reg["skills"] if sk.status == "active"]
         text = render_hub(active, direct=direct_by_credit(active, credit, args.direct_top_k), nonuniform=args.nonuniform)
         if args.out:

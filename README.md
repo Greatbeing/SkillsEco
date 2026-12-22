@@ -30,10 +30,10 @@ Local files, Python 3.10+, zero runtime dependencies.
 | Lowercase ASCII | pass | pass | pass |
 | Fold `Straße` → `strasse` | fail | pass | pass |
 
-**0.3.0** — install from PyPI or run without a persistent install:
+**0.3.1** — install from PyPI or run without a persistent install:
 
 ```bash
-pip install skillseco==0.3.0
+pip install skillseco==0.3.1
 skillseco doctor --demo --html review.html
 skillseco doctor
 skillseco trace
@@ -51,7 +51,7 @@ The demo runs real Python scripts on synthetic inputs in temporary folders. Open
 |:---|:---|
 | **PyPI** | `pip install skillseco` |
 | **Ephemeral** | `uvx --from skillseco skillseco scan` |
-| **Container** | `docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 doctor --demo` |
+| **Container** | `docker run --rm ghcr.io/greatbeing/skillseco:0.3.1 doctor --demo` |
 | **Agent skill** | `npx skills add Greatbeing/SkillsEco --skill skillseco` |
 
 Run the CLI straight from GitHub without installing:
@@ -127,6 +127,7 @@ Three designed rules, no designed outcomes: **contract matching, fulfillment acc
 - **Relationship network** (`network`) — seven edge layers (complement / niche / substitute / cross_ref / bridge / lineage / sequence), as JSON or a force-directed HTML page.
 - **Speciation** (`breed`) — composition pairs whose ledger evidence earns breeding, plus an offspring scaffold carrying its lineage.
 - **Wrapper skill** (`skills/skillseco/SKILL.md`) — drop it into your agent's skills directory and the agent knows when to run a health check, select before a task, and record the outcome after.
+- **Population checkup** (`checkup`) — one read-only health report: seven-dimension score (contract / duplicates / staleness / credit / niche coverage / toxicity / evidence supply), issue list, top-3 fixes. Toxicity is capped while the detector is unarmed, so "no suspects" never reads as "clean". See `docs/CHECKUP.md`.
 
 ## Usage
 
@@ -186,11 +187,15 @@ Semantic selection is optional: set `SKILLSECO_EMBEDDING_BASE_URL`, `SKILLSECO_E
 - **Selector value falsified (Exp 001/005/006/012, preregistered):** selection value was not demonstrated (Exp 001); native discovery read the gold skill 19/20 vs the selector's 14/20 and evaluation was ~92% of total cost (Exp 005); across population sizes 91/250/524 native exposure stayed ahead with no crossover, so the scale-insurance claim was withdrawn (Exp 006); tuned defaults then failed holdout (Exp 012, above). Positioning consequence, decided 2026-12-22 and corrected the same day: single-task selection is falsified, so the product is the selection → feedback → self-organization loop, with evaluation amortization as its mechanism — not evaluation amortization alone, and not the selector alone. See [docs/SELECTION_LOOP.md](docs/SELECTION_LOOP.md).
 - **Credit density simulated (Exp 013, synthetic, preregistered):** with noisy-but-informative synthetic fulfillment history, ledger credit moves 5.9% of picks at N=200 and adds +0.013 exposure (95% CI excludes 0) — but the gain saturates by N≈25 and does not grow to 400. The loop's selection leg is real, small, and flat; the live ≥200-entry test remains the verdict. See [experiments/EXPERIMENT_013_RESULTS.md](experiments/EXPERIMENT_013_RESULTS.md).
 - **English refusal repaired (Exp 014, preregistered):** EN off-topic refusal was 0.50 vs ZH 1.00 (generic vocabulary clearing the floor). An idf-weighted query-coverage gate for Latin queries (`latin_min_coverage=0.35`, new default) raised fresh-set EN refusal to 0.95 at a cost of one holdout task. The veto now works in both languages. See [experiments/EXPERIMENT_014_RESULTS.md](experiments/EXPERIMENT_014_RESULTS.md).
+- **Hub directory compression (Exp 015, preregistered):** a two-level hub keeps the resident directory at 980 bytes (4.8% of the 20,498-char native flat listing) for a 92-skill population via family folding (`ljg-*(26)`); names alone (1,578 bytes) exceed a 1024-byte budget, so family folding is a necessary tier. Trigger quality was not measurable with the preregistered proxy (Chinese tasks vs English names) and was not claimed — that needed a live-model test (Exp 016). See [experiments/EXPERIMENT_015_RESULTS.md](experiments/EXPERIMENT_015_RESULTS.md).
+- **Non-uniform hub budget (Exp 016, preregistered, live model):** at the same 1024 resident bytes, spending the budget non-uniformly — family member tokens plus glosses for opaque names, nothing for descriptive ones — raised trigger-segment pick accuracy from 0.425 (uniform family-folded names) to **0.700**, closing ~55% of the gap to native-flat (0.925 at 32x the bytes). Single model (gemini-2.5-flash), single batched run per arm, 40 holdout tasks; `skillseco hub --nonuniform` ships opt-in. Uniform compression loses trigger precision mainly by folding away identity. See [experiments/EXPERIMENT_016_RESULTS.md](experiments/EXPERIMENT_016_RESULTS.md).
+- **Self-organization falsified as auto-applied structure (Exp 017, preregistered, synthetic):** applying audit/policy proposals automatically (retire/demote = removal) scored D−B **−0.126** clean / −0.082 polluted vs credit-only — structure value recorded as **zero**. Mechanism: policy thresholds were base-rate blind (demote at >=3 runs, >=50% failure, in a stream where nearly every frequently-picked skill accumulates a failure majority); ~23 of 92 skills culled per replicate including 7.54/40 holdout golds, in 100% of replicates. Audit did find the injected clones; retire/demote culling swamped it. **The approval gate is load-bearing; auto-applying policy proposals is ruled out.** See [experiments/EXPERIMENT_017_RESULTS.md](experiments/EXPERIMENT_017_RESULTS.md).
+- **Toxicity-hunting cold layer: right direction, bar not met (Exp 018/019, preregistered, synthetic):** the redesigned architecture (hunt toxicity, not mediocrity; demote = reversible cold layer, never removal) reached detection precision 1.0 (Exp 018) / 0.923 with in-cycle peeling (Exp 019) and zero clean-regime harm, but utility D−B was +0.0206 / +0.0231 against a pre-registered +0.025 bar — **not met, structure value stays recorded as zero**. Failure mode flipped from false kills to misses: recall only 8.6% -> 9.4%, because long-tail toxic skills lack the run evidence to cross the posterior line. Peeling is falsified as a recall lever; the bottleneck is evidence supply (real-ledger baseline coverage was 2.4%), not the estimator. Honestly reported: scorched-earth culling won utility in the toxic regime (+0.109) at the cost of exposure −0.119 and clean-regime utility −0.046. See [experiments/EXPERIMENT_018_RESULTS.md](experiments/EXPERIMENT_018_RESULTS.md) and [experiments/EXPERIMENT_019_RESULTS.md](experiments/EXPERIMENT_019_RESULTS.md).
 - **Unverified:** whether external users will report fulfillment signals. That is the project's life-or-death line (45 days from 2026-12-18), with abandonment signals pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).
 
 ## Status
 
-- **Shipped in v0.3.0** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 187 tests, CI on ubuntu + windows × Python 3.10–3.13.
+- **Shipped in v0.3.1** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, `checkup` population health report, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 193 tests, CI on ubuntu + windows × Python 3.10–3.13.
 - **Not yet implemented — and not claimed anywhere** — memory population, in-host sensors (capture is opt-in and agent-reported, labelled as such; no causal proof), automatic policy application.
 - **Known limits** — overlap/network computation is O(n²) pure Python (a few seconds for hundreds of skills with embeddings cached); selection quality depends on description quality. Field blind spots from five months of real use (host-loader visibility, cross-root content drift, the host's 60-char description clip, usage-record import, `.archive` exclusion) are listed in [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
 

@@ -175,3 +175,30 @@ class TestOrganize(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestShadowDedup(unittest.TestCase):
+    def test_repeat_cycle_does_not_relog_same_proposal(self):
+        tmp_path = Path(tempfile.mkdtemp())
+        ledger = Ledger(tmp_path / "ledger.jsonl")
+        for i in range(8):
+            ledger.record(task=f"t{i}", composition=["poison"],
+                          outcome="negative_transfer" if i < 6 else "success")
+        for i in range(60):
+            ledger.record(task=f"g{i}", composition=[f"good{i % 12}"],
+                          outcome="success")
+        skills = [_skill("poison")] + [_skill(f"good{i}") for i in range(12)]
+        state = tmp_path / "state.json"
+        r1 = organize_cycle(skills, ledger, state_path=state,
+                            capture_events=[], embedder=None, apply=False)
+        shadow = Path(r1["shadow_log"])
+        n1 = len(shadow.read_text().splitlines())
+        assert r1["shadow_proposals_logged"] == n1 > 0
+        r2 = organize_cycle(skills, ledger, state_path=state,
+                            capture_events=[], embedder=None, apply=False)
+        assert r2["shadow_proposals_logged"] == 0
+        assert r2["shadow_proposals_skipped_duplicate"] == n1
+        assert len(shadow.read_text().splitlines()) == n1
+        gate = shadow_release_gate(shadow)
+        assert gate["proposals_logged"] == n1
+        assert gate["proposals_logged_raw"] == n1
