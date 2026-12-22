@@ -39,6 +39,7 @@ from .quarantine import quarantined
 from .registry import ROLE_ORDER
 
 DEFAULT_BUDGET_CHARS = 32000
+_HEADING_RE = re.compile(r"^\s{0,3}#{1,4}\s+(.+?)\s*#*\s*$", re.M)
 
 
 class TfidfEmbedder:
@@ -350,6 +351,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            body_aware: bool = True, body_weight: float = 0.7,
            cross_lingual: bool = True,
            coverage_weight: float = 0.1, rerank_top_k: int = 20,
+           heading_weight: float = 0.30, heading_top_k: int = 40,
+           heading_min_score: float = 0.3,
            body_floor_scale: float = 0.6,
            allow_oversize_single: bool = False,
            min_score: float | None = None) -> dict:
@@ -380,6 +383,16 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     restores the pre-rerank order exactly. `body_weight=0.7` +
     `coverage_weight=0` + `body_floor_scale=0.7` reproduces the pre-007
     selector.
+
+    Heading rerank (Experiment 008): among the top `heading_top_k`
+    candidates by base score, add `heading_weight * max_cosine(query,
+    markdown heading)` to both the gate and ordering score, using the
+    body TF-IDF vectors (default weight 0.30). Markdown section headings
+    are what a body-only task names; whole-body cosine dilutes them. Only
+    the top-K candidates pay the extraction cost. Heading similarity below
+    `heading_min_score` (default 0.3) is ignored: generic word overlap with
+    an unrelated heading must not perturb natural-language tasks.
+    `heading_weight=0` restores the pre-008 behavior exactly.
 
     `allow_oversize_single` only affects the final fallback: when no
     relevant skill fits the context budget, return the best relevant
@@ -453,6 +466,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "fulfillment_memory": bool(use_fulfillment_memory),
             "body_aware": False,
             "coverage_weight": float(coverage_weight),
+            "heading_weight": float(heading_weight),
+            "heading_min_score": float(heading_min_score),
             "allow_oversize_single": bool(allow_oversize_single),
             "min_score": min_score,
             "cross_lingual": bool(cross_lingual
@@ -539,6 +554,29 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                 credit = st.get("credit", 0.0)
                 score += max(-0.05, min(0.05, 0.05 * credit))
         scored.append((score, raw, s))
+    if body_scores and heading_weight > 0:
+        # Heading rerank: index markdown section titles separately; only the
+        # top-K base candidates pay the extraction cost. The heading cosine
+        # joins both the gate and ordering score (it is a lexical field at
+        # the same scale as the body cosine).
+        h_feat_fn = (crosslingual.features if body_emb.cross_lingual
+                     else TfidfEmbedder._features)
+        top_for_heading = sorted(
+            scored, key=lambda x: (-x[1], x[2].name))[:max(1, heading_top_k)]
+        for adj, raw, s in top_for_heading:
+            body = getattr(s, "body", "") or ""
+            headings = [re.sub(r"[`*_#>\[\]()]", "", m.group(1)).strip()
+                        for m in _HEADING_RE.finditer(body)]
+            headings = [h for h in headings if h]
+            h_score = 0.0
+            for h in headings:
+                h_score = max(h_score, body_emb.cosine(
+                    bq, body_emb._vec(Counter(h_feat_fn(h)))))
+            if h_score >= heading_min_score and h_score > 0:
+                bonus = heading_weight * h_score
+                idx = next(i for i, row in enumerate(scored)
+                           if row[2].name == s.name)
+                scored[idx] = (adj + bonus, raw + bonus, s)
     if body_scores and coverage_weight > 0:
         # Query-coverage rerank: only the top-K candidates pay the feature
         # extraction cost; gates still read the raw score.

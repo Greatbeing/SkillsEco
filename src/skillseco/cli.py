@@ -154,6 +154,12 @@ def _build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--allow-oversize", action="store_true",
                     help="if nothing fits the budget, return the best relevant "
                          "single skill marked over_budget instead of empty")
+    ps.add_argument("--heading-weight", type=float, default=None,
+                    help="markdown-heading rerank weight in body scoring "
+                         "(default 0.30; Experiment 008)")
+    ps.add_argument("--heading-min-score", type=float, default=None,
+                    help="minimum heading cosine that earns the heading "
+                         "bonus (default 0.3)")
 
     pr = sub.add_parser("record", help="record an executed fulfillment outcome")
     pr.add_argument("task", nargs="?", default=None,
@@ -355,6 +361,10 @@ def _run(argv=None) -> int:
             sel_kw["body_floor_scale"] = args.body_floor_scale
         if args.min_score is not None:
             sel_kw["min_score"] = args.min_score
+        if args.heading_weight is not None:
+            sel_kw["heading_weight"] = args.heading_weight
+        if args.heading_min_score is not None:
+            sel_kw["heading_min_score"] = args.heading_min_score
         result = select(args.task, reg["skills"], ledger_stats=stats,
                         evidence_stats=ledger.report()["per_skill"],
                         budget_chars=args.budget_chars,

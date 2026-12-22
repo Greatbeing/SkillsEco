@@ -28,11 +28,14 @@ from skillseco.selector import TfidfEmbedder, select  # noqa: E402
 SEED = 20261221
 ARMS = {
     "B0": {"body_weight": 0.7, "coverage_weight": 0.0,
-           "body_floor_scale": 0.7, "allow_oversize_single": False},
+           "body_floor_scale": 0.7, "heading_weight": 0.0,
+           "allow_oversize_single": False},
     "B1": {"body_weight": 0.7, "coverage_weight": 0.1,
-           "body_floor_scale": 0.6, "allow_oversize_single": False},
+           "body_floor_scale": 0.6, "heading_weight": 0.0,
+           "allow_oversize_single": False},
     "B2": {"body_weight": 0.7, "coverage_weight": 0.1,
-           "body_floor_scale": 0.6, "allow_oversize_single": True},
+           "body_floor_scale": 0.6, "heading_weight": 0.0,
+           "allow_oversize_single": True},
 }
 NEG_EN = [
     "How do I bake sourdough bread at home?",

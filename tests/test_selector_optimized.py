@@ -85,6 +85,44 @@ class FloorCalibrationTest(unittest.TestCase):
         self.assertEqual(old["composition"][0]["skill"], "alpha")
 
 
+class HeadingRerankTest(unittest.TestCase):
+    FILLER = " ".join(["process", "workflow", "details", "notes",
+                       "guidelines", "example", "steps"] * 20)
+
+    def _pop(self):
+        return [
+            mk("target-skill", "general helper",
+               "# Quantum Banana Protocol\n\n" + self.FILLER
+               + " quantum banana protocol"),
+            mk("distractor-skill", "quantum banana protocol helper",
+               "quantum banana protocol helper " + self.FILLER),
+        ]
+
+    def test_heading_match_promotes_target(self):
+        pop = self._pop()
+        base = select("quantum banana protocol", pop,
+                      embedder=TfidfEmbedder(), exploration_rate=0,
+                      heading_weight=0.0)
+        self.assertEqual(base["composition"][0]["skill"], "distractor-skill")
+
+        reranked = select("quantum banana protocol", pop,
+                          embedder=TfidfEmbedder(), exploration_rate=0,
+                          heading_weight=0.5, heading_min_score=0.3)
+        self.assertEqual(reranked["composition"][0]["skill"], "target-skill")
+        self.assertEqual(reranked["heading_weight"], 0.5)
+        self.assertEqual(reranked["heading_min_score"], 0.3)
+
+    def test_heading_min_score_gate_blocks_bonus(self):
+        pop = self._pop()
+        base = select("quantum banana protocol", pop,
+                      embedder=TfidfEmbedder(), exploration_rate=0,
+                      heading_weight=0.0)
+        gated = select("quantum banana protocol", pop,
+                       embedder=TfidfEmbedder(), exploration_rate=0,
+                       heading_weight=0.5, heading_min_score=0.99)
+        self.assertEqual(gated["composition"], base["composition"])
+
+
 class OversizeFallbackTest(unittest.TestCase):
     def test_default_hard_cap_still_returns_empty(self):
         skills = [mk("big", "research task", role="research", chars=10)]
