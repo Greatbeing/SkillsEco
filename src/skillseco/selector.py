@@ -361,6 +361,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            heading_normalize: bool = False,
            body_floor_scale: float = 0.6,
            allow_oversize_single: bool = False,
+           latin_min_coverage: float = 0.35,
            min_score: float | None = None) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
@@ -508,6 +509,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "extended_concepts": bool(extended_concepts),
             "allow_oversize_single": bool(allow_oversize_single),
             "min_score": min_score,
+            "latin_min_coverage": float(latin_min_coverage),
             "cross_lingual": bool(cross_lingual
                                   and isinstance(embedder, TfidfEmbedder))}
     if not active:
@@ -690,6 +692,54 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         return result([], "unknown",
                       note="no skill cleared the relevance threshold; candidate for a new skill",
                       nearest=nearest)
+
+
+    # Latin coverage gate (Experiment 014): English off-topic queries
+    # clear the relevance floor on generic vocabulary overlap ("book",
+    # "music", "package") while Chinese equivalents are refused 10/10.
+    # Score cannot separate them (false picks 0.097-0.195 overlap true
+    # tasks); query-feature coverage of the top pick can (false <=0.25,
+    # English true tasks >=0.22, mostly >0.35). Chinese tasks are exempt:
+    # cross-lingual feature coverage is structurally low for true tasks.
+    # Gate needs a real population for idf to mean anything; below 20
+    # eligible skills coverage statistics are degenerate (unit fixtures).
+    if (latin_min_coverage > 0 and top_raw >= eff_threshold
+            and len(eligible_skills) >= 20):
+        latin = sum(c.isascii() and c.isalpha() for c in match_task)
+        cjk = sum('\u4e00' <= c <= '\u9fff' for c in match_task)
+        if latin >= 10 and latin > 3 * cjk:
+            top_skill = max(eligible, key=lambda x: x[0])[2]
+            feat_fn = (crosslingual.features
+                       if getattr(embedder, "cross_lingual", False)
+                       else TfidfEmbedder._features)
+            q_feats = set(feat_fn(match_task))
+            # idf-weighted coverage: generic overlap ("find", "time",
+            # "call") appears in many bodies and must not count as
+            # relevance; specific matched terms carry the weight.
+            doc_by_name = {}
+            df = {}
+            for s in eligible_skills:
+                feats = set(feat_fn(meta_doc_by_name.get(
+                    s.name, f"{s.name} {s.trigger_description}")))
+                if getattr(s, "body", ""):
+                    feats |= set(feat_fn(s.body))
+                doc_by_name[s.name] = feats
+                for t in feats:
+                    df[t] = df.get(t, 0) + 1
+            import math as _math
+            n_docs = max(1, len(doc_by_name))
+            def _idf(t):
+                return _math.log((n_docs + 1) / (df.get(t, 0) + 1)) + 0.1
+            doc_feats = doc_by_name.get(top_skill.name, set())
+            denom = sum(_idf(t) for t in q_feats)
+            cov = (sum(_idf(t) for t in q_feats & doc_feats) / denom
+                   if denom else 0.0)
+            if cov < latin_min_coverage:
+                return result([], "unknown",
+                              note="latin coverage gate: top pick covers "
+                                   f"{cov:.2f} of query features "
+                                   f"(< {latin_min_coverage}); refused",
+                              nearest=nearest, top_coverage=round(cov, 3))
 
     # Secondary members clear both the absolute relevance floor and half
     # the top raw score: a genuinely complementary second member may sit

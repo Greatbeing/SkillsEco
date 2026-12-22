@@ -211,6 +211,14 @@ SkillsEco 管理**激活选择**——位于技能（程序层）、MCP（工具
   单次选择被证伪，产品是选择 → 反馈 → 自组织整条回路，评估摊薄是
   其机制——不是只卖评估摊薄，也不是只卖选择器。见
   docs/SELECTION_LOOP.md。
+- **信用密度模拟（实验 013，合成，预注册）：** 合成履约历史下，
+  账本 N=200 时信用改变 5.9% 的选择、曝光 +0.013（CI 不含 0），
+  但增益 N≈25 即饱和、到 400 不再增长。回路的选择腿真实、微小、
+  平坦；真实 ≥200 条测试仍是裁决。见 experiments/EXPERIMENT_013_RESULTS.md。
+- **英文拒答修复（实验 014，预注册）：** EN 离题拒答曾 0.50 vs ZH 1.00。
+  拉丁查询 idf 加权覆盖门（`latin_min_coverage=0.35`，新默认）把
+  新鲜集 EN 拒答提到 0.95，代价 1 道留出题。否决权双语对称。
+  见 experiments/EXPERIMENT_014_RESULTS.md。
 - **未验证：** 外部用户是否会回传履约信号。这是项目生死线
   （2026-12-18 起 45 天），放弃信号已预注册在
   [docs/EVOLUTION.md](docs/EVOLUTION.md)。
@@ -219,7 +227,7 @@ SkillsEco 管理**激活选择**——位于技能（程序层）、MCP（工具
 
 v0.2.2——最小闭环端到端跑通：登记、选择、账本、策略、audit、
 capture/capture-sync/capture-report、网络、繁殖、隔离区、CLI，
-155 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+159 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 
 **尚未实现**——且任何地方都不宣称：记忆种群、宿主内传感器（捕获是
 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。

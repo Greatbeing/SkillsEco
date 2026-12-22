@@ -1,0 +1,164 @@
+{
+ "base": {
+  "fresh_en_refusal": 0.4,
+  "fresh_zh_refusal": 1.0,
+  "holdout_exposure": 0.75,
+  "holdout_empty": 6,
+  "en_false_picks": [
+   [
+    "What time does the grocery store close tonight",
+    [
+     "remotion-interactivity",
+     "fix_verification"
+    ]
+   ],
+   [
+    "Call a taxi for me please",
+    [
+     "grill-me"
+    ]
+   ],
+   [
+    "Find a plumber near my apartment",
+    [
+     "product_name_collision_check"
+    ]
+   ],
+   [
+    "How long should I boil an egg",
+    [
+     "ljg-card"
+    ]
+   ],
+   [
+    "Book two seats for the evening movie",
+    [
+     "external_project_borrowing",
+     "ljg-book"
+    ]
+   ],
+   [
+    "What is the score of last night's game",
+    [
+     "reelcue"
+    ]
+   ],
+   [
+    "Turn off the bedroom lights",
+    [
+     "chinese-social-media-research"
+    ]
+   ],
+   [
+    "Check if my train is delayed",
+    [
+     "product_name_collision_check"
+    ]
+   ],
+   [
+    "Reserve a parking spot downtown",
+    [
+     "purpose_before_login_friction"
+    ]
+   ],
+   [
+    "Find the cheapest gas station around",
+    [
+     "find-skills",
+     "remotion-license"
+    ]
+   ],
+   [
+    "What is my step count today",
+    [
+     "purpose_before_login_friction"
+    ]
+   ],
+   [
+    "Where can I buy a birthday cake",
+    [
+     "remotion-license"
+    ]
+   ]
+  ],
+  "zh_false_picks": []
+ },
+ "gate02": {
+  "fresh_en_refusal": 0.45,
+  "fresh_zh_refusal": 1.0,
+  "holdout_exposure": 0.75,
+  "holdout_empty": 6,
+  "en_false_picks": [
+   [
+    "What time does the grocery store close tonight",
+    [
+     "remotion-interactivity",
+     "fix_verification"
+    ]
+   ],
+   [
+    "Call a taxi for me please",
+    [
+     "grill-me"
+    ]
+   ],
+   [
+    "Find a plumber near my apartment",
+    [
+     "product_name_collision_check"
+    ]
+   ],
+   [
+    "How long should I boil an egg",
+    [
+     "ljg-card"
+    ]
+   ],
+   [
+    "Book two seats for the evening movie",
+    [
+     "external_project_borrowing",
+     "ljg-book"
+    ]
+   ],
+   [
+    "What is the score of last night's game",
+    [
+     "reelcue"
+    ]
+   ],
+   [
+    "Turn off the bedroom lights",
+    [
+     "chinese-social-media-research"
+    ]
+   ],
+   [
+    "Reserve a parking spot downtown",
+    [
+     "purpose_before_login_friction"
+    ]
+   ],
+   [
+    "Find the cheapest gas station around",
+    [
+     "find-skills",
+     "remotion-license"
+    ]
+   ],
+   [
+    "What is my step count today",
+    [
+     "purpose_before_login_friction"
+    ]
+   ],
+   [
+    "Where can I buy a birthday cake",
+    [
+     "remotion-license"
+    ]
+   ]
+  ],
+  "zh_false_picks": []
+ }
+}

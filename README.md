@@ -261,6 +261,19 @@ the founding rationale, not benchmarks.
   evaluation amortization as its mechanism — not evaluation
   amortization alone, and not the selector alone. See
   docs/SELECTION_LOOP.md.
+- **Credit density simulated (Exp 013, synthetic, preregistered):**
+  with noisy-but-informative synthetic fulfillment history, ledger
+  credit moves 5.9% of picks at N=200 and adds +0.013 exposure
+  (95% CI excludes 0) — but the gain saturates by N≈25 and does not
+  grow to 400. The loop's selection leg is real, small, and flat;
+  the live ≥200-entry test remains the verdict.
+  See experiments/EXPERIMENT_013_RESULTS.md.
+- **English refusal repaired (Exp 014, preregistered):** EN off-topic
+  refusal was 0.50 vs ZH 1.00 (generic vocabulary clearing the floor).
+  An idf-weighted query-coverage gate for Latin queries
+  (`latin_min_coverage=0.35`, new default) raised fresh-set EN refusal
+  to 0.95 at a cost of one holdout task. The veto now works in both
+  languages. See experiments/EXPERIMENT_014_RESULTS.md.
 - **Unverified:** whether external users will report fulfillment signals.
   That is the project's life-or-death line (45 days from 2026-12-18), with
   abandonment signals pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).
@@ -270,7 +283,7 @@ the founding rationale, not benchmarks.
 v0.2.2 — the minimal loop runs end to end:
 registry, selector, ledger, policy, audit, capture/capture-sync/
 capture-report, network, breed, quarantine, CLI,
-155 tests, CI on ubuntu + windows × Python 3.10–3.13.
+159 tests, CI on ubuntu + windows × Python 3.10–3.13.
 
 **Not yet implemented** — and not claimed anywhere: memory population,
 in-host sensors (capture is opt-in and agent-reported, labelled as
