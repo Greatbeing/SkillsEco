@@ -68,6 +68,13 @@ uvx --from skillseco skillseco scan
 uvx --from git+https://github.com/Greatbeing/SkillsEco skillseco scan
 ```
 
+The CLI is also published as a container image on GitHub Container Registry:
+
+```bash
+docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 --version
+docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 doctor --demo
+```
+
 (For development: git clone + pip install -e .)
 
 Defaults scan `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills`

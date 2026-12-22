@@ -6,6 +6,7 @@ Updated 2026-12-21. Goal: put SkillsEco in front of agent-skill users where they
 
 - [PyPI: skillseco](https://pypi.org/project/skillseco/) — `pip install skillseco`, `uvx --from skillseco skillseco scan`
 - [GitHub: Greatbeing/SkillsEco](https://github.com/Greatbeing/SkillsEco) — releases, issues, topics, discussions
+- [GHCR: ghcr.io/greatbeing/skillseco](https://github.com/Greatbeing/SkillsEco/pkgs/container/skillseco) — container image (`0.3.0`+), built and published by `.github/workflows/container.yml`
 - [Live site: greatbeing.github.io/SkillsEco](https://greatbeing.github.io/SkillsEco/) — bilingual field guide with the real 90-node / 345-edge map from the 2026-12-19 audit; deployed by `.github/workflows/pages.yml` (verified 2026-12-21)
 - Agent wrapper skill — `npx skills add Greatbeing/SkillsEco --skill skillseco`
   - Indexed automatically at https://www.skills.sh/greatbeing/skillseco/skillseco (verified 2026-12-21)
