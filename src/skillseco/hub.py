@@ -65,12 +65,16 @@ def hub_description(skills, budget: int = DESCRIPTION_BUDGET_BYTES) -> tuple:
     return desc, -1
 
 
-def render_hub(skills, direct=()) -> str:
+def render_hub(skills, direct=(), nonuniform: bool = False) -> str:
     """Render the hub SKILL.md. `direct` skills are pinned resident and
     excluded from the hub index (they keep their own catalogue entry)."""
     direct = set(direct)
     indexed = [s for s in skills if s.name not in direct]
-    desc, tier = hub_description(indexed)
+    if nonuniform:
+        desc, _info = hub_description_nonuniform(indexed)
+        tier = "nonuniform"
+    else:
+        desc, tier = hub_description(indexed)
     lines = [
         "---",
         f"name: {HUB_NAME}",
@@ -103,3 +107,127 @@ def direct_by_credit(skills, credit: dict, top_k: int = 8,
     ranked = sorted((s for s in skills if credit.get(s.name, 0.0) > min_credit),
                     key=lambda s: -credit[s.name])
     return [s.name for s in ranked[:top_k]]
+
+
+# --- Non-uniform budget allocation (Exp016) ---
+# Uniform tiers waste bytes on descriptive names and starve opaque ones.
+# Non-uniform: fold prefix/suffix families (>=3) and spend the freed
+# budget only where an outside model cannot guess from the name:
+# family member tokens (identity the fold removed) first, largest
+# family first, then description-derived glosses for opaque individual
+# names. Descriptive names stay names-only at zero extra bytes.
+_COMMON_TOKENS = {
+    "active", "agent", "anatomy", "backtest", "blind", "book", "business",
+    "card", "classic", "code", "constraint", "data", "deep", "design",
+    "diagnosing", "drawdown", "edge", "explain", "expert", "external",
+    "feature", "find", "fix", "grill", "grilling", "invest", "learn",
+    "learning", "map", "mechanism", "model", "motion", "official",
+    "paper", "pre", "present", "product", "project", "purpose", "quality",
+    "rank", "read", "relationship", "repair", "research", "residual",
+    "review", "roundtable", "signal", "skills", "spec", "standup",
+    "strategy", "structure", "teach", "think", "to", "tool", "trade",
+    "trader", "user", "verification", "verified", "word", "writing",
+    "analogy", "checker", "chinese", "circuit", "breaker", "collision",
+    "entered", "friction", "hypothesis", "ideator", "login", "me",
+    "memory", "name", "postmortem", "preflight", "before", "borrowing",
+    "core", "coach", "exposure", "gate", "discipline", "values",
+    "media", "social", "bugs", "official",
+}
+
+
+def _tokens(name: str) -> list:
+    return [t for t in name.replace("_", "-").split("-") if t]
+
+
+def is_opaque(name: str) -> bool:
+    """A name an outside model cannot guess the trigger from: no token
+    is a common descriptive word (pinyin/coined/abbreviated names)."""
+    return not any(t in _COMMON_TOKENS for t in _tokens(name))
+
+
+def _families(skills):
+    from collections import Counter, defaultdict
+    pre = Counter(_tokens(s.name)[0] for s in skills if len(_tokens(s.name)) > 1)
+    suf = Counter(_tokens(s.name)[-1] for s in skills if len(_tokens(s.name)) > 1)
+    groups, indiv = defaultdict(list), []
+    for s in skills:
+        toks = _tokens(s.name)
+        cands = []
+        if len(toks) > 1 and pre[toks[0]] >= 3:
+            cands.append((pre[toks[0]], "pre", toks[0]))
+        if len(toks) > 1 and suf[toks[-1]] >= 3:
+            cands.append((suf[toks[-1]], "suf", toks[-1]))
+        if cands:
+            groups[max(cands)[1:]].append(s)
+        else:
+            indiv.append(s)
+    return groups, indiv
+
+
+def hub_description_nonuniform(skills, budget: int = DESCRIPTION_BUDGET_BYTES,
+                               credit: dict = None) -> tuple:
+    """Return (description, info). Resident <= budget whenever the
+    folded names-only base fits; overflow reported in info."""
+    credit = credit or {}
+    prefix = "Skill index hub; load for full list: "
+    groups, indiv = _families(skills)
+    # Base entries: folded families + individual names.
+    fam_label = {}
+    for (kind, key), members in groups.items():
+        fam_label[(kind, key)] = (f"{key}-*({len(members)})" if kind == "pre"
+                                  else f"*-{key}({len(members)})")
+    entries = [fam_label[k] for k in groups] + [s.name for s in indiv]
+    desc = prefix + ",".join(entries)
+    info = {"families": {fam_label[k]: len(v) for k, v in groups.items()},
+            "individual": len(indiv), "glossed": [], "family_tokens": {}}
+    if len(desc.encode()) > budget:
+        info["overflow"] = len(desc.encode()) - budget
+        return desc, info
+    remaining = budget - len(desc.encode())
+    # Reserve up to a quarter of the freed budget for opaque-name
+    # glosses (phase 2); family tokens are byte-cheaper per skill but
+    # must not starve the names the model cannot guess at all.
+    opaque_need = sum(len((":" + _summary(s, 12)).encode())
+                      for s in indiv if is_opaque(s.name))
+    family_budget = remaining - min(remaining // 4, opaque_need)
+    # Phase 1: family member tokens, largest family first. This is the
+    # identity the fold removed; without it segment-1 pick is impossible
+    # for family members. Truncate a family's token list only if the
+    # remaining budget cannot hold it whole.
+    fam_text = dict(fam_label)
+    for (kind, key), members in sorted(groups.items(),
+                                       key=lambda kv: -len(kv[1])):
+        toks = []
+        for s in members:
+            t = _tokens(s.name)
+            toks.append("-".join(t[1:]) if kind == "pre" else "-".join(t[:-1]))
+        added = []
+        for tok in toks:
+            piece = (":" if not added else "/") + tok
+            if len(piece.encode()) <= family_budget:
+                added.append(tok)
+                family_budget -= len(piece.encode())
+                remaining -= len(piece.encode())
+            else:
+                break
+        if added:
+            fam_text[(kind, key)] = fam_label[(kind, key)] + ":" + "/".join(added)
+            info["family_tokens"][fam_label[(kind, key)]] = len(added)
+    # Phase 2: glosses for opaque individual names (description-derived,
+    # 12 chars), then high-credit descriptive names if budget remains.
+    indiv_text = {s.name: s.name for s in indiv}
+    opaque = [s for s in indiv if is_opaque(s.name)]
+    rest = sorted((s for s in indiv if not is_opaque(s.name)),
+                  key=lambda s: -credit.get(s.name, 0.0))
+    for s in opaque + rest:
+        gloss = _summary(s, 12).rstrip(" ·。.,，:：;；")
+        piece = ":" + gloss
+        if gloss and len(piece.encode()) <= remaining:
+            indiv_text[s.name] = s.name + piece
+            remaining -= len(piece.encode())
+            info["glossed"].append(s.name)
+    entries = [fam_text[k] for k in groups] + [indiv_text[s.name] for s in indiv]
+    desc = prefix + ",".join(entries)
+    info["bytes"] = len(desc.encode())
+    info["remaining"] = remaining
+    return desc, info
