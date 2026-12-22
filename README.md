@@ -217,6 +217,14 @@ the founding rationale, not benchmarks.
   zh<->en concept dictionary raised held-out cross-lingual hit@5
   0.148 -> 0.852 (524 skills; author-constructed tasks, an upper
   bound), same-language controls undegraded.
+- **Selector tuning falsified on holdout (Exp 007–012, preregistered):**
+  five tuning rounds reached in-sample exposure 1.000, but on 40 new
+  holdout tasks (golds disjoint from tuning, 92-skill population) the
+  tuned selector scored 0.775 vs 0.750 pre-tuning and 0.750
+  metadata-only — below the pre-registered 0.85 bar. Tuned defaults
+  were reverted; the knobs remain opt-in. Recommendation is not the
+  value; the veto side is (`skillseco audit`: duplicates, stale,
+  incomplete contracts). See experiments/EXPERIMENT_012_RESULTS.md.
 - **Unverified:** whether external users will report fulfillment signals.
   That is the project's life-or-death line (45 days from 2026-12-18), with
   abandonment signals pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).

@@ -19,6 +19,7 @@ from .breed import MIN_GAINS, eligible_pairs, pair_evidence, render_scaffold
 from .capture import EVENT_TYPES, SOURCES, CaptureLog, skill_version_hash
 from .io_utils import configure_stdio, read_text, write_text
 from .ledger import Ledger, OUTCOMES
+from .negative import audit as negative_audit
 from .network import build_network, render_html
 from .policy import evaluate
 from .registry import (load_overlay, load_sequences, niche_overlaps,
@@ -141,6 +142,25 @@ def _build_parser() -> argparse.ArgumentParser:
                     help="ablation (Experiment 001 arm B): ignore fulfillment "
                          "memory (ledger credit + under-sampling); quarantine "
                          "and all other controls stay on")
+    ps.add_argument("--body-weight", type=float, default=None,
+                    help="body weight in combined TF-IDF scoring (default 0.7)")
+    ps.add_argument("--coverage-weight", type=float, default=None,
+                    help="query-coverage rerank weight (default 0.1; "
+                         "0 disables the rerank)")
+    ps.add_argument("--body-floor-scale", type=float, default=None,
+                    help="body-aware relevance-floor scale (default 0.6; "
+                         "0.7 restores the pre-007 threshold)")
+    ps.add_argument("--min-score", type=float, default=None,
+                    help="explicit final relevance floor in score space")
+    ps.add_argument("--allow-oversize", action="store_true",
+                    help="if nothing fits the budget, return the best relevant "
+                         "single skill marked over_budget instead of empty")
+    ps.add_argument("--heading-weight", type=float, default=None,
+                    help="markdown-heading rerank weight in body scoring "
+                         "(default 0.30; Experiment 008)")
+    ps.add_argument("--heading-min-score", type=float, default=None,
+                    help="minimum heading cosine that earns the heading "
+                         "bonus (default 0.3)")
 
     pr = sub.add_parser("record", help="record an executed fulfillment outcome")
     pr.add_argument("task", nargs="?", default=None,
@@ -192,6 +212,8 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("report", help="gain/regression dual report + evidence linkage")
 
     sub.add_parser("policy", help="selection-pressure proposals")
+    sub.add_parser("audit", help="negative selection: duplicates, stale, "
+                                 "incomplete contracts (proposals only)")
 
     pn = sub.add_parser("network", help="skills relationship network "
                                         "(complement/niche/substitute/"
@@ -333,6 +355,19 @@ def _run(argv=None) -> int:
         }, ensure_ascii=False, indent=2))
     elif args.cmd == "select":
         stats = ledger.contextual_credit(args.task_type, args.host_model)
+        sel_kw = {}
+        if args.body_weight is not None:
+            sel_kw["body_weight"] = args.body_weight
+        if args.coverage_weight is not None:
+            sel_kw["coverage_weight"] = args.coverage_weight
+        if args.body_floor_scale is not None:
+            sel_kw["body_floor_scale"] = args.body_floor_scale
+        if args.min_score is not None:
+            sel_kw["min_score"] = args.min_score
+        if args.heading_weight is not None:
+            sel_kw["heading_weight"] = args.heading_weight
+        if args.heading_min_score is not None:
+            sel_kw["heading_min_score"] = args.heading_min_score
         result = select(args.task, reg["skills"], ledger_stats=stats,
                         evidence_stats=ledger.report()["per_skill"],
                         budget_chars=args.budget_chars,
@@ -340,7 +375,9 @@ def _run(argv=None) -> int:
                         task_type=args.task_type, host_model=args.host_model,
                         use_fulfillment_memory=not args.no_memory,
                         body_aware=not args.no_body_aware,
-                        cross_lingual=not args.no_cross_lingual)
+                        cross_lingual=not args.no_cross_lingual,
+                        allow_oversize_single=args.allow_oversize,
+                        **sel_kw)
         if args.no_record:
             result["run_id"] = None
             result["selection_persisted"] = False
@@ -357,6 +394,10 @@ def _run(argv=None) -> int:
         overlaps = niche_overlaps(reg["skills"], embedder)
         print(json.dumps(evaluate(reg["skills"], ledger.report(), overlaps),
                          ensure_ascii=False, indent=2))
+    elif args.cmd == "audit":
+        print(json.dumps(negative_audit(
+            reg["skills"], ledger.report(), reg["duplicates"],
+            embedder=default_embedder()), ensure_ascii=False, indent=2))
     elif args.cmd == "network":
         sequences = load_sequences(settings["overlay"])
         net = build_network(reg["skills"], ledger.evaluations(),

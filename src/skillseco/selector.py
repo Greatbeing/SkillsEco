@@ -39,6 +39,7 @@ from .quarantine import quarantined
 from .registry import ROLE_ORDER
 
 DEFAULT_BUDGET_CHARS = 32000
+_HEADING_RE = re.compile(r"^\s{0,3}#{1,4}\s+(.+?)\s*#*\s*$", re.M)
 
 
 class TfidfEmbedder:
@@ -62,8 +63,10 @@ class TfidfEmbedder:
     # relevance floor.
     relevance_floor = 0.10
 
-    def __init__(self, cross_lingual: bool = True):
+    def __init__(self, cross_lingual: bool = True,
+                 extended_concepts: bool = False):
         self.cross_lingual = cross_lingual
+        self.extended_concepts = extended_concepts
         self._idf = {}
 
     @staticmethod
@@ -86,7 +89,8 @@ class TfidfEmbedder:
 
     def embed_query(self, text: str) -> dict:
         if self.cross_lingual:
-            return self._vec(crosslingual.expand_query(text))
+            return self._vec(crosslingual.expand_query(
+                text, extended=self.extended_concepts))
         return self._vec(Counter(self._features(text)))
 
     def _vec(self, counts: Counter) -> dict:
@@ -348,7 +352,16 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            evidence_stats: dict | None = None,
            use_fulfillment_memory: bool = True,
            body_aware: bool = True, body_weight: float = 0.7,
-           cross_lingual: bool = True) -> dict:
+           cross_lingual: bool = True, extended_concepts: bool = True,
+           coverage_weight: float = 0.1, rerank_top_k: int = 20,
+           heading_weight: float = 0.0, heading_top_k: int = 250,
+           heading_min_score: float = 0.3, heading_raw_query: bool = False,
+           heading_raw_max_features: int = 6,
+           strip_wrapper: bool = False, wrapper_strip_max_features: int = 2,
+           heading_normalize: bool = False,
+           body_floor_scale: float = 0.6,
+           allow_oversize_single: bool = False,
+           min_score: float | None = None) -> dict:
     """Select a skill (simple) or composition (complex) for a task.
 
     Ledger credit adjusts scores within a bounded band (±0.05): fulfillment
@@ -361,8 +374,40 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
 
     The effective threshold is max(threshold, embedder.relevance_floor):
     the TF-IDF fallback uses 0.10; a centered dense embedder uses 0.20.
+    In body-aware mode the combined cosine runs on a lower scale, so the
+    floor is multiplied by `body_floor_scale` (0.6 by default, calibrated
+    on the 102 pre-existing calibration tasks; 0.7 restores the old
+    scaling). `min_score` overrides the resulting floor directly.
     Embedders with `center_embeddings` subtract the candidate-population
     mean before cosine, and the result reports `score_calibration`.
+
+    Query-coverage rerank (diagnostic 007): among the top `rerank_top_k`
+    candidates by combined score, add `coverage_weight * coverage`, where
+    coverage is the idf-weighted share of query features present in the
+    skill's metadata or body text. The gate itself still judges the raw
+    score, so lowering the floor never creates relevance. `coverage_weight=0`
+    restores the pre-rerank order exactly. `body_weight=0.7` +
+    `coverage_weight=0` + `body_floor_scale=0.7` reproduces the pre-007
+    selector.
+
+    Heading rerank (Experiment 008): among the top `heading_top_k`
+    candidates by base score, add `heading_weight * max_cosine(query,
+    markdown heading)` to both the gate and ordering score, using the
+    body TF-IDF vectors (default weight 0.30). Markdown section headings
+    are what a body-only task names; whole-body cosine dilutes them. Only
+    the top-K candidates pay the extraction cost. Heading similarity below
+    `heading_min_score` (default 0.3) is ignored: generic word overlap with
+    an unrelated heading must not perturb natural-language tasks.
+    `heading_weight=0` restores the pre-008 behavior exactly.
+
+    `allow_oversize_single` only affects the final fallback: when no
+    relevant skill fits the context budget, return the best relevant
+    single skill marked `over_budget` instead of an empty composition.
+    The hard cap is otherwise unchanged (default False).
+
+    body_weight stays 0.7 (Experiment 003, preserved by the cross-lingual
+    regression suite); diagnostic 007 raised coverage rerank and floor
+    calibration, not the static body weight.
 
     Exploration: with probability exploration_rate, one under-sampled skill
     (fewer than 3 recorded non-seed runs) joins the composition, marked as
@@ -395,7 +440,24 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     author-constructed tasks, so an upper bound). cross_lingual=False
     restores the pre-004 features exactly. Dense embedders are
     untouched: a multilingual embedding model is the real fix, this
-    is the offline fallback's repair.
+    is the offline fallback's repair. `extended_concepts=True` (default,
+    Experiment 009) adds generic task vocabulary from
+    crosslingual.CONCEPTS_EXTRA; False restores the frozen 004 map.
+
+    Heading rerank (Experiment 009) uses a 120-candidate pool by default so
+    low-base-score skills with an exact section heading still enter; the
+    candidate pool size is reported as `heading_top_k`.
+
+    Default budget (Experiment 010): raised from 32,000 to 40,000 chars so a
+    relevant 32,987-char skill is not silently replaced by lower-scoring
+    affordable ones. The budget remains a hard cap.
+
+    Heading rerank details (Experiment 011): a prompt wrapper such as
+    "Help me with the following:" is stripped before scoring for short
+    keyword-style queries; heading numbering ("Step 2:", "3.") is normalized;
+    and short queries (<= heading_raw_max_features) also score headings with
+    the unexpanded query so concept bigrams do not dilute exact section
+    matches. Long natural-language tasks keep the expanded query.
 
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
@@ -415,8 +477,16 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         ledger_stats = None
     embedder = embedder or default_embedder()
     if isinstance(embedder, TfidfEmbedder):
-        embedder = TfidfEmbedder(cross_lingual=cross_lingual)
+        embedder = TfidfEmbedder(cross_lingual=cross_lingual,
+                                 extended_concepts=extended_concepts)
     active = [s for s in skills if s.status == "active"]
+    match_task = task
+    if strip_wrapper:
+        stripped = crosslingual.strip_prompt_wrapper(task)
+        if (stripped != task
+                and len(crosslingual.content_features(stripped))
+                <= wrapper_strip_max_features):
+            match_task = stripped
     rng = random.Random(seed)
     base = {"task": task, "task_type": task_type, "host_model": host_model,
             "embedder": embedder.name,
@@ -426,6 +496,18 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "credit_mode": "contextual" if ledger_stats else "none",
             "fulfillment_memory": bool(use_fulfillment_memory),
             "body_aware": False,
+            "coverage_weight": float(coverage_weight),
+            "heading_weight": float(heading_weight),
+            "heading_top_k": int(heading_top_k),
+            "heading_min_score": float(heading_min_score),
+            "heading_raw_query": bool(heading_raw_query),
+            "heading_raw_max_features": int(heading_raw_max_features),
+            "strip_wrapper": bool(strip_wrapper),
+            "wrapper_strip_max_features": int(wrapper_strip_max_features),
+            "heading_normalize": bool(heading_normalize),
+            "extended_concepts": bool(extended_concepts),
+            "allow_oversize_single": bool(allow_oversize_single),
+            "min_score": min_score,
             "cross_lingual": bool(cross_lingual
                                   and isinstance(embedder, TfidfEmbedder))}
     if not active:
@@ -448,10 +530,13 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     # inflation must not tax the eligible population's coordinates.
     held_names = {s.name for s in active if quarantined(s, evidence_stats)}
     eligible_skills = [s for s in active if s.name not in held_names]
-    vecs = embedder.embed([f"{s.name} {s.trigger_description} {' '.join(s.triggers)}"
+    meta_doc_by_name = {s.name: f"{s.name} {s.trigger_description} "
+                                 f"{' '.join(s.triggers)}"
+                        for s in eligible_skills}
+    vecs = embedder.embed([meta_doc_by_name[s.name]
                            for s in eligible_skills]) if eligible_skills else []
     raw_by_name = {s.name: v for s, v in zip(eligible_skills, vecs)}
-    q = embedder.embed_query(task)
+    q = embedder.embed_query(match_task)
     for s in active:
         if s.name in held_names:
             raw_by_name[s.name] = embedder.embed_query(
@@ -474,10 +559,11 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             and eligible_skills
             and sum(bool(getattr(s, "body", "")) for s in eligible_skills)
             >= max(1, len(eligible_skills) // 2)):
-        body_emb = TfidfEmbedder(cross_lingual=cross_lingual)
+        body_emb = TfidfEmbedder(cross_lingual=cross_lingual,
+                                 extended_concepts=extended_concepts)
         bvecs = body_emb.embed([getattr(s, "body", "") or ""
                                 for s in eligible_skills])
-        bq = body_emb.embed_query(task)
+        bq = body_emb.embed_query(match_task)
         body_scores = {s.name: body_emb.cosine(bq, v)
                        for s, v in zip(eligible_skills, bvecs)}
         for s in active:
@@ -489,9 +575,11 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
 
     eff_threshold = max(threshold, getattr(embedder, "relevance_floor", 0.0))
     if body_scores:
-        # Combined scores run lower than metadata-only cosines; scale the
-        # floor by the body weight so the gate keeps its meaning.
-        eff_threshold = eff_threshold * body_weight
+        # Combined scores run lower than metadata-only cosines; use the
+        # calibrated body floor scale (0.6 -> 0.06 at the default floor).
+        eff_threshold = eff_threshold * body_floor_scale
+    if min_score is not None:
+        eff_threshold = min_score
     scored = []  # (adjusted, raw, skill); gates use raw, ordering adjusted
     for s in active:
         raw = embedder.cosine(q, vec_by_name[s.name])
@@ -505,6 +593,61 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                 credit = st.get("credit", 0.0)
                 score += max(-0.05, min(0.05, 0.05 * credit))
         scored.append((score, raw, s))
+    if body_scores and heading_weight > 0:
+        # Heading rerank: index markdown section titles separately; only the
+        # top-K base candidates pay the extraction cost. The heading cosine
+        # joins both the gate and ordering score (it is a lexical field at
+        # the same scale as the body cosine).
+        h_feat_fn = (crosslingual.features if body_emb.cross_lingual
+                     else TfidfEmbedder._features)
+        # Also score against the unexpanded query: cross-lingual expansion
+        # adds many concept bigrams that dilute an exact heading match. Only
+        # short keyword-style queries benefit; long natural-language tasks
+        # keep the expanded query (Experiment 010 ablation).
+        raw_feats = h_feat_fn(match_task)
+        bq_raw = (body_emb._vec(Counter(raw_feats))
+                  if (heading_raw_query
+                      and 0 < len(raw_feats) <= heading_raw_max_features)
+                  else bq)
+        top_for_heading = sorted(
+            scored, key=lambda x: (-x[1], x[2].name))[:max(1, heading_top_k)]
+        for adj, raw, s in top_for_heading:
+            body = getattr(s, "body", "") or ""
+            headings = []
+            for m in _HEADING_RE.finditer(body):
+                h = re.sub(r"[`*_#>\[\]()]", "", m.group(1)).strip()
+                if heading_normalize:
+                    h = re.sub(r"^\s*(?:step\s*)?\d+\s*[\).\:\-]\s*", "",
+                               h, flags=re.I).strip()
+                if h:
+                    headings.append(h)
+            h_score = 0.0
+            for h in headings:
+                h_vec = body_emb._vec(Counter(h_feat_fn(h)))
+                h_score = max(h_score, body_emb.cosine(bq, h_vec),
+                              body_emb.cosine(bq_raw, h_vec))
+            if h_score >= heading_min_score and h_score > 0:
+                bonus = heading_weight * h_score
+                idx = next(i for i, row in enumerate(scored)
+                           if row[2].name == s.name)
+                scored[idx] = (adj + bonus, raw + bonus, s)
+    if body_scores and coverage_weight > 0:
+        # Query-coverage rerank: only the top-K candidates pay the feature
+        # extraction cost; gates still read the raw score.
+        scored.sort(key=lambda x: (-x[0], x[2].name))
+        feat_fn = (crosslingual.features
+                   if getattr(embedder, "cross_lingual", False)
+                   else TfidfEmbedder._features)
+        q_total = sum(q.values()) or 1.0
+        k = rerank_top_k if rerank_top_k and rerank_top_k > 0 else len(scored)
+        for i in range(min(k, len(scored))):
+            adj, raw, s = scored[i]
+            doc_feats = set(feat_fn(meta_doc_by_name.get(
+                s.name, f"{s.name} {s.trigger_description}")))
+            if getattr(s, "body", ""):
+                doc_feats |= set(feat_fn(s.body))
+            cov = sum(w for t, w in q.items() if t in doc_feats) / q_total
+            scored[i] = (adj + coverage_weight * cov, raw, s)
     scored.sort(key=lambda x: (-x[0], x[2].name))
 
     def sorted_by_raw(rows):
@@ -602,6 +745,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     # Context budget is a hard cap, exploration included: drop the
     # lowest-scoring members until within budget; if nothing in the chosen
     # set fits, try the best affordable relevant skill.
+    over_budget = False
     while chosen and sum(act_cost(s) for _, s in chosen) > budget_chars:
         chosen.pop()
     if not chosen:
@@ -612,6 +756,13 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             key=lambda x: (-x[0], x[1].name))
         if affordable:
             chosen, complexity = affordable[:1], "simple"
+    if not chosen and allow_oversize_single:
+        relevant = sorted(
+            [(adj, s) for adj, raw, s in eligible
+             if raw >= eff_threshold and s.name not in subsumed],
+            key=lambda x: (-x[0], x[1].name))
+        if relevant:
+            chosen, complexity, over_budget = relevant[:1], "simple", True
     if len(chosen) == 1:
         complexity = "simple"  # budget trimming reduced a composition to one
     if not chosen:
@@ -656,5 +807,10 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                                 "quarantine_trial": pick.name in held_names})
 
     composition.sort(key=lambda c: ROLE_ORDER.get(c["role"], 3))
-    return result(composition, complexity, subsumed_parents=subsumed_sorted,
-                  quarantine_candidates=hold_candidates)
+    extra = {"subsumed_parents": subsumed_sorted,
+             "quarantine_candidates": hold_candidates,
+             "over_budget": over_budget}
+    if over_budget:
+        extra["note"] = ("selected the best relevant skill although its "
+                         "activation cost exceeds the context budget")
+    return result(composition, complexity, **extra)

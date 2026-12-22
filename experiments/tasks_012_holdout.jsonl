@@ -1,0 +1,40 @@
+{"id": "h01", "gold": "ljg-paper", "lang": "zh", "task": "帮我把这篇关于注意力机制的论文讲清楚：它到底解决了什么问题、实验怎么设计的、结论的边界在哪，让没读过的人也能判断值不值得读原文。"}
+{"id": "h02", "gold": "ljg-book", "lang": "zh", "task": "我没时间读《思考，快与慢》，你把这本书的核心论证拆给我听：作者在反驳谁、证据链怎么搭、哪里最容易被误读。"}
+{"id": "h03", "gold": "ljg-blind", "lang": "zh", "task": "我打算辞职做独立开发，计划已经写好了。帮我扫一遍我没看见的盲区：哪些假设我当成了事实，哪些风险我根本没列。"}
+{"id": "h04", "gold": "ljg-roundtable", "lang": "zh", "task": "围绕「远程办公该不该取消」开一场圆桌：请几位立场不同的人物轮流发言、互相反驳，最后收敛出分歧到底在哪。"}
+{"id": "h05", "gold": "ljg-teach", "lang": "zh", "task": "我想真正学会贝叶斯思维，不要先讲定义。先给我一个能亲手体验的例子，让我先撞墙，再慢慢把概念长出来。"}
+{"id": "h06", "gold": "ljg-word", "lang": "zh", "task": "「内卷」这个词被用烂了。帮我把它拆开：它最初指什么、现在被拿来指什么、这个词的边界到底在哪。"}
+{"id": "h07", "gold": "ljg-rank", "lang": "zh", "task": "一个公司能不能活下去，因素列了二十多个。帮我降秩：真正独立的维度只有哪几个，其余都是谁的影子？"}
+{"id": "h08", "gold": "ljg-map", "lang": "zh", "task": "把「平台经济」这个领域画成一张形式化地图：有哪些基本对象、它们之间是什么关系、哪些问题是这个领域真正未解的。"}
+{"id": "h09", "gold": "ljg-mechanism", "lang": "zh", "task": "为什么免费增值模式在工具软件里总能跑通、在内容产品里经常翻车？把背后的机制拆开讲，不要只举例子。"}
+{"id": "h10", "gold": "ljg-invest", "lang": "zh", "task": "帮我出一份对一家光伏组件厂商的投资研究报告：护城河、现金流质量、周期位置、什么情况下论点失效。"}
+{"id": "h11", "gold": "ljg-present", "lang": "zh", "task": "下周要给管理层做十分钟汇报，主题是为什么要砍掉一个产品线。帮我把演讲稿铸出来：开场钩子、论证顺序、结尾落点。"}
+{"id": "h12", "gold": "ljg-read", "lang": "zh", "task": "陪我读这段《论语》原文，逐句伴读：字面意思、注家分歧、放到今天的管理场景里怎么用。"}
+{"id": "h13", "gold": "ljg-relationship", "lang": "zh", "task": "我和合伙人最近总在小事上较劲。帮我分析这段关系的结构：权力、依赖、未说出口的账，分别是什么状态。"}
+{"id": "h14", "gold": "ljg-structure", "lang": "zh", "task": "很多爆款故事都是「小人物逆袭」。把这个母题放进结构风洞里吹一吹：它靠什么成立、换个时代还成立吗。"}
+{"id": "h15", "gold": "ljg-learn", "lang": "zh", "task": "我想用一个月入门乐理。帮我设计学习路径：先学什么后学什么、每一步用什么练习验证真的学会了。"}
+{"id": "h16", "gold": "deep-research", "lang": "zh", "task": "对「固态电池量产时间表」做一次深度研究：多源交叉核实各家宣称的节点，给出带证据等级的结论和不确定性。"}
+{"id": "h17", "gold": "chinese-social-media-research", "lang": "zh", "task": "帮我调研小红书和抖音上最近「县城咖啡馆」这个话题的趋势：谁在发、评论区在吵什么、能提炼出什么内容角度。"}
+{"id": "h18", "gold": "backtest-expert", "lang": "zh", "task": "我的均线策略回测年化 40%，我怀疑是过拟合。帮我系统化检查：参数稳健性、样本外验证、执行摩擦都该怎么测。"}
+{"id": "h19", "gold": "drawdown-circuit-breaker", "lang": "zh", "task": "我这周已经连亏三笔、日亏接近 2%。按熔断规则判断：今天还能不能开新仓，还是必须停手冷却？"}
+{"id": "h20", "gold": "pre-trade-discipline-gate", "lang": "zh", "task": "下单前帮我过一遍纪律关口：书面计划有没有、止损预设了没有、仓位和 T+1 处理想清楚没有，给出 GO 还是 NO_GO。"}
+{"id": "h21", "gold": "anatomy", "lang": "en", "task": "Build an interactive isometric SVG explainer of a mechanical watch escapement, with labeled parts, four-tone shading, and a live readout as it ticks."}
+{"id": "h22", "gold": "motion-design", "lang": "en", "task": "Design the motion language for our app's onboarding: easing curves, durations, and how each transition should feel emotionally."}
+{"id": "h23", "gold": "remotion-captions", "lang": "en", "task": "Add word-by-word animated captions to my Remotion video, synced to the voiceover timestamps."}
+{"id": "h24", "gold": "remotion-render", "lang": "en", "task": "My Remotion render is slow and memory-hungry. What rendering strategy should I use for a 4K composition with many images?"}
+{"id": "h25", "gold": "remotion-studio", "lang": "en", "task": "How do I use Remotion Studio flags to preview a specific composition at a given frame with custom props?"}
+{"id": "h26", "gold": "scrapling-official", "lang": "en", "task": "Scrape a JavaScript-heavy product listing page that blocks simple HTTP clients, and extract prices into structured data."}
+{"id": "h27", "gold": "find-skills", "lang": "en", "task": "I need a capability for generating presentation decks. Search for existing agent skills that do this and evaluate the candidates before I install anything."}
+{"id": "h28", "gold": "active-learning", "lang": "en", "task": "There is no existing skill for this workflow. Research it, verify an approach works, and deposit it as a reusable skill for next time."}
+{"id": "h29", "gold": "grilling", "lang": "en", "task": "Grill me on my startup plan. Ask hard questions one at a time and do not let me hand-wave the unit economics."}
+{"id": "h30", "gold": "teach", "lang": "en", "task": "Set up a teaching workspace to learn Rust over the next month, with lessons, exercises, and progress tracking."}
+{"id": "h31", "gold": "exposure-coach", "lang": "zh", "task": "帮我合成一张当前 A 股市场状态表：宽度、趋势参与、体制、顶部风险、资金面都看，给出仓位上限建议。"}
+{"id": "h32", "gold": "edge-strategy-reviewer", "lang": "zh", "task": "审查我这份策略草稿的质量：edge 可信度、过拟合风险、样本量、退出校准，逐项打分，给 PASS 还是 REJECT。"}
+{"id": "h33", "gold": "signal-postmortem", "lang": "zh", "task": "把上个月的选股信号做一次到期复盘：5 日和 20 日实现收益、哪些是误报、误报的共同特征是什么。"}
+{"id": "h34", "gold": "trader-memory-core", "lang": "zh", "task": "把我这个投资想法记成一个论点对象：从筛选、验证、建仓到平仓复盘全生命周期跟踪，附盈亏和最大不利偏移。"}
+{"id": "h35", "gold": "trade-hypothesis-ideator", "lang": "zh", "task": "从我的交易日志和复盘记录里提炼可证伪的交易假设，每张卡片带实验设计和杀死标准，排好优先级。"}
+{"id": "h36", "gold": "residual-edge-analyzer", "lang": "zh", "task": "把我的策略收益拆成基准暴露和残差 edge，检验 alpha 是否独立于沪深300和动量因子，做滚动稳定性分析。"}
+{"id": "h37", "gold": "standup-writing", "lang": "zh", "task": "帮我写一段五分钟脱口秀稿，主题是中年人的体检报告，要有铺垫、反转和 callback。"}
+{"id": "h38", "gold": "jinyong-writing", "lang": "zh", "task": "用金庸的笔法写一段江湖夜话：两个多年未见的故人在酒馆重逢，话里藏刀，点到为止。"}
+{"id": "h39", "gold": "yuhua-writing", "lang": "zh", "task": "用余华式的冷静白描写一个小镇理发师的一天，苦难不渲染，命运自己说话。"}
+{"id": "h40", "gold": "zhexuan-writing", "lang": "zh", "task": "写一篇体制内爆款风格的评论，谈基层减负：标题要抓人，论证要稳，落点要实。"}

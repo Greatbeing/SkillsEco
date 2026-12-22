@@ -1,0 +1,7877 @@
+{
+ "meta": {
+  "seed": 20261221,
+  "defaults": {
+   "body_weight": 0.7,
+   "coverage_weight": 0.1,
+   "body_floor_scale": 0.6,
+   "allow_oversize_single": false
+  },
+  "note": "in-sample on the 73 diagnostic tasks; calibration split is separate."
+ },
+ "tiers": {
+  "250": {
+   "B0": {
+    "n": 73,
+    "exposure": 0.63,
+    "top1": 0.493,
+    "empty": 4,
+    "over_budget": 0,
+    "median_activation_chars": 12266,
+    "by_source": {
+     "exp003_body_heldout": {
+      "n": 40,
+      "exposure": 0.55,
+      "top1": 0.4,
+      "empty": 2,
+      "over_budget": 0,
+      "median_activation_chars": 15369
+     },
+     "exp004_en_zh_heldout": {
+      "n": 9,
+      "exposure": 0.667,
+      "top1": 0.556,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 3053
+     },
+     "exp004_zh_en_heldout": {
+      "n": 18,
+      "exposure": 0.778,
+      "top1": 0.667,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 19735
+     },
+     "exp005_heldout": {
+      "n": 6,
+      "exposure": 0.667,
+      "top1": 0.5,
+      "empty": 2,
+      "over_budget": 0,
+      "median_activation_chars": 2787
+     }
+    }
+   },
+   "B1": {
+    "n": 73,
+    "exposure": 0.712,
+    "top1": 0.479,
+    "empty": 1,
+    "over_budget": 0,
+    "median_activation_chars": 17872,
+    "by_source": {
+     "exp003_body_heldout": {
+      "n": 40,
+      "exposure": 0.625,
+      "top1": 0.4,
+      "empty": 1,
+      "over_budget": 0,
+      "median_activation_chars": 24117
+     },
+     "exp004_en_zh_heldout": {
+      "n": 9,
+      "exposure": 0.778,
+      "top1": 0.444,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 4934
+     },
+     "exp004_zh_en_heldout": {
+      "n": 18,
+      "exposure": 0.778,
+      "top1": 0.556,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 20021
+     },
+     "exp005_heldout": {
+      "n": 6,
+      "exposure": 1.0,
+      "top1": 0.833,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 3693
+     }
+    }
+   },
+   "B2": {
+    "n": 73,
+    "exposure": 0.712,
+    "top1": 0.479,
+    "empty": 1,
+    "over_budget": 0,
+    "median_activation_chars": 17872,
+    "by_source": {
+     "exp003_body_heldout": {
+      "n": 40,
+      "exposure": 0.625,
+      "top1": 0.4,
+      "empty": 1,
+      "over_budget": 0,
+      "median_activation_chars": 24117
+     },
+     "exp004_en_zh_heldout": {
+      "n": 9,
+      "exposure": 0.778,
+      "top1": 0.444,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 4934
+     },
+     "exp004_zh_en_heldout": {
+      "n": 18,
+      "exposure": 0.778,
+      "top1": 0.556,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 20021
+     },
+     "exp005_heldout": {
+      "n": 6,
+      "exposure": 1.0,
+      "top1": 0.833,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 3693
+     }
+    }
+   },
+   "_rows": {
+    "B0": [
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e5-e5s-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "tdd",
+      "picks": [
+       "writing-plans",
+       "test-driven-development",
+       "tdd",
+       "requesting-code-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26227,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e5-e5w-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "acheng-writing",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e5-e5w-02",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e5-e5w-06",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "sanlian-writing",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e5-e5w-08",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "wangxiaobo-writing",
+      "picks": [
+       "wangxiaobo-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2787,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e5-e5w-10",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-feature-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-gongwen-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "gongwen-writing",
+      "picks": [
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 1823,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-guanfang-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "guanfang-writing",
+      "picks": [
+       "content-creator",
+       "guanfang-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 6262,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-luxun-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-mao-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "mao-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-sanlian-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-sushi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sushi-writing",
+      "picks": [
+       "wangzengqi-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3053,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-wangzengqi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "wangzengqi-writing",
+      "picks": [
+       "wangzengqi-writing",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5412,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-en_zh-zhangailing-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "zhangailing-writing",
+      "picks": [
+       "yuhua-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2586,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-00-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "finishing-a-development-branch"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 11324,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-01-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "claude-coach",
+       "spawn",
+       "dispatching-parallel-agents",
+       "eval",
+       "session-handoff"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29579,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-02-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9306,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-03-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "agent-harness",
+       "workflow-builder",
+       "product-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 23298,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-04-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 25917,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-05-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2518,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-06-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "red-green-proof",
+       "arquiteto-de-empresa",
+       "gdpr-audit-prep"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31969,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-07-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "webinar-marketing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12295,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-08-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "red-green-proof"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19226,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-09-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "red-green-proof",
+       "tdd",
+       "fix",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26145,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-10-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13420,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-11-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "using-superpowers",
+       "red-green-proof",
+       "cs-onboard",
+       "webinar-marketing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29811,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-12-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-13-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "code-tour",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28763,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-14-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "internal-narrative"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 10290,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-15-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "tdd",
+       "test-driven-development",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30140,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-16-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "writing-plans"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 10289,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-17-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-18-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "webinar-marketing",
+       "systematic-debugging"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 21807,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-19-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "atlassian-templates"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12266,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-20-brand-guidelines",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "theme-factory"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-21-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 11937,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-22-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "grill-me",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 5416,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-23-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "discernment-nudge",
+       "marketing-psychology",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29397,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-24-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cs-webinar"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17872,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-25-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29015,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-26-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 8021,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-27-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "executing-plans",
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-28-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "business-growth-skills",
+       "business-operations-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 18467,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-29-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "agent-harness",
+       "run-without-you",
+       "doc-coauthoring"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27780,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-30-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "changelog"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 1098,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-31-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-32-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-33-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 15369,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-34-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "figure-view",
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 15369,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-35-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "theme-factory"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 6197,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-36-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "md-slides",
+       "landing",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29323,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-37-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "zhexuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7027,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-38-webapp-testing",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "grill-me",
+       "decision-logger"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8417,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e3-body-39-xlsx",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-diagnosing-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "diagnosing-superpowers",
+      "picks": [
+       "using-superpowers"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3180,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "subagent-driven-development",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29171,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents",
+       "requesting-code-review",
+       "cpo-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31581,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-systematic-debugging",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "test-driven-development",
+       "webapp-testing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 22929,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-test-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "brainstorming",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27263,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-using-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "using-superpowers",
+      "picks": [
+       "using-superpowers",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 6778,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-writing-plans",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "subagent-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30154,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-writing-skills",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "writing-skills",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 20318,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-algorithmic-art",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-brand-guidelines",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "landing",
+       "theme-factory",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30715,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-canvas-design",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "figure-view",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19465,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-discernment-nudge",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-pdf",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "docx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 15464,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-skill-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "web-artifacts-builder",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19793,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-webapp-testing",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B0",
+      "task_id": "e4-zh_en-xlsx",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "xlsx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9718,
+      "over_budget": false
+     }
+    ],
+    "B1": [
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e5-e5s-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "tdd",
+      "picks": [
+       "writing-plans",
+       "test-driven-development",
+       "tdd",
+       "extract"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29350,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e5-e5w-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "acheng-writing",
+      "picks": [
+       "acheng-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2581,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e5-e5w-02",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e5-e5w-06",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e5-e5w-08",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "wangxiaobo-writing",
+      "picks": [
+       "wangxiaobo-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2787,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e5-e5w-10",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-feature-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "linkedin-profile",
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8737,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-gongwen-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "gongwen-writing",
+      "picks": [
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 1823,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-guanfang-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "guanfang-writing",
+      "picks": [
+       "content-creator",
+       "guanfang-writing",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8621,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-luxun-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-mao-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "mao-writing",
+      "picks": [
+       "luxun-writing",
+       "mao-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 4934,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-sanlian-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-sushi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sushi-writing",
+      "picks": [
+       "wangzengqi-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3053,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-wangzengqi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "wangzengqi-writing",
+      "picks": [
+       "wangzengqi-writing",
+       "lijuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5724,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-en_zh-zhangailing-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "zhangailing-writing",
+      "picks": [
+       "yuhua-writing",
+       "jinyong-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 5750,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-00-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "finishing-a-development-branch"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 11324,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-01-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "claude-coach",
+       "session-handoff",
+       "spawn",
+       "dispatching-parallel-agents",
+       "eval"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29579,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-02-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9306,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-03-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "agent-harness"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28167,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-04-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 25917,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-05-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "writing-plans",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12807,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-06-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "red-green-proof",
+       "arquiteto-de-empresa",
+       "gdpr-audit-prep"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31969,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-07-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "webinar-marketing",
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 15893,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-08-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "business-operations-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 18118,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-09-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "red-green-proof",
+       "test-driven-development",
+       "fix"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26145,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-10-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13420,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-11-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "using-superpowers",
+       "red-green-proof",
+       "test-driven-development",
+       "cs-onboard"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27072,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-12-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "webinar-marketing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12295,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-13-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "code-tour",
+       "discernment-nudge",
+       "web-artifacts-builder"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30033,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-14-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "internal-narrative"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 10290,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-15-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "tdd",
+       "test-driven-development",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30140,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-16-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "writing-plans",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27009,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-17-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-18-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "systematic-debugging",
+       "webinar-marketing",
+       "cs-webinar",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29902,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-19-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "atlassian-templates",
+       "code-tour",
+       "frontend-design"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27808,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-20-brand-guidelines",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "theme-factory",
+       "brand-guidelines",
+       "webapp-testing",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20136,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-21-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "algorithmic-art",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31672,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-22-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "grill-me",
+       "discernment-nudge",
+       "webinar-marketing",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28203,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-23-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "discernment-nudge",
+       "marketing-psychology",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29397,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-24-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cs-webinar"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17872,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-25-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29015,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-26-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 8021,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-27-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "executing-plans",
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-28-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "business-growth-skills",
+       "business-operations-skills",
+       "coo-advisor"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 24675,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-29-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "agent-harness",
+       "doc-coauthoring"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24117,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-30-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "changelog"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 1098,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-31-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-32-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "strict-api"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 11203,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-33-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 15369,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-34-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view",
+       "canvas-design",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30904,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-35-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "theme-factory"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 6197,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-36-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "md-slides",
+       "landing",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29323,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-37-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "zhexuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7027,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-38-webapp-testing",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "grill-me",
+       "decision-logger",
+       "collab-proof"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 23400,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e3-body-39-xlsx",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-diagnosing-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "diagnosing-superpowers",
+      "picks": [
+       "using-superpowers",
+       "handoff"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 6198,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "subagent-driven-development",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29171,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents",
+       "requesting-code-review",
+       "cpo-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31581,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-systematic-debugging",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "test-driven-development",
+       "red-green-proof"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28782,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-test-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "brainstorming",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27263,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-using-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "using-superpowers",
+      "picks": [
+       "discernment-nudge",
+       "using-superpowers",
+       "agent-run-forensics",
+       "academy-guide",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30330,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-writing-plans",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "subagent-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30154,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-writing-skills",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "cs-content-creator",
+       "writing-skills",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30069,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-algorithmic-art",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-brand-guidelines",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "landing",
+       "theme-factory",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30715,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-canvas-design",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "figure-view",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19465,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-discernment-nudge",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-pdf",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "docx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 15464,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-skill-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "product-discovery",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20021,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-webapp-testing",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B1",
+      "task_id": "e4-zh_en-xlsx",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "xlsx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9718,
+      "over_budget": false
+     }
+    ],
+    "B2": [
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e5-e5s-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "tdd",
+      "picks": [
+       "writing-plans",
+       "test-driven-development",
+       "tdd",
+       "extract"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29350,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e5-e5w-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "acheng-writing",
+      "picks": [
+       "acheng-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2581,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e5-e5w-02",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e5-e5w-06",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e5-e5w-08",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "wangxiaobo-writing",
+      "picks": [
+       "wangxiaobo-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2787,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e5-e5w-10",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-feature-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "linkedin-profile",
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8737,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-gongwen-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "gongwen-writing",
+      "picks": [
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 1823,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-guanfang-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "guanfang-writing",
+      "picks": [
+       "content-creator",
+       "guanfang-writing",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8621,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-luxun-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-mao-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "mao-writing",
+      "picks": [
+       "luxun-writing",
+       "mao-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 4934,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-sanlian-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-sushi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sushi-writing",
+      "picks": [
+       "wangzengqi-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3053,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-wangzengqi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "wangzengqi-writing",
+      "picks": [
+       "wangzengqi-writing",
+       "lijuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5724,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-en_zh-zhangailing-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "zhangailing-writing",
+      "picks": [
+       "yuhua-writing",
+       "jinyong-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 5750,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-00-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "finishing-a-development-branch"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 11324,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-01-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "claude-coach",
+       "session-handoff",
+       "spawn",
+       "dispatching-parallel-agents",
+       "eval"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29579,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-02-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9306,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-03-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "agent-harness"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28167,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-04-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 25917,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-05-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "writing-plans",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12807,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-06-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "red-green-proof",
+       "arquiteto-de-empresa",
+       "gdpr-audit-prep"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31969,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-07-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "webinar-marketing",
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 15893,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-08-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "business-operations-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 18118,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-09-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "red-green-proof",
+       "test-driven-development",
+       "fix"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26145,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-10-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13420,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-11-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "using-superpowers",
+       "red-green-proof",
+       "test-driven-development",
+       "cs-onboard"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27072,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-12-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "webinar-marketing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12295,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-13-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "code-tour",
+       "discernment-nudge",
+       "web-artifacts-builder"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30033,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-14-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "internal-narrative"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 10290,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-15-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "tdd",
+       "test-driven-development",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30140,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-16-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "writing-plans",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27009,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-17-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-18-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "systematic-debugging",
+       "webinar-marketing",
+       "cs-webinar",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29902,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-19-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "atlassian-templates",
+       "code-tour",
+       "frontend-design"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27808,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-20-brand-guidelines",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "theme-factory",
+       "brand-guidelines",
+       "webapp-testing",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20136,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-21-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "algorithmic-art",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31672,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-22-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "grill-me",
+       "discernment-nudge",
+       "webinar-marketing",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28203,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-23-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "discernment-nudge",
+       "marketing-psychology",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29397,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-24-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cs-webinar"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17872,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-25-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29015,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-26-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 8021,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-27-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "executing-plans",
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-28-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "business-growth-skills",
+       "business-operations-skills",
+       "coo-advisor"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 24675,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-29-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "agent-harness",
+       "doc-coauthoring"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24117,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-30-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "changelog"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 1098,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-31-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-32-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "strict-api"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 11203,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-33-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 15369,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-34-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view",
+       "canvas-design",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30904,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-35-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "theme-factory"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 6197,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-36-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "md-slides",
+       "landing",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29323,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-37-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "zhexuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7027,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-38-webapp-testing",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "grill-me",
+       "decision-logger",
+       "collab-proof"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 23400,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e3-body-39-xlsx",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-diagnosing-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "diagnosing-superpowers",
+      "picks": [
+       "using-superpowers",
+       "handoff"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 6198,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "subagent-driven-development",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29171,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents",
+       "requesting-code-review",
+       "cpo-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31581,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-systematic-debugging",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "test-driven-development",
+       "red-green-proof"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28782,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-test-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "brainstorming",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27263,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-using-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "using-superpowers",
+      "picks": [
+       "discernment-nudge",
+       "using-superpowers",
+       "agent-run-forensics",
+       "academy-guide",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30330,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-writing-plans",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "subagent-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30154,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-writing-skills",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "cs-content-creator",
+       "writing-skills",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30069,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-algorithmic-art",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-brand-guidelines",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "landing",
+       "theme-factory",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30715,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-canvas-design",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "figure-view",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19465,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-discernment-nudge",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-pdf",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "docx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 15464,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-skill-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "product-discovery",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20021,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-webapp-testing",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "250",
+      "arm": "B2",
+      "task_id": "e4-zh_en-xlsx",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "xlsx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9718,
+      "over_budget": false
+     }
+    ]
+   }
+  },
+  "524": {
+   "B0": {
+    "n": 73,
+    "exposure": 0.603,
+    "top1": 0.397,
+    "empty": 7,
+    "over_budget": 0,
+    "median_activation_chars": 17154,
+    "by_source": {
+     "exp003_body_heldout": {
+      "n": 40,
+      "exposure": 0.5,
+      "top1": 0.3,
+      "empty": 5,
+      "over_budget": 0,
+      "median_activation_chars": 18492
+     },
+     "exp004_en_zh_heldout": {
+      "n": 9,
+      "exposure": 0.667,
+      "top1": 0.444,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 3053
+     },
+     "exp004_zh_en_heldout": {
+      "n": 18,
+      "exposure": 0.778,
+      "top1": 0.611,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 19793
+     },
+     "exp005_heldout": {
+      "n": 6,
+      "exposure": 0.667,
+      "top1": 0.333,
+      "empty": 2,
+      "over_budget": 0,
+      "median_activation_chars": 3985
+     }
+    }
+   },
+   "B1": {
+    "n": 73,
+    "exposure": 0.685,
+    "top1": 0.425,
+    "empty": 1,
+    "over_budget": 0,
+    "median_activation_chars": 24296,
+    "by_source": {
+     "exp003_body_heldout": {
+      "n": 40,
+      "exposure": 0.575,
+      "top1": 0.35,
+      "empty": 1,
+      "over_budget": 0,
+      "median_activation_chars": 27753
+     },
+     "exp004_en_zh_heldout": {
+      "n": 9,
+      "exposure": 0.778,
+      "top1": 0.444,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 3693
+     },
+     "exp004_zh_en_heldout": {
+      "n": 18,
+      "exposure": 0.778,
+      "top1": 0.556,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 22615
+     },
+     "exp005_heldout": {
+      "n": 6,
+      "exposure": 1.0,
+      "top1": 0.5,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 13205
+     }
+    }
+   },
+   "B2": {
+    "n": 73,
+    "exposure": 0.685,
+    "top1": 0.425,
+    "empty": 1,
+    "over_budget": 0,
+    "median_activation_chars": 24296,
+    "by_source": {
+     "exp003_body_heldout": {
+      "n": 40,
+      "exposure": 0.575,
+      "top1": 0.35,
+      "empty": 1,
+      "over_budget": 0,
+      "median_activation_chars": 27753
+     },
+     "exp004_en_zh_heldout": {
+      "n": 9,
+      "exposure": 0.778,
+      "top1": 0.444,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 3693
+     },
+     "exp004_zh_en_heldout": {
+      "n": 18,
+      "exposure": 0.778,
+      "top1": 0.556,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 22615
+     },
+     "exp005_heldout": {
+      "n": 6,
+      "exposure": 1.0,
+      "top1": 0.5,
+      "empty": 0,
+      "over_budget": 0,
+      "median_activation_chars": 13205
+     }
+    }
+   },
+   "_rows": {
+    "B0": [
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e5-e5s-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "tdd",
+      "picks": [
+       "spec-driven-workflow",
+       "test-driven-development",
+       "tdd",
+       "requesting-code-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31460,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e5-e5w-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "acheng-writing",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e5-e5w-02",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "content-production",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13691,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e5-e5w-06",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "sanlian-writing",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e5-e5w-08",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "wangxiaobo-writing",
+      "picks": [
+       "wangxiaobo-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2787,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e5-e5w-10",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-feature-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "inbox-setup",
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 18607,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-gongwen-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "gongwen-writing",
+      "picks": [
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 1823,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-guanfang-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "guanfang-writing",
+      "picks": [
+       "social-media-manager",
+       "guanfang-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 12554,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-luxun-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-mao-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "mao-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-sanlian-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-sushi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sushi-writing",
+      "picks": [
+       "wangzengqi-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3053,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-wangzengqi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "wangzengqi-writing",
+      "picks": [
+       "wangzengqi-writing",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5412,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-en_zh-zhangailing-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "zhangailing-writing",
+      "picks": [
+       "yuhua-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2586,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-00-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "finishing-a-development-branch"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 11324,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-01-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "prompt-governance",
+       "prompt-engineer-toolkit",
+       "spawn",
+       "claude-coach",
+       "agent-workflow-designer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30124,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-02-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "agenthub"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 14133,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-03-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "agent-harness",
+       "loop-library",
+       "pm-skills",
+       "interview-system-designer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31606,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-04-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "board"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 22234,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-05-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2518,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-06-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "capa-officer",
+       "systematic-debugging",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31337,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-07-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "webinar-marketing",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26524,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-08-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "capa-officer",
+       "systematic-debugging"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25417,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-09-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "red-green-proof",
+       "tdd",
+       "test-driven-development",
+       "fix"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26145,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-10-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "merge",
+       "tdd-guide",
+       "karpathy-coder"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25534,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-11-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "flag-cleanup",
+       "using-superpowers",
+       "red-green-proof",
+       "red-team"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30476,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-12-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-13-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "code-tour",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28763,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-14-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-15-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "tdd",
+       "test-driven-development",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30140,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-16-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-17-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-18-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "focused-fix",
+       "adversarial-reviewer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25785,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-19-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "atlassian-templates",
+       "code-tour"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 18445,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-20-brand-guidelines",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "theme-factory",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 16275,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-21-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 11937,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-22-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "grill-me",
+       "adversarial-reviewer",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17154,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-23-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "discernment-nudge",
+       "cold-email"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 24721,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-24-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26524,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-25-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26524,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-26-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 8021,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-27-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "executing-plans",
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27841,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-28-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "sample-text-processor",
+       "pdf",
+       "business-growth-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 15690,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-29-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "agent-launcher-orchestrator",
+       "agent-harness",
+       "pm-skills",
+       "ar-resume"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24683,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-30-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "commit-craft",
+       "changelog",
+       "board"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8580,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-31-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-32-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "experiment-designer"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 10967,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-33-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "youtube-full",
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 14682,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-34-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "figure-view",
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 15369,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-35-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "theme-factory",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 18492,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-36-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "md-document",
+       "md-slides",
+       "landing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29623,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-37-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "zhexuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7027,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-38-webapp-testing",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "grill-me",
+       "senior-architect"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13584,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e3-body-39-xlsx",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "xlsx",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-diagnosing-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "diagnosing-superpowers",
+      "picks": [
+       "using-superpowers",
+       "skill-retro"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 9373,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "subagent-driven-development",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29171,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents",
+       "requesting-code-review",
+       "cpo-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31581,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-systematic-debugging",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "webapp-testing",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 22929,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-test-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "spec-driven-workflow",
+       "test-driven-development",
+       "write-a-skill"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30605,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-using-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "using-superpowers",
+      "picks": [
+       "using-superpowers",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 6778,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-writing-plans",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "subagent-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30154,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-writing-skills",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "write-a-skill",
+       "skill-tester",
+       "writing-skills",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31070,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-algorithmic-art",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-brand-guidelines",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "theme-factory",
+       "landing",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30715,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-canvas-design",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "figure-view",
+       "pdf",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27486,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-discernment-nudge",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-pdf",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "book-to-skill"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19444,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-skill-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "web-artifacts-builder",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19793,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-webapp-testing",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B0",
+      "task_id": "e4-zh_en-xlsx",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "xlsx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9718,
+      "over_budget": false
+     }
+    ],
+    "B1": [
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e5-e5s-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "tdd",
+      "picks": [
+       "spec-driven-workflow",
+       "test-driven-development",
+       "tdd",
+       "report"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31795,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e5-e5w-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "acheng-writing",
+      "picks": [
+       "acheng-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2581,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e5-e5w-02",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "content-production",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13691,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e5-e5w-06",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "write-a-skill",
+       "sanlian-writing",
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13205,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e5-e5w-08",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "wangxiaobo-writing",
+      "picks": [
+       "wangxiaobo-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2787,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e5-e5w-10",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-feature-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "inbox-setup",
+       "feature-writing",
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20430,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-gongwen-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "gongwen-writing",
+      "picks": [
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 1823,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-guanfang-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "guanfang-writing",
+      "picks": [
+       "social-media-manager",
+       "social-content",
+       "content-creator",
+       "guanfang-writing",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28902,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-luxun-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-mao-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "mao-writing",
+      "picks": [
+       "luxun-writing",
+       "mao-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 4934,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-sanlian-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-sushi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sushi-writing",
+      "picks": [
+       "wangzengqi-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3053,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-wangzengqi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "wangzengqi-writing",
+      "picks": [
+       "wangzengqi-writing",
+       "lijuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5724,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-en_zh-zhangailing-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "zhangailing-writing",
+      "picks": [
+       "yuhua-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2586,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-00-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "finishing-a-development-branch"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 11324,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-01-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "prompt-governance",
+       "prompt-engineer-toolkit",
+       "claude-coach",
+       "cinematic-shot-prompting",
+       "agent-workflow-designer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31142,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-02-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "agenthub"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 14133,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-03-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "loop-library",
+       "pm-skills",
+       "agent-launcher-orchestrator"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25846,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-04-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "board"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 22234,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-05-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "writing-plans",
+       "webinar-marketing",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25102,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-06-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "capa-officer",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31337,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-07-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "webinar-marketing",
+       "cold-email",
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30122,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-08-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "capa-officer",
+       "coo-advisor"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31625,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-09-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "red-green-proof",
+       "test-driven-development",
+       "fix"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26145,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-10-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd-guide",
+       "tdd",
+       "test-driven-development",
+       "merge"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29499,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-11-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "using-superpowers",
+       "red-green-proof",
+       "test-driven-development",
+       "cs-onboard"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27072,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-12-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "webinar-marketing",
+       "quality-documentation-manager"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27753,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-13-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "code-tour",
+       "webinar-marketing",
+       "agent-workflow-designer"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31344,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-14-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "internal-narrative",
+       "board-deck-builder",
+       "board-prep"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24116,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-15-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "tdd",
+       "red-green-proof",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30298,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-16-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "writing-plans",
+       "writing-skills",
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28832,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-17-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31672,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-18-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "focused-fix",
+       "cs-webinar",
+       "adversarial-reviewer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31362,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-19-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "writing-plans",
+       "atlassian-templates",
+       "code-tour"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28734,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-20-brand-guidelines",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "theme-factory",
+       "brand-guidelines",
+       "webapp-testing",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20136,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-21-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "algorithmic-art",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31672,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-22-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "grill-me",
+       "cold-email",
+       "adversarial-reviewer",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31383,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-23-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "discernment-nudge",
+       "marketing-psychology",
+       "webinar-marketing",
+       "wiki-query"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31946,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-24-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26524,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-25-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cold-email",
+       "agent-run-forensics"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31869,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-26-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 8021,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-27-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "executing-plans",
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27841,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-28-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "sample-text-processor",
+       "pdf",
+       "business-growth-skills",
+       "business-operations-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24296,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-29-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "pm-skills",
+       "loop-library",
+       "agent-launcher-orchestrator",
+       "ar-resume"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27861,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-30-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "commit-craft",
+       "changelog",
+       "board"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8580,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-31-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-32-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "experiment-designer"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 10967,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-33-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "youtube-full",
+       "skill-retro",
+       "figure-view"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28403,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-34-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 27306,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-35-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "theme-factory",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 18492,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-36-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "md-document",
+       "senior-frontend",
+       "md-slides",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31187,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-37-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "zhexuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7027,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-38-webapp-testing",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "grill-me",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17127,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e3-body-39-xlsx",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-diagnosing-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "diagnosing-superpowers",
+      "picks": [
+       "using-superpowers",
+       "handoff",
+       "session-handoff",
+       "skill-retro"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 22165,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "subagent-driven-development",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29171,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents",
+       "requesting-code-review",
+       "cpo-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31581,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-systematic-debugging",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "focused-fix",
+       "api-test-suite-builder"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29873,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-test-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "spec-driven-workflow",
+       "write-a-skill",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30605,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-using-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "using-superpowers",
+      "picks": [
+       "discernment-nudge",
+       "using-superpowers",
+       "agent-run-forensics",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 22615,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-writing-plans",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "subagent-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30154,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-writing-skills",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "write-a-skill",
+       "skill-tester",
+       "writing-skills",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31070,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-algorithmic-art",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-brand-guidelines",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "landing",
+       "theme-factory",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30715,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-canvas-design",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "figure-view",
+       "pdf",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27486,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-discernment-nudge",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-pdf",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "book-to-skill"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19444,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-skill-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "ci-cd-pipeline-builder",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19842,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-webapp-testing",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B1",
+      "task_id": "e4-zh_en-xlsx",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "xlsx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9718,
+      "over_budget": false
+     }
+    ],
+    "B2": [
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e5-e5s-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "tdd",
+      "picks": [
+       "spec-driven-workflow",
+       "test-driven-development",
+       "tdd",
+       "report"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31795,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e5-e5w-01",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "acheng-writing",
+      "picks": [
+       "acheng-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2581,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e5-e5w-02",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "content-production",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13691,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e5-e5w-06",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "write-a-skill",
+       "sanlian-writing",
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 13205,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e5-e5w-08",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "wangxiaobo-writing",
+      "picks": [
+       "wangxiaobo-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2787,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e5-e5w-10",
+      "set": "primary",
+      "source": "exp005_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "feature-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3985,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-feature-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "feature-writing",
+      "picks": [
+       "inbox-setup",
+       "feature-writing",
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20430,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-gongwen-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "gongwen-writing",
+      "picks": [
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 1823,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-guanfang-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "guanfang-writing",
+      "picks": [
+       "social-media-manager",
+       "social-content",
+       "content-creator",
+       "guanfang-writing",
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28902,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-luxun-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "luxun-writing",
+      "picks": [
+       "luxun-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 2359,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-mao-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "mao-writing",
+      "picks": [
+       "luxun-writing",
+       "mao-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 4934,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-sanlian-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sanlian-writing",
+      "picks": [
+       "sanlian-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 3693,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-sushi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "sushi-writing",
+      "picks": [
+       "wangzengqi-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3053,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-wangzengqi-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "wangzengqi-writing",
+      "picks": [
+       "wangzengqi-writing",
+       "lijuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 5724,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-en_zh-zhangailing-writing",
+      "set": "primary",
+      "source": "exp004_en_zh_heldout",
+      "gold": "zhangailing-writing",
+      "picks": [
+       "yuhua-writing"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 2586,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-00-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "finishing-a-development-branch"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 11324,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-01-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "prompt-governance",
+       "prompt-engineer-toolkit",
+       "claude-coach",
+       "cinematic-shot-prompting",
+       "agent-workflow-designer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31142,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-02-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "agenthub"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 14133,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-03-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "loop-library",
+       "pm-skills",
+       "agent-launcher-orchestrator"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25846,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-04-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "board"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 22234,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-05-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "writing-plans",
+       "webinar-marketing",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 25102,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-06-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "capa-officer",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31337,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-07-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "webinar-marketing",
+       "cold-email",
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30122,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-08-systematic-debugging",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "capa-officer",
+       "coo-advisor"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31625,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-09-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd",
+       "red-green-proof",
+       "test-driven-development",
+       "fix"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26145,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-10-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "tdd-guide",
+       "tdd",
+       "test-driven-development",
+       "merge"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 29499,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-11-test-driven-development",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "using-superpowers",
+       "red-green-proof",
+       "test-driven-development",
+       "cs-onboard"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27072,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-12-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "webinar-marketing",
+       "quality-documentation-manager"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27753,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-13-writing-plans",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "code-tour",
+       "webinar-marketing",
+       "agent-workflow-designer"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31344,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-14-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "internal-narrative",
+       "board-deck-builder",
+       "board-prep"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24116,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-15-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "tdd",
+       "red-green-proof",
+       "writing-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30298,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-16-writing-skills",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "writing-plans",
+       "writing-skills",
+       "gongwen-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28832,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-17-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31672,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-18-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "focused-fix",
+       "cs-webinar",
+       "adversarial-reviewer"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31362,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-19-algorithmic-art",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "writing-plans",
+       "atlassian-templates",
+       "code-tour"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 28734,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-20-brand-guidelines",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "theme-factory",
+       "brand-guidelines",
+       "webapp-testing",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 20136,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-21-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "algorithmic-art",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31672,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-22-canvas-design",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "grill-me",
+       "cold-email",
+       "adversarial-reviewer",
+       "requesting-code-review"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31383,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-23-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "discernment-nudge",
+       "marketing-psychology",
+       "webinar-marketing",
+       "wiki-query"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31946,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-24-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 26524,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-25-discernment-nudge",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "webinar-marketing",
+       "cold-email",
+       "agent-run-forensics"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31869,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-26-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 8021,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-27-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "executing-plans",
+       "pdf"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27841,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-28-pdf",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "pdf",
+      "picks": [
+       "sample-text-processor",
+       "pdf",
+       "business-growth-skills",
+       "business-operations-skills"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 24296,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-29-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "pm-skills",
+       "loop-library",
+       "agent-launcher-orchestrator",
+       "ar-resume"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27861,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-30-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "commit-craft",
+       "changelog",
+       "board"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 8580,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-31-skill-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "skill-creator",
+      "picks": [],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": true,
+      "activation_chars": 0,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-32-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "experiment-designer"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 10967,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-33-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "youtube-full",
+       "skill-retro",
+       "figure-view"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 28403,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-34-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator",
+       "figure-view",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 27306,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-35-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "theme-factory",
+       "webinar-marketing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 18492,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-36-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "md-document",
+       "senior-frontend",
+       "md-slides",
+       "arquiteto-de-empresa"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31187,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-37-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "web-artifacts-builder",
+       "zhexuan-writing"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7027,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-38-webapp-testing",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "grill-me",
+       "cold-email"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17127,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e3-body-39-xlsx",
+      "set": "secondary",
+      "source": "exp003_body_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-diagnosing-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "diagnosing-superpowers",
+      "picks": [
+       "using-superpowers",
+       "handoff",
+       "session-handoff",
+       "skill-retro"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 22165,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-dispatching-parallel-agents",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "dispatching-parallel-agents",
+      "picks": [
+       "dispatching-parallel-agents",
+       "subagent-driven-development",
+       "spawn"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29171,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-subagent-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "subagent-driven-development",
+      "picks": [
+       "subagent-driven-development",
+       "dispatching-parallel-agents",
+       "requesting-code-review",
+       "cpo-review"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 31581,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-systematic-debugging",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "systematic-debugging",
+      "picks": [
+       "systematic-debugging",
+       "focused-fix",
+       "api-test-suite-builder"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 29873,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-test-driven-development",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "test-driven-development",
+      "picks": [
+       "spec-driven-workflow",
+       "write-a-skill",
+       "test-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 30605,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-using-superpowers",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "using-superpowers",
+      "picks": [
+       "discernment-nudge",
+       "using-superpowers",
+       "agent-run-forensics",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 22615,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-writing-plans",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-plans",
+      "picks": [
+       "writing-plans",
+       "subagent-driven-development"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30154,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-writing-skills",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "writing-skills",
+      "picks": [
+       "write-a-skill",
+       "skill-tester",
+       "writing-skills",
+       "verification-before-completion"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 31070,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-algorithmic-art",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "algorithmic-art",
+      "picks": [
+       "algorithmic-art"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19735,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-brand-guidelines",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "brand-guidelines",
+      "picks": [
+       "brand-guidelines",
+       "landing",
+       "theme-factory",
+       "design-system"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 30715,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-canvas-design",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "canvas-design",
+      "picks": [
+       "figure-view",
+       "pdf",
+       "canvas-design"
+      ],
+      "gold_hit": true,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 27486,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-discernment-nudge",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "discernment-nudge",
+      "picks": [
+       "verification-before-completion"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 3598,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-pdf",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "pdf",
+      "picks": [
+       "pdf",
+       "book-to-skill"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 19444,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-skill-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "skill-creator",
+      "picks": [
+       "ci-cd-pipeline-builder",
+       "writing-skills"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 19842,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-slack-gif-creator",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "slack-gif-creator",
+      "picks": [
+       "slack-gif-creator"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 7841,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-web-artifacts-builder",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "web-artifacts-builder",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": false,
+      "top1_hit": false,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-webapp-testing",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "webapp-testing",
+      "picks": [
+       "webapp-testing",
+       "browser-automation"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 17608,
+      "over_budget": false
+     },
+     {
+      "tier": "524",
+      "arm": "B2",
+      "task_id": "e4-zh_en-xlsx",
+      "set": "secondary",
+      "source": "exp004_zh_en_heldout",
+      "gold": "xlsx",
+      "picks": [
+       "xlsx"
+      ],
+      "gold_hit": true,
+      "top1_hit": true,
+      "empty": false,
+      "activation_chars": 9718,
+      "over_budget": false
+     }
+    ]
+   }
+  }
+ },
+ "negatives": {
+  "250": {
+   "B0": {
+    "en_selected": 14,
+    "en_total": 20,
+    "zh_selected": 0,
+    "zh_total": 10
+   },
+   "B1": {
+    "en_selected": 17,
+    "en_total": 20,
+    "zh_selected": 0,
+    "zh_total": 10
+   },
+   "B2": {
+    "en_selected": 17,
+    "en_total": 20,
+    "zh_selected": 0,
+    "zh_total": 10
+   }
+  },
+  "524": {
+   "B0": {
+    "en_selected": 19,
+    "en_total": 20,
+    "zh_selected": 0,
+    "zh_total": 10
+   },
+   "B1": {
+    "en_selected": 19,
+    "en_total": 20,
+    "zh_selected": 0,
+    "zh_total": 10
+   },
+   "B2": {
+    "en_selected": 19,
+    "en_total": 20,
+    "zh_selected": 0,
+    "zh_total": 10
+   }
+  }
+ }
+}

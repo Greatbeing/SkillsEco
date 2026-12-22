@@ -1,0 +1,1521 @@
+{
+ "meta": {
+  "seed": 20261222,
+  "population_size": 92,
+  "native_listing_chars": 20498,
+  "preregistration": "EXPERIMENT_012_PREREGISTRATION.md"
+ },
+ "arms": {
+  "TUNED": {
+   "n": 40,
+   "exposure": 0.775,
+   "top1": 0.725,
+   "empty": 5,
+   "median_activation_chars": 3267,
+   "negatives": {
+    "en": {
+     "refused": 3,
+     "total": 10
+    },
+    "zh": {
+     "refused": 10,
+     "total": 10
+    }
+   },
+   "refusal_rate": 0.65,
+   "net_saving_vs_native_listing": 17231
+  },
+  "BASE": {
+   "n": 40,
+   "exposure": 0.75,
+   "top1": 0.7,
+   "empty": 6,
+   "median_activation_chars": 3209,
+   "negatives": {
+    "en": {
+     "refused": 5,
+     "total": 10
+    },
+    "zh": {
+     "refused": 10,
+     "total": 10
+    }
+   },
+   "refusal_rate": 0.75,
+   "net_saving_vs_native_listing": 17289
+  },
+  "NATIVE_PROXY": {
+   "n": 40,
+   "exposure": 0.75,
+   "top1": 0.675,
+   "empty": 4,
+   "median_activation_chars": 3522,
+   "negatives": {
+    "en": {
+     "refused": 5,
+     "total": 10
+    },
+    "zh": {
+     "refused": 6,
+     "total": 10
+    }
+   },
+   "refusal_rate": 0.55,
+   "net_saving_vs_native_listing": 16976
+  }
+ },
+ "rows": {
+  "TUNED": [
+   {
+    "id": "h01",
+    "gold": "ljg-paper",
+    "lang": "zh",
+    "picks": [
+     "ljg-is"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 2682
+   },
+   {
+    "id": "h02",
+    "gold": "ljg-book",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h03",
+    "gold": "ljg-blind",
+    "lang": "zh",
+    "picks": [
+     "remotion-create"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 3073
+   },
+   {
+    "id": "h04",
+    "gold": "ljg-roundtable",
+    "lang": "zh",
+    "picks": [
+     "ljg-roundtable"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2129
+   },
+   {
+    "id": "h05",
+    "gold": "ljg-teach",
+    "lang": "zh",
+    "picks": [
+     "ljg-teach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3156
+   },
+   {
+    "id": "h06",
+    "gold": "ljg-word",
+    "lang": "zh",
+    "picks": [
+     "ljg-constraint"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 8363
+   },
+   {
+    "id": "h07",
+    "gold": "ljg-rank",
+    "lang": "zh",
+    "picks": [
+     "ljg-rank"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 12869
+   },
+   {
+    "id": "h08",
+    "gold": "ljg-map",
+    "lang": "zh",
+    "picks": [
+     "ljg-rank",
+     "ljg-constraint",
+     "ljg-map"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 22731
+   },
+   {
+    "id": "h09",
+    "gold": "ljg-mechanism",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h10",
+    "gold": "ljg-invest",
+    "lang": "zh",
+    "picks": [
+     "deep-research",
+     "ljg-invest"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 5082
+   },
+   {
+    "id": "h11",
+    "gold": "ljg-present",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h12",
+    "gold": "ljg-read",
+    "lang": "zh",
+    "picks": [
+     "ljg-read"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3279
+   },
+   {
+    "id": "h13",
+    "gold": "ljg-relationship",
+    "lang": "zh",
+    "picks": [
+     "ljg-relationship"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 5114
+   },
+   {
+    "id": "h14",
+    "gold": "ljg-structure",
+    "lang": "zh",
+    "picks": [
+     "ljg-structure"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3557
+   },
+   {
+    "id": "h15",
+    "gold": "ljg-learn",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h16",
+    "gold": "deep-research",
+    "lang": "zh",
+    "picks": [
+     "deep-research"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2200
+   },
+   {
+    "id": "h17",
+    "gold": "chinese-social-media-research",
+    "lang": "zh",
+    "picks": [
+     "chinese-social-media-research"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 6266
+   },
+   {
+    "id": "h18",
+    "gold": "backtest-expert",
+    "lang": "zh",
+    "picks": [
+     "backtest-expert"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3001
+   },
+   {
+    "id": "h19",
+    "gold": "drawdown-circuit-breaker",
+    "lang": "zh",
+    "picks": [
+     "drawdown-circuit-breaker"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2954
+   },
+   {
+    "id": "h20",
+    "gold": "pre-trade-discipline-gate",
+    "lang": "zh",
+    "picks": [
+     "pre-trade-discipline-gate"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3255
+   },
+   {
+    "id": "h21",
+    "gold": "anatomy",
+    "lang": "en",
+    "picks": [
+     "anatomy"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 33523
+   },
+   {
+    "id": "h22",
+    "gold": "motion-design",
+    "lang": "en",
+    "picks": [
+     "motion-design"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 13387
+   },
+   {
+    "id": "h23",
+    "gold": "remotion-captions",
+    "lang": "en",
+    "picks": [
+     "remotion-captions"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 1172
+   },
+   {
+    "id": "h24",
+    "gold": "remotion-render",
+    "lang": "en",
+    "picks": [
+     "remotion-render"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3005
+   },
+   {
+    "id": "h25",
+    "gold": "remotion-studio",
+    "lang": "en",
+    "picks": [
+     "remotion-studio",
+     "remotion-elements",
+     "remotion-best-practices",
+     "remotion-interactivity"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 25869
+   },
+   {
+    "id": "h26",
+    "gold": "scrapling-official",
+    "lang": "en",
+    "picks": [
+     "scrapling-official"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 27585
+   },
+   {
+    "id": "h27",
+    "gold": "find-skills",
+    "lang": "en",
+    "picks": [
+     "find-skills"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 5456
+   },
+   {
+    "id": "h28",
+    "gold": "active-learning",
+    "lang": "en",
+    "picks": [
+     "teach",
+     "chinese-social-media-research",
+     "find-skills",
+     "remotion-best-practices"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 25846
+   },
+   {
+    "id": "h29",
+    "gold": "grilling",
+    "lang": "en",
+    "picks": [
+     "grilling",
+     "grill-me",
+     "diagnosing-bugs"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 10705
+   },
+   {
+    "id": "h30",
+    "gold": "teach",
+    "lang": "en",
+    "picks": [
+     "teach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 9733
+   },
+   {
+    "id": "h31",
+    "gold": "exposure-coach",
+    "lang": "zh",
+    "picks": [
+     "exposure-coach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 4325
+   },
+   {
+    "id": "h32",
+    "gold": "edge-strategy-reviewer",
+    "lang": "zh",
+    "picks": [
+     "edge-strategy-reviewer"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3122
+   },
+   {
+    "id": "h33",
+    "gold": "signal-postmortem",
+    "lang": "zh",
+    "picks": [
+     "signal-postmortem"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3589
+   },
+   {
+    "id": "h34",
+    "gold": "trader-memory-core",
+    "lang": "zh",
+    "picks": [
+     "trader-memory-core"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 4643
+   },
+   {
+    "id": "h35",
+    "gold": "trade-hypothesis-ideator",
+    "lang": "zh",
+    "picks": [
+     "trade-hypothesis-ideator"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3488
+   },
+   {
+    "id": "h36",
+    "gold": "residual-edge-analyzer",
+    "lang": "zh",
+    "picks": [
+     "residual-edge-analyzer"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2968
+   },
+   {
+    "id": "h37",
+    "gold": "standup-writing",
+    "lang": "zh",
+    "picks": [
+     "standup-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2324
+   },
+   {
+    "id": "h38",
+    "gold": "jinyong-writing",
+    "lang": "zh",
+    "picks": [
+     "jinyong-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3164
+   },
+   {
+    "id": "h39",
+    "gold": "yuhua-writing",
+    "lang": "zh",
+    "picks": [
+     "yuhua-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2586
+   },
+   {
+    "id": "h40",
+    "gold": "zhexuan-writing",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   }
+  ],
+  "BASE": [
+   {
+    "id": "h01",
+    "gold": "ljg-paper",
+    "lang": "zh",
+    "picks": [
+     "ljg-is"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 2682
+   },
+   {
+    "id": "h02",
+    "gold": "ljg-book",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h03",
+    "gold": "ljg-blind",
+    "lang": "zh",
+    "picks": [
+     "remotion-create"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 3073
+   },
+   {
+    "id": "h04",
+    "gold": "ljg-roundtable",
+    "lang": "zh",
+    "picks": [
+     "ljg-roundtable"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2129
+   },
+   {
+    "id": "h05",
+    "gold": "ljg-teach",
+    "lang": "zh",
+    "picks": [
+     "ljg-teach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3156
+   },
+   {
+    "id": "h06",
+    "gold": "ljg-word",
+    "lang": "zh",
+    "picks": [
+     "ljg-constraint"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 8363
+   },
+   {
+    "id": "h07",
+    "gold": "ljg-rank",
+    "lang": "zh",
+    "picks": [
+     "ljg-rank"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 12869
+   },
+   {
+    "id": "h08",
+    "gold": "ljg-map",
+    "lang": "zh",
+    "picks": [
+     "ljg-rank",
+     "ljg-constraint",
+     "ljg-map"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 22731
+   },
+   {
+    "id": "h09",
+    "gold": "ljg-mechanism",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h10",
+    "gold": "ljg-invest",
+    "lang": "zh",
+    "picks": [
+     "deep-research",
+     "ljg-invest"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 5082
+   },
+   {
+    "id": "h11",
+    "gold": "ljg-present",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h12",
+    "gold": "ljg-read",
+    "lang": "zh",
+    "picks": [
+     "ljg-read"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3279
+   },
+   {
+    "id": "h13",
+    "gold": "ljg-relationship",
+    "lang": "zh",
+    "picks": [
+     "ljg-relationship"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 5114
+   },
+   {
+    "id": "h14",
+    "gold": "ljg-structure",
+    "lang": "zh",
+    "picks": [
+     "ljg-structure"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3557
+   },
+   {
+    "id": "h15",
+    "gold": "ljg-learn",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h16",
+    "gold": "deep-research",
+    "lang": "zh",
+    "picks": [
+     "deep-research"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2200
+   },
+   {
+    "id": "h17",
+    "gold": "chinese-social-media-research",
+    "lang": "zh",
+    "picks": [
+     "chinese-social-media-research"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 6266
+   },
+   {
+    "id": "h18",
+    "gold": "backtest-expert",
+    "lang": "zh",
+    "picks": [
+     "backtest-expert"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3001
+   },
+   {
+    "id": "h19",
+    "gold": "drawdown-circuit-breaker",
+    "lang": "zh",
+    "picks": [
+     "drawdown-circuit-breaker"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2954
+   },
+   {
+    "id": "h20",
+    "gold": "pre-trade-discipline-gate",
+    "lang": "zh",
+    "picks": [
+     "pre-trade-discipline-gate"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3255
+   },
+   {
+    "id": "h21",
+    "gold": "anatomy",
+    "lang": "en",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h22",
+    "gold": "motion-design",
+    "lang": "en",
+    "picks": [
+     "motion-design"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 13387
+   },
+   {
+    "id": "h23",
+    "gold": "remotion-captions",
+    "lang": "en",
+    "picks": [
+     "remotion-captions"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 1172
+   },
+   {
+    "id": "h24",
+    "gold": "remotion-render",
+    "lang": "en",
+    "picks": [
+     "remotion-render"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3005
+   },
+   {
+    "id": "h25",
+    "gold": "remotion-studio",
+    "lang": "en",
+    "picks": [
+     "remotion-studio",
+     "remotion-elements",
+     "remotion-best-practices",
+     "remotion-interactivity"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 25869
+   },
+   {
+    "id": "h26",
+    "gold": "scrapling-official",
+    "lang": "en",
+    "picks": [
+     "scrapling-official"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 27585
+   },
+   {
+    "id": "h27",
+    "gold": "find-skills",
+    "lang": "en",
+    "picks": [
+     "find-skills"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 5456
+   },
+   {
+    "id": "h28",
+    "gold": "active-learning",
+    "lang": "en",
+    "picks": [
+     "teach",
+     "chinese-social-media-research",
+     "find-skills",
+     "remotion-best-practices"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 25846
+   },
+   {
+    "id": "h29",
+    "gold": "grilling",
+    "lang": "en",
+    "picks": [
+     "grilling",
+     "grill-me",
+     "diagnosing-bugs"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 10705
+   },
+   {
+    "id": "h30",
+    "gold": "teach",
+    "lang": "en",
+    "picks": [
+     "teach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 9733
+   },
+   {
+    "id": "h31",
+    "gold": "exposure-coach",
+    "lang": "zh",
+    "picks": [
+     "exposure-coach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 4325
+   },
+   {
+    "id": "h32",
+    "gold": "edge-strategy-reviewer",
+    "lang": "zh",
+    "picks": [
+     "edge-strategy-reviewer"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3122
+   },
+   {
+    "id": "h33",
+    "gold": "signal-postmortem",
+    "lang": "zh",
+    "picks": [
+     "signal-postmortem"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3589
+   },
+   {
+    "id": "h34",
+    "gold": "trader-memory-core",
+    "lang": "zh",
+    "picks": [
+     "trader-memory-core"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 4643
+   },
+   {
+    "id": "h35",
+    "gold": "trade-hypothesis-ideator",
+    "lang": "zh",
+    "picks": [
+     "trade-hypothesis-ideator"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3488
+   },
+   {
+    "id": "h36",
+    "gold": "residual-edge-analyzer",
+    "lang": "zh",
+    "picks": [
+     "residual-edge-analyzer"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2968
+   },
+   {
+    "id": "h37",
+    "gold": "standup-writing",
+    "lang": "zh",
+    "picks": [
+     "standup-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2324
+   },
+   {
+    "id": "h38",
+    "gold": "jinyong-writing",
+    "lang": "zh",
+    "picks": [
+     "jinyong-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3164
+   },
+   {
+    "id": "h39",
+    "gold": "yuhua-writing",
+    "lang": "zh",
+    "picks": [
+     "yuhua-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2586
+   },
+   {
+    "id": "h40",
+    "gold": "zhexuan-writing",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   }
+  ],
+  "NATIVE_PROXY": [
+   {
+    "id": "h01",
+    "gold": "ljg-paper",
+    "lang": "zh",
+    "picks": [
+     "grill-me"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 157
+   },
+   {
+    "id": "h02",
+    "gold": "ljg-book",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h03",
+    "gold": "ljg-blind",
+    "lang": "zh",
+    "picks": [
+     "grill-me",
+     "remotion-create",
+     "remotion-saas"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 4283
+   },
+   {
+    "id": "h04",
+    "gold": "ljg-roundtable",
+    "lang": "zh",
+    "picks": [
+     "ljg-roundtable"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2129
+   },
+   {
+    "id": "h05",
+    "gold": "ljg-teach",
+    "lang": "zh",
+    "picks": [
+     "ljg-teach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3156
+   },
+   {
+    "id": "h06",
+    "gold": "ljg-word",
+    "lang": "zh",
+    "picks": [
+     "ljg-constraint",
+     "ljg-rank"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 21232
+   },
+   {
+    "id": "h07",
+    "gold": "ljg-rank",
+    "lang": "zh",
+    "picks": [
+     "ljg-rank"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 12869
+   },
+   {
+    "id": "h08",
+    "gold": "ljg-map",
+    "lang": "zh",
+    "picks": [
+     "ljg-rank",
+     "ljg-constraint",
+     "ljg-map"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 22731
+   },
+   {
+    "id": "h09",
+    "gold": "ljg-mechanism",
+    "lang": "zh",
+    "picks": [
+     "ljg-structure",
+     "agent_tool_preflight"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 9656
+   },
+   {
+    "id": "h10",
+    "gold": "ljg-invest",
+    "lang": "zh",
+    "picks": [
+     "ljg-invest",
+     "trader-memory-core"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 7525
+   },
+   {
+    "id": "h11",
+    "gold": "ljg-present",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h12",
+    "gold": "ljg-read",
+    "lang": "zh",
+    "picks": [
+     "ljg-read"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3279
+   },
+   {
+    "id": "h13",
+    "gold": "ljg-relationship",
+    "lang": "zh",
+    "picks": [
+     "ljg-structure",
+     "ljg-invest"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 6439
+   },
+   {
+    "id": "h14",
+    "gold": "ljg-structure",
+    "lang": "zh",
+    "picks": [
+     "ljg-structure"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3557
+   },
+   {
+    "id": "h15",
+    "gold": "ljg-learn",
+    "lang": "zh",
+    "picks": [
+     "grill-me"
+    ],
+    "hit": false,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 157
+   },
+   {
+    "id": "h16",
+    "gold": "deep-research",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h17",
+    "gold": "chinese-social-media-research",
+    "lang": "zh",
+    "picks": [
+     "chinese-social-media-research"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 6266
+   },
+   {
+    "id": "h18",
+    "gold": "backtest-expert",
+    "lang": "zh",
+    "picks": [
+     "backtest-expert"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3001
+   },
+   {
+    "id": "h19",
+    "gold": "drawdown-circuit-breaker",
+    "lang": "zh",
+    "picks": [
+     "drawdown-circuit-breaker"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2954
+   },
+   {
+    "id": "h20",
+    "gold": "pre-trade-discipline-gate",
+    "lang": "zh",
+    "picks": [
+     "pre-trade-discipline-gate"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3255
+   },
+   {
+    "id": "h21",
+    "gold": "anatomy",
+    "lang": "en",
+    "picks": [
+     "anatomy"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 33523
+   },
+   {
+    "id": "h22",
+    "gold": "motion-design",
+    "lang": "en",
+    "picks": [
+     "motion-design"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 13387
+   },
+   {
+    "id": "h23",
+    "gold": "remotion-captions",
+    "lang": "en",
+    "picks": [
+     "remotion-captions"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 1172
+   },
+   {
+    "id": "h24",
+    "gold": "remotion-render",
+    "lang": "en",
+    "picks": [
+     "remotion-render"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3005
+   },
+   {
+    "id": "h25",
+    "gold": "remotion-studio",
+    "lang": "en",
+    "picks": [
+     "remotion-studio"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 1537
+   },
+   {
+    "id": "h26",
+    "gold": "scrapling-official",
+    "lang": "en",
+    "picks": [
+     "scrapling-official"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 27585
+   },
+   {
+    "id": "h27",
+    "gold": "find-skills",
+    "lang": "en",
+    "picks": [
+     "find-skills",
+     "remotion-docs"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 6830
+   },
+   {
+    "id": "h28",
+    "gold": "active-learning",
+    "lang": "en",
+    "picks": [
+     "find-skills",
+     "active-learning",
+     "remotion-interactivity",
+     "remotion-best-practices"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 26326
+   },
+   {
+    "id": "h29",
+    "gold": "grilling",
+    "lang": "en",
+    "picks": [
+     "grill-me",
+     "grilling",
+     "ljg-qa"
+    ],
+    "hit": true,
+    "top1": false,
+    "empty": false,
+    "activation_chars": 4398
+   },
+   {
+    "id": "h30",
+    "gold": "teach",
+    "lang": "en",
+    "picks": [
+     "teach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 9733
+   },
+   {
+    "id": "h31",
+    "gold": "exposure-coach",
+    "lang": "zh",
+    "picks": [
+     "exposure-coach"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 4325
+   },
+   {
+    "id": "h32",
+    "gold": "edge-strategy-reviewer",
+    "lang": "zh",
+    "picks": [
+     "edge-strategy-reviewer"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3122
+   },
+   {
+    "id": "h33",
+    "gold": "signal-postmortem",
+    "lang": "zh",
+    "picks": [
+     "signal-postmortem"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3589
+   },
+   {
+    "id": "h34",
+    "gold": "trader-memory-core",
+    "lang": "zh",
+    "picks": [
+     "trader-memory-core"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 4643
+   },
+   {
+    "id": "h35",
+    "gold": "trade-hypothesis-ideator",
+    "lang": "zh",
+    "picks": [
+     "trade-hypothesis-ideator"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3488
+   },
+   {
+    "id": "h36",
+    "gold": "residual-edge-analyzer",
+    "lang": "zh",
+    "picks": [
+     "residual-edge-analyzer"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2968
+   },
+   {
+    "id": "h37",
+    "gold": "standup-writing",
+    "lang": "zh",
+    "picks": [
+     "standup-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2324
+   },
+   {
+    "id": "h38",
+    "gold": "jinyong-writing",
+    "lang": "zh",
+    "picks": [],
+    "hit": false,
+    "top1": false,
+    "empty": true,
+    "activation_chars": 0
+   },
+   {
+    "id": "h39",
+    "gold": "yuhua-writing",
+    "lang": "zh",
+    "picks": [
+     "yuhua-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 2586
+   },
+   {
+    "id": "h40",
+    "gold": "zhexuan-writing",
+    "lang": "zh",
+    "picks": [
+     "zhexuan-writing"
+    ],
+    "hit": true,
+    "top1": true,
+    "empty": false,
+    "activation_chars": 3949
+   }
+  ]
+ }
+}
