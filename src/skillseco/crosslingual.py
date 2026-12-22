@@ -34,6 +34,18 @@ STOPWORDS = {
 }
 
 
+_WRAPPER_RE = re.compile(
+    r"^\s*(?:please\s+)?help\s+me\s+with\s+the\s+following\s*[:：]\s*",
+    re.I)
+
+
+def strip_prompt_wrapper(text: str) -> str:
+    """Remove a leading conversational prompt wrapper such as
+    'Help me with the following: ...'. Generic instruction framing is not
+    task content and must not dominate lexical matching."""
+    return _WRAPPER_RE.sub("", text, count=1).strip() or text
+
+
 def stem(word: str) -> str:
     """Light suffix stemming: write/writing/writes -> writ,
     debugging -> debug, creating -> creat. Not Porter; just enough
@@ -57,15 +69,26 @@ def stem(word: str) -> str:
     return w
 
 
-def features(text: str) -> list:
-    """Hygiene features: split hyphen/underscore, drop stopwords,
-    stem English tokens, CJK bigrams as before."""
+def content_features(text: str) -> list:
+    """Stopword-filtered features (no all-stopword fallback)."""
     text = text.lower().replace("-", " ").replace("_", " ")
     words = [stem(w) for w in re.findall(r"[a-z][a-z0-9]{2,}", text)
              if w not in STOPWORDS]
     han = re.findall(r"[\u4e00-\u9fff]", text)
     bigrams = ["".join(han[i:i + 2]) for i in range(len(han) - 1)]
     return words + bigrams
+
+
+def features(text: str) -> list:
+    """Hygiene features: split hyphen/underscore, drop stopwords,
+    stem English tokens, CJK bigrams as before."""
+    out = content_features(text)
+    if out:
+        return out
+    # All-stopword text (e.g. a literal heading like "When not to"): keep
+    # short raw tokens so such headings remain matchable rather than scoring
+    # zero against every query.
+    return re.findall(r"[a-z][a-z0-9]+", text.lower())
 
 
 # Frozen bilingual concept dictionary (Experiment 004): generic

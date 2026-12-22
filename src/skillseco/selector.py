@@ -354,9 +354,11 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            body_aware: bool = True, body_weight: float = 0.7,
            cross_lingual: bool = True, extended_concepts: bool = True,
            coverage_weight: float = 0.1, rerank_top_k: int = 20,
-           heading_weight: float = 0.30, heading_top_k: int = 120,
-           heading_min_score: float = 0.3, heading_raw_query: bool = False,
+           heading_weight: float = 0.30, heading_top_k: int = 250,
+           heading_min_score: float = 0.3, heading_raw_query: bool = True,
            heading_raw_max_features: int = 6,
+           strip_wrapper: bool = True, wrapper_strip_max_features: int = 2,
+           heading_normalize: bool = True,
            body_floor_scale: float = 0.6,
            allow_oversize_single: bool = False,
            min_score: float | None = None) -> dict:
@@ -448,9 +450,14 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
 
     Default budget (Experiment 010): raised from 32,000 to 40,000 chars so a
     relevant 32,987-char skill is not silently replaced by lower-scoring
-    affordable ones. The budget remains a hard cap. A raw-query heading
-    variant (`heading_raw_query`) was ablated and rejected for default use
-    (it lowered tier-524 top1); short-query gating is kept as an option.
+    affordable ones. The budget remains a hard cap.
+
+    Heading rerank details (Experiment 011): a prompt wrapper such as
+    "Help me with the following:" is stripped before scoring for short
+    keyword-style queries; heading numbering ("Step 2:", "3.") is normalized;
+    and short queries (<= heading_raw_max_features) also score headings with
+    the unexpanded query so concept bigrams do not dilute exact section
+    matches. Long natural-language tasks keep the expanded query.
 
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
@@ -473,6 +480,13 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         embedder = TfidfEmbedder(cross_lingual=cross_lingual,
                                  extended_concepts=extended_concepts)
     active = [s for s in skills if s.status == "active"]
+    match_task = task
+    if strip_wrapper:
+        stripped = crosslingual.strip_prompt_wrapper(task)
+        if (stripped != task
+                and len(crosslingual.content_features(stripped))
+                <= wrapper_strip_max_features):
+            match_task = stripped
     rng = random.Random(seed)
     base = {"task": task, "task_type": task_type, "host_model": host_model,
             "embedder": embedder.name,
@@ -488,6 +502,9 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "heading_min_score": float(heading_min_score),
             "heading_raw_query": bool(heading_raw_query),
             "heading_raw_max_features": int(heading_raw_max_features),
+            "strip_wrapper": bool(strip_wrapper),
+            "wrapper_strip_max_features": int(wrapper_strip_max_features),
+            "heading_normalize": bool(heading_normalize),
             "extended_concepts": bool(extended_concepts),
             "allow_oversize_single": bool(allow_oversize_single),
             "min_score": min_score,
@@ -519,7 +536,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     vecs = embedder.embed([meta_doc_by_name[s.name]
                            for s in eligible_skills]) if eligible_skills else []
     raw_by_name = {s.name: v for s, v in zip(eligible_skills, vecs)}
-    q = embedder.embed_query(task)
+    q = embedder.embed_query(match_task)
     for s in active:
         if s.name in held_names:
             raw_by_name[s.name] = embedder.embed_query(
@@ -546,7 +563,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
                                  extended_concepts=extended_concepts)
         bvecs = body_emb.embed([getattr(s, "body", "") or ""
                                 for s in eligible_skills])
-        bq = body_emb.embed_query(task)
+        bq = body_emb.embed_query(match_task)
         body_scores = {s.name: body_emb.cosine(bq, v)
                        for s, v in zip(eligible_skills, bvecs)}
         for s in active:
@@ -587,7 +604,7 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         # adds many concept bigrams that dilute an exact heading match. Only
         # short keyword-style queries benefit; long natural-language tasks
         # keep the expanded query (Experiment 010 ablation).
-        raw_feats = h_feat_fn(task)
+        raw_feats = h_feat_fn(match_task)
         bq_raw = (body_emb._vec(Counter(raw_feats))
                   if (heading_raw_query
                       and 0 < len(raw_feats) <= heading_raw_max_features)
@@ -596,9 +613,14 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             scored, key=lambda x: (-x[1], x[2].name))[:max(1, heading_top_k)]
         for adj, raw, s in top_for_heading:
             body = getattr(s, "body", "") or ""
-            headings = [re.sub(r"[`*_#>\[\]()]", "", m.group(1)).strip()
-                        for m in _HEADING_RE.finditer(body)]
-            headings = [h for h in headings if h]
+            headings = []
+            for m in _HEADING_RE.finditer(body):
+                h = re.sub(r"[`*_#>\[\]()]", "", m.group(1)).strip()
+                if heading_normalize:
+                    h = re.sub(r"^\s*(?:step\s*)?\d+\s*[\).\:\-]\s*", "",
+                               h, flags=re.I).strip()
+                if h:
+                    headings.append(h)
             h_score = 0.0
             for h in headings:
                 h_vec = body_emb._vec(Counter(h_feat_fn(h)))

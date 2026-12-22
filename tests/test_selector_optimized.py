@@ -112,7 +112,7 @@ class ExtendedConceptsTest(unittest.TestCase):
                    embedder=TfidfEmbedder(), exploration_rate=0,
                    extended_concepts=False)
         self.assertFalse(r["extended_concepts"])
-        self.assertEqual(r["heading_top_k"], 120)
+        self.assertEqual(r["heading_top_k"], 250)
 
 
 class BudgetAndRerankDefaultsTest(unittest.TestCase):
@@ -124,11 +124,22 @@ class BudgetAndRerankDefaultsTest(unittest.TestCase):
         self.assertEqual([c["skill"] for c in r["composition"]], ["big"])
         self.assertEqual(r["activation_chars"], 32987)
 
-    def test_heading_raw_query_default_is_off(self):
+    def test_heading_raw_query_defaults_and_wrapper_flags(self):
         r = select("alpha", [mk("alpha", "alpha")],
                    embedder=TfidfEmbedder(), exploration_rate=0)
-        self.assertFalse(r["heading_raw_query"])
+        self.assertTrue(r["heading_raw_query"])
         self.assertEqual(r["heading_raw_max_features"], 6)
+        self.assertTrue(r["strip_wrapper"])
+        self.assertEqual(r["wrapper_strip_max_features"], 2)
+        self.assertTrue(r["heading_normalize"])
+
+    def test_stopword_only_heading_query_matches_literal_heading(self):
+        from skillseco.crosslingual import (
+            features, strip_prompt_wrapper)
+        self.assertEqual(features("When not to"), ["when", "not", "to"])
+        self.assertEqual(
+            strip_prompt_wrapper("Help me with the following: When not to"),
+            "When not to")
 
 
 class HeadingRerankTest(unittest.TestCase):
@@ -165,7 +176,7 @@ class HeadingRerankTest(unittest.TestCase):
                       heading_weight=0.0)
         gated = select("quantum banana protocol", pop,
                        embedder=TfidfEmbedder(), exploration_rate=0,
-                       heading_weight=0.5, heading_min_score=0.99)
+                       heading_weight=0.5, heading_min_score=1.1)
         self.assertEqual(gated["composition"], base["composition"])
 
 

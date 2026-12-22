@@ -33,7 +33,8 @@ from skillseco.selector import TfidfEmbedder, select  # noqa: E402
 BASE = {"body_weight": 0.7, "coverage_weight": 0.1,
         "body_floor_scale": 0.6, "heading_weight": 0.30,
         "heading_min_score": 0.3, "heading_raw_query": False,
-        "budget_chars": 32000, "allow_oversize_single": False}
+        "budget_chars": 32000, "strip_wrapper": False,
+        "heading_normalize": False, "allow_oversize_single": False}
 ARMS = {
     "A008": {**BASE, "heading_top_k": 40, "extended_concepts": False},
     "K": {**BASE, "heading_top_k": 120, "extended_concepts": False},

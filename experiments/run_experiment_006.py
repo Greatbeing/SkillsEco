@@ -173,6 +173,7 @@ def main():
                              use_fulfillment_memory=False,
                              body_aware=True, cross_lingual=True, seed=SEED,
                              extended_concepts=False, budget_chars=32000,
+                             strip_wrapper=False, heading_normalize=False,
                              # 固定为 006 运行时的基线配置，保证冻结实验可复现
                              body_weight=0.7, coverage_weight=0.0,
                              body_floor_scale=0.7, heading_weight=0.0,
