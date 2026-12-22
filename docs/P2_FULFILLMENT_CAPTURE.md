@@ -1,4 +1,4 @@
-# P2 — Low-friction fulfillment capture for one host (evaluation + prototype)
+# P2 — Low-friction fulfillment capture for one host (minimal closed loop)
 
 Roadmap P2: choose one host from actual usage, capture selection and
 load/invocation separately, preserve the `run_id` chain, record
@@ -82,6 +82,28 @@ CLI surface: `skillseco capture --event <type> --run-id <id>
 [--host-model M] [--harness H]`, appending to
 `capture-events.jsonl` beside the ledger.
 
+## Closed loop (2026-12-21)
+
+Capture events now close into the ledger instead of sitting beside
+it — this is the evaluation-amortization mechanism: outcome evidence
+accumulates as a by-product of work, so the next evaluation does not
+start from a $322-style blank slate (acumen) or an 80-minute blind
+pack (Exp 005).
+
+- `skillseco capture-report` — completeness metrics: full-chain
+  (selection -> load/invoke -> outcome) rate, loads stalled without
+  outcome (the forgotten-record gap, named by run_id instead of
+  silent), correction count, selection-vs-actual divergence rate.
+- `skillseco capture-sync` — dry-run by default: reports what would
+  sync and every skip reason, writes nothing. `--apply` writes
+  ledger evaluations. Gates: outcome required (load never syncs),
+  `run_id` must match a ledger selection event (no legacy-unlinked
+  fabrication from capture alone), already-evaluated runs skipped
+  (idempotent re-sync). Synced records keep their honesty label
+  (`capture-reported` vs `capture-inferred-composition`) and the
+  linked-evidence rules (one evaluation per run, baseline by
+  reference only) apply unchanged.
+
 ## What the prototype does not do
 
 It does not emit events by itself. The Muse host does not currently
@@ -92,31 +114,30 @@ at load time, not reconstructed after — but it must not be labelled
 observed. The adapter is ready for observed events the day a hook
 exists; the honesty label is the point.
 
-## Decisions needed from the owner (not taken here)
+## Six decisions: conservative defaults taken (2026-12-21, reversible)
 
-1. **Event source**: accept agent-reported load events now, or wait
-   for / request a host hook so loads are truly observed?
-2. **Default**: capture on by default in the auto-record protocol
-   (opt-out), or opt-in per population?
-3. **Task text**: hash-only (prototype default), desensitized text,
-   or plaintext as today? Hash-only breaks task-text audit and
-   baseline matching by text.
-4. **Log location & retention**: beside the ledger on the agent VM;
-   synced anywhere? Retention/pruning rule?
-5. **Outcome grading**: agent self-grade (today), owner spot-check
-   corrections, or blind judge on a sample — and who pays the
-   friction?
-6. **Version identity**: content hash (prototype) vs declared
-   semver where present?
+Taken at the owner's "continue" with the most conservative default
+each; every one is a one-line reversal, none is baked into the
+evidence format.
+
+| # | Decision | Default taken | Reversal |
+|---|---|---|---|
+| 1 | Event source | Agent-reported loads now, honestly labelled `reported`; `observed` reserved for a real host hook, never claimed without one | Host hook emits `observed`; old events keep their label |
+| 2 | Default on/off | **Opt-in per population.** Bare `CaptureLog(path)` writes nothing; `SKILLSECO_CAPTURE=on` or explicit `enabled=True` enables; invoking the CLI is the opt-in; `=off` always wins. Auto-record protocol unchanged until completeness is proven | Flip the env default once capture-report shows value |
+| 3 | Task text | Hash + length only; plaintext only on explicit `include_task_text=True` | Opt in per population; old events stay hash-only |
+| 4 | Log location & retention | `capture-events.jsonl` beside the ledger, local only, no sync, no pruning (append-only evidence; size is trivial at current volume) | Add rotation/pruning when size or sync needs appear |
+| 5 | Who grades | Agent self-grade labelled `capture-reported`, owner correction by appended `correction` event; no blind judge by default (that is the expensive path this loop exists to amortize) | Spot-check sampling on top; labels already distinguish graders |
+| 6 | Version identity | Content hash of SKILL.md (`version_hash`), not declared semver (most skills declare none; hash catches silent drift) | Record semver alongside when present |
 
 ## Rollout and success measure
 
-If approved: wire `capture` into the auto-record protocol (agent
-emits `skill_loaded` when it reads a SKILL.md, outcome at task end),
-run two weeks, and measure capture completeness — fraction of
-substantive tasks with a full selection→load→outcome chain —
-against today's denominator honesty, plus correction rate and
-selection-vs-actual divergence rate. P2 succeeds if completeness
-rises without the owner feeling new friction; it fails if events
-are emitted but nobody's decisions change, in which case the ledger
-was already enough.
+Next: wire `capture` into the auto-record protocol as opt-in (agent
+emits `skill_loaded` when it reads a SKILL.md, outcome at task end;
+`capture-sync` dry-run reviewed before `--apply`), run two weeks,
+and measure with `capture-report`: full-chain rate against today's
+denominator honesty, stalled-load count, correction rate,
+divergence rate. P2 succeeds if completeness rises without the
+owner feeling new friction; it fails if events are emitted but
+nobody's decisions change, in which case the ledger was already
+enough. Global credit (proven increment, C-vs-B retest 2026-12-21)
+is what this loop feeds; contextual credit stays record-only.

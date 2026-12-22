@@ -73,6 +73,17 @@ original label preserved as `task_type_original`. Backfilled records of
 real but unrecorded tasks must say so in their note, including when the
 composition is inferred rather than logged.
 
+## Optional capture loop (P2, opt-in, 2026-12-21)
+
+Where capture is enabled for the population, the agent additionally
+emits `skillseco capture --event skill_loaded --source reported`
+when it actually reads a SKILL.md and an `outcome_reported` event at
+task end, chained by the same `run_id`. `skillseco capture-report`
+shows completeness (stalled loads are named, not silent);
+`skillseco capture-sync` is dry-run by default and only `--apply`
+writes ledger evaluations. Load events never count as fulfillment.
+Defaults and reversals: `docs/P2_FULFILLMENT_CAPTURE.md`.
+
 ## Acceptance
 
 Real records keep growing with regressions included, or the shortfall is
