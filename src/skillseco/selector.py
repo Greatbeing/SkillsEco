@@ -63,8 +63,10 @@ class TfidfEmbedder:
     # relevance floor.
     relevance_floor = 0.10
 
-    def __init__(self, cross_lingual: bool = True):
+    def __init__(self, cross_lingual: bool = True,
+                 extended_concepts: bool = False):
         self.cross_lingual = cross_lingual
+        self.extended_concepts = extended_concepts
         self._idf = {}
 
     @staticmethod
@@ -87,7 +89,8 @@ class TfidfEmbedder:
 
     def embed_query(self, text: str) -> dict:
         if self.cross_lingual:
-            return self._vec(crosslingual.expand_query(text))
+            return self._vec(crosslingual.expand_query(
+                text, extended=self.extended_concepts))
         return self._vec(Counter(self._features(text)))
 
     def _vec(self, counts: Counter) -> dict:
@@ -349,9 +352,9 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
            evidence_stats: dict | None = None,
            use_fulfillment_memory: bool = True,
            body_aware: bool = True, body_weight: float = 0.7,
-           cross_lingual: bool = True,
+           cross_lingual: bool = True, extended_concepts: bool = True,
            coverage_weight: float = 0.1, rerank_top_k: int = 20,
-           heading_weight: float = 0.30, heading_top_k: int = 40,
+           heading_weight: float = 0.30, heading_top_k: int = 120,
            heading_min_score: float = 0.3,
            body_floor_scale: float = 0.6,
            allow_oversize_single: bool = False,
@@ -434,7 +437,13 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
     author-constructed tasks, so an upper bound). cross_lingual=False
     restores the pre-004 features exactly. Dense embedders are
     untouched: a multilingual embedding model is the real fix, this
-    is the offline fallback's repair.
+    is the offline fallback's repair. `extended_concepts=True` (default,
+    Experiment 009) adds generic task vocabulary from
+    crosslingual.CONCEPTS_EXTRA; False restores the frozen 004 map.
+
+    Heading rerank (Experiment 009) uses a 120-candidate pool by default so
+    low-base-score skills with an exact section heading still enter; the
+    candidate pool size is reported as `heading_top_k`.
 
     Quarantine (RSI lane): self-generated skills without ledger evidence
     (evidence_stats = Ledger.report()["per_skill"]) never enter the strong
@@ -454,7 +463,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
         ledger_stats = None
     embedder = embedder or default_embedder()
     if isinstance(embedder, TfidfEmbedder):
-        embedder = TfidfEmbedder(cross_lingual=cross_lingual)
+        embedder = TfidfEmbedder(cross_lingual=cross_lingual,
+                                 extended_concepts=extended_concepts)
     active = [s for s in skills if s.status == "active"]
     rng = random.Random(seed)
     base = {"task": task, "task_type": task_type, "host_model": host_model,
@@ -467,7 +477,9 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             "body_aware": False,
             "coverage_weight": float(coverage_weight),
             "heading_weight": float(heading_weight),
+            "heading_top_k": int(heading_top_k),
             "heading_min_score": float(heading_min_score),
+            "extended_concepts": bool(extended_concepts),
             "allow_oversize_single": bool(allow_oversize_single),
             "min_score": min_score,
             "cross_lingual": bool(cross_lingual
@@ -521,7 +533,8 @@ def select(task: str, skills: list, embedder=None, ledger_stats: dict | None = N
             and eligible_skills
             and sum(bool(getattr(s, "body", "")) for s in eligible_skills)
             >= max(1, len(eligible_skills) // 2)):
-        body_emb = TfidfEmbedder(cross_lingual=cross_lingual)
+        body_emb = TfidfEmbedder(cross_lingual=cross_lingual,
+                                 extended_concepts=extended_concepts)
         bvecs = body_emb.embed([getattr(s, "body", "") or ""
                                 for s in eligible_skills])
         bq = body_emb.embed_query(task)

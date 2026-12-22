@@ -176,15 +176,42 @@ def _zh_bigrams(term: str) -> list:
     return ["".join(han[i:i + 2]) for i in range(len(han) - 1)]
 
 
-def expand_query(text: str, weight: float = 1.0) -> Counter:
+# Experiment 009 additions: generic task vocabulary missing from the frozen
+# Experiment 004 dictionary (error/trigger/advice/draft/interactive/component
+# concepts, plus the aesthetic term 旷达). Kept separate so the frozen
+# Experiment 004 expansion remains bit-reproducible with extended=False.
+CONCEPTS_EXTRA = [
+    (["问题", "出错", "错", "不对", "故障", "错误"],
+     ["wrong", "error", "bug", "issue", "problem", "failure"]),
+    (["触发", "激活"],
+     ["trigger", "triggers", "triggering", "fire", "activate", "activation"]),
+    (["建议", "提议"],
+     ["advice", "recommendation", "recommendations", "proposal", "suggest"]),
+    (["说法", "声称", "断言", "表述"],
+     ["claim", "claims", "statement", "assertion"]),
+    (["行动", "采取措施", "行动前"], ["action", "act", "actionable"]),
+    (["稿", "草稿", "初稿", "稿件"], ["draft", "manuscript"]),
+    (["交互", "互动", "可交互"], ["interactive", "interactivity"]),
+    (["组件", "构件", "部件"],
+     ["component", "components", "widget", "module"]),
+    (["现代"], ["modern", "contemporary"]),
+    (["技术"], ["technology", "technologies", "technical"]),
+    (["旷达"], ["serene", "detached", "philosophical", "reflective"]),
+]
+
+
+def expand_query(text: str, weight: float = 1.0,
+                 extended: bool = False) -> Counter:
     """Hygiene feature counts for a query, plus cross-lingual concept
     expansion: Chinese concept present -> add its English terms;
     English concept present -> add its Chinese bigrams. Expanded
     terms enter with `weight` count (fractional counts are fine for
-    the TF-IDF vectorizer's 1+log(count) scaling)."""
+    the TF-IDF vectorizer's 1+log(count) scaling). `extended` adds
+    CONCEPTS_EXTRA (Experiment 009); False restores the frozen 004 map."""
     counts = Counter(features(text))
     stems = set(counts)
-    for zh_terms, en_terms in CONCEPTS:
+    concepts = CONCEPTS + CONCEPTS_EXTRA if extended else CONCEPTS
+    for zh_terms, en_terms in concepts:
         en_stems = [stem(w) for w in en_terms if w not in STOPWORDS]
         if any(z in text for z in zh_terms):
             for s in en_stems:

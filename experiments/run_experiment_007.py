@@ -29,13 +29,13 @@ SEED = 20261221
 ARMS = {
     "B0": {"body_weight": 0.7, "coverage_weight": 0.0,
            "body_floor_scale": 0.7, "heading_weight": 0.0,
-           "allow_oversize_single": False},
+           "extended_concepts": False, "allow_oversize_single": False},
     "B1": {"body_weight": 0.7, "coverage_weight": 0.1,
            "body_floor_scale": 0.6, "heading_weight": 0.0,
-           "allow_oversize_single": False},
+           "extended_concepts": False, "allow_oversize_single": False},
     "B2": {"body_weight": 0.7, "coverage_weight": 0.1,
            "body_floor_scale": 0.6, "heading_weight": 0.0,
-           "allow_oversize_single": True},
+           "extended_concepts": False, "allow_oversize_single": True},
 }
 NEG_EN = [
     "How do I bake sourdough bread at home?",
@@ -86,7 +86,8 @@ def install_embed_cache():
         return vectors
 
     def query_cached(self, text):
-        key = (self.cross_lingual, text, id(self._idf))
+        key = (self.cross_lingual, text, id(self._idf),
+               getattr(self, "extended_concepts", False))
         if key in q_cache:
             return q_cache[key]
         vec = orig_query(self, text)

@@ -85,6 +85,36 @@ class FloorCalibrationTest(unittest.TestCase):
         self.assertEqual(old["composition"][0]["skill"], "alpha")
 
 
+class ExtendedConceptsTest(unittest.TestCase):
+    def test_base_expansion_is_frozen(self):
+        from skillseco import crosslingual
+        base = crosslingual.expand_query("出了错，技能没被触发，帮我诊断")
+        extended = crosslingual.expand_query(
+            "出了错，技能没被触发，帮我诊断", extended=True)
+        self.assertNotIn("wrong", base)
+        self.assertNotIn("trigger", base)
+        self.assertIn("wrong", extended)
+        self.assertIn("trigger", extended)
+        self.assertIn("diagnos", base)
+
+    def test_extended_query_vector_differs(self):
+        from skillseco.selector import TfidfEmbedder
+        short = TfidfEmbedder(cross_lingual=True, extended_concepts=False)
+        wide = TfidfEmbedder(cross_lingual=True, extended_concepts=True)
+        short.embed(["dummy document"])
+        wide.embed(["dummy document"])
+        self.assertNotEqual(short.embed_query("建议稿先核实关键说法"),
+                            wide.embed_query("建议稿先核实关键说法"))
+        self.assertEqual(wide.extended_concepts, True)
+
+    def test_select_reports_extended_concepts_and_heading_pool(self):
+        r = select("alpha", [mk("alpha", "alpha")],
+                   embedder=TfidfEmbedder(), exploration_rate=0,
+                   extended_concepts=False)
+        self.assertFalse(r["extended_concepts"])
+        self.assertEqual(r["heading_top_k"], 120)
+
+
 class HeadingRerankTest(unittest.TestCase):
     FILLER = " ".join(["process", "workflow", "details", "notes",
                        "guidelines", "example", "steps"] * 20)
