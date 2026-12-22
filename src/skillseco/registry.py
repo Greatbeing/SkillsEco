@@ -423,6 +423,10 @@ _TEMPLATE_BOILERPLATE = [
     re.compile(r"②[^③]*?原子"),
     re.compile(r"③[^不]*?手法"),
     re.compile(r"不适用[:：].*$", re.S),
+    # English twin of the 不适用 tail: "NOT FOR <sibling's domain>" names
+    # the neighbour's niche, so mirrored pairs (create vs studio) scored
+    # as duplicates precisely because they were differentiated.
+    re.compile(r"\bNOT\s+FOR\b.*$", re.S | re.I),
 ]
 
 

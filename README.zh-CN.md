@@ -30,10 +30,10 @@
 | 英文字母小写 | 通过 | 通过 | 通过 |
 | `Straße` → `strasse` | 失败 | 通过 | 通过 |
 
-**0.3.0**，从 PyPI 安装：
+**0.3.1**，从 PyPI 安装：
 
 ```bash
-pip install skillseco==0.3.0
+pip install skillseco==0.3.1
 skillseco doctor --demo --html review.html
 skillseco doctor
 skillseco trace
@@ -51,7 +51,7 @@ skillseco trace
 |:---|:---|
 | **PyPI** | `pip install skillseco` |
 | **免安装运行** | `uvx --from skillseco skillseco scan` |
-| **容器** | `docker run --rm ghcr.io/greatbeing/skillseco:0.3.0 doctor --demo` |
+| **容器** | `docker run --rm ghcr.io/greatbeing/skillseco:0.3.1 doctor --demo` |
 | **Agent Skill** | `npx skills add Greatbeing/SkillsEco --skill skillseco` |
 
 也可以直接从 GitHub 运行 CLI，无需安装：
@@ -127,6 +127,7 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 - **关系网络**（`network`）——七层边（complement / niche / substitute / cross_ref / bridge / lineage / sequence），JSON 或力导向 HTML 页。
 - **物种形成**（`breed`）——账本证据够格繁殖的组合对，以及带血统的子代技能脚手架。
 - **包装技能**（`skills/skillseco/SKILL.md`）——放进 agent 的技能目录，agent 就知道何时体检、任务前选择、任务后记账。
+- **技能体检**（`checkup`）——一份只读健康报告：七维评分（契约/重复/过期/信用/生态位覆盖/毒性/证据供给）、问题清单、缺的 3 个动作。毒性检测器未武装时分数封顶，「无嫌疑」永不读作「干净」。见 `docs/CHECKUP.md`。
 
 ## 使用示例
 
@@ -186,11 +187,15 @@ $ skillseco policy
 - **选择价值被证伪（实验 001/005/006/012，预注册）：** 选择价值未被证明（实验 001）；原生发现读到 gold 19/20 胜选择器 14/20，评估占总成本约 92%（实验 005）；种群 91/250/524 三档原生暴露始终领先、无交叉点，规模保险命题按预注册撤回（实验 006）；调参默认随后在留出集失败（实验 012，见上）。定位结论，2026-12-22 拍板并同日修正：单次选择被证伪，产品是选择 → 反馈 → 自组织整条回路，评估摊薄是其机制——不是只卖评估摊薄，也不是只卖选择器。见 [docs/SELECTION_LOOP.md](docs/SELECTION_LOOP.md)。
 - **信用密度模拟（实验 013，合成，预注册）：** 合成履约历史下，账本 N=200 时信用改变 5.9% 的选择、曝光 +0.013（CI 不含 0），但增益 N≈25 即饱和、到 400 不再增长。回路的选择腿真实、微小、平坦；真实 ≥200 条测试仍是裁决。见 [experiments/EXPERIMENT_013_RESULTS.md](experiments/EXPERIMENT_013_RESULTS.md)。
 - **英文拒答修复（实验 014，预注册）：** EN 离题拒答曾 0.50 vs ZH 1.00。拉丁查询 idf 加权覆盖门（`latin_min_coverage=0.35`，新默认）把新鲜集 EN 拒答提到 0.95，代价 1 道留出题。否决权双语对称。见 [experiments/EXPERIMENT_014_RESULTS.md](experiments/EXPERIMENT_014_RESULTS.md)。
+- **Hub 目录压缩（实验 015，预注册）：** 两级 hub 靠家族折叠（`ljg-*(26)`）把 92 技能种群的常驻目录压到 980 字节（原生平铺 20,498 字符的 4.8%）；仅名字本身就 1,578 字节、超 1024 预算，家族折叠是必要档位。触发质量用预注册代理测不出（中文任务对英文技能名），当时未宣称——需要活模型测试（实验 016）。见 [experiments/EXPERIMENT_015_RESULTS.md](experiments/EXPERIMENT_015_RESULTS.md)。
+- **非均匀 hub 预算（实验 016，预注册，活模型）：** 同样 1024 常驻字节，非均匀花预算——家族成员词+不透明名字的 gloss、描述性名字不花——触发段选对率从均匀折叠的 0.425 提到 **0.700**，补回与原生平铺（0.925，32 倍字节）差距约 55%。单模型（gemini-2.5-flash）、每臂单次批量、40 道留出题；`skillseco hub --nonuniform` 以 opt-in 交付。均匀压缩丢触发精度，主因是折叠抹掉身份。见 [experiments/EXPERIMENT_016_RESULTS.md](experiments/EXPERIMENT_016_RESULTS.md)。
+- **自组织以自动执行结构被证伪（实验 017，预注册，合成）：** 自动执行 audit/policy 提案（retire/demote=移除）干净 regime D−B **−0.126**、污染 −0.082，结构价值记**零**。机制：policy 阈值对基率盲（≥3 次运行、失败率 ≥50% 触发，而任务流里几乎每个常被选技能都积累失败多数）；每轮砍约 23/92 个技能、误杀 7.54/40 个留出 gold，100% replicate 触发。audit 确实找出了注入的克隆，被 retire/demote 滥杀盖过。**审批门是承重墙，自动执行 policy 提案被排除。** 见 [experiments/EXPERIMENT_017_RESULTS.md](experiments/EXPERIMENT_017_RESULTS.md)。
+- **猎毒冷层：方向对、判据未过（实验 018/019，预注册，合成）：** 重构架构（猎毒不猎庸；demote=可逆冷层、永不移除）检出精确率 1.0（实验 018）/剥离后 0.923（实验 019）、干净 regime 零伤害，但效用 D−B +0.0206/+0.0231 未过预注册 +0.025 线——**结构价值继续记零**。失败模式从误杀转漏检：召回仅 8.6%→9.4%，长尾毒性技能证据量不够越过后验线。剥离被证伪为召回杠杆；瓶颈是证据供给（真实账本 baseline 覆盖率 2.4%），不是估计量。如实报告：毒性 regime 里焦土清洗效用最高（+0.109），代价曝光 −0.119、干净效用 −0.046。见 [experiments/EXPERIMENT_018_RESULTS.md](experiments/EXPERIMENT_018_RESULTS.md) 与 [experiments/EXPERIMENT_019_RESULTS.md](experiments/EXPERIMENT_019_RESULTS.md)。
 - **未验证：** 外部用户是否会回传履约信号。这是项目生死线（2026-12-18 起 45 天），放弃信号已预注册在 [docs/EVOLUTION.md](docs/EVOLUTION.md)。
 
 ## 状态
 
-- **v0.3.0 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。187 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub` 与 CLI。193 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 - **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
 - **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能在 embedding 已缓存时约几秒）；选择质量取决于技能描述质量。五个月真实使用暴露的田野盲区（宿主加载器可见性、跨根内容漂移、宿主 60 字描述截断、使用记录导入、`.archive` 排除）见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 

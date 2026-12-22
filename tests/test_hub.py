@@ -43,3 +43,9 @@ def test_nonuniform_budget_at_scale():
               for i in range(92)]
     desc, info = hub_description_nonuniform(skills)
     assert len(desc.encode()) <= 1024
+
+def test_tier_label_human():
+    skills = [Skill(name=f"longfamily-skill-{i}", path="/x", description="d") for i in range(92)]
+    out = render_hub(skills)
+    assert "family-folded names only" in out and "-2 chars" not in out
+    assert "non-uniform" in render_hub(mk(5), nonuniform=True)

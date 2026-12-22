@@ -22,6 +22,7 @@ failure without a baseline is weak signal and feeds credit only.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from datetime import datetime, timedelta, timezone
@@ -213,13 +214,23 @@ def _armedness(per_skill: dict) -> dict:
             "at_min_runs": sum(1 for r in runs if r >= MIN_EFFECTIVE_RUNS)}
 
 
-def shadow_release_gate(shadow_log_path, window_days: int = 30,
-                        min_adjudicated: int = 10,
-                        precision_floor: float = 0.5) -> dict:
-    """30-day shadow release gate (Exp019): L1 automation releases only
-    with >= min_adjudicated human-adjudicated shadow proposals in the
-    window and precision >= floor. Silence is not a pass."""
-    p = Path(shadow_log_path).expanduser()
+def proposal_fingerprint(prop: dict) -> str:
+    """Stable identity of a shadow proposal across cycles.
+
+    Identity fields only (layer/kind/skill pair/action); volatile
+    evidence (similarity, posterior, age in reason, peel round) is
+    excluded so the same proposal re-generated next cycle fingerprints
+    identically and is not re-logged — repeated cycles are not
+    independent evidence and must not dilute the gate's denominator.
+    """
+    identity = {k: prop.get(k) for k in
+                ("layer", "kind", "skill", "a", "b", "action")}
+    return hashlib.sha256(json.dumps(
+        identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def _shadow_entries(shadow_path) -> list:
+    p = Path(shadow_path).expanduser()
     entries = []
     if p.exists():
         for line in read_text(p).splitlines():
@@ -228,6 +239,16 @@ def shadow_release_gate(shadow_log_path, window_days: int = 30,
                     entries.append(json.loads(line))
                 except ValueError:
                     continue
+    return entries
+
+
+def shadow_release_gate(shadow_log_path, window_days: int = 30,
+                        min_adjudicated: int = 10,
+                        precision_floor: float = 0.5) -> dict:
+    """30-day shadow release gate (Exp019): L1 automation releases only
+    with >= min_adjudicated human-adjudicated shadow proposals in the
+    window and precision >= floor. Silence is not a pass."""
+    entries = _shadow_entries(shadow_log_path)
     now = datetime.now(timezone.utc)
     votes = {}
     for e in entries:
@@ -254,7 +275,11 @@ def shadow_release_gate(shadow_log_path, window_days: int = 30,
     released = bool(len(adjudicated) >= min_adjudicated
                     and precision is not None
                     and precision >= precision_floor)
-    return {"proposals_logged": len(entries),
+    distinct = {e.get("fingerprint") or proposal_fingerprint(e["proposal"])
+                for e in entries
+                if isinstance(e, dict) and isinstance(e.get("proposal"), dict)}
+    return {"proposals_logged": len(distinct),
+            "proposals_logged_raw": len(entries),
             "adjudicated": len(adjudicated), "correct": correct,
             "precision": round(precision, 4) if precision is not None else None,
             "window_days": window_days,
@@ -477,13 +502,42 @@ def organize_cycle(skills: list, ledger, *, state_path=None,
     else:
         # Shadow: state untouched, but proposals are logged for the
         # 30-day precision gate (adjudication filled in by a human).
+        # Dedup by fingerprint within the gate window: the same
+        # proposal regenerated next cycle is not new evidence. A
+        # proposal still present after its entry ages out of the
+        # window is re-logged so the gate cannot starve.
+        seen = {}
+        for e in _shadow_entries(shadow_path):
+            if not isinstance(e, dict) or e.get("policy_version") != POLICY_VERSION:
+                continue
+            prop = e.get("proposal")
+            if not isinstance(prop, dict):
+                continue
+            fp = e.get("fingerprint") or proposal_fingerprint(prop)
+            try:
+                ts = datetime.fromisoformat(str(e.get("ts")).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if ts.tzinfo is not None and (fp not in seen or ts > seen[fp]):
+                seen[fp] = ts
+        cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+        fresh, skipped = [], 0
+        for prop in proposals:
+            fp = proposal_fingerprint(prop)
+            if fp in seen and seen[fp] >= cutoff:
+                skipped += 1
+            else:
+                fresh.append((fp, prop))
+                seen[fp] = datetime.now(timezone.utc)
         shadow_path.parent.mkdir(parents=True, exist_ok=True)
         with shadow_path.open("a", encoding="utf-8", newline="\n") as f:
-            for prop in proposals:
+            for fp, prop in fresh:
                 f.write(json.dumps(
                     {"ts": now, "cycle": result["cycle"], "policy_version": POLICY_VERSION,
-                     "proposal": prop, "adjudication": None},
+                     "fingerprint": fp, "proposal": prop, "adjudication": None},
                     ensure_ascii=False) + "\n")
+        result["shadow_proposals_logged"] = len(fresh)
+        result["shadow_proposals_skipped_duplicate"] = skipped
         result["shadow_log"] = str(shadow_path)
         result["shadow_gate"] = shadow_release_gate(shadow_path)
     result["hub_text"] = hub_text
