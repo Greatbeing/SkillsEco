@@ -1,12 +1,12 @@
 # SkillsEco 定位与战略摘要
 
-> 2026-12-22 更新（评估摊薄定位拍板）。本文是当前战略摘要；实现状态、实验结果与长期假设必须分开陈述。详细原则见 [VISION.md](VISION.md)、[PRINCIPLES.md](PRINCIPLES.md)、[EVOLUTION.md](EVOLUTION.md)、[DEVELOPMENT_AS_VALIDATION.md](DEVELOPMENT_AS_VALIDATION.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。
+> 2026-12-22 更新（选择回路定位：同日先拍板评估摊薄，经 Great 纠正修正为整条回路，评估见 [SELECTION_LOOP.md](SELECTION_LOOP.md)）。本文是当前战略摘要；实现状态、实验结果与长期假设必须分开陈述。详细原则见 [VISION.md](VISION.md)、[PRINCIPLES.md](PRINCIPLES.md)、[EVOLUTION.md](EVOLUTION.md)、[DEVELOPMENT_AS_VALIDATION.md](DEVELOPMENT_AS_VALIDATION.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ## 一句话
 
-**SkillsEco 卖的是评估摊薄：账本 + 隔离区 + 履约捕获，把评估变成日常工作的副产品。选择器是免费部件，不是产品。**
+**SkillsEco 卖整条回路：选择产生数据，评估把数据变成信用，信用驱动种群自组织。没有反馈的选择不是价值；评估摊薄（账本 + 隔离区 + 履约捕获）是让回路便宜到能持续转的机制，选择器是回路的入口，不是孤立商品。**
 
-2026-12-22 拍板，依据是预注册实验链：选择价值未被证明（Exp001）；原生发现读到 gold 19/20 胜选择器 14/20、评估占总成本约 92%（Exp005）；种群 91/250/524 无交叉点、规模保险命题撤回（Exp006）；五轮调参 in-sample 曝光 1.000 在留出集只剩 0.775、未过 0.85 线（Exp012）。它不是 Skill 市场，也不是另一个中央 Agent；负选择（audit：重复/过期/契约不完整）是否决权一侧。外部需求仍待验证（45 天外部信号生死线）。
+2026-12-22 拍板并同日修正。依据是预注册实验链：单次选择价值未被证明（Exp001）；原生发现读到 gold 19/20 胜选择器 14/20、评估占总成本约 92%（Exp005）；种群 91/250/524 无交叉点、规模保险命题撤回（Exp006）；五轮调参 in-sample 曝光 1.000 在留出集只剩 0.775、未过 0.85 线（Exp012）。这些证伪的是单次选择，不是选择本身——同一批实验里全局账本信用胜无账本选择（B−A=+0.521），是回路的第一个正信号；语境信用第二次无增量已关闭。回路命题的未证部分与证伪线（Exp013 候选）见 [SELECTION_LOOP.md](SELECTION_LOOP.md)。它不是 Skill 市场，也不是另一个中央 Agent；负选择（audit：重复/过期/契约不完整）是否决权一侧。外部需求仍待验证（45 天外部信号生死线）。
 
 ## 第一性原理
 
