@@ -1,12 +1,12 @@
 # SkillsEco 定位与战略摘要
 
-> 2026-12-18 更新。本文是当前战略摘要；实现状态、实验结果与长期假设必须分开陈述。详细原则见 [VISION.md](VISION.md)、[PRINCIPLES.md](PRINCIPLES.md)、[EVOLUTION.md](EVOLUTION.md)、[DEVELOPMENT_AS_VALIDATION.md](DEVELOPMENT_AS_VALIDATION.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。
+> 2026-12-22 更新（评估摊薄定位拍板）。本文是当前战略摘要；实现状态、实验结果与长期假设必须分开陈述。详细原则见 [VISION.md](VISION.md)、[PRINCIPLES.md](PRINCIPLES.md)、[EVOLUTION.md](EVOLUTION.md)、[DEVELOPMENT_AS_VALIDATION.md](DEVELOPMENT_AS_VALIDATION.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ## 一句话
 
-**SkillsEco 是一个以履约反馈驱动的 AI 能力生态选择与适应系统。**
+**SkillsEco 卖的是评估摊薄：账本 + 隔离区 + 履约捕获，把评估变成日常工作的副产品。选择器是免费部件，不是产品。**
 
-它从 Skill 开始，围绕真实任务发现和选择能力、记录实际执行、评价结果，并据此改进后续选择。它不是 Skill 市场，也不是另一个中央 Agent。
+2026-12-22 拍板，依据是预注册实验链：选择价值未被证明（Exp001）；原生发现读到 gold 19/20 胜选择器 14/20、评估占总成本约 92%（Exp005）；种群 91/250/524 无交叉点、规模保险命题撤回（Exp006）；五轮调参 in-sample 曝光 1.000 在留出集只剩 0.775、未过 0.85 线（Exp012）。它不是 Skill 市场，也不是另一个中央 Agent；负选择（audit：重复/过期/契约不完整）是否决权一侧。外部需求仍待验证（45 天外部信号生死线）。
 
 ## 第一性原理
 
