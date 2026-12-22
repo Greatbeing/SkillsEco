@@ -1,0 +1,91 @@
+{
+ "base": {
+  "fresh2_en_refusal": 0.5,
+  "fresh2_zh_refusal": 1.0,
+  "holdout_exposure": 0.75,
+  "holdout_empty": 6,
+  "en_false_picks": [
+   [
+    "How do I renew my driver's license",
+    [
+     "remotion-license"
+    ]
+   ],
+   [
+    "Find a dentist open on Saturdays",
+    [
+     "find-skills",
+     "remotion-studio",
+     "remotion-best-practices",
+     "remotion-license"
+    ]
+   ],
+   [
+    "What time is sunrise tomorrow",
+    [
+     "remotion-interactivity",
+     "motion-design"
+    ]
+   ],
+   [
+    "Book a hotel room near the beach",
+    [
+     "product_name_collision_check",
+     "ljg-book"
+    ]
+   ],
+   [
+    "Check the traffic on the highway",
+    [
+     "product_name_collision_check"
+    ]
+   ],
+   [
+    "How long is the flight to London",
+    [
+     "ljg-card",
+     "remotion-maps"
+    ]
+   ],
+   [
+    "Find a gym with a swimming pool",
+    [
+     "find-skills",
+     "remotion-license"
+    ]
+   ],
+   [
+    "Call the pharmacy about my prescription",
+    [
+     "grill-me"
+    ]
+   ],
+   [
+    "Book a haircut appointment for Friday",
+    [
+     "ljg-book"
+    ]
+   ],
+   [
+    "Find parking near the stadium",
+    [
+     "product_name_collision_check"
+    ]
+   ]
+  ]
+ },
+ "gate035": {
+  "fresh2_en_refusal": 0.95,
+  "fresh2_zh_refusal": 1.0,
+  "holdout_exposure": 0.725,
+  "holdout_empty": 7,
+  "en_false_picks": [
+   [
+    "Find parking near the stadium",
+    [
+     "product_name_collision_check"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "synthetic": true,
+  "p_success_gold": 0.85,
+  "p_success_other": 0.35,
+  "population": 92,
+  "base_exposure": 0.75,
+  "base_top1": 0.7
+ },
+ "by_n": {
+  "25": {
+   "exposure_mean": 0.76,
+   "delta_mean": 0.01,
+   "delta_ci95": [
+    0.0055,
+    0.0145
+   ],
+   "top1_mean": 0.7,
+   "pick_change_rate": 0.023
+  },
+  "49": {
+   "exposure_mean": 0.76,
+   "delta_mean": 0.01,
+   "delta_ci95": [
+    0.0055,
+    0.0145
+   ],
+   "top1_mean": 0.699,
+   "pick_change_rate": 0.033
+  },
+  "100": {
+   "exposure_mean": 0.759,
+   "delta_mean": 0.0092,
+   "delta_ci95": [
+    0.0048,
+    0.0136
+   ],
+   "top1_mean": 0.698,
+   "pick_change_rate": 0.052
+  },
+  "200": {
+   "exposure_mean": 0.762,
+   "delta_mean": 0.0125,
+   "delta_ci95": [
+    0.008,
+    0.017
+   ],
+   "top1_mean": 0.698,
+   "pick_change_rate": 0.059
+  },
+  "400": {
+   "exposure_mean": 0.761,
+   "delta_mean": 0.0108,
+   "delta_ci95": [
+    0.0063,
+    0.0153
+   ],
+   "top1_mean": 0.695,
+   "pick_change_rate": 0.062
+  }
+ }
+}
