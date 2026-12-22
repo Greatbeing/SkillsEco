@@ -130,16 +130,21 @@ Other systems may help users find, install, or invoke capabilities. SkillsEco sh
 
 This positioning must be validated with actual users and competing workflows. It is a strategic hypothesis, not yet a proven market moat.
 
-**Decided 2026-12-22 — evaluation amortization.** After Exp 001/005/006/012
-(selector value not demonstrated; native discovery 19/20 vs selector 14/20;
-evaluation ~92% of experiment cost; no scale crossover at 91/250/524; tuned
-defaults falsified on holdout), the positioning is fixed as selling
-evaluation amortization: fulfillment ledger + quarantine lane + fulfillment
-capture, so evaluation becomes a by-product of ordinary work instead of a
-dedicated loop. The selector is a free, auditable component; negative
-selection (`skillseco audit`) is the veto side. What remains unvalidated is
-external demand — the 45-day external-signal line — not the internal
-evidence against selector-as-product.
+**Decided 2026-12-22 — the selection loop (corrected same day).** After
+Exp 001/005/006/012 (selector value not demonstrated; native discovery
+19/20 vs selector 14/20; evaluation ~92% of experiment cost; no scale
+crossover at 91/250/524; tuned defaults falsified on holdout), an initial
+decision fixed positioning as selling evaluation amortization. Corrected
+the same day: those experiments falsify single-task selection, not
+selection itself — global ledger credit beat no-ledger selection
+(B−A = +0.521), the loop's first positive signal. Positioning is the
+whole loop — selection → fulfillment → credit → self-organization — with
+evaluation amortization (fulfillment ledger + quarantine lane +
+fulfillment capture) as the mechanism that keeps feedback cheap, the
+selector as its auditable entry point, and negative selection
+(`skillseco audit`) as the veto side. Assessment, unproven parts, and
+falsification lines: docs/SELECTION_LOOP.md. What remains unvalidated is
+external demand — the 45-day external-signal line.
 
 ## 4. A better objective function
 
@@ -422,7 +427,10 @@ population-size crossover appeared (91/250/524), and five tuning rounds
 that reached in-sample exposure 1.000 scored 0.775 on a preregistered
 40-task holdout — below the 0.85 bar, defaults reverted. P2 capture
 (capture-sync/report, opt-in) and negative selection (`skillseco audit`)
-are merged. Positioning decided: evaluation amortization (ledger +
-quarantine + fulfillment capture); selector as a free component. Next
-evidence gate is external: fulfillment signals from users outside the
-author's population within the pre-registered 45-day line.
+are merged. Positioning decided and corrected same day: the selection
+loop (selection → fulfillment → credit → self-organization), with
+evaluation amortization (ledger + quarantine + fulfillment capture) as
+its mechanism and the selector as entry point — see
+docs/SELECTION_LOOP.md for the assessment and Exp 013 falsification
+lines. Next evidence gate is external: fulfillment signals from users
+outside the author's population within the pre-registered 45-day line.

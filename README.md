@@ -4,10 +4,13 @@
 
 **Skills should self-organize, continuously evolve, and emerge — like an ecosystem.**
 
-Evaluation amortization for your agent skills: a fulfillment ledger,
-quarantine lane, and fulfillment capture that turn evaluation into a
-by-product of ordinary work. The selector is a free component, not the
-product — which skills you have, which ones actually help, and which
+The selection loop for your agent skills: selection produces data,
+evaluation turns data into credit, and credit drives the population to
+self-organize — promote, quarantine, retire, breed. Evaluation
+amortization (fulfillment ledger + quarantine lane + fulfillment
+capture) is the mechanism that makes the loop cheap enough to keep
+turning; the selector is the loop's entry point, not a standalone
+product. Which skills you have, which ones actually help, and which
 should retire, answered from records instead of repeated evaluation runs.
 
 [![CI](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml/badge.svg)](https://github.com/Greatbeing/SkillsEco/actions/workflows/tests.yml)
@@ -78,14 +81,20 @@ ecosystem management:
   with no fulfillment record to check against. Claiming a niche is not
   occupying it.
 
-In one line: **selection is not the value; evaluation is the cost.**
-Our own preregistered experiments (below) falsified selector-as-product:
-native discovery matched or beat the selector, and evaluation consumed
-~92% of experiment cost (Exp 005). SkillsEco therefore sells evaluation
-amortization — ledger + quarantine + fulfillment capture — with the
-selector kept as a free, auditable component and negative selection
-(`audit`: duplicates, stale skills, incomplete contracts) as the veto
-side.
+In one line: **selection without feedback is not the value — the loop
+is.** Our own preregistered experiments (below) falsified
+selector-as-product: native discovery matched or beat the selector on
+single tasks, and evaluation consumed ~92% of experiment cost
+(Exp 005). But the same experiments found the loop's first positive
+signal: global ledger credit beat no-ledger selection (B−A = +0.521).
+SkillsEco therefore sells the whole loop — selection → fulfillment →
+credit → self-organization — with evaluation amortization (ledger +
+quarantine + fulfillment capture) as the mechanism that keeps feedback
+cheap, the selector as its auditable entry point, and negative
+selection (`audit`: duplicates, stale skills, incomplete contracts)
+as the veto side. Full assessment, including what remains unproven
+and the falsification lines for the loop claim:
+[docs/SELECTION_LOOP.md](docs/SELECTION_LOOP.md).
 
 ## Features
 
@@ -246,9 +255,12 @@ the founding rationale, not benchmarks.
   of total cost (Exp 005); across population sizes 91/250/524 native
   exposure stayed ahead with no crossover, so the scale-insurance claim
   was withdrawn (Exp 006); tuned defaults then failed holdout
-  (Exp 012, above). Positioning consequence, decided 2026-12-22:
-  evaluation amortization (ledger + quarantine + fulfillment capture),
-  selector as a free component.
+  (Exp 012, above). Positioning consequence, decided 2026-12-22 and
+  corrected the same day: single-task selection is falsified, so the
+  product is the selection → feedback → self-organization loop, with
+  evaluation amortization as its mechanism — not evaluation
+  amortization alone, and not the selector alone. See
+  docs/SELECTION_LOOP.md.
 - **Unverified:** whether external users will report fulfillment signals.
   That is the project's life-or-death line (45 days from 2026-12-18), with
   abandonment signals pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).
