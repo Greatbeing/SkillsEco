@@ -28,10 +28,10 @@ that a single pass rate hides. Local files, Python 3.10+, no runtime dependencie
 | Lowercase ASCII | pass | pass | pass |
 | Fold Straße → strasse | fail | pass | pass |
 
-**Development preview · 0.3.0.dev1** — from this checkout:
+**0.3.0** — install from PyPI or run without a persistent install:
 
 ```bash
-python -m pip install .
+pip install skillseco==0.3.0
 skillseco doctor --demo --html review.html
 skillseco doctor
 skillseco trace
@@ -41,10 +41,8 @@ The demo runs real Python scripts on synthetic inputs in temporary folders. Open
 The two manifests are identical. The changed script is the cause of the difference in this fixed example.
 `doctor` examines local files; `trace` is empty until events arrive.
 [Host adapter, paired CI checks and repair verification](docs/EVIDENCE.md) · [Governance gates](docs/ORGANIZE.md).
-`organize` now defaults to shadow. `breed` requires linked controls for gains.
-
-PyPI **0.2.2** includes `scan`, `select`, `record`, `report`, `policy`, `network`, `breed`.
-Other commands on this page refer to the source preview.
+`organize` defaults to shadow. Execute local bench scripts only if trusted; they are not sandboxed.
+Hook adapter has synthetic event tests, not a production-host certification.
 
 ## Quick start (30 seconds)
 

@@ -27,10 +27,10 @@
 | 英文字母小写 | 通过 | 通过 | 通过 |
 | Straße → strasse | 失败 | 通过 | 通过 |
 
-**开发预览 0.3.0.dev1**，在这份源码根目录运行：
+**0.3.0**，从 PyPI 安装：
 
 ```bash
-python -m pip install .
+pip install skillseco==0.3.0
 skillseco doctor --demo --html review.html
 skillseco doctor
 skillseco trace
@@ -38,9 +38,7 @@ skillseco trace
 
 打开 `review.html` 查看逐项结果。演示用合成输入在临时目录实际运行脚本，两个版本的 `SKILL.md` 完全相同，差异出在配套脚本。`doctor` 只读盘点，`trace` 在接入事件前为空。
 
-[接入宿主、版本对照与复测](docs/EVIDENCE.md) · [治理规则](docs/ORGANIZE.md)。`organize` 默认只记录提案。`breed` 的增益资格要求有关联对照。
-
-PyPI **0.2.2** 提供 `scan`、`select`、`record`、`report`、`policy`、`network`、`breed`。其余命令以本开发版为准。
+[接入宿主、版本对照与复测](docs/EVIDENCE.md) · [治理规则](docs/ORGANIZE.md)。`organize` 默认只记录提案。`breed` 的增益资格要求有关联对照。本地 bench 脚本没有安全沙箱，只执行可信脚本；宿主 hook 适配器已通过合成事件测试，尚未完成生产宿主认证。
 
 ## 快速开始（30 秒）
 

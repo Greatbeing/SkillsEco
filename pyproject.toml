@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skillseco"
-version = "0.3.0.dev1"
+version = "0.3.0"
 description = "AI skills ecosystem management — every skill has its own niche"
 readme = "README.md"
 license = { text = "MIT" }
