@@ -1,0 +1,43 @@
+{
+  "description": "SkillsEco skill-population governance for any agent through magpie's MCP server: zero-token ledger status (outcome mix, baseline coverage, per-skill evidence, pending shadow proposals) plus the local skillseco CLI's read-only 7-dimension population checkup. No network, no writes; structural changes stay approval-gated.",
+  "files": [
+    "index.mjs",
+    "status.mjs",
+    "checkup.mjs",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-tools",
+    "mcp",
+    "opencode",
+    "opencode-plugin",
+    "skillseco",
+    "agent-skills",
+    "skills",
+    "governance",
+    "checkup",
+    "ledger",
+    "magpie-plugin"
+  ],
+  "license": "MIT",
+  "main": "./index.mjs",
+  "name": "skillseco",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Greatbeing/SkillsEco.git"
+  },
+  "type": "module",
+  "version": "0.3.2",
+  "magpie": {
+    "options": {
+      "cli": "skillseco",
+      "state_dir": "~/.skillseco"
+    },
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjIxMTkiLz4KICA8cGF0aCBkPSJNMTcgNDQgTDMyIDE4IEw0NiA0MCBNMTcgNDQgTDQ2IDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlZWYwZTYiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE4IiByPSI2LjIiIGZpbGw9IiNlZjUzMmQiLz4KICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjQ0IiByPSI1LjYiIGZpbGw9IiNlZWYwZTYiLz4KICA8Y2lyY2xlIGN4PSI0NiIgY3k9IjQwIiByPSI1LjYiIGZpbGw9IiNlZWYwZTYiLz4KPC9zdmc+Cg=="
+  },
+  "homepage": "https://github.com/Greatbeing/SkillsEco",
+  "scripts": {
+    "test": "bun test"
+  }
+}
