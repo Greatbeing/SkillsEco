@@ -25,15 +25,15 @@ accounting, selection pressure — and do not design composition outcomes.
 | Component | Module | What it does |
 |---|---|---|
 | UTF-8 I/O | `io_utils.py` | Explicit UTF-8 reads (BOM-tolerant) and LF writes; `configure_stdio` emits UTF-8 on pipes/files so Windows legacy code pages cannot corrupt text |
-| Population registry | `registry.py` | Cross-host scan of `SKILL.md` folders; machine-readable trigger descriptions (frontmatter → derived → overlay repair); generic role/family heuristics plus overlay overrides; duplicate and niche-overlap detection; contract-silence and encoding-error reporting; separate `metadata_cost` vs `activation_cost` (full SKILL.md chars) |
+| Population registry | `registry.py` | Cross-host scan of `SKILL.md` folders (junction-aware walk + physical-file read dedupe); machine-readable trigger descriptions (frontmatter → derived → overlay repair); generic role/family heuristics plus overlay overrides; duplicate and niche-overlap detection; contract-silence and encoding-error reporting; separate `metadata_cost` vs `activation_cost` (full SKILL.md chars). Field checks: `sha256`/`mtime` and `content_drift` (forwarding stubs classified via `redirect_stub`), strict-YAML escape suspects (`yaml_ok`), `ignore` globs, `prompt_clip`, `host_names` loader visibility, and `platforms`/`loadable_on_host`. Dense pair similarities cache by active-population fingerprint. |
 | Selector | `selector.py` | Activation selection under a context budget measured in real activation cost (full SKILL.md characters); semantic embeddings (pluggable; dense vectors are population-centered and use a calibrated relevance floor), bounded contextual-credit adjustment, relevance-gated exploration quota, quarantine lane, transitive lineage subsumption (an offspring suppresses all ancestors, not just direct parents) |
 | Quarantine | `quarantine.py` | RSI entry lane for self-generated skills: never primary/strong until non-seed ledger evidence reaches the graduation bar; joins only via exploration trials; graduate bar reads the non-seed `evidence` block |
 | Fulfillment ledger | `ledger.py` | Append-only UTF-8 JSONL (cross-process lock + fsync); **selection events** (`record_selection` → `run_id`) kept apart from **evaluation records**; `record(..., run_id, baseline_run_id)` validates task/context match and links recommendation vs actual composition; linked success without baseline is neutral; legacy rows stay `legacy_unlinked`; gain/regression dual report + objective vector (Q/T/C/L/R); contextual credit; tolerant of corrupt lines; annotation overlay |
 | Selection-pressure policy | `policy.py` | Pre-registered thresholds applied to **non-seed** evidence only; promote-to-workflow / demote / retire proposals behind an approval gate; cold-start protection (<3 non-seed runs) with documented override at >=2 regressions; exploration candidates |
 | Speciation | `breed.py` | Pair eligibility from non-seed ledger co-occurrence gains with zero regressions; `pair_evidence(min_gains)` and `eligible_pairs(min_gains)` agree; scaffold renderer carries machine-readable `parents:` lineage |
 | Relationship network | `network.py` | Seven layers (complement, niche, substitute, cross_ref, lineage, sequence, derived bridge); generic family heuristic + overlay families; `sequence` links come from overlay `sequences` (no hardcoded library chains); deterministic per-layer edge caps; self-contained canvas HTML without CDN, script-JSON escaping, escaped title, DOM `textContent` rendering (no `innerHTML`) |
-| Embedding client | `selector.OpenAICompatibleEmbedder` | OpenAI-compatible `/embeddings`: batches of 32, 60 s timeout, retries on transient HTTP/network errors honouring `Retry-After` / Google `RetryInfo` (fails fast when the requested wait exceeds 65 s, e.g. a daily cap), strict response validation including Google's omitted `index` for item 0, dimension-change guard, per-batch disk cache keyed by SHA-256 (never stores plaintext); tunables for batch size, timeout, cache dir; dense vectors are population-centered with calibrated relevance/niche thresholds (`dense.py`) |
-| CLI | `cli.py` | `scan / select / record / report / policy / network / breed`; `select` persists a selection event and prints `run_id` (`--no-record` to skip); `record` validates ghost skills (`--allow-unknown` escape); repeatable `--roots`; `--version`; friendly errors with exit code 2; `python -m skillseco` |
+| Embedding client | `selector.OpenAICompatibleEmbedder` | OpenAI-compatible `/embeddings`: batches of 32, 60 s timeout, retries on transient HTTP/network errors honouring `Retry-After` / Google `RetryInfo` (fails fast when the requested wait exceeds 65 s, e.g. a daily cap), strict response validation including Google's omitted `index` for item 0, dimension-change guard, per-batch disk cache keyed by SHA-256 (never stores plaintext). Cache is a float64 binary store with a header and lazy vector decode; legacy JSON caches load and auto-migrate; corrupt files fall back to empty cache. Tunables for batch size, timeout, cache dir; dense vectors are population-centered with calibrated relevance/niche thresholds (`dense.py`) |
+| CLI | `cli.py` | `scan / select / record / report / import-usage / capture / capture-sync / capture-report / policy / audit / organize / recall / hub / network / breed / doctor / trace / hook / bench`; `select` persists a selection event and prints `run_id` (`--no-record` to skip); `record` validates ghost skills (`--allow-unknown` escape); `import-usage` writes idempotent seed-only records; repeatable `--roots`/`--ignore`; `--prompt-clip`, `--host-snapshot`; `--version`; friendly errors with exit code 2; `python -m skillseco` |
 
 Not yet implemented: memory population, sensor entry points (skill/MCP
 in-host), Shapley-style marginal credit, automatic application of policy
@@ -78,11 +78,13 @@ no body text). Selection budgets use `activation_cost`.
   `external-api-quirk-db` at 0.209/0.262 — a known ranking residual, not
   a general accuracy claim. These thresholds are model/population
   specific; recalibrate after changing the embedding model or a large
-  population shift. Warm-cache `select` is <1 s; warm-cache `scan` takes
-  about 7 s on the 273-skill local population now that dense norms are
-  precomputed and dot products use C-level `math.sumprod` where available.
-  All-pairs similarity is still O(n²); a cold embedding call still waits on
-  the endpoint.
+  population shift. Warm-cache `select` is <1 s in-process; a cold CLI
+  invocation still pays embedder cache load plus registry scan. The binary
+  cache loads in tens of milliseconds, and derived pair similarity caches
+  keyed by the active population avoid recomputing O(n²) pairs when nothing
+  changed: warm `scan` on the local 272-skill population is about 2–3 s
+  including the filesystem walk. All-pairs similarity is still O(n²) on a
+  cache miss; a cold embedding call still waits on the endpoint.
 - **Credit** is equal-split across the composition, then shrunk by
   context similarity: same task_type full, adjacent half, unrelated
   zero, unknown context discounted; seed records count at half and

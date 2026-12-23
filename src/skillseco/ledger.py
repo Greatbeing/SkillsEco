@@ -182,6 +182,7 @@ class Ledger:
                                  self.path.with_name("ledger-annotations.json"))
         self._corrupt_lines = []
         self._annotation_warning = None
+        self._rows_memo = None  # (stamp, raw rows, corrupt lines) for repeat reads
 
     # ------------------------------------------------------------------ write
     def _append(self, entry: dict) -> dict:
@@ -237,7 +238,8 @@ class Ledger:
                run_id: str | None = None, baseline_run_id: str | None = None,
                environment: dict | None = None,
                evaluation_source: str = "manual",
-               harness: str | None = None) -> dict:
+               harness: str | None = None,
+               usage: dict | None = None) -> dict:
         """Record one actual fulfillment run.
 
         Objective-vector fields (report the vector, never a blended U):
@@ -361,6 +363,9 @@ class Ledger:
             "environment": env,
             "evaluation_source": evaluation_source,
         }
+        if usage:
+            # Host usage counters imported as a seed (use is not measured gain).
+            entry["usage"] = dict(usage)
         entry["class"] = classify(entry)
         # A linked success without a baseline is task success, not measured
         # incremental gain; legacy unlinked records keep historical semantics.
@@ -373,6 +378,16 @@ class Ledger:
         self._corrupt_lines = []
         if not self.path.exists():
             return []
+        try:
+            st = self.path.stat()
+            stamp = (st.st_size, st.st_mtime_ns)
+        except OSError as exc:
+            self._corrupt_lines.append({"line": 0, "error": f"unreadable: {exc}"})
+            return []
+        memo = self._rows_memo
+        if memo is not None and memo[0] == stamp:
+            self._corrupt_lines = list(memo[2])
+            return memo[1]
         try:
             raw = self.path.read_bytes()
         except OSError as exc:
@@ -392,6 +407,7 @@ class Ledger:
                 rows.append(obj)
             else:
                 self._corrupt_lines.append({"line": lineno, "error": "not a JSON object"})
+        self._rows_memo = (stamp, rows, list(self._corrupt_lines))
         return rows
 
     def annotations(self) -> dict:
@@ -410,15 +426,19 @@ class Ledger:
         rows = self._read_rows()
         self._annotation_warning = None
         ann = self.annotations()
+        out = []
         for e in rows:
-            if e.get("event_type") == "selection":
+            item = dict(e)
+            if item.get("event_type") == "selection":
+                out.append(item)
                 continue
-            a = ann.get(e.get("id"))
+            a = ann.get(item.get("id"))
             if isinstance(a, dict) and a.get("task_type") in TASK_TYPES:
-                e["task_type_original"] = e.get("task_type")
-                e["task_type"] = a["task_type"]
-                e["task_type_annotated"] = a.get("reason", "")
-        return rows
+                item["task_type_original"] = item.get("task_type")
+                item["task_type"] = a["task_type"]
+                item["task_type_annotated"] = a.get("reason", "")
+            out.append(item)
+        return out
 
     def evaluations(self) -> list:
         """Outcome records (new evaluations and legacy records); selections excluded."""
@@ -468,7 +488,10 @@ class Ledger:
         """Dual gain/regression report plus per-skill and per-composition
         credit. `evidence` blocks exclude seed records; top-level per-skill
         counts include them for accounting."""
-        entries = self.evaluations()
+        all_rows = self.entries()
+        entries = [e for e in all_rows
+                   if e.get("event_type", "evaluation") == "evaluation"
+                   and "outcome" in e]
         per_skill_all = defaultdict(_blank_stats)
         per_skill_ev = defaultdict(_blank_stats)
         per_combo_all = defaultdict(lambda: {"runs": 0, "success": 0, "gains": 0, "regressions": 0})
@@ -524,7 +547,6 @@ class Ledger:
             per_composition.append(item)
 
         n = len(entries)
-        all_rows = self.entries()
         selection_events = sum(e.get("event_type") == "selection" for e in all_rows)
         real = [e for e in entries if not is_seed(e)]
         seed_runs = n - len(real)

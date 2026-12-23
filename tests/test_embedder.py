@@ -47,12 +47,13 @@ class EmbedderTest(unittest.TestCase):
         self.assertEqual(calls, [["alpha text", "beta text"]])
         cache_file = emb.cache_path
         self.assertTrue(cache_file.exists())
-        payload = cache_file.read_text(encoding="utf-8")
-        self.assertNotIn("alpha text", payload)
-        self.assertNotIn("beta text", payload)
-        data = json.loads(payload)
-        self.assertEqual(len(data["vectors"]), 2)
-        self.assertTrue(all(len(k) == 64 for k in data["vectors"]))
+        self.assertEqual(cache_file.suffix, ".bin")
+        payload = cache_file.read_bytes()
+        self.assertTrue(payload.startswith(b"SKILLSECO-EMB1\n"))
+        self.assertNotIn(b"alpha text", payload)
+        self.assertNotIn(b"beta text", payload)
+        self.assertEqual(len(emb._present), 2)
+        self.assertTrue(all(len(k) == 64 for k in emb._present))
 
         # new instance reads the cache and makes no request
         def boom(texts):
@@ -231,8 +232,10 @@ class EmbedderTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "HTTP 429"):
             emb.embed(["a", "b", "c", "d"])
         self.assertEqual(emb.cache_path.exists(), True)
-        saved = json.loads(emb.cache_path.read_text(encoding="utf-8"))
-        self.assertEqual(len(saved["vectors"]), 2)
+        self.assertEqual(len(emb._present), 2)
+        self.assertTrue(emb._has(emb._key("a")))
+        self.assertTrue(emb._has(emb._key("b")))
+        self.assertFalse(emb._has(emb._key("c")))
 
         # A fresh instance resumes with only the remaining inputs.
         with mock.patch.dict(os.environ, env):
@@ -263,6 +266,34 @@ class EmbedderTest(unittest.TestCase):
         emb2, calls = self.make({"data": [{"index": 0, "embedding": [0.0, 1.0]}]})
         self.assertEqual(emb2.embed(["a"]), [[0.0, 1.0]])
         self.assertEqual(calls, [["a"]])
+
+    def test_binary_cache_preserves_exact_float64(self):
+        values = [0.1 + 0.2, 1.0 / 3.0, 1e-300, -2.2250738585072014e-308,
+                  1.7976931348623157e308]
+        emb, _ = self.make({"data": [{"index": 0, "embedding": values}]})
+        self.assertEqual(emb.embed(["x"]), [values])
+        emb2, calls = self.make(lambda texts: (_ for _ in ()).throw(
+            AssertionError("cache miss")))
+        self.assertEqual(emb2.embed(["x"]), [values])
+        self.assertEqual(calls, [])
+
+    def test_legacy_json_cache_migrates_to_binary(self):
+        emb = OpenAICompatibleEmbedder(
+            base_url="https://example.invalid/v1", api_key="sk-test",
+            model="embed-1", cache_dir=self.cache_dir)
+        emb.legacy_cache_path.parent.mkdir(parents=True, exist_ok=True)
+        key = emb._key("alpha text")
+        emb.legacy_cache_path.write_text(json.dumps({
+            "base_url": "https://example.invalid/v1", "model": "embed-1",
+            "vectors": {key: [1.0, 0.0], "bogus": "ignored"},
+        }), encoding="utf-8")
+        emb2, calls = self.make(lambda texts: (_ for _ in ()).throw(
+            AssertionError("cache miss")))
+        self.assertEqual(emb2.embed(["alpha text"]), [[1.0, 0.0]])
+        self.assertEqual(calls, [])
+        self.assertTrue(emb2.cache_path.exists())
+        self.assertFalse(emb2.legacy_cache_path.exists())
+        self.assertNotIn(b"alpha text", emb2.cache_path.read_bytes())
 
     def test_cosine_dimension_mismatch(self):
         with self.assertRaisesRegex(ValueError, "dimension mismatch"):

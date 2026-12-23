@@ -10,7 +10,7 @@ from skillseco.network import (bridge_edges, build_network, complement_edges,
                                sequence_edges, substitute_edges)
 from skillseco.registry import (Skill, load_overlay, load_sequences,
                                 pair_similarities)
-from skillseco.selector import TfidfEmbedder
+from skillseco.selector import OpenAICompatibleEmbedder, TfidfEmbedder
 
 # Sequence links are population config (overlay), not hardcoded in network.py.
 SEQUENCES = [
@@ -97,6 +97,44 @@ class NetworkTest(unittest.TestCase):
 
         pairs = pair_similarities([skill("a", "a"), skill("b", "b")], FastDenseStub())
         self.assertAlmostEqual(pairs[0]["similarity"], -1.0)
+
+    def test_dense_pair_cache_reuses_and_invalidates(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            def make_embedder():
+                return OpenAICompatibleEmbedder(
+                    base_url="https://example.invalid/v1", api_key="",
+                    model="embed-1", cache_dir=tmp)
+            emb = make_embedder()
+            calls = []
+            def fake_request(texts):
+                calls.append(list(texts))
+                return {"data": [{"index": i, "embedding": [float(i + 1), 1.0]}
+                                 for i in range(len(texts))]}
+            emb._request = fake_request
+            skills = [skill("a", "alpha text"), skill("b", "beta text")]
+            first = pair_similarities(skills, emb)
+            self.assertEqual(len(calls), 1)
+            self.assertTrue(list(Path(tmp).glob("pairs-*.json")))
+
+            # Fresh process: pair cache answers without embedding at all.
+            emb2 = make_embedder()
+            emb2._request = lambda texts: (_ for _ in ()).throw(
+                AssertionError("pair cache miss"))
+            self.assertEqual(pair_similarities(skills, emb2), first)
+
+            # Any active description change invalidates the derived cache.
+            changed = [skill("a", "alpha changed"), skill("b", "beta text")]
+            emb3 = make_embedder()
+            calls3 = []
+            emb3._request = lambda texts: (
+                calls3.append(list(texts)) or
+                {"data": [{"index": i, "embedding": [float(i + 2), 1.0]}
+                          for i in range(len(texts))]})
+            second = pair_similarities(changed, emb3)
+            self.assertTrue(calls3)
+            self.assertEqual(len(list(Path(tmp).glob("pairs-*.json"))), 2)
+            self.assertNotEqual(second, first)
 
     def test_dense_network_uses_calibrated_thresholds(self):
         class DenseStub:

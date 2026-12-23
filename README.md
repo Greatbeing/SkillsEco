@@ -113,8 +113,9 @@ Three designed rules, no designed outcomes: **contract matching, fulfillment acc
 
 ### Select and account
 
-- **Population registry** (`scan`) — cross-host inventory of skill directories; duplicate and niche-overlap detection; contract-silent skills (missing/vague descriptions) called out instead of silently mis-ranked.
-- **Selector** (`select`) — activation selection by task and context budget, with an exploration quota so unproven skills get trials without hijacking real tasks. Semantic ranking via any OpenAI-compatible embedding endpoint; the TF-IDF fallback is labelled degraded in every result and carries body-aware scoring (Exp 003) plus a cross-lingual zh↔en lexical repair (Exp 004), each switchable back to its baseline.
+- **Population registry** (`scan`) — cross-host inventory of skill directories; duplicate and niche-overlap detection; contract-silent skills (missing/vague descriptions) called out instead of silently mis-ranked. Records content `sha256`/`mtime` (cross-root content drift, with forwarding stubs classified rather than counted as drift), flags strict-YAML escape suspects, supports `--ignore` path globs, `--prompt-clip` for the description prefix a host index shows, `--host-snapshot` loader visibility, and records declared `platforms`/`loadable_on_host` without silently dropping skills.
+- **Selector** (`select`) — activation selection by task and context budget, with an exploration quota so unproven skills get trials without hijacking real tasks. Semantic ranking via any OpenAI-compatible embedding endpoint; the TF-IDF fallback is labelled degraded in every result and carries body-aware scoring (Exp 003) plus a cross-lingual zh↔en lexical repair (Exp 004), each switchable back to its baseline. Embedding vectors are cached in a float64 binary store (legacy JSON caches migrate automatically) and dense pair similarities are cached by active-population fingerprint.
+- **Usage seed import** (`import-usage`) — import a host usage record (e.g. Hermes `.usage.json`) as idempotent, half-weight **seed** records for cold-start ranking. Usage is never treated as measured outcome and never counts toward policy/quarantine/breed thresholds.
 - **Fulfillment ledger** (`record`, `report`) — which composition ran, on what task, outcome `success` / `partial` / `failure` / `negative_transfer`, review burden, elapsed time. Gain/regression dual report; objective vector Q/T/C/L/R reported separately, never blended into a single score before weights are calibrated.
 - **Evidence chain** — selection events are append-only with a unique `run_id`; recording an outcome links to its selection and rejects unknown, mismatched, or duplicate run_ids; a baseline must point at a recorded evaluation of the same task. Task success and measured gain stay distinct.
 
@@ -140,6 +141,7 @@ skillseco record "that task" --composition deep-research \
   --outcome success --review-burden 2 --task-type research --elapsed-min 30
 
 skillseco report     # gain/regression dual report
+skillseco import-usage ~/AppData/Local/hermes/skills/.usage.json --dry-run  # seed-only cold start
 skillseco network --format html --out network.html
 skillseco breed      # pairs whose evidence earns speciation
 ```
@@ -195,9 +197,10 @@ Semantic selection is optional: set `SKILLSECO_EMBEDDING_BASE_URL`, `SKILLSECO_E
 
 ## Status
 
-- **Shipped in v0.3.1** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, `checkup` population health report, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub` and the CLI. 193 tests, CI on ubuntu + windows × Python 3.10–3.13.
+- **Shipped in v0.3.1** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, `checkup` population health report, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub`, `import-usage` seed import and the CLI. 208 tests, CI on ubuntu + windows × Python 3.10–3.13.
 - **Not yet implemented — and not claimed anywhere** — memory population, in-host sensors (capture is opt-in and agent-reported, labelled as such; no causal proof), automatic policy application.
-- **Known limits** — overlap/network computation is O(n²) pure Python (a few seconds for hundreds of skills with embeddings cached); selection quality depends on description quality. Field blind spots from five months of real use (host-loader visibility, cross-root content drift, the host's 60-char description clip, usage-record import, `.archive` exclusion) are listed in [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
+- **Field checks (2026-12-21 case)** — content drift hashes, strict-YAML escape check, loader visibility snapshot, 60-char prompt clip, `.archive`/path ignore globs, platform loadability and usage seed import are implemented in `scan`/`import-usage`; see [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
+- **Known limits** — overlap/network computation is O(n²) pure Python (a few seconds for hundreds of skills with embeddings cached); full scans still walk the root trees; selection quality depends on description quality.
 
 ## Documentation
 

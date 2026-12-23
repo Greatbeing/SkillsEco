@@ -18,10 +18,15 @@ the built-in role/family heuristics only use generic naming conventions.
 """
 from __future__ import annotations
 
+import fnmatch
+import hashlib
 import json
 import math
+import os
 import re
+import sys
 from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .dense import center_vectors, dot
@@ -93,6 +98,12 @@ class Skill:
     origin: str = "unknown"  # curated | external | bred | self-generated | unknown (RSI quarantine lane)
     body: str = ""  # SKILL.md body after frontmatter; body-aware retrieval
     # index (Experiment 003). Never serialized: to_dict drops it.
+    sha256: str = ""  # SKILL.md content hash for cross-root drift detection
+    mtime: str = ""  # SKILL.md mtime in UTC ISO-8601
+    yaml_ok: bool = True  # False when a double-quoted scalar has an invalid YAML escape
+    loader_visible: bool | None = None  # host loader snapshot saw this name
+    platforms: list = field(default_factory=list)
+    loadable_on_host: bool | None = None  # None when the skill declares no platforms
 
     @property
     def contract_complete(self) -> bool:
@@ -211,8 +222,176 @@ def _overlay_string(ov: dict, key: str, name: str) -> str:
     return value.strip()
 
 
+def _frontmatter_block(text: str) -> str:
+    if not text.startswith("---"):
+        return ""
+    end = text.find("\n---", 3)
+    return text[3:end] if end != -1 else ""
+
+
+# YAML double-quoted scalar escapes (YAML 1.2): \0 \a \b \t \n \v \f \r \e
+# \" \/ \\ \N \_ \L \P \x \u \U and escaped space. A Windows path with single
+# backslashes inside double quotes is invalid for a strict YAML loader.
+_YAML_ESCAPES = set("0abtnvfre \"/\\N_LPxuU")
+
+
+def _yaml_escape_suspect(block: str) -> bool:
+    """True when a double-quoted scalar contains an invalid YAML escape.
+
+    Zero-dependency targeted check for the field-recorded host-loader failure
+    (a lenient parser accepts it while strict yaml.safe_load rejects the skill).
+    """
+    for match in re.finditer(r'"(?:[^"\\]|\\.)*"', block):
+        inner = match.group(0)[1:-1]
+        i = 0
+        while i < len(inner):
+            if inner[i] == "\\":
+                if i + 1 >= len(inner) or inner[i + 1] not in _YAML_ESCAPES:
+                    return True
+                i += 2
+            else:
+                i += 1
+    return False
+
+
+def load_host_snapshot(path) -> set:
+    """Names a host loader reported as loaded (list, object, or lines)."""
+    text = read_text(Path(path).expanduser())
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return {line.strip() for line in text.splitlines() if line.strip()}
+    items = data
+    if isinstance(data, dict):
+        items = data.get("skills", data.get("names", []))
+        if isinstance(items, dict):
+            items = list(items.keys())
+    names = set()
+    if isinstance(items, list):
+        for item in items:
+            if isinstance(item, str) and item.strip():
+                names.add(item.strip())
+            elif isinstance(item, dict):
+                for key in ("skill_name", "frontmatter_name", "name"):
+                    value = item.get(key)
+                    if isinstance(value, str) and value.strip():
+                        names.add(value.strip())
+    return names
+
+
+_PLATFORM_ALIASES = {
+    "windows": {"windows", "win32", "win", "nt"},
+    "macos": {"macos", "mac", "darwin", "osx"},
+    "linux": {"linux", "gnu/linux"},
+}
+
+
+def _host_platform() -> str:
+    if sys.platform.startswith("win"):
+        return "windows"
+    if sys.platform == "darwin":
+        return "macos"
+    return "linux"
+
+
+def _parse_platforms(fm: dict) -> list:
+    raw = fm.get("platforms", fm.get("platform"))
+    if raw is None:
+        return []
+    text = str(raw).strip()
+    if not text:
+        return []
+    if "[" in text:
+        end = text.find("]", text.find("["))
+        text = text[text.find("[") + 1:end] if end != -1 else text[text.find("[") + 1:]
+    text = text.replace("\r", " ").replace("\n", " ")
+    out = []
+    for part in re.split(r"[,，\s]+", text):
+        token = part.strip().strip("\"'").lower()
+        if token.startswith("-"):
+            token = token[1:].strip()
+        if not token or ":" in token:
+            continue
+        if token not in out:
+            out.append(token)
+    return out
+
+
+def _loadable_on_host(platforms: list) -> bool | None:
+    if not platforms:
+        return None
+    declared = set(platforms)
+    known = set().union(*_PLATFORM_ALIASES.values())
+    if not (declared & known):
+        return None
+    return bool(declared & _PLATFORM_ALIASES[_host_platform()])
+
+
+_REDIRECT_REF = re.compile(r"`([^`\r\n]+?SKILL\.md)`")
+
+
+def _forwarded_target(path: Path, text: str):
+    """Resolved SKILL.md target of a short forwarding stub, or None."""
+    if len(text.splitlines()) > 25 or len(text.encode("utf-8")) > 4096:
+        return None
+    body = re.sub(r"^---.*?^---\s*", "", text, count=1, flags=re.S | re.M).strip()
+    if not body or len(body.splitlines()) > 8 or "\n#" in "\n" + body:
+        return None
+    for raw in _REDIRECT_REF.findall(body):
+        candidate = Path(raw.strip()).expanduser()
+        if not candidate.is_absolute():
+            candidate = path.parent / candidate
+        try:
+            if candidate.is_file():
+                return candidate.resolve()
+        except OSError:
+            continue
+    return None
+
+
+def _is_forwarded_pair(a_path: Path, a_text: str, b_path: Path, b_text: str) -> bool:
+    a_target, b_target = _forwarded_target(a_path, a_text), _forwarded_target(b_path, b_text)
+    if a_target is None and b_target is None:
+        return False
+    try:
+        a_real, b_real = a_path.resolve(), b_path.resolve()
+    except OSError:
+        return False
+    return ((a_target is not None and a_target == b_real)
+            or (b_target is not None and b_target == a_real)
+            or (a_target is not None and a_target == b_target))
+
+
+def _iter_skill_files(root_path: Path) -> list:
+    """Deterministic SKILL.md paths under root, following junctions/symlinks.
+
+    os.scandir with cached DirEntry types avoids pathlib.rglob's per-entry
+    path construction; on the local Magpie junction layout it is ~2x faster
+    and returns the same sorted set.
+    """
+    found, stack = [], [str(root_path)]
+    while stack:
+        directory = stack.pop()
+        try:
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    try:
+                        if entry.is_dir(follow_symlinks=True):
+                            stack.append(entry.path)
+                        elif entry.name == "SKILL.md" and entry.is_file(follow_symlinks=True):
+                            found.append(Path(entry.path))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    found.sort()
+    return found
+
+
 def scan(roots, overlay: dict | None = None, stopped: set | None = None,
-         meta: set | None = None) -> dict:
+         meta: set | None = None, ignore: list | None = None,
+         prompt_clip: int | None = None,
+         host_names: set | None = None) -> dict:
     """Scan skill roots. Returns {skills, duplicates, summary, warnings, encoding_errors}.
 
     overlay: {skill_name: {trigger_description, trigger_description_append,
@@ -223,41 +402,82 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
 
     meta: maintenance-only skills (e.g. a skill that syncs the skill repo):
     registered and counted, never selected for a task.
+
+    Field-report additions: sha256/mtime per SKILL.md (content drift is no
+    longer hidden), yaml_ok escape check, optional ignore globs matched on path
+    segments, prompt_clip for the N-char description prefix a host index shows,
+    and optional host_names for loader visibility. Platform-declared skills keep
+    their registry entry and are marked loadable_on_host.
     """
     overlay = overlay or {}
     stopped = set(stopped or ())
     meta = set(meta or ())
+    ignore = [str(p) for p in (ignore or []) if str(p)]
+    clip = max(1, int(prompt_clip)) if prompt_clip is not None else None
     parsed, duplicates, seen = [], [], {}
     warnings, encoding_errors = [], []
+    ignored_skills = 0
+    read_cache = {}
     for root in roots:
         root_path = Path(root).expanduser()
         if not root_path.exists():
             continue
-        for f in sorted(root_path.rglob("SKILL.md")):
+        for f in _iter_skill_files(root_path):
+            if ignore:
+                rel_parts = f.relative_to(root_path).parts[:-1]
+                if any(fnmatch.fnmatch(part, pat)
+                       for part in rel_parts for pat in ignore):
+                    ignored_skills += 1
+                    continue
             try:
-                raw = f.read_bytes()
-            except OSError as exc:
-                warnings.append(f"cannot read {f}: {exc}")
-                continue
-            try:
-                text = raw.decode("utf-8-sig")
-            except UnicodeDecodeError:
-                encoding_errors.append(str(f))
-                text = raw.decode("utf-8", errors="replace")
-            fm = _parse_frontmatter(text)
+                real = os.path.realpath(f)
+            except OSError:
+                real = str(f)
+            cached = read_cache.get(real)
+            if cached is None:
+                try:
+                    raw = f.read_bytes()
+                except OSError as exc:
+                    warnings.append(f"cannot read {f}: {exc}")
+                    continue
+                try:
+                    text = raw.decode("utf-8-sig")
+                except UnicodeDecodeError:
+                    encoding_errors.append(str(f))
+                    text = raw.decode("utf-8", errors="replace")
+                fm = _parse_frontmatter(text)
+                sha = hashlib.sha256(raw).hexdigest()
+                try:
+                    mtime = datetime.fromtimestamp(
+                        f.stat().st_mtime, tz=timezone.utc).isoformat()
+                except OSError:
+                    mtime = ""
+                yaml_ok = not _yaml_escape_suspect(_frontmatter_block(text))
+                cached = (text, fm, sha, mtime, yaml_ok)
+                read_cache[real] = cached
+            text, fm, sha, mtime, yaml_ok = cached
             name = (fm.get("name") or f.parent.name).strip().strip("\"'")
             if not name:
                 warnings.append(f"skill without a name skipped: {f}")
                 continue
             if name in seen:
-                duplicates.append({"name": name, "kept": seen[name], "ignored": str(f)})
+                kept_path, kept_sha, kept_text = seen[name]
+                same_content = kept_sha == sha
+                forwarded = (not same_content and _is_forwarded_pair(
+                    Path(kept_path), kept_text, f, text))
+                duplicates.append({
+                    "name": name, "kept": kept_path, "ignored": str(f),
+                    "kept_sha256": kept_sha, "ignored_sha256": sha,
+                    "same_content": same_content,
+                    "redirect_stub": forwarded,
+                })
                 continue
-            seen[name] = str(f)
-            parsed.append((name, f, text, fm))
+            seen[name] = (str(f), sha, text)
+            parsed.append((name, f, text, fm, sha, mtime, yaml_ok))
 
-    names = {name for name, _, _, _ in parsed}
+    names = {name for name, *_ in parsed}
     skills = []
-    for name, f, text, fm in parsed:
+    for name, f, text, fm, sha, mtime, yaml_ok in parsed:
         ov = overlay.get(name, {})
         if not isinstance(ov, dict):
             raise ValueError(f"overlay entry for {name!r} must be a JSON object")
@@ -275,6 +495,8 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
             trigger_desc = (trigger_desc + " " + trigger_append).strip()
             if source == "frontmatter":
                 source = "overlay_append"
+        if clip is not None:
+            trigger_desc = trigger_desc[:clip].strip()
         triggers = _extract_triggers(name, trigger_desc)
         ov_triggers = ov.get("triggers") or []
         if not isinstance(ov_triggers, list):
@@ -324,6 +546,7 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
         parents = _split_names(ov.get("parents")) if ov.get("parents") is not None else _split_names(fm.get("parents"))
         origin = str(ov.get("origin") or fm.get("origin") or fm.get("provenance")
                      or "unknown").strip().strip("\"'").lower() or "unknown"
+        platforms = _parse_platforms(fm)
         skills.append(Skill(
             name=name, path=str(f), description=desc,
             trigger_description=trigger_desc, triggers=triggers,
@@ -332,6 +555,9 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
             parents=parents, origin=origin,
             body=text[text.find("\n---", 3) + 4:] if text.startswith("---")
             and text.find("\n---", 3) != -1 else text,
+            sha256=sha, mtime=mtime, yaml_ok=yaml_ok,
+            loader_visible=((name in host_names) if host_names is not None else None),
+            platforms=platforms, loadable_on_host=_loadable_on_host(platforms),
         ))
 
     summary = {
@@ -350,6 +576,16 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
                                 for src in ("frontmatter", "derived", "overlay",
                                             "overlay_append", "missing")},
         "overlay_unused": sorted(set(overlay) - names),
+        "content_drift": sorted({d["name"] for d in duplicates
+                                 if not d["same_content"]
+                                 and not d.get("redirect_stub")}),
+        "yaml_suspect": [s.name for s in skills if not s.yaml_ok],
+        "loader_hidden": ([s.name for s in skills if s.loader_visible is False]
+                          if host_names is not None else None),
+        "prompt_clip": clip,
+        "ignored_skills": ignored_skills,
+        "unloadable_on_host": [s.name for s in skills
+                               if s.loadable_on_host is False],
     }
     return {"skills": skills, "duplicates": duplicates, "summary": summary,
             "warnings": warnings, "encoding_errors": encoding_errors}
@@ -436,13 +672,76 @@ def _strip_template_boilerplate(text: str) -> str:
     return text
 
 
+PAIR_CACHE_VERSION = "pair-v1"
+
+
+def _pair_cache_file(embedder, active, texts):
+    """Derived pair-similarity cache path, or None when the embedder has no
+    content-addressed cache directory (custom/TF-IDF embedders skip it)."""
+    marker = getattr(embedder, "cache_path", None)
+    if marker is None:
+        return None
+    signature = json.dumps([
+        PAIR_CACHE_VERSION, embedder.name,
+        bool(getattr(embedder, "center_embeddings", False)),
+        getattr(embedder, "model", ""), getattr(embedder, "base_url", ""),
+        [[s.name, t] for s, t in zip(active, texts)],
+    ], ensure_ascii=False, separators=(",", ":"))
+    digest = hashlib.sha256(signature.encode("utf-8")).hexdigest()[:16]
+    return Path(marker).with_name(f"pairs-{digest}.json")
+
+
+def _load_pair_cache(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not (isinstance(data, dict) and data.get("version") == 1
+            and isinstance(data.get("pairs"), list)):
+        return None
+    out = []
+    for item in data["pairs"]:
+        if not (isinstance(item, (list, tuple)) and len(item) == 3
+                and isinstance(item[0], str) and isinstance(item[1], str)):
+            return None
+        similarity = item[2]
+        if isinstance(similarity, bool) or not isinstance(similarity, (int, float)):
+            return None
+        out.append({"a": item[0], "b": item[1], "similarity": float(similarity)})
+    return out
+
+
+def _save_pair_cache(path, pairs) -> None:
+    tmp = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({
+            "version": 1,
+            "pairs": [[p["a"], p["b"], p["similarity"]] for p in pairs],
+        }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        if tmp is not None:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+
+
 def pair_similarities(skills, embedder) -> list:
     """All active-pair trigger similarities, descending."""
     active = [s for s in skills if s.status == "active"]
     if len(active) < 2:
         return []
-    vecs = embedder.embed([_strip_template_boilerplate(s.trigger_description)
-                           for s in active])
+    texts = [_strip_template_boilerplate(s.trigger_description)
+             for s in active]
+    cache_file = _pair_cache_file(embedder, active, texts)
+    if cache_file is not None:
+        cached = _load_pair_cache(cache_file)
+        if cached is not None:
+            return cached
+    vecs = embedder.embed(texts)
     if getattr(embedder, "center_embeddings", False):
         vecs, _ = center_vectors(vecs)
     out = []
@@ -460,7 +759,10 @@ def pair_similarities(skills, embedder) -> list:
             for j in range(i + 1, len(active)):
                 out.append({"a": active[i].name, "b": active[j].name,
                             "similarity": round(embedder.cosine(vecs[i], vecs[j]), 3)})
-    return sorted(out, key=lambda x: (-x["similarity"], x["a"], x["b"]))
+    result = sorted(out, key=lambda x: (-x["similarity"], x["a"], x["b"]))
+    if cache_file is not None:
+        _save_pair_cache(cache_file, result)
+    return result
 
 
 # Backward-compatible alias.

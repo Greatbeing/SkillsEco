@@ -23,6 +23,7 @@ import math
 import os
 import random
 import re
+import struct
 import time
 import urllib.error
 import urllib.request
@@ -33,13 +34,15 @@ from pathlib import Path
 
 from . import crosslingual
 from .dense import center_vectors, dot, shift_vector
-from .io_utils import read_text, write_text
 from .ledger import TASK_TYPES
 from .quarantine import quarantined
 from .registry import ROLE_ORDER
 
 DEFAULT_BUDGET_CHARS = 32000
 _HEADING_RE = re.compile(r"^\s{0,3}#{1,4}\s+(.+?)\s*#*\s*$", re.M)
+# Binary cache: fixed-width float64 records preserve exact JSON float values while
+# avoiding a multi-second whole-file JSON parse on every CLI start.
+_CACHE_MAGIC = b"SKILLSECO-EMB1\n"
 
 
 class TfidfEmbedder:
@@ -156,10 +159,17 @@ class OpenAICompatibleEmbedder:
         self.timeout = self._env_number("SKILLSECO_EMBEDDING_TIMEOUT",
                                         self.TIMEOUT, float, 0.001)
         self._cache = {}
+        self._keys = []
+        self._present = set()
+        self._index = {}
+        self._blob = b""
+        self._dims = None
         if cache_dir is None:
             cache_dir = os.environ.get("SKILLSECO_CACHE_DIR") or Path.home() / ".skillseco" / "cache"
         digest = hashlib.sha256(f"{self.base_url}|{self.model}".encode("utf-8")).hexdigest()[:16]
-        self.cache_path = Path(cache_dir).expanduser() / f"embeddings-{digest}.json"
+        base = Path(cache_dir).expanduser()
+        self.cache_path = base / f"embeddings-{digest}.bin"
+        self.legacy_cache_path = base / f"embeddings-{digest}.json"
         self._load_cache_file()
 
     @staticmethod
@@ -179,28 +189,147 @@ class OpenAICompatibleEmbedder:
     def _key(text: str) -> str:
         return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
-    def _load_cache_file(self) -> None:
+    def _remember(self, key: str, vec=None) -> None:
+        if key not in self._present:
+            self._present.add(key)
+            self._keys.append(key)
+        if vec is not None:
+            self._cache[key] = vec
+
+    def _has(self, key: str) -> bool:
+        return key in self._present
+
+    def _decode(self, key: str) -> list:
+        if key in self._cache:
+            return self._cache[key]
+        offset = self._index.get(key)
+        if offset is None or not self._dims:
+            raise KeyError(key)
+        vec = list(struct.unpack_from(f"<{self._dims}d", self._blob, offset))
+        self._cache[key] = vec
+        return vec
+
+    def _load_binary_cache(self, raw: bytes) -> bool:
+        if not raw.startswith(_CACHE_MAGIC):
+            return False
+        line_end = raw.find(b"\n", len(_CACHE_MAGIC))
+        if line_end == -1:
+            return False
         try:
-            data = json.loads(read_text(self.cache_path))
+            header = json.loads(raw[len(_CACHE_MAGIC):line_end].decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            return False
+        if not (isinstance(header, dict)
+                and header.get("base_url") == self.base_url
+                and header.get("model") == self.model):
+            return False
+        dims, count = header.get("dims"), header.get("count")
+        if (not isinstance(dims, int) or isinstance(dims, bool) or dims <= 0
+                or not isinstance(count, int) or isinstance(count, bool) or count < 0):
+            return False
+        record = 64 + dims * 8
+        start = line_end + 1
+        if len(raw) != start + count * record:
+            return False
+        keys, index = [], {}
+        for i in range(count):
+            off = start + i * record
+            try:
+                key = raw[off:off + 64].decode("ascii")
+            except UnicodeDecodeError:
+                return False
+            if len(key) != 64 or any(c not in "0123456789abcdef" for c in key):
+                return False
+            if key in index:
+                return False
+            keys.append(key)
+            index[key] = off + 64
+        self._blob = raw
+        self._dims = dims
+        self._keys = keys
+        self._present = set(keys)
+        self._index = index
+        return True
+
+    def _load_legacy_json(self) -> bool:
+        try:
+            data = json.loads(self.legacy_cache_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return
+            return False
         if not (isinstance(data, dict) and data.get("base_url") == self.base_url
                 and data.get("model") == self.model and isinstance(data.get("vectors"), dict)):
-            return
+            return False
+        loaded, dims = False, None
         for key, vec in data["vectors"].items():
             if isinstance(key, str) and isinstance(vec, list) and vec and all(
                     isinstance(x, (int, float)) and not isinstance(x, bool) for x in vec):
-                self._cache[key] = [float(x) for x in vec]
+                values = [float(x) for x in vec]
+                if dims is None:
+                    dims = len(values)
+                if len(values) != dims:
+                    continue
+                self._remember(key, values)
+                loaded = True
+        if loaded:
+            self._dims = dims
+            if self._save_cache_file():
+                try:
+                    self.legacy_cache_path.unlink()
+                except OSError:
+                    pass
+        return loaded
 
-    def _save_cache_file(self) -> None:
+    def _load_cache_file(self) -> None:
         try:
-            payload = json.dumps({
-                "base_url": self.base_url, "model": self.model,
-                "vectors": self._cache,
-            }, ensure_ascii=False)
-            write_text(self.cache_path, payload)
+            raw = self.cache_path.read_bytes()
         except OSError:
-            pass  # cache is best-effort; never fail an embedding call over it
+            raw = None
+        if raw is not None:
+            try:
+                if self._load_binary_cache(raw):
+                    return
+            except (OSError, ValueError):
+                pass
+        self._load_legacy_json()
+
+    def _save_cache_file(self) -> bool:
+        if not self._keys:
+            return True
+        dims = self._dims
+        if not dims:
+            return False
+        header = json.dumps({
+            "base_url": self.base_url, "model": self.model,
+            "dims": dims, "count": len(self._keys),
+        }, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
+        record = dims * 8
+        chunks = [_CACHE_MAGIC, header]
+        for key in self._keys:
+            chunks.append(key.encode("ascii"))
+            if key in self._index:
+                off = self._index[key]
+                chunks.append(self._blob[off:off + record])
+            else:
+                vec = self._cache.get(key)
+                if vec is None or len(vec) != dims:
+                    return False
+                chunks.append(struct.pack(f"<{dims}d", *vec))
+        data = b"".join(chunks)
+        tmp = self.cache_path.with_name(
+            f"{self.cache_path.name}.{os.getpid()}.tmp")
+        try:
+            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(tmp, "wb") as handle:
+                handle.write(data)
+                handle.flush()
+            os.replace(tmp, self.cache_path)
+            return True
+        except OSError:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+            return False  # cache is best-effort; never fail an embedding call over it
 
     @staticmethod
     def _retry_delay(exc: urllib.error.HTTPError, body: str, attempt: int):
@@ -296,11 +425,9 @@ class OpenAICompatibleEmbedder:
         dims = {len(v) for v in vectors}
         if len(dims) != 1:
             raise EmbeddingError("embedding response invalid: inconsistent vector dimensions")
-        if self._cache:
-            cached_dim = len(next(iter(self._cache.values())))
-            if cached_dim != next(iter(dims)):
-                raise EmbeddingError("embedding dimension changed for this endpoint/model; "
-                                   "clear the embedding cache and retry")
+        if self._dims is not None and self._dims != next(iter(dims)):
+            raise EmbeddingError("embedding dimension changed for this endpoint/model; "
+                               "clear the embedding cache and retry")
         return vectors
 
     def embed(self, texts: list) -> list:
@@ -310,19 +437,21 @@ class OpenAICompatibleEmbedder:
         keys = [self._key(t) for t in texts]
         missing, seen = [], set()
         for t, k in zip(texts, keys):
-            if k not in self._cache and k not in seen:
+            if not self._has(k) and k not in seen:
                 seen.add(k)
                 missing.append(t)
         for start in range(0, len(missing), self.batch_size):
             batch = missing[start:start + self.batch_size]
             vectors = self._fetch(batch)
+            if self._dims is None:
+                self._dims = len(vectors[0])
             for t, vec in zip(batch, vectors):
-                self._cache[self._key(t)] = vec
+                self._remember(self._key(t), vec)
             # Persist after every batch: rate limits commonly interrupt a
             # 265-skill warm-up midway, and losing completed work would make
             # the next attempt pay for the same embeddings again.
             self._save_cache_file()
-        return [self._cache[k] for k in keys]
+        return [self._decode(k) for k in keys]
 
     def embed_query(self, text: str):
         return self.embed([text])[0]

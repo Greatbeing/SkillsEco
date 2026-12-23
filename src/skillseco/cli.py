@@ -26,10 +26,12 @@ from .negative import audit as negative_audit
 from .organize import default_state_path, organize_cycle, recall as organize_recall
 from .network import build_network, render_html
 from .policy import evaluate
-from .registry import (load_overlay, load_sequences, niche_overlaps,
-                       pair_similarities, scan)
+from .registry import (load_host_snapshot, load_overlay, load_sequences,
+                       niche_overlaps, pair_similarities, scan)
 from .selector import (DEFAULT_BUDGET_CHARS, EmbeddingError, default_embedder,
                        select)
+from .usage import (USAGE_IMPORT_SOURCE, USAGE_TASK_PREFIX, load_usage,
+                    select_rows, usage_note, usage_payload)
 
 DEFAULT_ROOTS = ["~/.claude/skills", "~/.agents/skills", "~/.codex/skills",
                  "~/.config/opencode/skills", "~/workspace/custom-skills"]
@@ -84,19 +86,35 @@ def resolve_settings(args, config: dict) -> dict:
     roots = getattr(args, "roots", None) or config.get("roots") or DEFAULT_ROOTS
     if isinstance(roots, str):
         roots = [roots]
+    configured_ignore = config.get("ignore") or []
+    if isinstance(configured_ignore, str):
+        configured_ignore = [configured_ignore]
+    ignore = ([str(p) for p in configured_ignore if str(p)]
+              + [str(p) for p in (getattr(args, "ignore", None) or []) if str(p)])
+    prompt_clip = getattr(args, "prompt_clip", None)
+    if prompt_clip is None:
+        prompt_clip = config.get("prompt_clip")
+    host_snapshot = (getattr(args, "host_snapshot", None)
+                     or config.get("host_snapshot"))
     return {
         "roots": [str(r) for r in roots],
         "overlay": getattr(args, "overlay", None) or config.get("overlay"),
         "stopped": stopped,
         "meta": meta,
         "ledger": getattr(args, "ledger", None) or config.get("ledger") or DEFAULT_LEDGER,
+        "ignore": ignore,
+        "prompt_clip": prompt_clip,
+        "host_snapshot": host_snapshot,
     }
 
 
 def _registry(settings):
     overlay = load_overlay(settings["overlay"])
+    host = settings.get("host_snapshot")
+    host_names = load_host_snapshot(host) if host else None
     return scan(settings["roots"], overlay=overlay, stopped=settings["stopped"],
-                meta=settings.get("meta"))
+                meta=settings.get("meta"), ignore=settings.get("ignore") or None,
+                prompt_clip=settings.get("prompt_clip"), host_names=host_names)
 
 
 def _split_csv(value) -> list:
@@ -117,6 +135,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--meta", help="comma-separated maintenance-only skill names "
                                   "(registered, never selected; added to config list)")
     p.add_argument("--ledger", help="ledger JSONL path")
+    p.add_argument("--prompt-clip", type=int, metavar="N",
+                   help="score/overlap on the first N chars of the description "
+                        "(the prefix a host prompt index actually shows; "
+                        "Hermes clips to 60)")
+    p.add_argument("--ignore", action="append", metavar="GLOB",
+                   help="skip path segments matching GLOB, e.g. .archive "
+                        "(repeatable; added to any configured ignore list)")
+    p.add_argument("--host-snapshot", metavar="PATH",
+                   help="host loader snapshot (names it reported as loaded); "
+                        "sets loader_visible for each scanned skill")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("scan", help="population registry + niche overlaps")
@@ -228,6 +256,16 @@ def _build_parser() -> argparse.ArgumentParser:
                    "full-chain rate, stalled loads, divergence")
 
     sub.add_parser("report", help="gain/regression dual report + evidence linkage")
+
+    pu = sub.add_parser("import-usage",
+                        help="import a host usage record (e.g. Hermes "
+                             ".usage.json) as seed records (cold-start credit, "
+                             "never policy/quarantine/breed evidence)")
+    pu.add_argument("path", help="usage JSON: {skill_name: {use_count, ...}}")
+    pu.add_argument("--min-uses", type=int, default=1,
+                    help="only import skills with use_count >= N (default 1)")
+    pu.add_argument("--dry-run", action="store_true",
+                    help="print what would be imported; write nothing")
 
     po = sub.add_parser("organize", help="self-organization cycle: credit tiers "
                         "+ audit proposals + toxicity cold layer + hub render "
@@ -347,6 +385,37 @@ def _run(argv=None) -> int:
                 handle.write(review.report(data))
         print(json.dumps(data, indent=2, ensure_ascii=True))
         return code
+
+    if args.cmd == "import-usage":
+        usage = load_usage(args.path)
+        rows = select_rows(usage, args.min_uses)
+        already = {name for e in ledger.evaluations()
+                   if e.get("evaluation_source") == USAGE_IMPORT_SOURCE
+                   for name in (e.get("composition") or [])}
+        todo = [row for row in rows if row[0] not in already]
+        imported = 0
+        if not args.dry_run:
+            for name, _use_count, stats in todo:
+                ledger.record(
+                    f"{USAGE_TASK_PREFIX}: {name}", [name], "success",
+                    note=usage_note(name, stats), seed=True,
+                    evaluation_source=USAGE_IMPORT_SOURCE,
+                    environment={"source": "usage.json"},
+                    usage=usage_payload(stats))
+                imported += 1
+        print(json.dumps({
+            "path": str(Path(args.path).expanduser()),
+            "usage_entries": len(usage),
+            "min_uses": args.min_uses,
+            "candidates": len(rows),
+            "skipped_existing": len(rows) - len(todo),
+            "imported": imported,
+            "dry_run": bool(args.dry_run),
+            "would_import": len(todo) if args.dry_run else 0,
+            "top": [{"skill": name, "use_count": count}
+                    for name, count, _st in todo[:5]],
+        }, ensure_ascii=False, indent=2))
+        return 0
 
     if args.cmd == "record":
         composition = _split_csv(args.composition)
