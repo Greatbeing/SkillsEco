@@ -15,6 +15,9 @@ from .capture import CaptureLog
 from .evidence import bundle, digest, doctor, trace
 from .registry import _parse_frontmatter
 
+BENCH_CACHE_VERSION = "bench-v1"
+_BENCH_STATUSES = {"pass", "mismatch", "timeout", "error"}
+
 
 def _copy(root, dest, files):
     for name in files:
@@ -87,7 +90,56 @@ def _execute(root, files, case, timeout, log, skill, run_id):
         return {"status": status, "ms": elapsed, "run_id": run_id}
 
 
-def compare(before, after, cases, log=None, timeout=10, previous=None):
+def _bench_cache_file(cache_dir, context, versions, side, cases):
+    key = json.dumps({
+        "version": BENCH_CACHE_VERSION,
+        "context": {k: context[k] for k in (
+            "schema", "skill", "suite", "python", "platform", "timeout_s")},
+        "side": side,
+        "bundle_version": versions[side],
+        "case_ids": [case["id"] for case in cases],
+    }, sort_keys=True, ensure_ascii=False)
+    return Path(cache_dir).expanduser() / f"bench-{digest(key.encode('utf-8'))[:16]}.json"
+
+
+def _load_bench_cache(path, cases):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not (isinstance(data, dict) and data.get("version") == BENCH_CACHE_VERSION
+            and isinstance(data.get("cases"), dict)):
+        return None
+    statuses = {}
+    for case in cases:
+        item = data["cases"].get(case["id"])
+        if not isinstance(item, dict) or item.get("status") not in _BENCH_STATUSES:
+            return None
+        statuses[case["id"]] = item["status"]
+    return statuses
+
+
+def _save_bench_cache(path, cases, statuses):
+    tmp = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({
+            "version": BENCH_CACHE_VERSION,
+            "cases": {case["id"]: {"status": statuses[case["id"]]}
+                      for case in cases},
+        }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        if tmp is not None:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+
+
+def compare(before, after, cases, log=None, timeout=10, previous=None,
+            cache_dir=None):
     if not isinstance(cases, list) or not cases or timeout <= 0:
         raise ValueError("provide a nonempty JSON case array and a positive timeout")
     ids = set()
@@ -149,15 +201,34 @@ def compare(before, after, cases, log=None, timeout=10, previous=None):
         except (KeyError, TypeError) as exc:
             raise ValueError("malformed previous report") from exc
     batch = token_hex(8)
+    # Evaluation amortization is explicit opt-in and never used while recording
+    # trace events (a cached result must not fabricate host events).
+    cache_enabled = cache_dir is not None and not (log and log.enabled)
+    cached_sides, fresh_statuses = {}, {}
+    if cache_enabled:
+        for side in ("before", "after"):
+            path = _bench_cache_file(cache_dir, context, versions, side, cases)
+            statuses = _load_bench_cache(path, cases)
+            if statuses is not None:
+                cached_sides[side] = statuses
+            else:
+                fresh_statuses[side] = {}
     results = []
     for i, case in enumerate(cases):
         row = {"id": case["id"]}
         order = ("before", "after") if i % 2 == 0 else ("after", "before")
         for side in order:
+            if side in cached_sides:
+                row[side] = {"status": cached_sides[side][case["id"]],
+                             "ms": 0, "run_id": None, "cached": True}
+                continue
             run_id = f"{batch}-{i}-{side}"
-            row[side] = _execute(
+            result = _execute(
                 *sources[side], case, timeout, log, versions[side], run_id
             )
+            row[side] = result
+            if cache_enabled:
+                fresh_statuses[side][case["id"]] = result["status"]
         a, b = row["before"]["status"], row["after"]["status"]
         if a == "pass":
             row["change"] = "stable_pass" if b == "pass" else "regression"
@@ -166,6 +237,12 @@ def compare(before, after, cases, log=None, timeout=10, previous=None):
         else:
             row["change"] = "gain" if b == "pass" else "stable_failure"
         results.append(row)
+    if cache_enabled:
+        for side, statuses in fresh_statuses.items():
+            if statuses:
+                _save_bench_cache(
+                    _bench_cache_file(cache_dir, context, versions, side, cases),
+                    cases, statuses)
     counts = Counter(r["change"] for r in results)
     verdict = (
         "regression"

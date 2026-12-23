@@ -109,11 +109,11 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 
 - **`doctor`**——只读盘点同名技能包，比较 manifest、脚本、引用与资源。区分别名、跳转存根、路由索引、完全相同的副本、仅 CRLF 差异、manifest 差异、仅资源差异及不可读条目；跳转存根与路由索引属于布局指针，不计入待复核数。未传 `--paths` 时本地路径不会进入 JSON。
 - **`trace` · `hook`**——检查宿主观测事件、自报结果与更正，不把文件加载当成调用，也不把任务成功当成实测贡献。可选的 Claude Code `PostToolUse` 适配器记录 `Read` 与 `Skill` 调用，不保存提示词、原始路径、参数或工具输出。
-- **`bench`**——对可信、自包含的 Python 技能脚本做配对检查。单一总通过率会掩盖退化；`--previous` 在接受修复前校验基线版本、用例集与运行环境。
+- **`bench`**——对可信、自包含的 Python 技能脚本做配对检查。单一总通过率会掩盖退化；`--previous` 在接受修复前校验基线版本、用例集与运行环境。可选 `--cache` 在技能 bundle、用例集与运行环境完全一致时复用每个版本的用例状态（`--record` 时禁用；命中行标记 `cached: true`）。
 
 ### 选择与记账
 
-- **种群登记**（`scan`）——跨宿主盘点技能目录；重复与生态位重叠检测；契约沉默的技能（描述缺失/含糊）被点名，而不是被悄悄排错名次。记录内容 `sha256`/`mtime`（跨根内容漂移，跳转存根单独归类而不计入漂移）、标记严格 YAML 转义可疑项；支持 `--ignore` 路径 glob、`--prompt-clip`（宿主索引实际显示的描述前缀）、`--host-snapshot` 宿主加载可见性，并记录声明的 `platforms`/`loadable_on_host`，不悄悄删掉技能。
+- **种群登记**（`scan`）——跨宿主盘点技能目录；重复与生态位重叠检测；契约沉默的技能（描述缺失/含糊）被点名，而不是被悄悄排错名次。记录内容 `sha256`/`mtime`（跨根内容漂移，跳转存根单独归类而不计入漂移）、标记严格 YAML 转义可疑项；支持 `--ignore` 路径 glob、`--prompt-clip`（宿主索引实际显示的描述前缀）、`--host-snapshot` 宿主加载可见性，并记录声明的 `platforms`/`loadable_on_host`，不悄悄删掉技能。CLI 扫描复用持久化快照，按扫描目录与文件 stat 身份校验，内容或目录变化即失效。
 - **选择器**（`select`）——按任务与上下文预算做激活选择，带探索配额：未证明的技能能获得试用机会，但劫持不了真实任务。语义排序走任意 OpenAI 兼容 embedding 端点；TF-IDF 降级在每个结果里明示，绝不冒充语义，并带 body-aware 评分（实验 003）与中英跨语言词面修复（实验 004），各有开关回基线。Embedding 向量以 float64 二进制缓存（旧 JSON 缓存自动迁移），稠密相似度结果按 active 种群指纹缓存。
 - **使用记录种子导入**（`import-usage`）——把宿主使用记录（如 Hermes `.usage.json`）幂等导入为半权重 **seed** 记录，用于冷启动排序；使用次数绝不当作实测结果，也永不计入 policy/quarantine/breed 阈值。
 - **履约账本**（`record`、`report`）——哪个组合跑了什么任务、结果 `success` / `partial` / `failure` / `negative_transfer`、审查负担、耗时。增益/回归双报；目标向量 Q/T/C/L/R 分开报，权重校准前绝不合成单一分数。
@@ -197,7 +197,7 @@ $ skillseco policy
 
 ## 状态
 
-- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub`、`import-usage` 种子导入与 CLI。208 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub`、`import-usage` 种子导入与 CLI。215 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 - **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
 - **田野盲区检查（2026-12-21 案例）**——内容漂移哈希、严格 YAML 转义检查、加载器可见性快照、60 字描述截断、`.archive`/路径忽略、平台可用性与使用记录种子导入已落入 `scan`/`import-usage`；见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 - **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能在 embedding 已缓存时约几秒）；全量扫描仍需遍历根目录树；选择质量取决于技能描述质量。

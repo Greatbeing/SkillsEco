@@ -25,7 +25,7 @@ accounting, selection pressure — and do not design composition outcomes.
 | Component | Module | What it does |
 |---|---|---|
 | UTF-8 I/O | `io_utils.py` | Explicit UTF-8 reads (BOM-tolerant) and LF writes; `configure_stdio` emits UTF-8 on pipes/files so Windows legacy code pages cannot corrupt text |
-| Population registry | `registry.py` | Cross-host scan of `SKILL.md` folders (junction-aware walk + physical-file read dedupe); machine-readable trigger descriptions (frontmatter → derived → overlay repair); generic role/family heuristics plus overlay overrides; duplicate and niche-overlap detection; contract-silence and encoding-error reporting; separate `metadata_cost` vs `activation_cost` (full SKILL.md chars). Field checks: `sha256`/`mtime` and `content_drift` (forwarding stubs classified via `redirect_stub`), strict-YAML escape suspects (`yaml_ok`), `ignore` globs, `prompt_clip`, `host_names` loader visibility, and `platforms`/`loadable_on_host`. Dense pair similarities cache by active-population fingerprint. |
+| Population registry | `registry.py` | Cross-host scan of `SKILL.md` folders (junction-aware walk + physical-file read dedupe); machine-readable trigger descriptions (frontmatter → derived → overlay repair); generic role/family heuristics plus overlay overrides; duplicate and niche-overlap detection; contract-silence and encoding-error reporting; separate `metadata_cost` vs `activation_cost` (full SKILL.md chars). Field checks: `sha256`/`mtime` and `content_drift` (forwarding stubs classified via `redirect_stub`), strict-YAML escape suspects (`yaml_ok`), `ignore` globs, `prompt_clip`, `host_names` loader visibility, and `platforms`/`loadable_on_host`. Dense pair similarities cache by active-population fingerprint; CLI scans reuse a persistent snapshot validated by root/directory/file stat identity (content or directory changes invalidate it). |
 | Selector | `selector.py` | Activation selection under a context budget measured in real activation cost (full SKILL.md characters); semantic embeddings (pluggable; dense vectors are population-centered and use a calibrated relevance floor), bounded contextual-credit adjustment, relevance-gated exploration quota, quarantine lane, transitive lineage subsumption (an offspring suppresses all ancestors, not just direct parents) |
 | Quarantine | `quarantine.py` | RSI entry lane for self-generated skills: never primary/strong until non-seed ledger evidence reaches the graduation bar; joins only via exploration trials; graduate bar reads the non-seed `evidence` block |
 | Fulfillment ledger | `ledger.py` | Append-only UTF-8 JSONL (cross-process lock + fsync); **selection events** (`record_selection` → `run_id`) kept apart from **evaluation records**; `record(..., run_id, baseline_run_id)` validates task/context match and links recommendation vs actual composition; linked success without baseline is neutral; legacy rows stay `legacy_unlinked`; gain/regression dual report + objective vector (Q/T/C/L/R); contextual credit; tolerant of corrupt lines; annotation overlay |
@@ -82,8 +82,9 @@ no body text). Selection budgets use `activation_cost`.
   invocation still pays embedder cache load plus registry scan. The binary
   cache loads in tens of milliseconds, and derived pair similarity caches
   keyed by the active population avoid recomputing O(n²) pairs when nothing
-  changed: warm `scan` on the local 272-skill population is about 2–3 s
-  including the filesystem walk. All-pairs similarity is still O(n²) on a
+  changed: warm `scan` on the local 272-skill population is about 1.5 s
+  with the persistent scan snapshot (about 2–3 s when it must be rebuilt).
+  All-pairs similarity is still O(n²) on a
   cache miss; a cold embedding call still waits on the endpoint.
 - **Credit** is equal-split across the composition, then shrunk by
   context similarity: same task_type full, adjacent half, unrelated

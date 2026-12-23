@@ -18,7 +18,7 @@ from . import __version__
 from .breed import MIN_GAINS, eligible_pairs, pair_evidence, render_scaffold
 from .capture import (EVENT_TYPES, SOURCES, CaptureLog, completeness,
                       skill_version_hash, sync_to_ledger)
-from .io_utils import configure_stdio, read_text, write_text
+from .io_utils import configure_stdio, default_cache_dir, read_text, write_text
 from .ledger import Ledger, OUTCOMES
 from .hub import direct_by_credit, render_hub
 from .checkup import checkup as population_checkup, render_markdown
@@ -114,7 +114,8 @@ def _registry(settings):
     host_names = load_host_snapshot(host) if host else None
     return scan(settings["roots"], overlay=overlay, stopped=settings["stopped"],
                 meta=settings.get("meta"), ignore=settings.get("ignore") or None,
-                prompt_clip=settings.get("prompt_clip"), host_names=host_names)
+                prompt_clip=settings.get("prompt_clip"), host_names=host_names,
+                cache_dir=default_cache_dir())
 
 
 def _split_csv(value) -> list:
@@ -332,6 +333,9 @@ def _build_parser() -> argparse.ArgumentParser:
     check.add_argument('cases', type=Path)
     check.add_argument('--trust-scripts', action='store_true', required=True, help='execute local code; no sandbox')
     check.add_argument('--record', action='store_true', help='append trace events locally')
+    check.add_argument('--cache', action='store_true',
+                       help='reuse per-revision case statuses when bundle, suite '
+                            'and runner context match (opt-in; disabled with --record)')
     check.add_argument('--timeout', type=int, default=10)
     check.add_argument('--html', help='new offline report file')
     check.add_argument('--save', type=Path, help='save machine-readable result to a new file')
@@ -364,7 +368,10 @@ def _run(argv=None) -> int:
         elif args.cmd == 'doctor':
             if args.html and not args.demo:
                 raise ValueError('--html requires --demo for doctor')
-            data = bench.demo() if args.demo else evidence.doctor(settings['roots'], log.events(), paths=args.paths)
+            data = (bench.demo() if args.demo else
+                    evidence.doctor(settings['roots'], log.events(),
+                                    paths=args.paths,
+                                    cache_dir=default_cache_dir()))
         else:
             cases = json.loads(args.cases.read_text(encoding='utf-8-sig'))
             log.enabled = args.record and os.environ.get('SKILLSECO_CAPTURE','').lower() not in ('off','0','false','no')
@@ -375,7 +382,10 @@ def _run(argv=None) -> int:
                     raise ValueError('invalid prior benchmark report')
             if args.save and args.save.exists():
                 raise ValueError('choose a new --save file')
-            data = bench.compare(args.before, args.after, cases, log, args.timeout, previous)
+            cache_dir = (default_cache_dir()
+                         if args.cache and not args.record else None)
+            data = bench.compare(args.before, args.after, cases, log,
+                                 args.timeout, previous, cache_dir=cache_dir)
             if args.save:
                 with args.save.open('x', encoding='utf8') as handle:
                     json.dump(data, handle, indent=2)

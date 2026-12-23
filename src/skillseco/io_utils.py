@@ -6,10 +6,16 @@ locale (Windows defaults to a legacy ANSI code page such as cp936).
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 ENCODING = "utf-8"
+
+
+def default_cache_dir() -> Path:
+    raw = (os.environ.get("SKILLSECO_CACHE_DIR") or "").strip()
+    return Path(raw).expanduser() if raw else Path.home() / ".skillseco" / "cache"
 
 
 def read_text(path, *, errors: str = "strict") -> str:

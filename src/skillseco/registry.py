@@ -362,14 +362,14 @@ def _is_forwarded_pair(a_path: Path, a_text: str, b_path: Path, b_text: str) -> 
             or (a_target is not None and a_target == b_target))
 
 
-def _iter_skill_files(root_path: Path) -> list:
-    """Deterministic SKILL.md paths under root, following junctions/symlinks.
+def _walk_skill_files(root_path: Path) -> tuple:
+    """Deterministic SKILL.md paths plus scanned-directory mtimes under root.
 
     os.scandir with cached DirEntry types avoids pathlib.rglob's per-entry
     path construction; on the local Magpie junction layout it is ~2x faster
     and returns the same sorted set.
     """
-    found, stack = [], [str(root_path)]
+    found, dirs, stack = [], {}, [str(root_path)]
     while stack:
         directory = stack.pop()
         try:
@@ -382,16 +382,106 @@ def _iter_skill_files(root_path: Path) -> list:
                             found.append(Path(entry.path))
                     except OSError:
                         continue
+            dirs[directory] = os.stat(directory).st_mtime_ns
         except OSError:
             continue
     found.sort()
-    return found
+    return found, dirs
+
+
+def _iter_skill_files(root_path: Path) -> list:
+    return _walk_skill_files(root_path)[0]
+
+
+SCAN_CACHE_VERSION = "scan-v1"
+
+
+def _scan_cache_path(cache_dir, roots, ignore):
+    payload = json.dumps([
+        SCAN_CACHE_VERSION, os.getcwd(),
+        [str(Path(r).expanduser()) for r in roots], list(ignore),
+    ], ensure_ascii=False, separators=(",", ":"))
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+    return Path(cache_dir).expanduser() / f"scan-{digest}.json"
+
+
+def _stat_matches(path, mtime_ns, ctime_ns, size):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return False
+    return (st.st_mtime_ns == mtime_ns and st.st_ctime_ns == ctime_ns
+            and st.st_size == size)
+
+
+def _load_scan_cache(cache_path: Path):
+    """Return cached (parsed, duplicates, warnings, encoding_errors,
+    ignored_skills) if every recorded directory/file still has the same
+    stat identity, else None (caller performs a full scan)."""
+    try:
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not (isinstance(data, dict) and data.get("version") == SCAN_CACHE_VERSION):
+        return None
+    try:
+        for root, existed, mtime_ns in data["root_states"]:
+            p = Path(root)
+            if existed:
+                if not p.exists() or p.stat().st_mtime_ns != mtime_ns:
+                    return None
+            elif p.exists():
+                return None
+        for directory, mtime_ns in data["dirs"]:
+            if os.stat(directory).st_mtime_ns != mtime_ns:
+                return None
+        for real, mtime_ns, ctime_ns, size in data["files"]:
+            if not _stat_matches(real, mtime_ns, ctime_ns, size):
+                return None
+        info = data["file_info"]
+        parsed = []
+        for name, path, real in data["parsed"]:
+            entry = info[real]
+            parsed.append((name, Path(path), entry["text"], entry["fm"],
+                           entry["sha"], entry["mtime"], entry["yaml_ok"]))
+        duplicates = data["duplicates"]
+        ignored = int(data.get("ignored_skills", 0))
+    except (KeyError, TypeError, ValueError, OSError):
+        return None
+    return parsed, duplicates, [], [], ignored
+
+
+def _save_scan_cache(cache_path: Path, root_states, dirs, files,
+                     file_info, parsed_refs, duplicates, ignored_skills):
+    tmp = None
+    try:
+        payload = {
+            "version": SCAN_CACHE_VERSION,
+            "root_states": root_states,
+            "dirs": [[d, m] for d, m in dirs.items()],
+            "files": files,
+            "file_info": file_info,
+            "parsed": parsed_refs,
+            "duplicates": duplicates,
+            "ignored_skills": ignored_skills,
+        }
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False,
+                                  separators=(",", ":")), encoding="utf-8")
+        os.replace(tmp, cache_path)
+    except OSError:
+        if tmp is not None:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
 
 
 def scan(roots, overlay: dict | None = None, stopped: set | None = None,
          meta: set | None = None, ignore: list | None = None,
          prompt_clip: int | None = None,
-         host_names: set | None = None) -> dict:
+         host_names: set | None = None, cache_dir=None) -> dict:
     """Scan skill roots. Returns {skills, duplicates, summary, warnings, encoding_errors}.
 
     overlay: {skill_name: {trigger_description, trigger_description_append,
@@ -414,66 +504,91 @@ def scan(roots, overlay: dict | None = None, stopped: set | None = None,
     meta = set(meta or ())
     ignore = [str(p) for p in (ignore or []) if str(p)]
     clip = max(1, int(prompt_clip)) if prompt_clip is not None else None
-    parsed, duplicates, seen = [], [], {}
-    warnings, encoding_errors = [], []
-    ignored_skills = 0
-    read_cache = {}
-    for root in roots:
-        root_path = Path(root).expanduser()
-        if not root_path.exists():
-            continue
-        for f in _iter_skill_files(root_path):
-            if ignore:
-                rel_parts = f.relative_to(root_path).parts[:-1]
-                if any(fnmatch.fnmatch(part, pat)
-                       for part in rel_parts for pat in ignore):
-                    ignored_skills += 1
-                    continue
+    parsed = None
+    cache_path = _scan_cache_path(cache_dir, roots, ignore) if cache_dir else None
+    if cache_path is not None:
+        cached_scan = _load_scan_cache(cache_path)
+        if cached_scan is not None:
+            parsed, duplicates, warnings, encoding_errors, ignored_skills = cached_scan
+    if parsed is None:
+        parsed, duplicates, seen = [], [], {}
+        warnings, encoding_errors = [], []
+        ignored_skills = 0
+        read_cache = {}
+        root_states, dirs_seen, files_seen, file_info = [], {}, [], {}
+        parsed_refs = []
+        for root in roots:
+            root_path = Path(root).expanduser()
             try:
-                real = os.path.realpath(f)
+                root_stat = root_path.stat()
+                root_states.append([str(root_path), True, root_stat.st_mtime_ns])
+                root_exists = True
             except OSError:
-                real = str(f)
-            cached = read_cache.get(real)
-            if cached is None:
+                root_states.append([str(root_path), False, None])
+                root_exists = False
+            if not root_exists:
+                continue
+            skill_files, root_dirs = _walk_skill_files(root_path)
+            dirs_seen.update(root_dirs)
+            for f in skill_files:
+                if ignore:
+                    rel_parts = f.relative_to(root_path).parts[:-1]
+                    if any(fnmatch.fnmatch(part, pat)
+                           for part in rel_parts for pat in ignore):
+                        ignored_skills += 1
+                        continue
                 try:
-                    raw = f.read_bytes()
-                except OSError as exc:
-                    warnings.append(f"cannot read {f}: {exc}")
-                    continue
-                try:
-                    text = raw.decode("utf-8-sig")
-                except UnicodeDecodeError:
-                    encoding_errors.append(str(f))
-                    text = raw.decode("utf-8", errors="replace")
-                fm = _parse_frontmatter(text)
-                sha = hashlib.sha256(raw).hexdigest()
-                try:
-                    mtime = datetime.fromtimestamp(
-                        f.stat().st_mtime, tz=timezone.utc).isoformat()
+                    real = os.path.realpath(f)
                 except OSError:
-                    mtime = ""
-                yaml_ok = not _yaml_escape_suspect(_frontmatter_block(text))
-                cached = (text, fm, sha, mtime, yaml_ok)
-                read_cache[real] = cached
-            text, fm, sha, mtime, yaml_ok = cached
-            name = (fm.get("name") or f.parent.name).strip().strip("\"'")
-            if not name:
-                warnings.append(f"skill without a name skipped: {f}")
-                continue
-            if name in seen:
-                kept_path, kept_sha, kept_text = seen[name]
-                same_content = kept_sha == sha
-                forwarded = (not same_content and _is_forwarded_pair(
-                    Path(kept_path), kept_text, f, text))
-                duplicates.append({
-                    "name": name, "kept": kept_path, "ignored": str(f),
-                    "kept_sha256": kept_sha, "ignored_sha256": sha,
-                    "same_content": same_content,
-                    "redirect_stub": forwarded,
-                })
-                continue
-            seen[name] = (str(f), sha, text)
-            parsed.append((name, f, text, fm, sha, mtime, yaml_ok))
+                    real = str(f)
+                cached = read_cache.get(real)
+                if cached is None:
+                    try:
+                        raw = f.read_bytes()
+                        file_stat = f.stat()
+                    except OSError as exc:
+                        warnings.append(f"cannot read {f}: {exc}")
+                        continue
+                    try:
+                        text = raw.decode("utf-8-sig")
+                    except UnicodeDecodeError:
+                        encoding_errors.append(str(f))
+                        text = raw.decode("utf-8", errors="replace")
+                    fm = _parse_frontmatter(text)
+                    sha = hashlib.sha256(raw).hexdigest()
+                    mtime = datetime.fromtimestamp(
+                        file_stat.st_mtime, tz=timezone.utc).isoformat()
+                    yaml_ok = not _yaml_escape_suspect(_frontmatter_block(text))
+                    cached = (text, fm, sha, mtime, yaml_ok)
+                    read_cache[real] = cached
+                    files_seen.append([real, file_stat.st_mtime_ns,
+                                       file_stat.st_ctime_ns, file_stat.st_size])
+                    file_info[real] = {"text": text, "fm": fm, "sha": sha,
+                                       "mtime": mtime, "yaml_ok": yaml_ok}
+                text, fm, sha, mtime, yaml_ok = cached
+                name = (fm.get("name") or f.parent.name).strip().strip("\"'")
+                if not name:
+                    warnings.append(f"skill without a name skipped: {f}")
+                    continue
+                if name in seen:
+                    kept_path, kept_sha, kept_text = seen[name]
+                    same_content = kept_sha == sha
+                    forwarded = (not same_content and _is_forwarded_pair(
+                        Path(kept_path), kept_text, f, text))
+                    duplicates.append({
+                        "name": name, "kept": kept_path, "ignored": str(f),
+                        "kept_sha256": kept_sha, "ignored_sha256": sha,
+                        "same_content": same_content,
+                        "redirect_stub": forwarded,
+                    })
+                    continue
+                seen[name] = (str(f), sha, text)
+                parsed.append((name, f, text, fm, sha, mtime, yaml_ok))
+                parsed_refs.append([name, str(f), real])
+        if (cache_path is not None and not warnings and not encoding_errors
+                and files_seen):
+            _save_scan_cache(cache_path, root_states, dirs_seen, files_seen,
+                             file_info, parsed_refs, duplicates, ignored_skills)
 
     names = {name for name, *_ in parsed}
     skills = []

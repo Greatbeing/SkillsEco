@@ -139,8 +139,8 @@ def _compare(a, b):
     return ("manifest" if "SKILL.md" in changed else "resources"), changed, [ha, hb]
 
 
-def doctor(roots, events, *, paths=False):
-    reg = scan(roots)
+def doctor(roots, events, *, paths=False, cache_dir=None):
+    reg = scan(roots, cache_dir=cache_dir)
     history = defaultdict(Counter)
     for e in events:
         skill = e.get("skill") or {}
