@@ -108,7 +108,7 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 ### 盘点与验证
 
 - **`doctor`**——只读盘点同名技能包，比较 manifest、脚本、引用与资源。区分别名、跳转存根、路由索引、完全相同的副本、仅 CRLF 差异、manifest 差异、仅资源差异及不可读条目；跳转存根与路由索引属于布局指针，不计入待复核数。未传 `--paths` 时本地路径不会进入 JSON。
-- **`trace` · `hook`**——检查宿主观测事件、自报结果与更正，不把文件加载当成调用，也不把任务成功当成实测贡献。可选的 Claude Code `PostToolUse` 适配器记录 `Read` 与 `Skill` 调用，不保存提示词、原始路径、参数或工具输出。
+- **`trace` · `hook`**——检查宿主观测事件、自报结果与更正，不把文件加载当成调用，也不把任务成功当成实测贡献。可选的 Claude Code `PostToolUse` 适配器记录 `Read` 与 `Skill` 调用，不保存提示词、原始路径、参数或工具输出；同一 hook 入口也接受任意适配器输出的规范化宿主事件（`event_type`、`run_id`、`source`、`skill`、`payload`）。捕获去重使用带校验的 run_id 侧车索引（JSONL 仍是事实源）。
 - **`bench`**——对可信、自包含的 Python 技能脚本做配对检查。单一总通过率会掩盖退化；`--previous` 在接受修复前校验基线版本、用例集与运行环境。可选 `--cache` 在技能 bundle、用例集与运行环境完全一致时复用每个版本的用例状态（`--record` 时禁用；命中行标记 `cached: true`）。
 
 ### 选择与记账
@@ -123,9 +123,9 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 
 - **选择压力策略**（`policy`）——账本驱动的晋升/降级/退役提案，冷启动保护（少于 3 次运行永不降级退役），以及自生成技能的**隔离区**：无账本证据者只走探索试用，毕业门槛 ≥3 次运行、≥0.8 成功率、0 回归。所有动作都是审批门后的提案——什么都不自动执行。
 - **负选择**（`audit`）——名称冲突、生态位近重复、过期无账本证据、契约不完整，全部是审批门后的提案。选择真正挣钱的是否决权一侧。
-- **履约捕获**（`capture`、`capture-sync`、`capture-report`）——opt-in 捕获事件闭环进账本评估（默认 dry-run、run_id 必须匹配已记录选择、幂等）；完整性报告点名卡在 load 无 outcome 的条目。这是摊薄机制本身：评估成为工作的副产品。
-- **自组织**（`organize`、`recall`、`hub`）——信用分层、audit 提案、毒性冷层与 hub 渲染。`organize` 默认 shadow；`--apply` 需要 30 天 L1 复核门（带日期、去重、限定策略范围的裁决）。
-- **关系网络**（`network`）——七层边（complement / niche / substitute / cross_ref / bridge / lineage / sequence），JSON 或力导向 HTML 页。
+- **履约捕获**（`capture`、`capture-sync`、`capture-report`）——opt-in 捕获事件闭环进账本评估（默认 dry-run、run_id 必须匹配已记录选择、幂等）；完整性报告点名卡在 load 无 outcome 的条目。`record`/`capture`/`capture-sync` 可选 `--auto-baseline`，把同任务最近一条非种子评估作为已记录基线并标注 `baseline_inferred`——绝不伪造基线。这是摊薄机制本身：评估成为工作的副产品。
+- **自组织**（`organize`、`recall`、`hub`）——信用分层、audit 提案、毒性冷层与 hub 渲染。`organize` 默认 shadow；`--apply` 需要 30 天 L1 复核门（带日期、去重、限定策略范围的裁决）。`hub --tree-dir DIR` 写出两级索引：≤1024 字节的根描述只列分片标签，分片文件合起来恰好包含每个索引技能一次，种群增长不再撑大常驻描述。
+- **关系网络**（`network`）——七层边（complement / niche / substitute / cross_ref / bridge / lineage / sequence），JSON 或力导向 HTML 页；前端用 Barnes-Hut 四叉树（每帧 O(n log n)）替代全对斥力。
 - **物种形成**（`breed`）——账本证据够格繁殖的组合对，以及带血统的子代技能脚手架。
 - **包装技能**（`skills/skillseco/SKILL.md`）——放进 agent 的技能目录，agent 就知道何时体检、任务前选择、任务后记账。
 - **技能体检**（`checkup`）——一份只读健康报告：七维评分（契约/重复/过期/信用/生态位覆盖/毒性/证据供给）、问题清单、缺的 3 个动作。毒性检测器未武装时分数封顶，「无嫌疑」永不读作「干净」。见 `docs/CHECKUP.md`。
@@ -197,7 +197,7 @@ $ skillseco policy
 
 ## 状态
 
-- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub`、`import-usage` 种子导入与 CLI。215 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub`、`import-usage` 种子导入与 CLI。222 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 - **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
 - **田野盲区检查（2026-12-21 案例）**——内容漂移哈希、严格 YAML 转义检查、加载器可见性快照、60 字描述截断、`.archive`/路径忽略、平台可用性与使用记录种子导入已落入 `scan`/`import-usage`；见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 - **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能在 embedding 已缓存时约几秒）；全量扫描仍需遍历根目录树；选择质量取决于技能描述质量。

@@ -273,7 +273,45 @@ def post_tool_use(log, event):
     from .ledger import _locked
 
     with _locked(log.path.with_suffix(".hook.lock")):
-        if any(e["run_id"] == rid for e in log.events()):
+        if log.has_run_id(rid):
             return {"recorded": False, "duplicate": True}
         log.record(kind, rid, "observed", skill=skill, host={"harness": "claude-code"})
     return {"recorded": True, "run_id": rid, "event": kind}
+
+
+def ingest_host_event(log, event):
+    """Record a normalized host capture event (any harness adapter).
+
+    Schema: {event_type, run_id, source?, skill? or skill_name?, task?,
+    task_type?, host?, payload?}. The same capture log, redaction and opt-in
+    rules apply; this is only the transport-neutral entry point."""
+    from .capture import EVENT_TYPES, SOURCES
+
+    if not isinstance(event, dict):
+        raise ValueError("host event must be a JSON object")
+    event_type = event.get("event_type")
+    run_id = event.get("run_id")
+    source = event.get("source", "observed")
+    if event_type not in EVENT_TYPES:
+        raise ValueError(f"event_type must be one of {EVENT_TYPES}")
+    if source not in SOURCES:
+        raise ValueError(f"source must be one of {SOURCES}")
+    if not isinstance(run_id, str) or not run_id:
+        raise ValueError("run_id is required")
+    skill = event.get("skill")
+    if skill is None and event.get("skill_name"):
+        skill = {"name": event["skill_name"]}
+    if skill is not None and not isinstance(skill, dict):
+        raise ValueError("skill must be an object")
+    payload = event.get("payload") or {}
+    if not isinstance(payload, dict):
+        raise ValueError("payload must be an object")
+    host = event.get("host") if isinstance(event.get("host"), dict) else None
+    if not log.enabled:
+        return {"recorded": False, "reason": "opted out"}
+    entry = log.record(
+        event_type, run_id, source, skill=skill,
+        task=event.get("task"), task_type=event.get("task_type"),
+        host=host, payload=payload)
+    return {"recorded": entry is not None,
+            "run_id": run_id, "event": event_type}

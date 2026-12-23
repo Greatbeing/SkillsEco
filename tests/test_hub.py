@@ -1,7 +1,8 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-from skillseco.hub import hub_description, render_hub, direct_by_credit
+from skillseco.hub import (hub_description, render_hub, direct_by_credit,
+                           hub_description_nonuniform, is_opaque)
 from skillseco.registry import Skill
 
 def mk(n, desc="does a thing with triggers"):
@@ -21,8 +22,6 @@ def test_render_and_direct():
     out = render_hub(skills, direct=["skill-1"])
     assert "skillseco-hub" in out and "Direct-pinned" in out
     assert direct_by_credit(skills, {"skill-2": 3.0, "skill-1": 1.0})[0] == "skill-2"
-
-from skillseco.hub import hub_description_nonuniform, is_opaque
 
 def test_nonuniform_folds_suffix_family_and_glosses_opaque():
     skills = ([Skill(name=f"ljg-{w}", path="/x", description="认知技能")

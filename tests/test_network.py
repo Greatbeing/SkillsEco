@@ -275,6 +275,10 @@ class NetworkTest(unittest.TestCase):
         self.assertNotIn("https://cdn", html)
         # embedded data round-trips
         self.assertIn(json.dumps("complement"), html)
+        # Barnes-Hut quadtree replaces the per-frame O(n^2) repulsion loop
+        self.assertIn("function qtBuild", html)
+        self.assertIn("qtForce(root,n,acc)", html)
+        self.assertNotIn("for(let i=0;i<nodes.length;i++)for(let j=i+1", html)
 
     def test_render_html_escapes_script_injection_and_title(self):
         evil_task = "</script><script>alert('xss')</script>"

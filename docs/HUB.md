@@ -38,3 +38,13 @@ pick==gold 0.425 @980B, non-uniform **0.700 @1024B**, native-flat
 loses precision mainly by folding away identity; the same bytes
 spent non-uniformly close ~55% of the gap to native. Single model,
 single run — bounds in the results file.
+
+- **Tree hub** (`skillseco hub --tree-dir DIR`): for populations where
+  even folded family labels exceed 1024 bytes, write `SKILL.md` with a
+  bounded description listing as many shard labels as fit plus
+  `shards/*.md` files. Every indexed skill appears in exactly one shard;
+  direct-pinned skills appear only in the root. The local 254-active
+  population produces 45 shards and a 632/1024-byte root description;
+  tested up to 2,000 synthetic skills with the same bound. Trigger
+  quality of the tree variant is not yet live-model tested, so the flat
+  uniform/non-uniform hubs remain the defaults.

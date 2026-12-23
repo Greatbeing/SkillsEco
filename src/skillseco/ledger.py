@@ -455,6 +455,28 @@ class Ledger:
         return matches[0]
 
     # --------------------------------------------------------------- analysis
+    def infer_baseline(self, task: str | None, exclude_run_id: str | None = None):
+        """Latest non-seed recorded evaluation of the same task, if any.
+
+        Opt-in baseline suggestion helper: returns {"run_id", "outcome"} or
+        None. It only points at a genuinely recorded evaluation of the same
+        task; it never invents an outcome."""
+        if not isinstance(task, str) or not task.strip():
+            return None
+        candidates = [
+            e for e in self.evaluations()
+            if not is_seed(e)
+            and e.get("task") == task
+            and e.get("outcome") in OUTCOMES
+            and isinstance(e.get("run_id"), str) and e.get("run_id")
+            and e.get("run_id") != exclude_run_id
+        ]
+        if not candidates:
+            return None
+        candidates.sort(key=lambda e: e.get("ts", ""))
+        chosen = candidates[-1]
+        return {"run_id": chosen["run_id"], "outcome": chosen["outcome"]}
+
     def contextual_credit(self, task_type: str | None = None,
                           host_model: str | None = None) -> dict:
         """Per-skill credit shrunk by context similarity and seed decay.

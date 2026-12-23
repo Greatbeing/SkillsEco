@@ -206,6 +206,9 @@ def _build_parser() -> argparse.ArgumentParser:
                     help="selection run_id from `select`; links recommendation to execution")
     pr.add_argument("--baseline-run-id", default=None,
                     help="run_id of a recorded linked evaluation used as the baseline")
+    pr.add_argument("--auto-baseline", action="store_true",
+                    help="opt-in: if baseline is absent, link the latest "
+                         "same-task non-seed evaluation (marked inferred)")
     pr.add_argument("--review-burden", type=float, default=None)
     pr.add_argument("--note", default="")
     pr.add_argument("--task-type", default=None)
@@ -241,6 +244,9 @@ def _build_parser() -> argparse.ArgumentParser:
                          "counted, toxicity evidence needs it (Exp019)")
     pc.add_argument("--baseline-run-id", default=None,
                     help="recorded baseline evaluation run_id (linked)")
+    pc.add_argument("--auto-baseline", action="store_true",
+                    help="opt-in: link the latest same-task non-seed evaluation "
+                         "as baseline when the outcome event has none")
     pc.add_argument("--composition", default=None,
                     help="comma-separated actual/recommended skill names")
     pc.add_argument("--task-type", default=None)
@@ -253,6 +259,9 @@ def _build_parser() -> argparse.ArgumentParser:
     pcs.add_argument("--apply", action="store_true",
                      help="actually write ledger evaluations "
                           "(default: dry-run report only)")
+    pcs.add_argument("--auto-baseline", action="store_true",
+                     help="opt-in: link the latest same-task non-seed evaluation "
+                          "as baseline when an outcome has none")
     sub.add_parser("capture-report", help="capture completeness: "
                    "full-chain rate, stalled loads, divergence")
 
@@ -298,6 +307,8 @@ def _build_parser() -> argparse.ArgumentParser:
     ph = sub.add_parser("hub", help="generate hub skill: directory compression "
                         "(1024B budget, tiered, credit-pinned direct skills)")
     ph.add_argument("--out", default=None, help="write SKILL.md here (default stdout)")
+    ph.add_argument("--tree-dir", default=None,
+                    help="write a two-level hub tree (SKILL.md + shards/) here")
     ph.add_argument("--direct-top-k", type=int, default=8)
     ph.add_argument("--nonuniform", action="store_true",
                     help="non-uniform budget: fold families, gloss opaque names (Exp016)")
@@ -361,7 +372,14 @@ def _run(argv=None) -> int:
         code = 0
         if args.cmd == 'hook':
             if log.enabled:
-                evidence.post_tool_use(log, json.loads(sys.stdin.buffer.read() if hasattr(sys.stdin, 'buffer') else sys.stdin.read()))
+                payload = json.loads(
+                    sys.stdin.buffer.read() if hasattr(sys.stdin, "buffer")
+                    else sys.stdin.read())
+                if isinstance(payload, dict) and "hook_event_name" in payload:
+                    evidence.post_tool_use(log, payload)
+                else:
+                    print(json.dumps(evidence.ingest_host_event(log, payload),
+                                     ensure_ascii=False))
             return 0
         if args.cmd == 'trace':
             data = evidence.trace(log.events(), args.run_id)
@@ -440,6 +458,20 @@ def _run(argv=None) -> int:
                     "unknown skill(s) in composition: " + ", ".join(unknown)
                     + " (not in scanned roots; fix the name, add the root, or pass "
                       "--allow-unknown to record an out-of-registry skill)")
+        baseline_run_id = args.baseline_run_id
+        environment = None
+        if (args.auto_baseline and not baseline_run_id
+                and not args.baseline_outcome):
+            task_lookup = args.task
+            if task_lookup is None and args.run_id:
+                task_lookup = next(
+                    (e.get("task") for e in ledger.entries()
+                     if e.get("event_type") == "selection"
+                     and e.get("run_id") == args.run_id), None)
+            candidate = ledger.infer_baseline(task_lookup, exclude_run_id=args.run_id)
+            if candidate:
+                baseline_run_id = candidate["run_id"]
+                environment = {"baseline_inferred": True}
         try:
             entry = ledger.record(
                 args.task, composition, args.outcome,
@@ -449,8 +481,9 @@ def _run(argv=None) -> int:
                 task_type=args.task_type, host_model=args.host_model,
                 elapsed_min=args.elapsed_min, risk_note=args.risk_note,
                 seed=args.seed, run_id=args.run_id,
-                baseline_run_id=args.baseline_run_id,
-                harness=args.harness, evaluation_source=args.evaluation_source)
+                baseline_run_id=baseline_run_id,
+                harness=args.harness, evaluation_source=args.evaluation_source,
+                environment=environment)
         except ValueError as exc:
             raise _CliError(str(exc)) from exc
         print(json.dumps(entry, ensure_ascii=False, indent=2))
@@ -481,6 +514,18 @@ def _run(argv=None) -> int:
             payload["baseline_outcome"] = args.baseline_outcome
         if args.baseline_run_id:
             payload["baseline_run_id"] = args.baseline_run_id
+        if args.auto_baseline and args.event == "outcome_reported" \
+                and not args.baseline_run_id and not args.baseline_outcome:
+            selection = next(
+                (e for e in ledger.entries()
+                 if e.get("event_type") == "selection"
+                 and e.get("run_id") == args.run_id), None)
+            if selection is not None:
+                candidate = ledger.infer_baseline(
+                    selection.get("task"), exclude_run_id=args.run_id)
+                if candidate:
+                    payload["baseline_run_id"] = candidate["run_id"]
+                    payload["baseline_inferred"] = True
         if args.composition:
             payload["composition"] = _split_csv(args.composition)
         if args.note:
@@ -503,7 +548,8 @@ def _run(argv=None) -> int:
                          .with_name("capture-events.jsonl"),
                          enabled=False)  # read-only path
         events = log.events()
-        out = (sync_to_ledger(events, ledger, apply=args.apply)
+        out = (sync_to_ledger(events, ledger, apply=args.apply,
+                              auto_baseline=args.auto_baseline)
                if args.cmd == "capture-sync" else completeness(events))
         print(json.dumps(out, ensure_ascii=False, indent=2))
         return 0
@@ -632,12 +678,25 @@ def _run(argv=None) -> int:
         credit = {n: s.get("credit", 0.0) for n, s in
                   ledger.report().get("per_skill", {}).items()}
         active = [sk for sk in reg["skills"] if sk.status == "active"]
-        text = render_hub(active, direct=direct_by_credit(active, credit, args.direct_top_k), nonuniform=args.nonuniform)
-        if args.out:
-            write_text(Path(args.out).expanduser(), text)
-            print(json.dumps({"written": args.out, "bytes": len(text.encode())}))
+        direct = direct_by_credit(active, credit, args.direct_top_k)
+        if args.tree_dir:
+            from .hub import render_hub_tree
+            if args.out:
+                raise ValueError("use either --out or --tree-dir, not both")
+            files, info = render_hub_tree(active, direct=direct)
+            root = Path(args.tree_dir).expanduser()
+            for rel, content in files.items():
+                write_text(root / rel, content)
+            print(json.dumps({
+                "written": str(root), "files": len(files), **info,
+            }, ensure_ascii=False, indent=2))
         else:
-            print(text)
+            text = render_hub(active, direct=direct, nonuniform=args.nonuniform)
+            if args.out:
+                write_text(Path(args.out).expanduser(), text)
+                print(json.dumps({"written": args.out, "bytes": len(text.encode())}))
+            else:
+                print(text)
     elif args.cmd == "organize":
         cap_log = CaptureLog(Path(settings["ledger"]).expanduser()
                              .with_name("capture-events.jsonl"), enabled=False)

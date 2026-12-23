@@ -626,11 +626,40 @@ const edges=NET.edges.filter(e=>byName[e.source]&&byName[e.target]);
 function resize(){W=cv.width=cv.clientWidth*devicePixelRatio;H=cv.height=Math.max(420,(innerHeight-190))*devicePixelRatio;
  cv.style.height=(H/devicePixelRatio)+"px";}
 addEventListener("resize",resize);resize();
+const QT_THETA=0.7,QT_CAP=4,QT_SOFT=40;
+function qtBuild(points,x0,y0,x1,y1,depth){
+ if(!points.length)return null;
+ let cx=0,cy=0;for(const p of points){cx+=p.x;cy+=p.y;}
+ const node={x0,y0,x1,y1,n:points.length,cx:cx/points.length,cy:cy/points.length,kids:null,items:null};
+ if(points.length<=QT_CAP||depth>24){node.items=points;return node;}
+ const mx=(x0+x1)/2,my=(y0+y1)/2,buckets=[[],[],[],[]];
+ for(const p of points){const k=(p.y>=my?2:0)+(p.x>=mx?1:0);buckets[k].push(p);}
+ const boxes=[[x0,y0,mx,my],[mx,y0,x1,my],[x0,my,mx,y1],[mx,my,x1,y1]];
+ node.kids=[];
+ for(let k=0;k<4;k++){if(buckets[k].length)node.kids.push(qtBuild(buckets[k],boxes[k][0],boxes[k][1],boxes[k][2],boxes[k][3],depth+1));}
+ return node;
+}
+function qtForce(node,p,acc){
+ if(!node||!node.n)return;
+ if(!node.kids){
+  for(const q of node.items){if(q===p)continue;
+   const dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy+QT_SOFT,f=2600/d2;
+   acc.vx+=dx*f;acc.vy+=dy*f;}
+  return;
+ }
+ const dx=p.x-node.cx,dy=p.y-node.cy,d2=dx*dx+dy*dy+QT_SOFT;
+ const size=Math.max(node.x1-node.x0,node.y1-node.y0);
+ if(size*size/d2<QT_THETA*QT_THETA){
+  const f=2600*node.n/d2;acc.vx+=dx*f;acc.vy+=dy*f;return;}
+ for(const kid of node.kids)qtForce(kid,p,acc);
+}
 function tick(){
  for(const n of nodes){n.vx*=0.82;n.vy*=0.82;}
- for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-  const a=nodes[i],b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+40;
-  const f=2600/d2;dx*=f;dy*=f;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy;}
+ let minx=Infinity,miny=Infinity,maxx=-Infinity,maxy=-Infinity;
+ for(const n of nodes){if(n.x<minx)minx=n.x;if(n.x>maxx)maxx=n.x;if(n.y<miny)miny=n.y;if(n.y>maxy)maxy=n.y;}
+ const span=Math.max(maxx-minx,maxy-miny,1),pad=span*0.01+1;
+ const root=qtBuild(nodes,minx-pad,miny-pad,maxx+pad,maxy+pad,0);
+ for(const n of nodes){const acc={vx:0,vy:0};qtForce(root,n,acc);n.vx+=acc.vx;n.vy+=acc.vy;}
  for(const e of edges){if(!show[e.type])continue;const a=byName[e.source],b=byName[e.target];
   const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,L=e.type==="substitute"?70:130;
   const f=(d-L)*0.008*(e.type==="complement"?2.2:1);
