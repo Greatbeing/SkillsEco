@@ -124,6 +124,7 @@ Three designed rules, no designed outcomes: **contract matching, fulfillment acc
 - **Selection-pressure policy** (`policy`) — promote / demote / retire proposals driven by the ledger, cold-start protection (skills with fewer than 3 runs are never demoted or retired), and a **quarantine lane** for self-generated skills without ledger evidence: exploration trials only, graduation at ≥3 runs, ≥0.8 success, 0 regressions. Every action is a proposal behind an approval gate — nothing applies automatically.
 - **Negative selection** (`audit`) — name conflicts, niche duplicates, stale skills with no ledger evidence, and incomplete contracts, all as approval-gated proposals. The veto side is where selection earns.
 - **Fulfillment capture** (`capture`, `capture-sync`, `capture-report`) — opt-in capture events close into ledger evaluations (dry-run by default, run_id must match a recorded selection, idempotent); completeness reporting names stalled loads with no outcome. Opt-in `--auto-baseline` on `record`/`capture`/`capture-sync` links the latest same-task non-seed evaluation as a recorded baseline and marks it `baseline_inferred` — no baseline is ever fabricated. This is the amortization mechanism: evaluation as a by-product of work.
+- **Gap discovery** (`gap`) — read-only, evidence-grounded missing-skill report: boundary references pointing at absent/inactive skills, missing workflow-sequence steps, missing lineage parents, host usage of absent/inactive skills (`--usage`), and empty-selection demand from the ledger. Every gap carries evidence, severity and a suggested query/acceptance check; nothing is installed or generated automatically (see [docs/GAP.md](docs/GAP.md)).
 - **Self-organization** (`organize`, `recall`, `hub`) — credit tiers, audit proposals, toxicity cold layer and hub render. `organize` defaults to shadow; `--apply` requires the 30-day L1 review gate with dated, deduplicated, policy-scoped verdicts. `hub --tree-dir DIR` writes a two-level index: a bounded ≤1024-byte root description listing shard labels plus per-shard files that together contain every indexed skill exactly once, so population growth does not grow the resident description.
 - **Relationship network** (`network`) — seven edge layers (complement / niche / substitute / cross_ref / bridge / lineage / sequence), as JSON or a force-directed HTML page using a Barnes-Hut quadtree (O(n log n) per frame) instead of all-pairs repulsion.
 - **Speciation** (`breed`) — composition pairs whose ledger evidence earns breeding, plus an offspring scaffold carrying its lineage.
@@ -142,6 +143,7 @@ skillseco record "that task" --composition deep-research \
 
 skillseco report     # gain/regression dual report
 skillseco import-usage ~/AppData/Local/hermes/skills/.usage.json --dry-run  # seed-only cold start
+skillseco gap --usage ~/AppData/Local/hermes/skills/.usage.json --format md  # read-only missing-skill gaps
 skillseco network --format html --out network.html
 skillseco breed      # pairs whose evidence earns speciation
 ```
@@ -197,7 +199,7 @@ Semantic selection is optional: set `SKILLSECO_EMBEDDING_BASE_URL`, `SKILLSECO_E
 
 ## Status
 
-- **Shipped in v0.3.1** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, `checkup` population health report, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub`, `import-usage` seed import and the CLI. 222 tests, CI on ubuntu + windows × Python 3.10–3.13.
+- **Shipped in v0.3.1** — the evidence loop runs end to end: `doctor` inventory, `trace` host events, `bench` regression re-checks, `checkup` population health report, plus registry, selector, ledger, policy, audit, capture/capture-sync/capture-report, network, breed, quarantine, `organize`, `hub`, `gap` discovery, `import-usage` seed import and the CLI. 227 tests, CI on ubuntu + windows × Python 3.10–3.13.
 - **Not yet implemented — and not claimed anywhere** — memory population, in-host sensors (capture is opt-in and agent-reported, labelled as such; no causal proof), automatic policy application.
 - **Field checks (2026-12-21 case)** — content drift hashes, strict-YAML escape check, loader visibility snapshot, 60-char prompt clip, `.archive`/path ignore globs, platform loadability and usage seed import are implemented in `scan`/`import-usage`; see [the field case](docs/reports/田野案例-技能生态管理五个月-20261221.md).
 - **Known limits** — overlap/network computation is O(n²) pure Python (a few seconds for hundreds of skills with embeddings cached); full scans still walk the root trees; selection quality depends on description quality.

@@ -124,6 +124,7 @@ agent 用户在囤积技能、记忆和 MCP 工具，却没有任何生态管理
 - **选择压力策略**（`policy`）——账本驱动的晋升/降级/退役提案，冷启动保护（少于 3 次运行永不降级退役），以及自生成技能的**隔离区**：无账本证据者只走探索试用，毕业门槛 ≥3 次运行、≥0.8 成功率、0 回归。所有动作都是审批门后的提案——什么都不自动执行。
 - **负选择**（`audit`）——名称冲突、生态位近重复、过期无账本证据、契约不完整，全部是审批门后的提案。选择真正挣钱的是否决权一侧。
 - **履约捕获**（`capture`、`capture-sync`、`capture-report`）——opt-in 捕获事件闭环进账本评估（默认 dry-run、run_id 必须匹配已记录选择、幂等）；完整性报告点名卡在 load 无 outcome 的条目。`record`/`capture`/`capture-sync` 可选 `--auto-baseline`，把同任务最近一条非种子评估作为已记录基线并标注 `baseline_inferred`——绝不伪造基线。这是摊薄机制本身：评估成为工作的副产品。
+- **缺口发现**（`gap`）——只读、有证据支撑的缺失技能报告：边界文本指向不存在/非 active 技能、工作流 sequence 缺步骤、lineage 缺父技能、宿主使用记录里高频但缺失/非 active 的技能（`--usage`），以及账本里空选择的需求。每条缺口都带证据、严重度和建议的检索 query/验收条件；绝不自动安装或生成技能（见 [docs/GAP.md](docs/GAP.md)）。
 - **自组织**（`organize`、`recall`、`hub`）——信用分层、audit 提案、毒性冷层与 hub 渲染。`organize` 默认 shadow；`--apply` 需要 30 天 L1 复核门（带日期、去重、限定策略范围的裁决）。`hub --tree-dir DIR` 写出两级索引：≤1024 字节的根描述只列分片标签，分片文件合起来恰好包含每个索引技能一次，种群增长不再撑大常驻描述。
 - **关系网络**（`network`）——七层边（complement / niche / substitute / cross_ref / bridge / lineage / sequence），JSON 或力导向 HTML 页；前端用 Barnes-Hut 四叉树（每帧 O(n log n)）替代全对斥力。
 - **物种形成**（`breed`）——账本证据够格繁殖的组合对，以及带血统的子代技能脚手架。
@@ -142,6 +143,7 @@ skillseco record "that task" --composition deep-research \
 
 skillseco report     # 增益/回归双报
 skillseco import-usage ~/AppData/Local/hermes/skills/.usage.json --dry-run  # 仅种子冷启动
+skillseco gap --usage ~/AppData/Local/hermes/skills/.usage.json --format md  # 只读技能缺口报告
 skillseco network --format html --out network.html
 skillseco breed      # 证据够格物种形成的组合对
 ```
@@ -197,7 +199,7 @@ $ skillseco policy
 
 ## 状态
 
-- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub`、`import-usage` 种子导入与 CLI。222 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
+- **v0.3.1 已交付**——证据回路端到端跑通：`doctor` 盘点、`trace` 宿主事件、`bench` 退化复测、`checkup` 种群体检，加上登记、选择、账本、策略、audit、capture/capture-sync/capture-report、网络、繁殖、隔离区、`organize`、`hub`、`gap` 缺口发现、`import-usage` 种子导入与 CLI。227 个测试，CI 覆盖 ubuntu + windows × Python 3.10–3.13。
 - **尚未实现——且任何地方都不宣称**——记忆种群、宿主内传感器（捕获是 opt-in 且 agent 自报、如实标注；无因果证明）、策略自动执行。
 - **田野盲区检查（2026-12-21 案例）**——内容漂移哈希、严格 YAML 转义检查、加载器可见性快照、60 字描述截断、`.archive`/路径忽略、平台可用性与使用记录种子导入已落入 `scan`/`import-usage`；见[田野案例](docs/reports/田野案例-技能生态管理五个月-20261221.md)。
 - **已知局限**——重叠/网络计算是 O(n²) 纯 Python（几百个技能在 embedding 已缓存时约几秒）；全量扫描仍需遍历根目录树；选择质量取决于技能描述质量。

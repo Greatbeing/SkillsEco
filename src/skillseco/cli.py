@@ -22,6 +22,7 @@ from .io_utils import configure_stdio, default_cache_dir, read_text, write_text
 from .ledger import Ledger, OUTCOMES
 from .hub import direct_by_credit, render_hub
 from .checkup import checkup as population_checkup, render_markdown
+from .gap import analyze_gaps, render_markdown as render_gap_markdown
 from .negative import audit as negative_audit
 from .organize import default_state_path, organize_cycle, recall as organize_recall
 from .network import build_network, render_html
@@ -303,6 +304,15 @@ def _build_parser() -> argparse.ArgumentParser:
                         "(read-only)")
     pk.add_argument("--format", choices=["json", "md"], default="json")
     pk.add_argument("--out", help="write report here instead of stdout")
+
+    pg = sub.add_parser("gap", help="evidence-grounded missing-skill gaps "
+                        "(read-only; suggestions only, nothing installed)")
+    pg.add_argument("--usage", help="host usage JSON (e.g. Hermes .usage.json) "
+                    "for demand-gap evidence")
+    pg.add_argument("--min-uses", type=int, default=2,
+                    help="minimum host use_count for usage-derived gaps (default 2)")
+    pg.add_argument("--format", choices=["json", "md"], default="json")
+    pg.add_argument("--out", help="write report here instead of stdout")
 
     ph = sub.add_parser("hub", help="generate hub skill: directory compression "
                         "(1024B budget, tiered, credit-pinned direct skills)")
@@ -669,6 +679,24 @@ def _run(argv=None) -> int:
                               "grade": result["grade"],
                               "issues": len(result["issues"])},
                              ensure_ascii=False, indent=2))
+        else:
+            print(text)
+    elif args.cmd == "gap":
+        usage = load_usage(args.usage) if args.usage else None
+        result = analyze_gaps(
+            reg["skills"], ledger=ledger, usage=usage,
+            sequences=load_sequences(settings["overlay"]),
+            min_uses=args.min_uses)
+        text = (render_gap_markdown(result) if args.format == "md"
+                else json.dumps(result, ensure_ascii=False, indent=2))
+        if args.out:
+            out = write_text(Path(args.out).expanduser(), text)
+            print(json.dumps({
+                "written": str(out),
+                "gaps": result["summary"]["gaps"],
+                "by_kind": result["summary"]["by_kind"],
+                "by_severity": result["summary"]["by_severity"],
+            }, ensure_ascii=False, indent=2))
         else:
             print(text)
     elif args.cmd == "hub":
