@@ -154,9 +154,9 @@ class TestOrganize(unittest.TestCase):
                                 capture_events=[], embedder=None, apply=False)
         assert not state.exists()  # shadow never writes state
         shadow = Path(result["shadow_log"])
-        lines = [json.loads(l) for l in shadow.read_text().splitlines()]
-        assert any(l["proposal"].get("skill") == "poison" for l in lines)
-        assert all(l["adjudication"] is None for l in lines)
+        lines = [json.loads(line) for line in shadow.read_text().splitlines()]
+        assert any(line["proposal"].get("skill") == "poison" for line in lines)
+        assert all(line["adjudication"] is None for line in lines)
         gate = shadow_release_gate(shadow)
         assert gate["adjudicated"] == 0
         assert gate["l1_automation_released"] is False  # silence != pass

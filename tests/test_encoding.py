@@ -13,10 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from skillseco.cli import load_config
-from skillseco.io_utils import read_text, write_text
-from skillseco.ledger import Ledger
-from skillseco.registry import load_overlay, load_sequences, scan
+from skillseco.cli import load_config  # noqa: E402
+from skillseco.io_utils import read_text, write_text  # noqa: E402
+from skillseco.ledger import Ledger  # noqa: E402
+from skillseco.registry import load_overlay, load_sequences, scan  # noqa: E402
 
 
 class EncodingTest(unittest.TestCase):

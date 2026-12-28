@@ -26,6 +26,7 @@ import hashlib
 import json
 import math
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 
 from .hub import direct_by_credit, render_hub
@@ -95,9 +96,6 @@ def regularized_beta(x: float, a: float, b: float) -> float:
 def _composition(entry: dict) -> list:
     comp = entry.get("actual_composition") or entry.get("composition") or []
     return [c for c in comp if isinstance(c, str) and c]
-
-
-from functools import lru_cache
 
 
 @lru_cache(maxsize=8192)
