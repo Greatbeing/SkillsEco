@@ -192,9 +192,9 @@ pre-registered in [docs/EVOLUTION.md](docs/EVOLUTION.md).
 
 ## Status
 
-- **v0.3.2 shipped** — the loop runs end to end: registry, selector, ledger, policy, audit,
+- **v0.3.3 shipped** — gap reports now carry evidence-coverage denominators and a verdict; a zero-gap result states what was not covered instead of reading as no gaps exist. v0.3.2 — the loop runs end to end: registry, selector, ledger, policy, audit,
   capture, quarantine, organize, hub, gap, network, breed, checkup, doctor, trace, bench.
-  227 tests, CI on Ubuntu + Windows × Python 3.10–3.13.
+  240 tests, CI on Ubuntu + Windows × Python 3.10–3.13.
 - **Not claimed** — memory population, in-host sensors (capture is opt-in and
   agent-reported, labelled as such), automatic policy application, emergent intelligence.
   The ecosystem is the design; emergence must earn its evidence.

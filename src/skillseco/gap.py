@@ -293,6 +293,94 @@ def _unmet_demand_gaps(ledger):
     return gaps
 
 
+def _coverage(skills, ledger, usage, sequences) -> dict:
+    """How much evidence each signal actually had to work with.
+
+    A zero-gap result is only as strong as its coverage: references are
+    visible only inside explicit boundary ("不适用 / NOT FOR") zones,
+    unmet demand only in recorded selection events, and usage/sequence
+    signals only when that evidence is supplied. Report the denominator
+    next to the conclusion so "0 gaps" never reads as "no gaps exist".
+    """
+    active = [s for s in skills if s.status == "active"]
+    with_zone = 0
+    with_targets = 0
+    with_parents = 0
+    for s in active:
+        text = s.trigger_description or s.description or ""
+        if _REDIRECT_ZONE.search(text):
+            with_zone += 1
+            if _redirect_targets(text):
+                with_targets += 1
+        if getattr(s, "parents", None):
+            with_parents += 1
+    selection_events = None
+    empty_selections = None
+    if ledger is not None:
+        try:
+            rows = ledger.entries()
+        except (OSError, ValueError):
+            rows = None
+        if rows is not None:
+            selection_events = sum(
+                1 for e in rows if e.get("event_type") == "selection")
+            empty_selections = sum(
+                1 for e in rows
+                if e.get("event_type") == "selection"
+                and not e.get("recommended_composition")
+                and isinstance(e.get("task"), str) and e["task"].strip())
+    seq_links = len(sequences) if isinstance(sequences, list) else 0
+    return {
+        "reference": {
+            "active_skills": len(active),
+            "with_boundary_zone": with_zone,
+            "with_redirect_targets": with_targets,
+            "coverage_pct": (round(100 * with_zone / len(active))
+                             if active else 0),
+        },
+        "lineage": {
+            "active_skills": len(active),
+            "with_declared_parents": with_parents,
+        },
+        "ledger": {
+            "supplied": ledger is not None,
+            "selection_events": selection_events,
+            "empty_selections": empty_selections,
+        },
+        "usage": {
+            "supplied": isinstance(usage, dict),
+            "entries": len(usage) if isinstance(usage, dict) else 0,
+        },
+        "sequences": {
+            "supplied": seq_links > 0,
+            "links": seq_links,
+        },
+    }
+
+
+def _verdict(gap_count: int, coverage: dict) -> str:
+    ref = coverage["reference"]
+    missing = []
+    if not coverage["usage"]["supplied"]:
+        missing.append("usage evidence not supplied")
+    if not coverage["sequences"]["supplied"]:
+        missing.append("no sequence links supplied")
+    if not coverage["ledger"]["supplied"]:
+        missing.append("ledger not supplied")
+    elif not coverage["ledger"]["selection_events"]:
+        missing.append("no selection events recorded")
+    base = (
+        f"{gap_count} gap(s) within {ref['coverage_pct']}% reference "
+        f"coverage ({ref['with_boundary_zone']}/{ref['active_skills']} "
+        "active skills declare a boundary zone)")
+    if missing:
+        base += "; " + "; ".join(missing)
+    if gap_count == 0:
+        base += (" — absence of gaps outside this evidence is unknown, "
+                 "not established")
+    return base
+
+
 def analyze_gaps(skills, *, ledger=None, usage=None, sequences=None,
                  min_uses: int = 2) -> dict:
     """Return evidence-grounded gap hypotheses. Read-only by construction."""
@@ -309,6 +397,7 @@ def analyze_gaps(skills, *, ledger=None, usage=None, sequences=None,
     for gap in gaps:
         by_kind[gap["kind"]] = by_kind.get(gap["kind"], 0) + 1
         by_severity[gap["severity"]] = by_severity.get(gap["severity"], 0) + 1
+    coverage = _coverage(skills, ledger, usage, sequences)
     return {
         "schema": GAP_SCHEMA,
         "summary": {
@@ -318,9 +407,13 @@ def analyze_gaps(skills, *, ledger=None, usage=None, sequences=None,
             "by_kind": by_kind,
             "by_severity": by_severity,
             "min_uses": max(1, int(min_uses)),
-            "usage_supplied": isinstance(usage, dict),
-            "ledger_supplied": ledger is not None,
-            "sequences_supplied": sequences is not None,
+            "usage_supplied": coverage["usage"]["supplied"],
+            "ledger_supplied": coverage["ledger"]["supplied"],
+            # An empty list is not supplied evidence (the CLI passes []
+            # when no overlay declares sequences).
+            "sequences_supplied": coverage["sequences"]["supplied"],
+            "coverage": coverage,
+            "verdict": _verdict(len(gaps), coverage),
         },
         "gaps": gaps,
         "approval_gate": (
@@ -338,8 +431,11 @@ def render_markdown(result: dict) -> str:
         f"registry {s.get('registry_skills', 0)} · gaps: {s.get('gaps', 0)}",
         "",
     ]
+    if s.get("verdict"):
+        lines += [f"Coverage: {s['verdict']}.", ""]
     if not result.get("gaps"):
-        lines += ["No evidence-backed gaps found.", ""]
+        lines += ["No evidence-backed gaps found within the coverage "
+                  "above.", ""]
     for gap in result.get("gaps", []):
         lines += [
             f"## [{gap['severity']}] {gap['title']}",

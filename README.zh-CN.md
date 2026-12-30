@@ -179,9 +179,9 @@ skillseco breed      # 账本证据够格繁育的组合对
 
 ## 状态
 
-- **v0.3.2 已发布**——回路端到端跑通：注册表、选择器、账本、policy、audit、
+- **v0.3.3 已发布**——gap 报告带证据覆盖分母与 verdict；零缺口结论明说未覆盖范围，不再读成无缺口。v0.3.2——回路端到端跑通：注册表、选择器、账本、policy、audit、
   capture、隔离区、organize、hub、gap、network、breed、checkup、doctor、
-  trace、bench。227 个测试，CI 覆盖 Ubuntu + Windows × Python 3.10–3.13。
+  trace、bench。240 个测试，CI 覆盖 Ubuntu + Windows × Python 3.10–3.13。
 - **不宣称**——记忆种群、宿主内传感器（捕获是 opt-in、agent 自报，并如此标注）、
   自动执行 policy、涌现智能。生态是设计；涌现必须自己挣证据。
 - **已知限制**——重叠/网络计算是 O(n²) 纯 Python（几百个技能需数秒）；

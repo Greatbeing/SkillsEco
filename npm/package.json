@@ -28,7 +28,7 @@
     "url": "git+https://github.com/Greatbeing/SkillsEco.git"
   },
   "type": "module",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "magpie": {
     "options": {
       "cli": "skillseco",

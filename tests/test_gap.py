@@ -156,5 +156,69 @@ class GapTest(unittest.TestCase):
         self.assertIn("No evidence-backed gaps", md)
 
 
+
+class GapCoverageTest(unittest.TestCase):
+    """Coverage denominators: a zero-gap result must carry its evidence."""
+
+    def test_coverage_denominators_and_verdict(self):
+        skills = [
+            make_skill("alpha", "不适用：改用 ghost-skill。"),
+            make_skill("beta", "普通技能"),
+            make_skill("child", "子代", parents=["alpha"]),
+            make_skill("retired", "停用", status="stopped"),
+        ]
+        result = analyze_gaps(skills)
+        cov = result["summary"]["coverage"]
+        self.assertEqual(cov["reference"]["active_skills"], 3)
+        self.assertEqual(cov["reference"]["with_boundary_zone"], 1)
+        self.assertEqual(cov["reference"]["with_redirect_targets"], 1)
+        self.assertEqual(cov["reference"]["coverage_pct"], 33)
+        self.assertEqual(cov["lineage"]["with_declared_parents"], 1)
+        self.assertFalse(cov["ledger"]["supplied"])
+        self.assertFalse(cov["usage"]["supplied"])
+        self.assertFalse(cov["sequences"]["supplied"])
+        verdict = result["summary"]["verdict"]
+        self.assertIn("33% reference coverage (1/3", verdict)
+        self.assertIn("usage evidence not supplied", verdict)
+        self.assertIn("no sequence links supplied", verdict)
+        self.assertIn("ledger not supplied", verdict)
+
+    def test_zero_gaps_verdict_marks_unknown_outside_coverage(self):
+        skills = [make_skill("alpha", "普通技能"),
+                  make_skill("beta", "另一个技能")]
+        result = analyze_gaps(skills)
+        self.assertEqual(result["summary"]["gaps"], 0)
+        self.assertIn("unknown, not established",
+                      result["summary"]["verdict"])
+        md = render_markdown(result)
+        self.assertIn("Coverage:", md)
+        self.assertIn("within the coverage above", md)
+
+    def test_empty_sequences_list_is_not_supplied(self):
+        skills = [make_skill("alpha", "普通技能")]
+        result = analyze_gaps(skills, sequences=[])
+        self.assertFalse(result["summary"]["sequences_supplied"])
+        self.assertEqual(
+            result["summary"]["coverage"]["sequences"]["links"], 0)
+        result = analyze_gaps(skills, sequences=[
+            {"chain": "c", "from": "alpha", "to": "alpha"}])
+        self.assertTrue(result["summary"]["sequences_supplied"])
+        self.assertEqual(
+            result["summary"]["coverage"]["sequences"]["links"], 1)
+
+    def test_ledger_coverage_counts_selection_events(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Ledger(Path(tmp) / "ledger.jsonl")
+            ledger.record_selection("task one", {"composition": []})
+            ledger.record_selection("task two", {"composition": [{"skill": "alpha", "role": "other", "score": 0.5}]})
+            skills = [make_skill("alpha", "普通技能")]
+            result = analyze_gaps(skills, ledger=ledger)
+        cov = result["summary"]["coverage"]["ledger"]
+        self.assertTrue(cov["supplied"])
+        self.assertEqual(cov["selection_events"], 2)
+        self.assertEqual(cov["empty_selections"], 1)
+        self.assertNotIn("ledger not supplied",
+                         result["summary"]["verdict"])
+
 if __name__ == "__main__":
     unittest.main()

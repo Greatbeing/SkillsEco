@@ -696,6 +696,7 @@ def _run(argv=None) -> int:
                 "gaps": result["summary"]["gaps"],
                 "by_kind": result["summary"]["by_kind"],
                 "by_severity": result["summary"]["by_severity"],
+                "verdict": result["summary"].get("verdict"),
             }, ensure_ascii=False, indent=2))
         else:
             print(text)
